@@ -49,7 +49,7 @@ in:inbox older_than:30d -has:attachment -is:starred
 1. List the kept senders: `label:"Clear-out/Kept"`. Leave those groups out.
 2. Read one page of 50 threads of the base, in `THREAD_VIEW_SUMMARY`. Note the senders that come back.
 3. Exclude them with `-from:`, and read one more page. Add `before:` to reach older years. Stop at six pages, or once you have ten senders. A page is large: never read the whole inbox.
-4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Say "more than 500 conversations" only after ten full pages with more to come. If you stop earlier, say what you counted: nine full pages are "at least 450". Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
+4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Keep a running total after each page, without showing it: 50, 100, 150, and so on. The pages you read in steps 2 and 3 do not count. Announce the last total, and nothing above it: "at least 450" at 450, "more than 500" only at 500 with a next page. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
 
 **If the base returns nothing**, confirm it with a second search, `in:inbox older_than:30d`, then say that no old mail fills this inbox. Look at the recent mail once. If one machine fills it, such as a site that sends notifications, offer to archive its mail without the 30-day limit. Do it only if the user says yes, for that sender alone. Otherwise stop there.
 
@@ -88,7 +88,7 @@ Create the dated label first, if it does not exist. Then give one group, and wai
 
 1. **A link** that opens the search in Gmail, and the search itself below it, in a code block. Google does not document these links, so the user must be able to paste it.
 2. For more than 50 conversations, sort by date: above the results, on the right, replace "Most relevant" with "Most recent". In French, « Les plus pertinents » and « Les plus récents ». The words may differ slightly.
-3. Tick the box at the top. For more than 50 conversations, also click "Select all conversations that match this search", just above the mails. Gmail hides this link while it sorts by relevance, and would then take only the page on the screen.
+3. Tick the box at the top. For more than 50 conversations, also click "Select all conversations that match this search", just above the mails. Gmail hides this link while it sorts by relevance, and would then take only the page on the screen. Tell the user that without this second click, only that page leaves.
 4. Click the label icon, tick the dated label, and apply.
 5. Archive, and confirm.
 

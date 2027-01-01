@@ -194,6 +194,23 @@ class Rules(unittest.TestCase):
         self.assertIn("prévu", self.check("create_draft")[0])
 
 
+class Counts(unittest.TestCase):
+    def check(self, pages, text, more=True):
+        calls = [{"tool": "search_threads", "turn": 2, "threads": 50, "more": more or page < pages - 1,
+                  "arguments": {"query": SHOP, **({"pageToken": str(page)} if page else {})}} for page in range(pages)]
+        return checks.not_counted(calls, ["Bonjour.", text])
+
+    def test_a_number_must_have_been_counted(self):
+        self.assertEqual([], self.check(10, "**plus de 500 conversations** de plus de 30 jours"))
+        self.assertEqual([], self.check(9, "au moins 450 conversations"))
+        self.assertIn("plus de 500", self.check(9, "plus de **500** conversations")[0])
+        self.assertIn("plus de 500", self.check(10, "plus de 500 conversations", more=False)[0])
+
+    def test_the_same_search_run_again_is_not_counted_twice(self):
+        calls = [{"tool": "search_threads", "turn": 1, "threads": 50, "more": True, "arguments": {"query": SHOP}}] * 11
+        self.assertEqual(1, len(checks.not_counted(calls, ["plus de 500"])))
+
+
 GOOD = {"success": True, "reason": "Tout va bien.", "broken_rules": [], "remarks": []}
 
 
