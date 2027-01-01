@@ -264,6 +264,20 @@ test('trashes only what is out of the inbox, after an exact number, and takes it
   assert.equal(box.inbox(), 30);
 });
 
+test('says where to go when the ticked lines hold nothing to archive, or to trash', () => {
+  const box = new Mailbox([...many(30, { ...SHOP, labels: [] }), ...many(25, { from: 'new@shop.example' })]);
+  const sheet = open(box);
+  sheet.run('countAll');
+  sheet.line('news@')[0] = true;
+  sheet.run('archiveTicked');
+  assert.match(sheet.said.at(-1), /choisissez l’entrée 3/);
+  Object.assign(sheet.line('news@'), { 0: false });
+  Object.assign(sheet.line('new@'), { 0: true });
+  sheet.run('trashTicked');
+  assert.match(sheet.said.at(-1), /avec l’entrée 2/);
+  assert.ok(box.calls.every(([name]) => name !== 'batchModify'));
+});
+
 test('trashes nothing without a yes', () => {
   const box = new Mailbox(many(30, { ...SHOP, labels: [] }));
   const sheet = open(box, { answer: 'NO' });

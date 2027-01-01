@@ -5,7 +5,7 @@ Il reste plus de 1 000 conversations après un premier paquet ? Une feuille de c
 Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous ensuite devant un ordinateur.
 
 > [!NOTE]
-> Cette feuille est toute neuve : personne n'a encore vidé une boîte entière avec elle.
+> Cette feuille est toute neuve. Le compte a marché sur une très grosse boîte, mais personne n'a encore archivé avec elle.
 
 ## Ce que vous acceptez
 
@@ -47,7 +47,7 @@ Si vous voulez aussi vous débarrasser de vieux mails archivés :
 2. Choisissez « 3. Mettre à la corbeille les mails archivés des lignes cochées ».
 3. Vérifiez le nombre annoncé, et confirmez.
 
-Les mails encore dans la boîte de réception ne partent pas. **Gmail efface la corbeille après 30 jours, pour de bon.**
+Les mails encore dans la boîte de réception ne partent pas : archivez-les d'abord. **Gmail efface la corbeille après 30 jours, pour de bon.**
 
 ## Revenir en arrière
 

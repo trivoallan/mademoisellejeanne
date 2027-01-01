@@ -47,7 +47,9 @@ const SAY = {
   counted: (rest) => `Le compte est fini. ${rest} mails de petits expéditeurs, ou de personnes à qui vous avez écrit, ne sont pas dans la liste.`,
   again: 'Commencer un nouveau compte ? Les lignes actuelles seront effacées. Vos mails ne bougent pas.',
   nothing: 'Aucune ligne cochée ne convient.',
-  sure: (rows, mails) => `Archiver ${rows} ligne(s), soit environ ${mails} mails ? Ils quittent la boîte de réception. Rien n’est supprimé.`,
+  noInbox: 'Ces lignes n’ont plus de mail à archiver dans la boîte de réception. Pour jeter les mails déjà archivés, choisissez l’entrée 3.',
+  noArchived: 'Ces lignes n’ont pas de mail archivé à jeter. Archivez d’abord ceux de la boîte de réception, avec l’entrée 2.',
+  sure: (rows, mails) => `Archiver ${rows} ligne(s), soit ${mails} mails ? Ils quittent la boîte de réception. Rien n’est supprimé.`,
   sureBack: (rows) => `Remettre ${rows} ligne(s) dans la boîte de réception ?`,
   sureTrash: (rows, mails) => `Mettre à la corbeille ${mails} mails déjà archivés, de ${rows} ligne(s) ? Gmail les efface pour de bon après 30 jours. D’ici là, cette feuille peut les ressortir.`,
   sureUntrash: (rows) => `Ressortir de la corbeille ${rows} ligne(s) ? Les mails redeviennent archivés.`,
@@ -115,21 +117,34 @@ function count(scope) {
 }
 
 function archiveTicked() {
+  moveTicked(BASE, SAY.sure, SAY.noInbox, (row, ids) => {
+    // A line finished on another day keeps its first label: one label puts it all back.
+    if (!LABEL.test(row[DAY])) row[DAY] = `Grand tri/${today()}`;
+    return [ids, [labelId(row[DAY])], ['INBOX'], SAY.archived];
+  });
+}
+
+/** Only what is out of the inbox: what fills the inbox is archived first. */
+function trashTicked() {
+  moveTicked(`${SCOPES.all} -in:inbox`, SAY.sureTrash, SAY.noArchived, (row, ids) => {
+    if (!TRASH_LABEL.test(row[TRASHED])) row[TRASHED] = `Grand tri/Corbeille ${today()}`;
+    return [ids, [labelId(row[TRASHED]), 'TRASH'], [], SAY.trashed];
+  });
+}
+
+/** Search again, since a mail may have got a star, and ask about the exact number. */
+function moveTicked(query, ask, none, plan) {
   alone(() => {
+    const clock = timer(); // The searches of a very large line take a good part of the time.
     const rows = readRows();
-    const chosen = rows.filter((row) => row[TICK] === true && row[KEY]);
-    if (!chosen.length) return SAY.nothing;
-    if (!confirmed(SAY.sure(chosen.length, chosen.reduce((sum, row) => sum + Number(row[INBOX]), 0)))) return null;
-    const clock = timer();
+    const ticked = rows.filter((row) => row[TICK] === true && row[KEY]);
+    if (!ticked.length) return SAY.nothing;
     const mails = readMails();
-    const day = `Grand tri/${today()}`;
-    return eachRow(rows, chosen, clock, (row) => {
-      // Search again: a mail may have got a star since the count.
-      const ids = idsOf(row, `${BASE}${exceptions(row[EXCEPT])}`, mails);
-      // A line finished on another day keeps its first label: one label puts it all back.
-      if (!LABEL.test(row[DAY])) row[DAY] = day;
-      return [ids, [labelId(row[DAY])], ['INBOX'], SAY.archived];
-    });
+    const found = new Map(ticked.map((row) => [row, idsOf(row, query + exceptions(row[EXCEPT]), mails)])
+      .filter(([, ids]) => ids.length));
+    if (!found.size) return none;
+    if (!confirmed(ask(found.size, [...found.values()].reduce((sum, ids) => sum + ids.length, 0)))) return null;
+    return eachRow(rows, [...found.keys()], clock, (row) => plan(row, found.get(row)));
   });
 }
 
@@ -142,24 +157,6 @@ function restoreTicked() {
     const mails = readMails();
     return eachRow(rows, chosen, timer(), (row) =>
       [idsOf(row, `label:"${row[DAY]}" -in:inbox`, mails), ['INBOX'], [], SAY.restored]);
-  });
-}
-
-/** Only what is out of the inbox: what fills the inbox is archived first. */
-function trashTicked() {
-  alone(() => {
-    const rows = readRows();
-    const mails = readMails();
-    // The trash empties itself: the person agrees to an exact number.
-    const found = new Map(rows.filter((row) => row[TICK] === true && row[KEY])
-      .map((row) => [row, idsOf(row, `${SCOPES.all} -in:inbox${exceptions(row[EXCEPT])}`, mails)])
-      .filter(([, ids]) => ids.length));
-    if (!found.size) return SAY.nothing;
-    if (!confirmed(SAY.sureTrash(found.size, [...found.values()].reduce((sum, ids) => sum + ids.length, 0)))) return null;
-    return eachRow(rows, [...found.keys()], timer(), (row) => {
-      if (!TRASH_LABEL.test(row[TRASHED])) row[TRASHED] = `Grand tri/Corbeille ${today()}`;
-      return [found.get(row), [labelId(row[TRASHED]), 'TRASH'], [], SAY.trashed];
-    });
   });
 }
 
