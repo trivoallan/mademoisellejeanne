@@ -64,9 +64,9 @@ jobs:
             exit 1
           fi
           gh release view "$TAG" --json body --jq .body > changelog.md
-          if grep -q '^## Highlights$' changelog.md; then
+          if grep -q '^## À retenir$' changelog.md; then
             echo "The highlights are already there."
             exit 0
           fi
-          { printf '## Highlights\n\n'; cat "$file"; printf '\n'; cat changelog.md; } > notes.md
+          { printf '## À retenir\n\n'; cat "$file"; printf '\n'; cat changelog.md; } > notes.md
           gh release edit "$TAG" --notes-file notes.md

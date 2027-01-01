@@ -1,75 +1,79 @@
 # mademoisellejeanne
 
-An experimental personal assistant, packaged as a Claude plugin. It keeps a GTD loop (mail, board, calendar, briefing) and a personal file (journal and documents), on Gmail, Google Calendar and Trello.
+Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda et Trello.
 
-> **Status: untried.** The daily pass is written and has not run on a real mailbox yet. Keep it in `dry-run`.
+> **État : jamais éprouvé.** Le passage quotidien est écrit, mais n'a encore tourné sur aucune vraie boîte mail. Gardez-le en `dry-run`.
 
-## How it works
+## Fonctionnement
 
-The plugin holds the method and is the same for everyone. Your data, your settings and your own rules live in a private GitHub repository of yours, marked by a `jeanne.json` file at its root. Start from [the example](examples/jeanne.json), which shows every setting.
+Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans un dépôt GitHub privé qui vous appartient, reconnaissable au fichier `jeanne.json` placé à sa racine. Partez de [l'exemple](examples/jeanne.json), qui montre tous les réglages.
 
-| Mode | What the assistant may do through connectors |
+| Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
-| `dry-run` | Read only. Any other value than `live` counts as a dry run |
-| `live` | Read, draft, label, archive, create and move cards |
+| `dry-run` | Lire seulement. Toute valeur autre que `live` compte comme un passage à blanc |
+| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes |
 
-In both modes, a hook refuses to send, share, invite or delete. It acts only in sessions where it finds a `jeanne.json`, so your other sessions are unaffected.
+Dans les deux modes, un hook refuse d'envoyer, de partager, d'inviter ou de supprimer. Il n'agit que dans les sessions où il trouve un `jeanne.json` : vos autres sessions ne changent pas.
 
-## The skills
+## Les skills
 
-| Skill | What it covers |
+Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue réglée dans `jeanne.json`.
+
+| Skill | Ce qu'il couvre |
 | --- | --- |
-| `pass` | The daily pass, from opening to briefing |
-| `board` | Cards, columns and closing |
-| `mail` | Sorting the mailbox |
-| `calendar` | Appointments |
-| `records` | The journal and the documents |
-| `facts` | How a fact is checked before it is written |
-| `guardrails` | What never happens, and how your own rules are added |
+| `pass` | Le passage quotidien, de l'ouverture au briefing |
+| `board` | Les cartes, les colonnes et la clôture |
+| `mail` | Le tri de la boîte mail |
+| `calendar` | Les rendez-vous |
+| `records` | Le journal et les pièces |
+| `facts` | Comment un fait se vérifie avant d'être écrit |
+| `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
 
-What is specific to a connector lives in a sheet of its skill, such as `skills/mail/references/gmail.md`, with the date it was last checked.
+Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `skills/mail/references/gmail.md`, avec la date de sa dernière vérification.
 
-## Setting up by hand
+## Installation à la main
 
-There is no installer yet. In a private GitHub repository:
+Il n'y a pas encore d'installeur. Dans un dépôt GitHub privé :
 
-1. Copy `examples/jeanne.json` to the root and adapt it. The boards, columns and labels it names must exist.
-2. Create `passes.csv` with a `date` header and one line: the UTC time to start from, such as `2030-01-07T06:00:00Z`.
-3. Create `closures.csv` with the header `date,proposed,accepted`.
-4. Create the journal, the two lists of documents and the folders it names.
-5. Turn the plugin on for your Claude account, open a session on the repository, and ask for a pass.
+1. Copiez `examples/jeanne.json` à la racine et adaptez-le. Les boards, les colonnes et les labels qu'il nomme doivent exister.
+2. Créez `passes.csv` avec un en-tête `date` et une ligne : l'heure UTC de départ, comme `2030-01-07T06:00:00Z`.
+3. Créez `closures.csv` avec l'en-tête `date,proposed,accepted`.
+4. Créez le journal, les deux listes de pièces et les dossiers qu'il nomme.
+5. Activez le plugin sur votre compte Claude, ouvrez une session sur le dépôt, et demandez un passage.
 
-`skills/pass/scripts/open.py` starts every pass. It refuses to go on when the repository is out of date, a setting is missing, or the last pass has no usable date.
+`skills/pass/scripts/open.py` ouvre chaque passage. Il refuse de continuer quand le dépôt n'est pas à jour, quand un réglage manque, ou quand le dernier passage n'a pas de date utilisable.
 
-## Limits of the guard
+## Limites du garde-fou
 
-The guard sees connector calls and judges them by their name and arguments. It does not see shell commands or browser actions, and it needs `python3`.
+Le garde-fou voit les appels aux connecteurs et les juge à leur nom et à leurs arguments. Il ne voit ni les commandes shell ni les actions dans un navigateur, et il a besoin de `python3`.
 
-## Development
+## Développement
 
-The plugin itself needs nothing but `python3`. To work on it, install [mise](https://mise.jdx.dev), which brings the other tools at the versions of `mise.toml`:
+Le plugin lui-même n'a besoin que de `python3`. Pour y travailler, installez [mise](https://mise.jdx.dev), qui apporte les autres outils aux versions de `mise.toml` :
 
 ```bash
-mise trust && mise run setup   # once per clone, also turns on the hook that refuses secrets
-mise run check                 # before pushing: tests, writing rules, conventions
+mise trust && mise run setup   # une fois par clone, active aussi le hook qui refuse les secrets
+mise run check                 # avant de pousser : tests, règles d'écriture, conventions
 claude plugin validate .
 ```
 
-`mise tasks` lists the other commands. Work is tracked in the [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
+`mise tasks` liste les autres commandes. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
 
-The repository follows conventions imported with [ontrack](https://trivoallan.github.io/ontrack/). The decided ones are in `AGENTS.md`, their reasons in `docs/adr/`, and the terms in the [glossary](docs/glossary.md).
+La documentation et les commits s'écrivent en français, les skills et le code en anglais. Le [glossaire](docs/glossary.md) donne les termes dans les deux langues.
 
-Skills follow the [Agent Skills format](https://agentskills.io/specification), and `python3 scripts/check_skills.py` checks them. A script that one skill runs lives in that skill. The others stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
+Le dépôt suit des conventions importées avec [ontrack](https://trivoallan.github.io/ontrack/). Celles qui sont décidées figurent dans `AGENTS.md`, et leurs raisons dans `docs/adr/`.
 
-### Releases
+Les skills suivent le [format Agent Skills](https://agentskills.io/specification), et `python3 scripts/check_skills.py` le contrôle. Un script lancé par un seul skill vit dans ce skill. Les autres restent dans `scripts/` : claude.ai refuse un plugin qui a un dossier `bin/` à sa racine.
 
-[release-please](https://github.com/googleapis/release-please) keeps a pull request titled `chore: release X.Y.Z` open once `main` holds a `feat` or a `fix`. To release:
+### Versions
 
-1. Commit `docs/releases/vX.Y.Z/highlights.md` to `main`: what the version brings and what its user must do. No title, the workflow adds one.
-2. Merge the release pull request. The GitHub release then holds the changelog, the highlights and the zip to import on claude.ai.
+[release-please](https://github.com/googleapis/release-please) tient une PR ouverte, intitulée `chore: version X.Y.Z`, dès que `main` contient un `feat` ou un `fix`. Pour publier :
 
-The version in `.claude-plugin/plugin.json` is never edited by hand.
+1. Déposez `docs/releases/vX.Y.Z/highlights.md` sur `main` : ce que la version apporte et ce que l'utilisateur doit faire. Pas de titre, le workflow l'ajoute.
+2. Fusionnez la PR de version. La version GitHub contient alors le changelog, ce texte et le zip à importer sur claude.ai.
 
-## License
+Le numéro de version de `.claude-plugin/plugin.json` ne se modifie jamais à la main.
+
+## Licence
 
 [AGPL-3.0-or-later](LICENSE)
