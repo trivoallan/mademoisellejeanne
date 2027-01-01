@@ -15,7 +15,7 @@ hero:
         <p><strong>Ce qui attend une réponse</strong></p>
         <ul>
           <li>Maison&nbsp;: le syndic attend votre vote avant vendredi.</li>
-          <li>École&nbsp;: l’école réclame une attestation d’assurance. L’avez-vous&nbsp;?</li>
+          <li>École&nbsp;: l’école réclame une attestation d’assurance. L’avez&#8209;vous&nbsp;?</li>
         </ul>
         <p><strong>Ce qui a été fait</strong></p>
         <p>41 mails archivés, 6 actions notées, 3 pièces rangées.</p>
@@ -30,13 +30,7 @@ hero:
       variant: secondary
 ---
 
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
-
-**Jeanne est gratuite, et encore expérimentale.** Il faut un compte Claude et un compte Google.
-
-## Ce qu'elle fait pour vous
-
-Vous demandez un passage : Jeanne regarde ce qui a bougé, fait le tri, puis vous répond par un briefing.
+import { Card, CardGrid } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="Vos mails" icon="email">
@@ -46,27 +40,11 @@ Vous demandez un passage : Jeanne regarde ce qui a bougé, fait le tri, puis vou
     Elle range vos pièces dans votre Google Drive et signale celles qui manquent.
   </Card>
   <Card title="Vos affaires en cours" icon="list-format">
-    Demandez-lui où en est le devis du plombier : elle retrouve la dernière trace écrite.
+    Où en est le devis du plombier ? Elle retrouve la dernière trace écrite.
   </Card>
 </CardGrid>
 
-## Avant de lui confier vos mails
-
 > [!WARNING]
-> Jeanne est expérimentale et sans garantie. Elle se trompe parfois. Elle n'a encore agi pour de bon que le 1er janvier 2027, chez une seule personne.
+> Jeanne est expérimentale et se trompe parfois. Elle lit vos mails, votre agenda et vos pièces, et ce qu'elle lit passe par les serveurs d'Anthropic. Elle commence à blanc, sans toucher à vos mails. Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, seule cette règle la retient. Lisez [les risques en deux minutes](../../docs/explications/avant-d-installer.md).
 
-- Elle lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
-- Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence à blanc : elle dit ce qu'elle ferait, sans toucher à vos mails. Vous seul la laissez agir.
-- Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
-
-Lisez [les risques en deux minutes](../../docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](../../docs/reference/donnees.md).
-
-<LinkButton href="guides/installer-jeanne/" icon="right-arrow">Installer Jeanne</LinkButton>
-
-## Découvrir la suite
-
-- [Votre première journée avec Jeanne](../../docs/tutoriel/premiere-journee.md), pas à pas
-- [Vider une boîte mail pleine](../../docs/guides/vider-sa-boite.md)
-- [Demander et programmer un passage](../../docs/guides/programmer-un-passage.md)
-- [Comment Jeanne travaille](../../docs/explications/comment-jeanne-travaille.md)
+Jeanne est gratuite. Il faut un compte Claude et un compte Google. Pour la découvrir : [votre première journée](../../docs/tutoriel/premiere-journee.md), [vider une boîte pleine](../../docs/guides/vider-sa-boite.md) ou [comment elle travaille](../../docs/explications/comment-jeanne-travaille.md).
