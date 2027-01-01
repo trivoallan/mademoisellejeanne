@@ -10,7 +10,7 @@ Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous 
 Choisissez le plus simple :
 
 - dites-la à Jeanne dans une conversation ;
-- envoyez-vous un mail ;
+- envoyez-vous un courriel ;
 - ajoutez une ligne à la feuille, avec vos mots.
 
 Au prochain point, Jeanne la reformule et la complète. Le briefing montre vos mots à côté des siens.
@@ -45,7 +45,7 @@ Elle recopie les cartes ouvertes et laisse vos boards tels quels.
 
 ## Voir aussi
 
-- [Suivre un sujet](suivre-un-sujet.md)
+- [Suivre une affaire](suivre-une-affaire.md)
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
 - [Réglages](../reference/reglages.md)
 - [Accueil](../../README.md)

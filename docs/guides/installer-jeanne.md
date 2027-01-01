@@ -1,6 +1,6 @@
 # Installer Jeanne
 
-Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence par observer.
+Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos courriels : Jeanne commence par observer.
 
 Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 

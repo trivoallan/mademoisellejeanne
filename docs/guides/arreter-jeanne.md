@@ -22,14 +22,14 @@ Gardez ou supprimez vous-même :
 | Quoi | Où | À savoir |
 | --- | --- | --- |
 | Dossier privé | Google Drive | Il contient le classeur, le journal et les comptes rendus |
-| Dossier des pièces | Google Drive | Il contient vos documents. Gardez-le, sauf copie ailleurs |
-| Labels | Gmail | Supprimer un label ne supprime pas les mails |
+| Dossier des papiers | Google Drive | Il contient vos documents. Gardez-le, sauf copie ailleurs |
+| Labels | Gmail | Supprimer un label ne supprime pas les courriels |
 | Brouillons | Gmail | Ceux de Jeanne portent leur propre label |
 | Rendez-vous | Google Agenda | Ceux qu'elle a créés restent |
 | Board | Trello | Seulement si vous l'aviez choisi |
 | Conversations | Claude | Elles contiennent ce que Claude a lu |
 
-Les mails archivés restent dans « Tous les messages ». Jeanne ne les remet pas dans la boîte de réception.
+Les courriels archivés restent dans « Tous les messages ». Jeanne ne les remet pas dans la boîte de réception.
 
 > [!WARNING]
 > Supprimez en dernier le dossier privé : sans lui, une nouvelle installation repart de zéro.

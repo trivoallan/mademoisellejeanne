@@ -35,7 +35,7 @@ Aucun programme ne retient Jeanne : elle ne fait que ce que les skills décriven
 - Employez les termes du [glossaire](docs/glossary.md).
 - Mettez en valeur avec une alerte, deux par page au plus : `[!WARNING]` pour un risque, `[!NOTE]` pour ce qui n'a jamais été essayé, `[!TIP]` pour un conseil.
 - Un nouveau guide se place seul à la fin de « Au quotidien ». Pour choisir sa place, modifiez le menu dans `site/astro.config.mjs`.
-- Inventez tous les exemples. Ne copiez jamais un vrai mail.
+- Inventez tous les exemples. Ne copiez jamais un vrai courriel.
 
 ## Contrôler avant de pousser
 
@@ -49,7 +49,7 @@ La première commande lance les tests, les règles d'écriture et les convention
 ## Ouvrir la pull request
 
 - Écrivez en français la documentation, les commits et la pull request. Gardez l'anglais pour les skills et le code.
-- Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(mail): garder les mails sans date`. Il devient le message du commit.
+- Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(courriel): garder les courriels sans date`. Il devient le message du commit.
 - Prenez le scope, facultatif, dans la liste de `commitlint.config.mjs`.
 
 Le workflow `check` doit passer. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).

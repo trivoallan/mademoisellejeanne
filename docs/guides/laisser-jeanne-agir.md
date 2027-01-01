@@ -1,6 +1,6 @@
 # Laisser Jeanne agir
 
-Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle ferait. Elle ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Ce guide explique comment la laisser agir pour de bon.
+Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle ferait. Elle ne doit toucher ni à vos courriels, ni à vos actions, ni à votre agenda. Ce guide explique comment la laisser agir pour de bon.
 
 ## La laisser agir
 
@@ -16,7 +16,7 @@ Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle fer
 
 C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données pendant qu'elle observait, puis les applique.
 
-Avant le premier changement, elle annonce combien de mails, d'actions, de rendez-vous et de pièces vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce point. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
+Avant le premier changement, elle annonce combien de courriels, d'actions, de rendez-vous et de papiers vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce point. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
 
 ## Revenir en arrière
 

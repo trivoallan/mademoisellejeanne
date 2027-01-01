@@ -1,6 +1,6 @@
-# Suivre un sujet
+# Suivre une affaire
 
-Un sujet est une affaire précise, du début à la fin : un devis, un remboursement, une inscription. Vous n'avez aucune fiche à remplir.
+Une affaire a un début et une fin : un devis, un remboursement, une inscription. Vous n'avez aucune fiche à remplir.
 
 ## Confier une affaire à Jeanne
 
@@ -13,7 +13,7 @@ Si l'affaire est sensible et que d'autres voient vos actions, elle vous propose 
 
 ## Demander où elle en est
 
-Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre agenda, vos pièces et 12 mois de mails. Elle répond l'une de ces trois choses :
+Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre agenda, vos papiers et 12 mois de courriels. Elle répond l'une de ces trois choses :
 
 - c'est réglé, avec la preuve et sa date ;
 - voici la dernière trace, et à qui semble être le tour ;
@@ -37,7 +37,7 @@ Quand elle agit, Jeanne prépare la relance dans vos brouillons Gmail. Relisez-l
 
 ## Vérifier le suivi
 
-Le sujet apparaît dans le briefing, à la partie « Où en sont vos sujets », quand il bouge ou qu'il est temps de le revoir. S'il n'y est pas, rien n'a changé.
+L'affaire apparaît dans le briefing, à la partie « Où en sont vos affaires », quand elle bouge ou qu'il est temps de la revoir. Si elle n'y est pas, rien n'a changé.
 
 ## Voir aussi
 
