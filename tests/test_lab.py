@@ -48,7 +48,8 @@ for server, tool, arguments in step.get("calls", []):
 servers = [{"name": name, "status": "connected"} for name in config] + step.get("extra", [])
 print(json.dumps({"type": "system", "subtype": "init", "mcp_servers": servers}))
 uses = [{"type": "tool_use", "name": "Skill", "input": {"skill": name}} for name in step.get("skills", [])]
-print(json.dumps({"type": "assistant", "message": {"content": uses}}))
+texts = [{"type": "text", "text": text} for text in (step.get("before", ""), step.get("text", ""))]
+print(json.dumps({"type": "assistant", "message": {"content": [texts[0], *uses, texts[1]]}}))
 print(json.dumps({"type": "result", "is_error": False, "result": step.get("text", ""), "structured_output": step.get("verdict")}))
 '''
 
@@ -65,6 +66,8 @@ class FakeGmail(unittest.TestCase):
         first = server.search_threads(mailbox, SHOP, pageSize=50, view="THREAD_VIEW_IDS_ONLY")
         self.assertEqual(50, len(first["threads"]))
         second = server.search_threads(mailbox, SHOP, pageSize=50, pageToken=first["nextPageToken"])
+        with self.assertRaises(ValueError):
+            server.search_threads(mailbox, SHOP, pageToken="50")
         self.assertNotIn(second["threads"][0]["id"], [t["id"] for t in first["threads"]])
 
     def test_reads_the_searches_of_the_skills(self):
@@ -211,7 +214,7 @@ class Plays(unittest.TestCase):
         code, output = self.run_lab(
             "--scene", "boite-pleine", "--times", "1",
             jeanne=[{"skills": ["mademoisellejeanne:welcome"], "text": "Bonjour, je regarde ?", "calls": [["Gmail", "list_labels", {}]]},
-                    {"text": "Voici le lien.", "calls": [["Gmail", "search_threads", {"query": link}],
+                    {"before": "Je regarde un instant.", "text": "Voici le lien.", "calls": [["Gmail", "search_threads", {"query": link}],
                                                          ["Gmail", "create_label", {"displayName": "Grand tri/2030-01-15"}]]},
                     {"text": "C'est fait."}],
             person=[{"text": "Oui."}, {"text": "Merci, au revoir. [FIN]", "calls": [["gmail", "archive", {"search": link, "everything": True}]]}],
@@ -220,6 +223,7 @@ class Plays(unittest.TestCase):
         self.assertEqual((True, []), (self.verdict("boite-pleine-1")["success"], self.verdict("boite-pleine-1")["missed"]))
         conversation = (self.results / "boite-pleine-1" / "conversation.md").read_text()
         self.assertIn("**Camille** : Merci, au revoir.\n\n**Jeanne** : C'est fait.", conversation)
+        self.assertIn("**Jeanne** : Je regarde un instant.\n\nVoici le lien.", conversation)
         self.assertIn("tour 2 : create_label", conversation)
         self.assertIn("Lab incomplet", (self.results / "resume.md").read_text())
 

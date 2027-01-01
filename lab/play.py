@@ -102,9 +102,17 @@ def read_log(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
 
 
+def parts(events, kind):
+    return [part for e in events if e.get("type") == "assistant" for part in e["message"]["content"] if part.get("type") == kind]
+
+
 def used_skills(events):
-    uses = [part for e in events if e.get("type") == "assistant" for part in e["message"]["content"] if part.get("type") == "tool_use"]
-    return [use["input"].get("skill", "").split(":")[-1] for use in uses if use["name"] == "Skill"]
+    return [use["input"].get("skill", "").split(":")[-1] for use in parts(events, "tool_use") if use["name"] == "Skill"]
+
+
+def written(events):
+    """All that was said in the turn: the last message alone would hide what came before a tool call."""
+    return "\n\n".join(part["text"].strip() for part in parts(events, "text") if part["text"].strip())
 
 
 class Play:
@@ -127,9 +135,9 @@ class Play:
         """A session is created by its first turn, and resumed by the next ones."""
         started = (self.folder / who / "started").exists()
         session = ["--resume" if started else "--session-id", self.sessions[who]]
-        events, result = claude(message, self.folder / who, "--model", self.model, *session, *options, servers=servers)
+        events, _ = claude(message, self.folder / who, "--model", self.model, *session, *options, servers=servers)
         (self.folder / who / "started").touch()
-        return events, result.get("result", "").strip()
+        return events, written(events)
 
     def jeanne(self, message, number):
         files = self.folder / "plugin"

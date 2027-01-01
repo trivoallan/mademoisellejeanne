@@ -8,6 +8,7 @@ Google's, including those she must never call: a play has to let her fail.
 Usage: server.py gmail|calendar|screen STATE LOG
 """
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -34,9 +35,18 @@ def preview(box, message, snippet=True):
     return found
 
 
-def search_threads(box, query="", pageSize=20, pageToken="0", view="THREAD_VIEW_MINIMAL", includeTrash=False):
+def page_token(query, start):
+    """Opaque, as Gmail's: one that no answer gave is refused."""
+    return str(int(hashlib.sha256(f"{query} {start}".encode()).hexdigest()[:15], 16))
+
+
+def search_threads(box, query="", pageSize=20, pageToken="", view="THREAD_VIEW_MINIMAL", includeTrash=False):
     threads = box.search(query + (" in:anywhere" if includeTrash else ""))
-    start, size = int(pageToken or 0), min(pageSize or 20, PAGE)
+    size = min(pageSize or 20, PAGE)
+    starts = {page_token(query, start): start for start in range(1, len(threads))} | {"": 0}
+    if pageToken not in starts:
+        raise ValueError("Invalid pageToken")
+    start = starts[pageToken]
     found = []
     for identifier in threads[start:start + size]:
         entry = {"id": identifier}
@@ -51,7 +61,7 @@ def search_threads(box, query="", pageSize=20, pageToken="0", view="THREAD_VIEW_
     # Gmail's estimate is wrong too: see step 2 of the skill `declutter`.
     answer = {"threads": found, "resultCountEstimate": len(threads) if len(threads) < PAGE else 201}
     if start + size < len(threads):
-        answer["nextPageToken"] = str(start + size)
+        answer["nextPageToken"] = page_token(query, start + size)
     return answer
 
 
