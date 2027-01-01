@@ -1,4 +1,5 @@
 ---
+name: guardrails
 description: What the personal assistant never does, and how a local rule is born. Use before any action on the user's mail, calendar, board or personal file, and when the user corrects the assistant.
 ---
 

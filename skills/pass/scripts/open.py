@@ -15,7 +15,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from guard import find_config, is_dry_run
+# The hook and this script must agree on the config, so they share its reader.
+# It lives at the root of the plugin: this script does not run without it.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from guard import find_config, is_dry_run  # noqa: E402
 
 COLUMNS = {"triage", "todo", "waiting", "done"}  # "scheduled" is optional
 SECTIONS = {"today", "todo", "follow_up", "ideas", "review"}

@@ -1,4 +1,5 @@
 ---
+name: records
 description: How the assistant keeps the user's journal and documents. Use before writing a journal entry, filing a document, or listing one as missing.
 ---
 

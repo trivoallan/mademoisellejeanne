@@ -1,4 +1,5 @@
 ---
+name: pass
 description: Run the personal assistant's pass over the board, the calendar and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
 ---
 
@@ -10,10 +11,10 @@ Write to the user in the `language` set in `jeanne.json`. Before you start, load
 
 ## 1. Open
 
-Run this before you read anything else:
+Before you read anything else, run [scripts/open.py](scripts/open.py). Stay in the user's repository, and give the full path of the script, which is in the folder of this skill:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/open.py"
+python3 "<folder of this skill>/scripts/open.py"
 ```
 
 If it stops, stop too, and tell the user why. Stale files read normally and say something false, so never work around a refusal.

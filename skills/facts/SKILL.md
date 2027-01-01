@@ -1,4 +1,5 @@
 ---
+name: facts
 description: How the assistant establishes a fact before writing it. Use before stating an amount, a date, a legal reference, a cause or a silence, and before saying that the file knows nothing about a subject.
 ---
 

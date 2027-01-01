@@ -1,10 +1,11 @@
 ---
+name: calendar
 description: How the assistant reads and writes the user's calendar. Use before creating or changing an event, or drawing anything from a past one.
 ---
 
 # Calendar
 
-Read [google-calendar.md](google-calendar.md) before your first calendar call.
+Read [references/google-calendar.md](references/google-calendar.md) before your first calendar call.
 
 ## One home per appointment
 
