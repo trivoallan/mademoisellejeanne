@@ -23,7 +23,7 @@ Elle peut ouvrir tout ce que le dossier contient, sous-dossiers compris. Déplac
 
 ## Ajouter un dossier après l'installation
 
-Dans Google Drive, glissez l'ancien dossier dans celui des pièces. Le passage suivant l'inscrit.
+Dans Google Drive, glissez l'ancien dossier dans celui des pièces. Le prochain point l'inscrit.
 
 ## Vérifier le résultat
 

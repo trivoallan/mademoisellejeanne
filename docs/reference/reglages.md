@@ -64,7 +64,7 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | --- | --- | --- |
 | `tabs.index` | Index des pièces | Oui |
 | `tabs.wanted` | Pièces manquantes | Oui |
-| `tabs.passes` | Passages | Oui |
+| `tabs.passes` | Points | Oui |
 | `tabs.closures` | Clôtures proposées | Oui |
 | `tabs.flows` | Flux | Non |
 | `tabs.months` | Mois | Non |
@@ -89,6 +89,6 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 ## Voir aussi
 
-- [Débloquer un passage qui s'arrête](../guides/debloquer-un-passage.md)
+- [Débloquer Jeanne quand elle s'arrête](../guides/debloquer-un-passage.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
 - [Accueil](../../README.md)

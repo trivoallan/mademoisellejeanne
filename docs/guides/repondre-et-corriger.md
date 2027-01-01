@@ -15,9 +15,9 @@ La question « qu'est-ce que cela a établi ? » n'est posée qu'une fois. Donne
 
 Jeanne vous vouvoie. Tutoyez-la, et elle vous tutoie jusqu'à la fin de la conversation.
 
-## Répondre pendant un passage à blanc
+## Répondre pendant un point d'essai
 
-Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier passage en `live` les vérifie, puis les applique.
+Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier point en `live` les vérifie, puis les applique.
 
 ## Corriger une erreur
 
@@ -29,7 +29,7 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 1. Dites ce que vous voulez à l'avenir : « classe les actions du club sans me demander ».
 2. Jeanne propose une règle locale. Relisez-la : elle dit ce qui change, où et pourquoi.
-3. Acceptez-la. Elle vaut dès le passage suivant.
+3. Acceptez-la. Elle vaut dès le prochain point.
 
 Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
 
@@ -44,7 +44,7 @@ Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remet
 
 ## Vérifier le changement
 
-Au passage suivant, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
+Au prochain point, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
 
 ## Voir aussi
 
