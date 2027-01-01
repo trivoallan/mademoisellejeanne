@@ -39,4 +39,4 @@ Ne pas modifier les textes de `docs/adr/ontrack-engineering/`. Ils viennent de c
 
 Signaler toute proposition qui contredit un ADR, avec son sujet et la raison de le rouvrir :
 
-> _Contredit l'ADR-0004 (pièces sur Google Drive), à rouvrir parce que…_
+> _Contredit l'ADR-0006 (dossier sur Google Drive), à rouvrir parce que…_
