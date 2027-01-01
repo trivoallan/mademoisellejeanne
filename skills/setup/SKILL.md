@@ -55,7 +55,7 @@ Commit and push the draft. From then on, anything with one of these names is you
 
 ## 5. Create the board and the labels
 
-- **Board.** Look for it by name once more, because Trello accepts two boards of the same name. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the draft, and archive any empty list Trello added by itself. Write its URL in the draft.
+- **Board.** Look for it by name once more, because Trello accepts two boards of the same name. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the draft. On 1 January 2027 a new board came without any list. If Trello added some, archive the empty ones. Write its URL in the draft.
 - **Labels.** Create the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
 
 Read both back, and compare with the draft. Then commit and push.

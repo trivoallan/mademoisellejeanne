@@ -61,7 +61,7 @@ At the end, count the inbox again. It must be empty, except for mail that arrive
 
 The inbox only shows what arrives. This step is the one that is easily forgotten, and the one that brings the most.
 
-- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one.
+- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one. Skip what machines send from the user's address, such as a server's alerts: nobody owes them an answer.
 - **Expected answers and documents.** Reread the board, the journal and the list of wanted documents, and search the mailbox for what they expect. Did the receipt arrive? Did that person answer?
 - **The follow-up section.** Compare it with what you found. If a thread no longer waits for anything, remove your label. Leave the user's star alone.
 - **Deadlines that approach with no mail about them.** Suggest a reminder.
