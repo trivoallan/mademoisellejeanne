@@ -1,0 +1,78 @@
+# Votre première journée avec Jeanne
+
+À la fin de cette page, vous aurez lu votre premier briefing et répondu à une question. Rien n'aura changé dans vos mails ni dans votre agenda : Jeanne commence par un passage à blanc, une sorte de répétition.
+
+Tous les exemples sont inventés.
+
+## Avant de commencer
+
+Suivez l'[installation du README](../../README.md#installation) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).
+
+## 1. Lancez l'installation
+
+Ouvrez une conversation neuve dans Cowork et écrivez :
+
+```text
+installe mademoisellejeanne
+```
+
+Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ».
+
+## 2. Répondez à quatre questions
+
+Elle demande votre langue, votre fuseau, votre agenda et où ranger vos papiers. Chaque fois, prenez sa première proposition. Tout pourra se changer plus tard.
+
+Claude peut aussi vous demander d'autoriser la création d'un dossier, d'un fichier ou d'un label. Acceptez.
+
+## 3. Regardez ce qu'elle a créé
+
+Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
+
+- **« Mademoiselle Jeanne »** est son dossier privé. Ne le partagez pas. Il contient son classeur, où sont ses réglages et vos actions.
+- **Le dossier des pièces** attend vos documents.
+
+Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run` quand l'installation est finie. C'est le nom du passage à blanc.
+
+## 4. Lisez votre premier briefing
+
+Jeanne fait ensuite son premier passage. Le briefing arrive dans la conversation et ressemble à ceci :
+
+> **Ce qui attend une réponse**
+> - Maison : le syndic attend votre vote avant vendredi.
+> - École : l'école réclame une attestation d'assurance. Je ne l'ai pas trouvée. L'avez-vous ?
+>
+> **Ce que j'aurais fait**
+> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+
+« J'aurais fait » est le mot important. Ouvrez Gmail : vos mails n'ont pas bougé.
+
+## 5. Répondez à une question
+
+Choisissez une question et répondez avec vos mots :
+
+```text
+L'attestation est chez mon assureur, je la demande demain.
+```
+
+Jeanne garde votre réponse dans son dossier privé. Ouvrez le dossier des comptes rendus : un document de réponses vient d'y apparaître, à côté du compte rendu.
+
+## 6. Demandez où en est une affaire
+
+Pensez à une affaire en cours, et demandez par exemple :
+
+```text
+Où en est le devis du plombier ?
+```
+
+Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a cherché.
+
+## Ce que vous savez faire
+
+Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ».
+
+## La suite
+
+- [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
+- [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
+- [Demander et programmer un passage](../guides/programmer-un-passage.md)
+- [Laisser Jeanne agir](../../README.md#laisser-jeanne-agir), après quelques comptes rendus
