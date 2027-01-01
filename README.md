@@ -2,7 +2,7 @@
 
 Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
 
-> **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run`.
+> **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
 >
 > **Version décrite : la 0.5.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, suivez le [README de la 0.4.0](https://github.com/trivoallan/mademoisellejeanne/blob/v0.4.0/README.md), qui demande encore un compte GitHub.
@@ -57,7 +57,17 @@ L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier
 
 Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
 
-**Pour qu'il puisse agir**, lisez quelques comptes rendus, puis écrivez vous-même `live` à la ligne `mode` du classeur. Le garde-fou refuse que l'assistant le fasse à votre place.
+### Laisser Jeanne agir
+
+Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne touche ni à vos mails, ni à vos cartes, ni à votre agenda. Pour en sortir :
+
+1. Lisez quelques comptes rendus, et corrigez-la si elle se trompe.
+2. Ouvrez le classeur du dossier privé. Au premier onglet, à la ligne `mode`, remplacez `dry-run` par `live`. Le garde-fou refuse qu'elle le fasse à votre place.
+3. Ouvrez une conversation neuve et demandez un passage.
+
+Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il reprend aussi les réponses que vous avez données à blanc. Il les vérifie d'abord, et vous repose la question si la situation a changé.
+
+Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
 
 ### Partir d'un dossier déjà rempli
 
