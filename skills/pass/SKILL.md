@@ -21,9 +21,10 @@ Find the user's spreadsheet, and read nothing else yet. Search Drive with:
 Its folder is the **private folder**. Then read:
 
 1. the whole first tab, which holds the settings, and the tab that `tabs.boards` names;
-2. the header and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
+2. the header, the first line and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
-4. the files in the folder `files.rules`.
+4. the files in the folder `files.rules`;
+5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out.
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -33,7 +34,9 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "permissions": {"<id>": [<what the tool returned>]},
  "rules": [{"id": "<document id>", "title": "<title>"}],
  "settings": [["Setting", "Value"], ["mode", "dry-run"]],
- "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]]}
+ "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
+ "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
+ "plans": [{"id": "<plan id>", "name": "Home"}]}
 JSON
 ```
 
@@ -44,6 +47,8 @@ Write to the user in the **language** it prints. Read every **local rule** it li
 It prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 
 If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
+
+If it prints a **month** line, load the skill `month` too. Step 5 says when to follow it.
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
@@ -86,6 +91,8 @@ The inbox only shows what arrives. This step is the one that is easily forgotten
 - **The follow-up section.** Compare it with what you found. If a thread no longer waits for anything, remove your label. Leave the user's star alone.
 - **Deadlines that approach with no mail about them.** Suggest a reminder.
 
+- **The month**, if the opening printed a month line. Follow `month`.
+
 What you find here is a question, never a finding: the answer may have come by phone. See `facts`.
 
 ## 6. Write
@@ -106,23 +113,39 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 
 ## 7. Brief
 
-The briefing says, in full sentences:
+The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
-- **What was archived**, by category. Nothing disappears silently.
-- **What you doubt.** For each thread sent to Review, why you hesitate.
-- **Overdue wake dates**, card by card.
-- **Documents**: who else can open the folder, files you found there with the name and folder you propose, and threads left in the inbox.
-- **Questions**: closures, appointments, silences, documents gone from Drive.
-- **Proposed closures**: see `board`. Leave the section out when there are none, without comment.
-- **Rewritten cards**: the user's words next to yours, one line per card. It is the only place where a misreading shows.
+1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
+   1. access to an account, as `mail` describes;
+   2. a deadline this week, or someone who waits;
+   3. closing questions, for cards and appointments;
+   4. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
+3. **What to know**: overdue wake dates, card by card; people who can open the documents' folder; threads left in the inbox, with the reason.
+4. **What was done**, in short:
+   - cards and events created or moved, one line each;
+   - cards rewritten, one line each, with the user's words next to yours. It is the only place where a misreading shows:
 
-  > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
-- **Cards and events created or moved.**
-- **Proposed local rules**, when the user corrected you: see `guardrails`.
+     > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
+   - machine noise, one line per problem;
+   - mail archived, as a count for each category. Nothing disappears silently.
+5. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
+
+Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one line per card. Say why you hesitate about a thread in Review in the question itself.
 
 A proposed closure asks "is it done?" before the card moves. A closing question asks "what did it establish?" afterwards. The user may answer both at once: then move the card, write the fact, and do not ask again.
 
-Do not wait for answers during a scheduled pass. Finish it, and apply the answers when they come.
+### Ask the questions
+
+**When the user is there**, because they started the pass or came back to it, ask with the `AskUserQuestion` tool, after the close of step 8. Part 2 of the briefing then only says how many questions follow.
+
+- A call takes four questions, each with two to four options. Make a second call for the rest.
+- The user can always type another answer. For an open question, such as what a closure established, offer "Nothing to record" and "Later". Add an answer of your own only if a trace supports it, and quote the trace.
+- Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 5. A card left unselected is not agreed to. For a single card, offer yes and no.
+- Recommend no option for a closure or an access to an account.
+- If the user closes the questions, write those left as a numbered list, and do not ask again.
+
+**In a scheduled pass, or without that tool**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool in a scheduled pass: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
 
 ## 8. Close
 
@@ -130,7 +153,8 @@ In this order:
 
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
-3. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
+3. Write the line of each month you closed: see `month`.
+4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
 
@@ -138,11 +162,14 @@ In this order:
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds:
+In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds, in this order:
 
-- one line per thread: its subject, its date, the pile you would choose, and why if it was close;
-- one line per card or event you would create, change or move, with its full text;
-- the journal entries and document changes you would write;
-- the briefing you would send.
+1. the briefing you would send;
+2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;
+3. one line per card or event you would create, change or move, with its full text;
+4. the journal entries and document changes you would write;
+5. the other threads, grouped by pile, then by sender, with the number of threads and the subject of one of them. Give the number of threads read: parts 2 and 5 must add up to it.
+
+Some threads are never only counted: those from a person, and those that bring a document or a deadline. Give each its own line in its pile.
 
 Do not touch the journal, the documents or the spreadsheet: a dry run does not close the window.

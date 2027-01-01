@@ -1,7 +1,8 @@
 import unittest
 
 from helpers import boards, settings
-from settings import read_boards, read_settings
+from session import cell
+from settings import due, read_boards, read_flows, read_months, read_settings
 
 
 class Settings(unittest.TestCase):
@@ -62,6 +63,39 @@ class Settings(unittest.TestCase):
 
     def test_a_list_has_one_role(self):
         self.assertIn("'done' is the list of several", "\n".join(read_boards(boards(todo="Done"))[1]))
+
+    def test_when_something_is_due(self):
+        for text, months in (("monthly", set(range(1, 13))), ("never", set()), ("unknown", None), ("9", {9}),
+                             ("1, 4 7;10", {1, 4, 7, 10})):
+            self.assertEqual(due(text), months)
+        for text in ("13", "0", "yearly", "", "1,"):
+            with self.assertRaises(ValueError, msg=text):
+                due(text)
+
+    def test_cells(self):
+        self.assertEqual(cell("Charges!F5"), ("Charges", 4, 5))
+        self.assertEqual(cell("'Alex''s costs'!AA1"), ("Alex's costs", 0, 26))
+        for text in ("F5", "Charges!F0", "Charges!F2:F5", "", None):
+            self.assertIsNone(cell(text))
+
+    def test_flows(self):
+        head = ["Flow", "Document", "Document due", "Payment due"]
+        good = ["Rent", "notice", "monthly", "monthly", "", "", "Charges!F5", "Rent"]
+        flows, errors = read_flows([head, good, ["Water", "", "unknown", "never"]])
+        self.assertEqual(([f["cell"] for f in flows], errors), (["Charges!F5", ""], []))
+        errors = "\n".join(read_flows([head, good, [*good[:7]], ["Tax", "", "yearly", ""], [*good[:6], "F5", "x"]])[1])
+        for text in ("without the label", "belongs to several", "document_due must be", "payment_due is empty",
+                     "cell is not a cell"):
+            self.assertIn(text, errors)
+        self.assertIn("header line", read_flows([good])[1][0])
+
+    def test_months(self):
+        head = ["Month", "Closed on"]
+        self.assertEqual(read_months([head, ["2030-01", "2030-02-01"]])[1], [])
+        errors = "\n".join(read_months([head, ["2030-01", "x"], ["2030-01", "x"], ["January", ""]])[1])
+        for text in ("there twice", "is not a month", "closed is empty"):
+            self.assertIn(text, errors)
+        self.assertIn("header line", read_months([["2030-01", "x"]])[1][0])
 
     def test_boards(self):
         found, errors = read_boards(boards())

@@ -4,10 +4,11 @@ The input is what the agent read in the spreadsheet, as rows of text. Nothing
 here knows where the rows come from, nor changes them.
 """
 
+import re
 from datetime import date
 from zoneinfo import ZoneInfo
 
-from session import drive_id
+from session import cell, drive_id
 
 
 def _text(value):
@@ -45,6 +46,37 @@ def _doc(value):
     return None if good else "is not the link of a Google Doc"
 
 
+def _sheet(value):
+    good = value.startswith("https://") and "/spreadsheets/" in value and drive_id(value)
+    return None if good else "is not the link of a Google Sheets file"
+
+
+def _month(value):
+    return None if re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", value) else "is not a month. Write it like 2030-01"
+
+
+def due(value):
+    """The months, from 1 to 12, in which something is due. None when nobody knows."""
+    if value in ("monthly", "never", "unknown"):
+        return {"monthly": set(range(1, 13)), "never": set(), "unknown": None}[value]
+    months = {int(part) for part in re.split(r"[\s,;]+", value)}
+    if not months <= set(range(1, 13)):
+        raise ValueError(value)
+    return months
+
+
+def _due(value):
+    try:
+        due(value)
+    except ValueError:
+        return "must be monthly, never, unknown, or the numbers of the months, like 1 4 7 10"
+    return None
+
+
+def _cell(value):
+    return None if cell(value) else "is not a cell. Write it like Charges!F5"
+
+
 def _web(value):
     return None if value.startswith("https://") else "is not a link"
 
@@ -75,6 +107,31 @@ SETTINGS = {
     "tabs.wanted": (REQUIRED, _text),
     "tabs.passes": (REQUIRED, _text),
     "tabs.closures": (REQUIRED, _text),
+    # Both are missing from a file made before the monthly step.
+    "tabs.flows": (OPTIONAL, _text),
+    "tabs.months": (OPTIONAL, _text),
+    "budget.plans": (LIST, _text),
+    "budget.file": (OPTIONAL, _sheet),
+}
+
+# The columns of the flows tab, in order: what comes back, and when.
+FLOW = {
+    "name": (REQUIRED, _text),
+    "document": (OPTIONAL, _text),
+    "document_due": (REQUIRED, _due),
+    "payment_due": (REQUIRED, _due),
+    "amount": (OPTIONAL, _text),
+    "source": (OPTIONAL, _text),
+    "cell": (OPTIONAL, _cell),
+    "label": (OPTIONAL, _text),
+}
+
+# The columns of the months tab, in order. A month that misses nothing is closed for good.
+MONTH = {
+    "month": (REQUIRED, _month),
+    "closed": (REQUIRED, _text),
+    "found": (OPTIONAL, _text),
+    "missing": (OPTIONAL, _text),
 }
 
 # The columns of the boards tab, in order.
@@ -131,22 +188,55 @@ def read_settings(rows):
     return values, errors, warnings
 
 
-def read_boards(rows):
-    """Returns the boards and the errors."""
-    boards, errors = [], []
+def _table(rows, columns, what):
+    """Returns the lines of a tab, by column, and the errors."""
+    lines, errors = [], []
     for row in cells(rows):
-        board = dict(zip(BOARD, row + [""] * len(BOARD)))
-        where = f"board {board['name'] or len(boards) + 1!r}"
-        for column, (need, problem) in BOARD.items():
-            if not board[column]:
+        line = dict(zip(columns, row + [""] * len(columns)))
+        first = next(iter(columns))
+        where = f"{what} {line[first] or len(lines) + 1!r}"
+        for column, (need, problem) in columns.items():
+            if not line[column]:
                 if need == REQUIRED:
                     errors.append(f"{where}: {column} is empty")
-            elif found := problem(board[column]):
-                errors.append(f"{where}: {column} {found}: {board[column]!r}")
+            elif found := problem(line[column]):
+                errors.append(f"{where}: {column} {found}: {line[column]!r}")
+        lines.append(line)
+    return lines, errors
+
+
+def _twice(lines, column):
+    values = [line[column] for line in lines if line[column]]
+    return sorted({value for value in values if values.count(value) > 1})
+
+
+def read_flows(rows):
+    """Returns what comes back, and the errors."""
+    flows, errors = _table(rows, FLOW, "flow")
+    errors += [f"flow {flow['name']!r}: it names a cell without the label of its line"
+               for flow in flows if flow["cell"] and not flow["label"]]
+    errors += [f"the cell {value!r} belongs to several flows" for value in _twice(flows, "cell")]
+    if (head := _header(rows, 2)) and not _due(head):
+        errors.append("the header line of the flows is gone: put a first line back above them")
+    return flows, errors
+
+
+def read_months(rows):
+    """Returns the months already closed, and the errors."""
+    months, errors = _table(rows, MONTH, "month")
+    errors += [f"the month {value} is there twice" for value in _twice(months, "month")]
+    if not _month(_header(rows, 0)):
+        errors.append("the header line of the months is gone: put a first line back above them")
+    return months, errors
+
+
+def read_boards(rows):
+    """Returns the boards and the errors."""
+    boards, errors = _table(rows, BOARD, "board")
+    for board in boards:
         names = [board[column].casefold() for column in COLUMNS if board[column]]
         for name in sorted({name for name in names if names.count(name) > 1}):
-            errors.append(f"{where}: {name!r} is the list of several columns. Each one needs its own")
-        boards.append(board)
+            errors.append(f"board {board['name']}: {name!r} is the list of several columns. Each one needs its own")
     if _header(rows, 1).startswith("https://"):
         errors.append("the header line of the boards is gone: put a first line back above them")
     return boards, errors or ([] if boards else ["no board is listed"])
