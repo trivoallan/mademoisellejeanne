@@ -55,6 +55,10 @@ writing:
 - Keep everything the user owns in their Google Drive, and never require a GitHub account. The documents go in one folder, which the user may share. The settings, the index, the wanted list, the passes and the closures go in one spreadsheet, and the journal, the local rules and the dry-run reports in Google Docs, all in a private folder.
 - Describe each setting once, in `scripts/settings.py`. The checks take rows already read, because a script cannot call a connector.
 
+### Adopter un dossier de documents existant (local/ADR-0007-adopter-un-dossier-existant)
+
+- Let the user adopt one Drive folder they own as the documents' folder. Never rename, move or delete what it already holds without their agreement. List many files at once by name only, and open one when a subject needs it.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

@@ -9,6 +9,10 @@ En option, il suit aussi votre budget :
 - Il lit les plans YNAB que vous nommez dans les réglages, sans jamais les modifier.
 - Il remplit un budget Google Sheets, seulement dans les cases que vous avez inscrites.
 
+**Votre dossier de documents**
+
+Si vous gardez déjà vos documents dans un dossier Google Drive, l'assistant peut l'adopter tel quel. Donnez son lien pendant l'installation. Si l'assistant est déjà installé, glissez ce dossier dans celui des pièces. Il ne renomme et ne déplace rien.
+
 **Ce qui change pour une installation existante**
 
 - Un dossier tenu dans un dépôt GitHub doit déménager. L'assistant recopie tout et compare. Le dépôt n'est ni modifié ni supprimé.
