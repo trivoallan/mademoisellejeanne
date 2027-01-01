@@ -48,7 +48,7 @@ class Report(unittest.TestCase):
     def test_says_what_a_pass_needs(self):
         text, state = report(opening(), NOW)
         for part in ("DRY RUN", "since 2026-01-02T06:00:00Z", "Close garden cards", "Garden club", "after:2026/01/01",
-                     "folders/DOCUMENTS"):
+                     "folders/DOCUMENTS", "todo = To do"):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
         self.assertEqual(state, {"mode": "dry-run", "book": "BOOK", "docs": ["JOURNAL", "RULE"],
@@ -58,6 +58,7 @@ class Report(unittest.TestCase):
         self.refused("language is missing", "done is empty", settings=settings(language=None),
                      boards=[["Name"], ["x", "https://x", "x", "x", "", "x", "x"]])
         self.refused("setup is not finished", settings=settings(mode="setup"))
+        self.refused("mail.since is in the future", settings=settings(mail__since="2062-01-01"))
 
     def test_refuses_a_shared_file(self):
         private = opening()["permissions"]

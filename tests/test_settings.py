@@ -48,6 +48,21 @@ class Settings(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_settings(rows)
 
+    def test_a_folder_is_not_a_document(self):
+        doc, folder = "https://docs.google.com/document/d/X/edit", "https://drive.google.com/drive/u/0/folders/X"
+        for key in ("drive__url", "files__rules", "files__dry_runs"):
+            self.assertIn("Drive folder", self.errors(settings(**{key: doc})), key)
+            self.assertEqual(self.errors(settings(**{key: folder})), "", key)
+        self.assertIn("Google Doc", self.errors(settings(files__journal=folder)))
+
+    def test_an_erased_header(self):
+        self.assertIn("header line", self.errors([["mail.since", "2026-01-01"], *settings()[1:]]))
+        rows = boards()
+        self.assertIn("header line", "\n".join(read_boards([rows[1], rows[1]])[1]))
+
+    def test_a_list_has_one_role(self):
+        self.assertIn("'done' is the list of several", "\n".join(read_boards(boards(todo="Done"))[1]))
+
     def test_boards(self):
         found, errors = read_boards(boards())
         self.assertEqual((found[0]["done"], errors), ("Done", []))

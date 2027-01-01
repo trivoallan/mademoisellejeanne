@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import session  # noqa: E402
 from session import Refusal, drive_id  # noqa: E402
-from settings import cells, read_boards, read_settings  # noqa: E402
+from settings import COLUMNS, cells, read_boards, read_settings  # noqa: E402
 
 STREAK = 5
 
@@ -72,6 +72,8 @@ def report(data, now):
     boards, more = read_boards(data["boards"])
     if values.get("mode") == "setup":
         errors.append("mode is still setup: the setup is not finished")
+    if not errors and values.get("mail.since", "") > f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}":
+        errors.append(f"mail.since is in the future: {values['mail.since']!r}")
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
     journal = drive_id(values["files.journal"])
@@ -88,7 +90,9 @@ def report(data, now):
         f"window      since {since:%Y-%m-%dT%H:%M:%SZ} ({since.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
-    lines += [f"board       {b['name']}: {b['scope']}\n            {b['url']}" for b in boards]
+    for b in boards:
+        roles = ", ".join(f"{column} = {b[column]}" for column in COLUMNS if b[column])
+        lines.append(f"board       {b['name']}: {b['scope']}\n            {b['url']}\n            {roles}")
     lines += [f"drive       {values['drive.name']}\n            {values['drive.url']}",
               f"journal     {values['files.journal']}", f"dry runs    {values['files.dry_runs']}"]
     if "mail.since" in values:

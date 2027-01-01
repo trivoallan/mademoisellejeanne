@@ -35,8 +35,14 @@ def _day(value):
     return "is not a date. Write it like 2030-01-07"
 
 
-def _google(value):
-    return None if value.startswith("https://") and drive_id(value) else "is not the link of a Google file or folder"
+def _folder(value):
+    good = value.startswith("https://") and "/folders/" in value and drive_id(value)
+    return None if good else "is not the link of a Drive folder"
+
+
+def _doc(value):
+    good = value.startswith("https://") and "/document/" in value and drive_id(value)
+    return None if good else "is not the link of a Google Doc"
 
 
 def _web(value):
@@ -60,10 +66,10 @@ SETTINGS = {
     "mail.sent_query": (OPTIONAL, _text),
     "mail.ideas_sources": (LIST, _text),
     "drive.name": (REQUIRED, _text),
-    "drive.url": (REQUIRED, _google),
-    "files.journal": (REQUIRED, _google),
-    "files.rules": (REQUIRED, _google),
-    "files.dry_runs": (REQUIRED, _google),
+    "drive.url": (REQUIRED, _folder),
+    "files.journal": (REQUIRED, _doc),
+    "files.rules": (REQUIRED, _folder),
+    "files.dry_runs": (REQUIRED, _folder),
     "tabs.boards": (REQUIRED, _text),
     "tabs.index": (REQUIRED, _text),
     "tabs.wanted": (REQUIRED, _text),
@@ -82,6 +88,7 @@ BOARD = {
     "waiting": (REQUIRED, _text),
     "done": (REQUIRED, _text),
 }
+COLUMNS = ("triage", "scheduled", "todo", "waiting", "done")
 
 
 def cells(rows):
@@ -90,6 +97,11 @@ def cells(rows):
         raise ValueError("expected a list of rows, each a list of cells")
     clean = [["" if cell is None else str(cell).strip() for cell in row] for row in rows[1:]]
     return [row for row in clean if any(row)]
+
+
+def _header(rows, column):
+    """The cell of the first line, which `cells` skips: the user may have erased the header."""
+    return str(rows[0][column] or "").strip() if rows and len(rows[0]) > column else ""
 
 
 def read_settings(rows):
@@ -113,6 +125,8 @@ def read_settings(rows):
             errors.append(f"{key} is there twice")
         else:
             values[key] = value
+    if _header(rows, 0) in SETTINGS:
+        errors.append("the header line of the settings is gone: put a first line back above them")
     errors += [f"{key} is missing" for key, (need, _) in SETTINGS.items() if need == REQUIRED and key not in values]
     return values, errors, warnings
 
@@ -129,5 +143,10 @@ def read_boards(rows):
                     errors.append(f"{where}: {column} is empty")
             elif found := problem(board[column]):
                 errors.append(f"{where}: {column} {found}: {board[column]!r}")
+        names = [board[column].casefold() for column in COLUMNS if board[column]]
+        for name in sorted({name for name in names if names.count(name) > 1}):
+            errors.append(f"{where}: {name!r} is the list of several columns. Each one needs its own")
         boards.append(board)
+    if _header(rows, 1).startswith("https://"):
+        errors.append("the header line of the boards is gone: put a first line back above them")
     return boards, errors or ([] if boards else ["no board is listed"])
