@@ -9,7 +9,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
-| dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui ne change rien par les connecteurs et écrit un compte rendu à la place. Le réglage s'écrit `dry-run`. |
+| dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui ne change rien par les connecteurs et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |
 | guard | garde-fou | guardrail hook |  | Le hook qui refuse d'envoyer, de partager, d'inviter ou de supprimer. |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |

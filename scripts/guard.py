@@ -227,6 +227,24 @@ def writes_a_report(name, args, state):
     return name == "create_file" and args.get("parentId") in (state.get("folders") or [])
 
 
+def writes_a_theme(name, args, state):
+    """Lines in the themes tab alone, which a dry run may write: the user decides them, not the pass."""
+    tab = state.get("themes_tab")
+    if name != "update_spreadsheet" or type(tab) is not int:
+        return False
+    for request in args["requests"]:
+        # Anything but these fields could point at another tab.
+        append, update = request.get("appendCells"), request.get("updateCells")
+        if len(request) != 1 or not isinstance(edit := append or update, dict):
+            return False
+        if set(edit) - {"rows", "fields", "sheetId" if append else "start"}:
+            return False
+        place = edit if append else edit.get("start")
+        if not isinstance(place, dict) or type(place.get("sheetId")) is not int or place["sheetId"] != tab:
+            return False
+    return bool(args["requests"])
+
+
 def refusal(tool, args, state):
     """Why this call is refused, or None."""
     mode = state.get("mode")
@@ -259,7 +277,8 @@ def refusal(tool, args, state):
     if mode == "setup" and allowed is CHANGES:
         return "a setup only creates. Open a pass to work."
     reason = refused_value(name, args, state)
-    if reason is None and mode not in ("live", "setup") and not writes_a_report(name, args, state):
+    allowed_dry = writes_a_report(name, args, state) or (reason is None and writes_a_theme(name, args, state))
+    if reason is None and mode not in ("live", "setup") and not allowed_dry:
         return "this is a dry run. Record what you would have done."
     return reason
 

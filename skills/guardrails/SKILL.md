@@ -25,7 +25,7 @@ A conversation resumed after a long pause may run on a new machine, without the 
 
 ## Going live
 
-In a dry run the assistant changes nothing through the connectors, except for its report. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. The guard refuses to do it for them. Never propose it because a pass went well.
+In a dry run the assistant changes nothing through the connectors, except for its report and the list of themes the user decided. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. The guard refuses to do it for them. Never propose it because a pass went well.
 
 Explain it at the end of the setup, then whenever they ask how to go live, leave the dry run or let you act. Do not add it to each briefing. Say, in this order:
 

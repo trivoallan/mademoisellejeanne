@@ -7,11 +7,11 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
      "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
      "flows": [[...]], "months": [[...]], "themes": [[...]],
-     "board_ids": {"<link of a board>": "<its id>"},
+     "board_ids": {"<link of a board>": "<its id>"}, "book_tabs": [{"title": "...", "sheetId": 0}],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
 From `flows` on, each one is only there when the settings name it. `board_ids`
-goes with `themes`.
+and `book_tabs` go with `themes`.
 
 Refuses, with exit code 1, whenever the answer could be wrong. Until it has
 accepted, the guard keeps the session in dry run.
@@ -165,7 +165,7 @@ def read_monthly(data, values, now):
 
 
 def read_subjects(data, values, boards):
-    """The lines about the themes, the boards that may get a label, the errors and the warnings."""
+    """The lines about the themes, what the guard allows for them, the errors and the warnings."""
     if "tabs.themes" not in values:
         return ["themes      not set up: see the skill themes"], {}, [], []
     if not data.get("themes"):
@@ -179,7 +179,13 @@ def read_subjects(data, values, boards):
     known = data.get("board_ids") or {}
     warnings = [f"the identifier of the board {b['name']!r} was not read: its labels cannot be created"
                 for b in boards if not known.get(b["url"])]
-    return lines, {"boards": [known[b["url"]] for b in boards if known.get(b["url"])]}, errors, warnings
+    state = {"boards": [known[b["url"]] for b in boards if known.get(b["url"])]}
+    tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
+    if values["tabs.themes"] in tabs:
+        state["themes_tab"] = tabs[values["tabs.themes"]]
+    elif values["mode"] != "live":
+        warnings.append(f"the sheetId of the tab {values['tabs.themes']!r} was not read: a dry run cannot write in it")
+    return lines, state, errors, warnings
 
 
 def report(data, now):

@@ -25,7 +25,7 @@ Its folder is the **private folder**. Then read:
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
-6. only if the settings name it: the whole tab `tabs.themes`, and the `id` that `trelloReadBoard` returns for the link of each board.
+6. only if the settings name it: the whole tab `tabs.themes`, the title and `sheetId` of each tab of the spreadsheet, and the `id` that `trelloReadBoard` returns for the link of each board.
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -38,7 +38,7 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
- "themes": [["Theme"]], "board_ids": {"<link of the board>": "<its id>"}}
+ "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}], "board_ids": {"<link of the board>": "<its id>"}}
 JSON
 ```
 
@@ -172,7 +172,7 @@ In this order:
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. The themes the user accepts are kept in a file of their own: see `themes`. The report holds, in this order:
+In a dry run the hook refuses every change made through a connector, except two: a new file in the private folder, and the lines of the tab `tabs.themes`. Write a report in that folder, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. Write the themes the user accepts or refuses in their tab: see `themes`. The report holds, in this order:
 
 1. the briefing you would send, with the list of themes you propose;
 2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;
@@ -182,11 +182,11 @@ In a dry run the hook refuses every change made through a connector, except one:
 
 Some threads are never only counted: those from a person, and those that bring a document or a deadline. Give each its own line in its pile.
 
-Do not touch the journal, the documents or the spreadsheet: a dry run does not close the window.
+Do not touch the journal, the documents or the other tabs of the spreadsheet: a dry run does not close the window.
 
 ### Answers given in a dry run
 
-**Keep them.** When the user answers a question of a dry run, write the answers in a new Google Doc in `files.dry_runs`, after the check of step 1. Title it "Answers", in the user's language, with the date and time. For each answer give the question, the user's words, and the link of the card, thread, event or document. Tell the user that nothing moves for now: the first pass in `live` will check these answers again, then apply them.
+**Keep them.** When the user answers a question of a dry run, write the answers in a new Google Doc in `files.dry_runs`, after the check of step 1. Title it "Answers", in the user's language, with the date and time. For each answer give the question, the user's words, and the link of the card, thread, event or document. The themes they accept or refuse go in their tab instead. Tell the user that nothing moves for now: the first pass in `live` will check these answers again, then apply them.
 
 **Read them at every opening.** List the Docs created in `files.dry_runs` since the window, and read those that hold answers, whatever their title. When two answers disagree, the later one counts. A question that has its answer is not asked again.
 

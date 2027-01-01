@@ -24,15 +24,17 @@ It is in the tab `tabs.themes`, one line per theme and one per subject. The open
 | Label | The name of its Trello label, once it exists. Empty for a subject |
 | Folder | The link of its folder in Drive, once it exists |
 
-**During the dry runs** the tab cannot be written. Keep the accepted list in a Google Doc in the private folder, titled "Themes" and the date, with the same five columns. A dry run cannot change it: after a new decision, write a whole new Doc. Read the latest one at each pass. At the first pass in `live`, copy it into the tab, then the tab alone counts.
+**During the dry runs** too, write in this tab what the user accepts or refuses. It is the only tab a dry run may change. Check first who can open the private folder, as in `live`. Use `update_spreadsheet`, with `appendCells`, or `updateCells` and `start`, and always give the `sheetId` of the tab. Leave the columns Label and Folder empty for what does not exist yet: a dry run creates neither.
 
-**If the setting `tabs.themes` is missing**, the spreadsheet is older than this step. In `live`, add the tab with its header, then the setting, and say so in the briefing. In a dry run, only announce it.
+Version 0.5.0 kept this list in a Google Doc titled "Themes" and a date. If the tab has no theme and the private folder holds such a Doc, copy the latest one into the tab, and say so. Then the tab alone counts.
+
+**If the setting `tabs.themes` is missing**, the spreadsheet is older than this step. In `live`, add the tab with its header, then the setting, and say so in the briefing. In a dry run, only announce it, and propose no list yet.
 
 ## The first list
 
-Do this once, when neither the tab nor a Doc holds a list. It reads more widely than an ordinary pass. The setup announces it, and the user agreed there. **If the setting `tabs.themes` is missing**, nobody told them. Say what you would read, and read it only after they agree. In a scheduled pass, ask in the briefing, and do it at the next one.
+Do this once, when the tab holds no theme, nor does a Doc of version 0.5.0. It reads more widely than an ordinary pass. The setup announces it, and the user agreed there. **If the setting `tabs.themes` is missing**, nobody told them. Say what you would read, and read it only after they agree. In a scheduled pass, ask in the briefing, and do it at the next one.
 
-**If the user refuses this look**, do not ask again. Record it in the journal's "Known and settled" section, or in the Doc "Themes" during the dry runs. Read both before you start. The themes then come only from what the passes bring: see "Review it at every pass".
+**If the user refuses this look**, do not ask again. Record it in the journal's "Known and settled" section, or during the dry runs with the other answers the user gave: see `pass`. Read both before you start. The themes then come only from what the passes bring: see "Review it at every pass".
 
 Look at names, and open nothing:
 
