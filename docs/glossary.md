@@ -31,7 +31,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le briefing. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
-| someday | un jour | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
+| someday | plus tard | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des papiers manquants. |
 | subject | affaire |  | sous-thème | Ce que Jeanne suit d'un début à une fin, comme le devis du plombier. Une affaire peut demander plusieurs actions, ou n'en avoir aucune. Elle a un sous-dossier quand ses papiers s'accumulent, jamais d'étiquette. Ce qui revient est un flux, ce qui dure un thème. Les anciennes notes de version disent « sujet ». |
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |

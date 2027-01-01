@@ -69,7 +69,7 @@ Apply what the user chose, and nothing more. An unanswered card changes nothing,
 - **It starts as an action.** When they pick one, propose its first action, rewrite the line, and move it to `todo`.
 - **After six months**, ask once whether they keep it. If they do, record it in "Known and settled", and read that section before you ask. If they do not, close it.
 
-In what you write, call it "someday" in the user's language, never "ideas": a mail section has that name. In French, the gesture is « remettre à plus tard ». The state keeps the word the settings give.
+In what you write, call it "someday" in the user's language, never "ideas": a mail section has that name. In French, the gesture is « remettre à plus tard ». A new state or column is « plus tard ». An existing one keeps the word the settings or the boards tab give, until the user asks to change it.
 
 ## End it
 

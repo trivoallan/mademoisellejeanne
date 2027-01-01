@@ -28,7 +28,7 @@ Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, 
 
 ## Remettre une envie à plus tard
 
-« Apprendre le piano » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « un jour » dans la feuille des actions.
+« Apprendre le piano » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « plus tard » dans la feuille des actions.
 
 La première revue du mois relit ces envies et demande lesquelles commencer. Après six mois, Jeanne demande une fois si vous gardez celle qui attend encore.
 

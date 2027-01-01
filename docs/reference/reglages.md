@@ -53,7 +53,7 @@ L'installation fixe `mail.since` à 30 jours avant elle.
 | `actions.todo` | Mot pour « à faire » |
 | `actions.waiting` | Mot pour « attend quelqu'un » |
 | `actions.done` | Mot pour « fait » |
-| `actions.someday` | Mot pour « un jour » |
+| `actions.someday` | Mot pour « plus tard » |
 | `actions.closed` | Mot pour « classé » |
 
 Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, les mots sont tous différents. Seul `actions.someday` est facultatif : Jeanne l'ajoute aux classeurs plus anciens.
