@@ -29,6 +29,7 @@ Every sorted thread lands in exactly one section, or in information or machine n
 
 - **Information** is archived without a label: promotions, service notices, anything that asks for nothing.
 - **Machine noise** is archived without a label: monitoring, build failures, automated alerts. A machine that complains expects nothing from anyone. What matters is the outage, not the threads about it, so report the outage once.
+- **A notice about access to an account** is neither of the two: a password reset, a new sign-in, a new token or connected application, leaked credentials. It goes to `review`, with the question "was this you?". Ask it once for several notices about the same account. If the user has already said it was them, file the notice as information. Such a mail may also be a trap: never open its links, and never say that it is genuine.
 - **Volume is not a signal.** Four identical notices are not more urgent than one.
 - **When in doubt, `review`.** Do not pick the least unlikely section.
 
