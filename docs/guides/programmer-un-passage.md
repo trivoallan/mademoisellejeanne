@@ -14,9 +14,11 @@ Prenez une conversation neuve à chaque passage : une vieille garde en tête des
 
 Un passage programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
-Lancez aussi vous-même le premier passage en `live` : c'est le plus gros.
+Lancez aussi vous-même le premier passage en `live` : c'est le plus gros. Jeanne vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce passage agit sans attendre, et donne les nombres dans le briefing.
 
-Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le passage programmé lit sans rien changer. Un compte Claude gratuit n'a pas de tâches programmées.
+Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le passage programmé lit sans rien changer.
+
+Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rappel dans votre agenda, avec la phrase « fais un passage ».
 
 ## Programmer le passage
 

@@ -122,10 +122,11 @@ Say in a few sentences:
 - that their actions are in a tab of the spreadsheet, which they never have to open. To note an idea between two passes, they tell you, send themselves a mail, or add a line;
 - **to correct the assistant**, they say so, and it proposes a local rule;
 - **to run it regularly**, they schedule a task that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
+- **to remember to come back**, whether or not they schedule a task, they can put a repeating reminder in their own calendar, on the days that suit them. Nothing else calls them back without a scheduled task, which a free account does not have. Give them the text to copy into it, in their language, such as "New conversation with Claude: run a pass". With several configurations, it names theirs. Do not create the reminder, even if they ask: in a dry run you do not touch the calendar;
 - **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
-- **to let it act**, they first read a few reports, then write `live` in the spreadsheet themselves. Explain the four points of "Going live" in `guardrails`, the way back included.
+- **to let it act**, they write `live` in the spreadsheet themselves, when they choose. Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the four points of "Going live" in `guardrails`, the way back included.
 
-Do not suggest going live yourself on the first day.
+Do not suggest going live yourself on the first day, and do not repeat this sign in the briefings: give it again only if they ask.
 
 ## Add a configuration
 

@@ -69,6 +69,8 @@ If it prints **account** lines, the user has several Google accounts. Follow [re
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run). What it prints wins over the settings: a scheduled pass can be a dry run although they say `live`.
 
+If it prints a **first live** line, change nothing yet, whatever the next steps say. Follow [references/first-live.md](references/first-live.md): it says when the changes may begin.
+
 If it prints **open tools** lines, begin the briefing with them: see "Block the tools" in `guardrails`.
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
@@ -140,7 +142,7 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
 1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
-2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. In the pass that ends the setup, the matter found in the last 12 months is the first question, before all the others: see [references/subjects.md](references/subjects.md). When there are more than seven, choose in this order:
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments, with the step left if there is one: see `board`;

@@ -72,11 +72,13 @@ Dans Claude, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez
 
 Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
 
-1. Lisez quelques comptes rendus, et corrigez-la si elle se trompe.
+1. Lisez ses comptes rendus, et corrigez-la si elle se trompe. Un bon repère : trois comptes rendus de suite, à des jours différents, sans rien à corriger. C'est un conseil, pas une condition.
 2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
 3. Ouvrez une conversation neuve et demandez un passage.
 
 Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données à blanc, puis les applique.
+
+Avant le premier changement, elle annonce combien de mails, d'actions, de rendez-vous et de pièces vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce passage. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
 
 Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
 

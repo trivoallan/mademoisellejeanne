@@ -6,7 +6,7 @@ Jeanne ne veille pas en continu. Elle travaille par passages, et chacun se termi
 
 Un passage regarde ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans passage n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux passages.
 
-Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage en `live` est le plus gros : il reprend tout depuis l'installation.
+Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage en `live` est le plus gros : il reprend tout depuis l'installation. Jeanne l'annonce donc avant d'agir.
 
 ## Une action ou un fait
 

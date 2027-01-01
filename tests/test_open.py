@@ -51,6 +51,18 @@ class Report(unittest.TestCase):
         self.assertNotIn("WARNING", text)
         self.assertNotIn("open tools", text)
 
+    def test_announces_the_first_live_pass_only(self):
+        live, start, later = settings(mode="live"), ["2029-12-01T06:00:00Z"], ["2030-01-04T06:00:00Z"]
+        # With one line in the tab, the agent may give it once, or as the first and the last.
+        for passes in ([["Date"], start], [["Date"], start, start]):
+            self.assertIn("first live  announce", report(opening(settings=live, passes=passes), NOW))
+            text = report(opening(settings=live, passes=passes, scheduled=True), NOW)
+            self.assertIn("first live  nobody is here: do not wait", text)
+            self.assertNotIn("first live", report(opening(passes=passes), NOW))
+        self.assertNotIn("first live", report(opening(settings=live, passes=[["Date"], start, later]), NOW))
+        blocked = opening(settings=live, scheduled=True, tools=["mcp__Gmail__search_threads", "mcp__Gmail__reply"])
+        self.assertNotIn("first live", report(blocked, NOW))
+
     def test_refuses_with_every_error(self):
         self.refused("language is missing", "done is empty", settings=settings(language=None),
                      boards=[["Name"], ["x", "https://x", "x", "x", "", "x", "x"]])
