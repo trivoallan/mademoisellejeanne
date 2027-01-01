@@ -28,6 +28,19 @@ commits:
   tool: commitlint
 ```
 
+### Delivery (ontrack-engineering/ADR-0012-delivery)
+
+```yaml
+delivery:
+  target: none
+  environments: []
+  release_tool: release-please
+  release_notes: highlights
+  registry: none
+deployment:
+  manifests: none
+```
+
 ### Secrets (ontrack-engineering/ADR-0015-secrets)
 
 ```yaml
@@ -57,7 +70,6 @@ license:
 - Branching (ontrack-engineering/ADR-0009-branching)
 - Architecture documentation (ontrack-engineering/ADR-0010-architecture-documentation)
 - Forge and continuous integration (ontrack-engineering/ADR-0011-forge-and-ci)
-- Delivery (ontrack-engineering/ADR-0012-delivery)
 - Frontend (ontrack-engineering/ADR-0013-frontend)
 - Work tracking (ontrack-engineering/ADR-0014-work-tracking)
 - Changes (ontrack-engineering/ADR-0016-changes)

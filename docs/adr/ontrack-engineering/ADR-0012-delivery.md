@@ -6,28 +6,28 @@ summary: >-
   Rule what the repository ships, how a version is produced and where it
   is deployed. Recommended: release-please, with release notes written for
   consumers.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0012
 traits:
   delivery:
-    target:
-    environments:
-    release_tool:
-    release_notes:
-    registry:
+    target: none
+    environments: []
+    release_tool: release-please
+    release_notes: highlights
+    registry: none
   deployment:
-    manifests:
+    manifests: none
 ---
 
 # Delivery
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -138,48 +138,41 @@ Whatever a check can verify belongs in a check, so the pipeline catches it
 next time; review covers the rest. Nothing else waits for the release,
 except the highlights when `delivery.release_notes` is `highlights`.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended: `release-please` and `highlights`. Nothing is
+deployed, so there is no environment, registry or manifest. What leaves the
+repository is the plugin, as a zip attached to each GitHub release and
+imported by hand on claude.ai. `delivery.target` has no value for that, and
+`none` is the closest.
 
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
+One departure, on when the highlights are written. They are committed as
+`docs/releases/v<version>/highlights.md` before the release pull request
+merges, and the release workflow puts them at the head of the notes. An agent
+can then write them in a pull request, without the right to edit a release.
 
-- `delivery.release_tool`: with `release-please`, a workflow uses
-  `googleapis/release-please-action`;
-- `delivery.target`: with `container`, a `Dockerfile` or `Containerfile`;
-- `deployment.manifests`: with a relative path, at least one committed file
-  under it. A URL has nothing to check.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, `release-please` is not measured: the check says
-so, and passes without reading anything for it.
+`release-please` runs with GitHub's built-in token, which never expires.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows what a merge puts in service and what makes a version,
-  without asking at every change.
-- Production runs named versions, so a rollback has a target and a
-  changelog.
-- The pipeline's jobs follow from these keys (ADR-0011), so they are not
-  invented.
+- Merging the release pull request is the whole release: version, changelog,
+  tag, notes and zip.
+- The zip holds exactly what the tag holds, under the same version number.
 
 ### Negative
 
-- Deploying production on `tag` adds a step after every merge that should
-  ship.
-- `release-please` ties version history to commit messages: a badly typed
-  merge message produces a wrong version (see ADR-0006 on `commitlint`).
+- A badly typed commit message produces a wrong version. commitlint, ruled in
+  ADR-0006, catches the format and not a wrong type.
+- The built-in token starts no workflow on the release pull request, so
+  `check` does not run there.
+- Each release needs its highlights. Without them, the release exists and its
+  workflow fails until they are committed and the job is run again.
 
 ### Neutral
 
-- Some repositories do not deploy themselves: `platform` with the platform's
-  own Git integration, or GitOps elsewhere. There, what happens after the
-  merge is outside this repository, and is not checked here.
+- The repository must let GitHub Actions create pull requests, a setting no
+  file records.
+- The versions up to 0.2.0 have no tag and no changelog.
 
 ## Alternatives Considered
 
