@@ -13,7 +13,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Le mode `live`, où elle agit pour de bon, n'a servi que le 1er janvier 2027, chez une seule personne. Gardez-la en `dry-run`, son mode de départ, pour l'instant.
 >
-> **Version décrite : la 0.9.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> **Version décrite : la 0.10.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, mettez le plugin à jour.
 
 ## Avant d'installer
@@ -66,9 +66,9 @@ La page [Votre première journée avec Jeanne](https://github.com/trivoallan/mad
 
 ### Dans Antigravity, à l'essai
 
-Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler Gemini. **Aucun passage n'y a encore abouti** : le 1er janvier 2027, le quota gratuit de la semaine s'est épuisé pendant l'installation. Préférez Claude pour l'instant.
+Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler Gemini. Deux personnes l'y ont essayée le 1er janvier 2027. Pour la première, tout s'est bien passé. Pour la seconde, le quota gratuit de la semaine s'est épuisé pendant l'installation. Préférez Claude pour l'instant.
 
-Pour l'essayer quand même :
+Pour l'essayer :
 
 1. Dans *Paramètres > Compte*, coupez la télémétrie. Sinon, des relecteurs de Google peuvent voir vos échanges. Google n'a pas précisé tout ce que ce réglage arrête.
 2. Dans *Plug-ins*, installez ceux de Google : Gmail, Agenda, Drive, Docs et Sheets.

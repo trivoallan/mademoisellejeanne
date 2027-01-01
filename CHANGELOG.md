@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.10.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.9.0...v0.10.0) (2027-01-01)
+
+
+### Nouveautés
+
+* dire quand revenir et quand passer en live ([#133](https://github.com/trivoallan/mademoisellejeanne/issues/133)) ([479582b](https://github.com/trivoallan/mademoisellejeanne/commit/479582bb3624ce500d7956f2b2c67c8bc9431a43))
+* **pass:** annoncer l'ampleur du premier passage en live ([#134](https://github.com/trivoallan/mademoisellejeanne/issues/134)) ([ea053e3](https://github.com/trivoallan/mademoisellejeanne/commit/ea053e37976a38155eb438fa3774c07c1bb82505))
+* **pass:** donner à Jeanne sa voix dans la conversation ([#107](https://github.com/trivoallan/mademoisellejeanne/issues/107)) ([931d3e8](https://github.com/trivoallan/mademoisellejeanne/commit/931d3e8f550f439cc3b6646e26dae18fbb372070))
+* **pass:** poser d'abord la question de l'affaire oubliée ([#132](https://github.com/trivoallan/mademoisellejeanne/issues/132)) ([ba49e4b](https://github.com/trivoallan/mademoisellejeanne/commit/ba49e4b7e973dc9a1ceaab2bf0ad5e671c80e812))
+* préparer l'installation dans Antigravity ([#125](https://github.com/trivoallan/mademoisellejeanne/issues/125)) ([5c3b54e](https://github.com/trivoallan/mademoisellejeanne/commit/5c3b54e2b194b49ad2ed9523e04d99547bfe1d1f))
+
+
+### Corrections
+
+* **pass:** embarquer les scripts partagés dans les skills ([#104](https://github.com/trivoallan/mademoisellejeanne/issues/104)) ([9719a4b](https://github.com/trivoallan/mademoisellejeanne/commit/9719a4bf3f6c9ac6755f29fd9bc964cbfd873f1e))
+
 ## [0.9.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.8.0...v0.9.0) (2027-01-01)
 
 
