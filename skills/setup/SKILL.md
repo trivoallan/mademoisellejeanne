@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up the personal assistant for a new user, by interview. Creates their Trello board, Gmail labels, Google Drive folders, journal and settings, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, or to move a file kept in a GitHub repository to Google Drive.
+description: Set up the personal assistant for a new user, by interview. Creates their Trello board, Gmail labels, Google Drive folders, journal and settings, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, or to move records kept in a GitHub repository to Google Drive.
 ---
 
 # Setup
@@ -17,7 +17,7 @@ Then look for the spreadsheet, as the first step of `pass` does:
 
 | What you find | What to do |
 | --- | --- |
-| Nothing | Go on. If the user has a file in a repository, go to the last section |
+| Nothing | Go on. If the user keeps their records in a repository, go to the last section |
 | `mode` is `setup` | An interrupted setup: take the answers from it, and go on from step 4 |
 | `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet |
 
@@ -34,7 +34,7 @@ Ask them together, each with the answer you propose first. Use the `AskUserQuest
 1. **Language** the assistant speaks. Propose the one the user writes in.
 2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
-4. **Name** of the file, such as "Paperwork". It names the board and the documents' folder.
+4. **Name** for the board and the documents' folder, such as "Paperwork". Say that it goes on both, and that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
 Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 
@@ -91,7 +91,7 @@ Say in a few sentences:
 
 Do not suggest going live yourself on the first day.
 
-## Move a file kept in a repository
+## Move records kept in a repository
 
 Before version 0.5.0, the journal, the index, the settings and the rules lived in a GitHub repository, with a `jeanne.json` at its root. The user opens a session on that repository, up to date, and asks for the move. The board, the labels and the documents' folder stay as they are.
 
@@ -101,6 +101,6 @@ Before version 0.5.0, the journal, the index, the settings and the rules lived i
 4. Upload the journal and each local rule as a Google Doc, from the files themselves, with the type `text/markdown`.
 5. Create the folder of the dry-run reports. If the settings have no `drive.url`, create the documents' folder too. Fill in the remaining cells.
 6. **Compare before you finish.** Read back each tab, the journal and the rules. The number of lines, of dated titles and of rules must match what the script printed. Otherwise say what is missing, and leave `mode` on `setup`.
-7. Write `dry-run` beside `mode`, whatever the old file said, and run a pass.
+7. Write `dry-run` beside `mode`, whatever the old settings said, and run a pass.
 
 Change nothing in the repository, and delete nothing: the user decides what becomes of it. Say that the old dry-run reports and the documents filed in it stay there, and that a pass scheduled on it must be replaced.
