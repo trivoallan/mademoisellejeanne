@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.13.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.12.0...v0.13.0) (2027-01-01)
+
+
+### Nouveautés
+
+* accueillir qui revient, et éviter que la boîte se remplisse ([#182](https://github.com/trivoallan/mademoisellejeanne/issues/182)) ([47b6360](https://github.com/trivoallan/mademoisellejeanne/commit/47b63600584e3a581177c5b106f3ceb72ee9cf5b)), refs [#178](https://github.com/trivoallan/mademoisellejeanne/issues/178) [#179](https://github.com/trivoallan/mademoisellejeanne/issues/179)
+* ajouter une feuille qui compte et vide les très grosses boîtes ([#177](https://github.com/trivoallan/mademoisellejeanne/issues/177)) ([51e10c8](https://github.com/trivoallan/mademoisellejeanne/commit/51e10c87a84d511f1e57871451c266e1f431ad56))
+* dire « faire le point » au lieu de « faire un passage » ([#171](https://github.com/trivoallan/mademoisellejeanne/issues/171)) ([f3cb8a9](https://github.com/trivoallan/mademoisellejeanne/commit/f3cb8a9c6e512178950dea4db65f2a450ec93715))
+* dire « laisser Jeanne agir » au lieu de « passer en live » ([#173](https://github.com/trivoallan/mademoisellejeanne/issues/173)) ([a4a6322](https://github.com/trivoallan/mademoisellejeanne/commit/a4a632241444f2f355f4566278159d0bff8c58c0))
+
 ## [0.12.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.11.0...v0.12.0) (2027-01-01)
 
 
