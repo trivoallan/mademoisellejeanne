@@ -2,7 +2,8 @@
 
 Le briefing dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe qu'en `live`.
 
-Cette revue n'a pas encore servi dans un passage réel.
+> [!NOTE]
+> Cette revue n'a pas encore servi dans un passage réel.
 
 ## Répondre à la revue
 

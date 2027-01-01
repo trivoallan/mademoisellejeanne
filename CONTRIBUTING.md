@@ -33,6 +33,7 @@ Aucun programme ne retient Jeanne : elle ne fait que ce que les skills décriven
 - Donnez à chaque page un seul type [Diátaxis](https://diataxis.fr/) : tutoriel, guide, référence ou explication.
 - Tenez en 400 mots, avec des phrases de 25 mots au plus.
 - Employez les termes du [glossaire](docs/glossary.md).
+- Mettez en valeur avec une alerte, deux par page au plus : `[!WARNING]` pour un risque, `[!NOTE]` pour ce qui n'a jamais été essayé, `[!TIP]` pour un conseil.
 - Inventez tous les exemples. Ne copiez jamais un vrai mail.
 
 ## Contrôler avant de pousser

@@ -38,7 +38,8 @@ Par défaut, toutes les pièces vont dans le dossier principal. Pour un compte r
 
 Le briefing nomme le compte de chaque ligne qui ne vient pas du principal. Si un compte ne répond pas, il commence par le dire.
 
-Seuls plusieurs comptes Gmail ont été observés. Plusieurs agendas ou plusieurs Drive n'ont pas encore été essayés.
+> [!NOTE]
+> Seuls plusieurs comptes Gmail ont été observés. Plusieurs agendas ou plusieurs Drive n'ont pas encore été essayés.
 
 ## Voir aussi
 

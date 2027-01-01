@@ -12,7 +12,8 @@ Vos documents sont déjà dans un dossier Google Drive ? Jeanne peut l'adopter c
 
 Elle peut ouvrir tout ce que le dossier contient, sous-dossiers compris. Déplacez ailleurs ce qui ne la regarde pas.
 
-Vérifiez aussi le partage. Les personnes qui voient ce dossier verront les pièces que Jeanne y ajoute. S'il est ouvert par un lien, elle n'y range rien tant que vous ne l'avez pas fermé.
+> [!WARNING]
+> Vérifiez aussi le partage. Les personnes qui voient ce dossier verront les pièces que Jeanne y ajoute. S'il est ouvert par un lien, elle n'y range rien tant que vous ne l'avez pas fermé.
 
 ## Donner le dossier pendant l'installation
 

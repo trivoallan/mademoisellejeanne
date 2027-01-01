@@ -49,10 +49,29 @@ export function resolveLink(url, from, { base, ref }) {
 
 const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 
+// The asides of Starlight and their titles, by the GitHub alert that stands for each.
+const ASIDES = { WARNING: ['caution', 'Attention'], NOTE: ['note', 'À l’essai'], TIP: ['tip', 'Conseil'] };
+
+// `> [!WARNING]` is an alert on GitHub. Here it becomes one of Starlight's asides.
+function dressAlert(node, from) {
+  const text = node.children[0]?.children?.[0];
+  const marker = text?.type === 'text' && /^\[!(\w+)\]\s*/.exec(text.value);
+  if (!marker) return;
+  const aside = ASIDES[marker[1]];
+  if (!aside) throw new Error(`${from}: unknown alert ${marker[1]}, use ${Object.keys(ASIDES).join(', ')}`);
+  text.value = text.value.slice(marker[0].length);
+  const [name, title] = aside;
+  const label = { type: 'paragraph', data: { directiveLabel: true }, children: [{ type: 'text', value: title }] };
+  Object.assign(node, { type: 'containerDirective', name, children: [label, ...node.children] });
+}
+
 // Starlight shows the title itself, so the first heading leaves the body.
 export function remarkPages(options) {
   const visit = (node, from) => {
     if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
+    if (node.type === 'blockquote') dressAlert(node, from);
+    // Drawn by steps.css.
+    if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
     node.children?.forEach((child) => visit(child, from));
   };
   return (tree, file) => {

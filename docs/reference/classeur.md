@@ -1,6 +1,9 @@
 # Feuilles du classeur
 
-Le classeur « Mademoiselle Jeanne » est dans le dossier privé. Ses colonnes sont reconnues par leur place : ne les déplacez pas, et gardez la ligne d'en-tête. Jeanne ne supprime jamais une ligne.
+Le classeur « Mademoiselle Jeanne » est dans le dossier privé. Jeanne n'y supprime jamais une ligne.
+
+> [!WARNING]
+> Les colonnes sont reconnues par leur place : ne les déplacez pas, et gardez la ligne d'en-tête.
 
 Les noms suivent votre langue. La première feuille est décrite dans [Réglages](reglages.md).
 

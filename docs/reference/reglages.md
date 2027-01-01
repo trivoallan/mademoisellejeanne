@@ -1,6 +1,9 @@
 # Réglages
 
-Les réglages tiennent dans la première feuille du classeur, une ligne par réglage : son nom, puis sa valeur. Ils sont relus à chaque ouverture. Ne traduisez pas les noms, et gardez la ligne d'en-tête.
+Les réglages tiennent dans la première feuille du classeur, une ligne par réglage : son nom, puis sa valeur. Ils sont relus à chaque ouverture.
+
+> [!WARNING]
+> Ne traduisez pas les noms, et gardez la ligne d'en-tête.
 
 « Oui » signale un réglage obligatoire.
 
