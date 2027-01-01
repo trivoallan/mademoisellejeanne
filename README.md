@@ -99,6 +99,7 @@ Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas bes
 - [Gérer ses actions](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/gerer-ses-actions.md), dans le classeur ou dans Trello
 - [Suivre un sujet](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md)
 - [Faire sa revue de la semaine](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/faire-sa-revue.md)
+- [Vider une boîte mail pleine](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-sa-boite.md)
 - [Débloquer un passage qui s'arrête](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/debloquer-un-passage.md)
 - [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
 
