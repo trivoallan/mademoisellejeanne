@@ -45,4 +45,4 @@ Le briefing nomme le compte de chaque ligne qui ne vient pas du principal. Si un
 
 - [Feuilles du classeur](../reference/classeur.md)
 - [Gérer plusieurs configurations](plusieurs-configurations.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

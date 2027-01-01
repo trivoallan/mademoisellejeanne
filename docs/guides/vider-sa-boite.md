@@ -47,4 +47,4 @@ Dans Claude, Jeanne donne le lien, et vous remettez les mails dans la boîte. Da
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

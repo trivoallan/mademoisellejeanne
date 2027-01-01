@@ -55,4 +55,4 @@ Ces règles d'Anthropic ont été relues le 1er janvier 2027.
 
 - [Avant d'installer](../explications/avant-d-installer.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

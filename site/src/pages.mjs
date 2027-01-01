@@ -8,11 +8,13 @@ export const ROOT = path.resolve(import.meta.dirname, '../..');
 export const REPOSITORY = 'https://github.com/trivoallan/mademoisellejeanne';
 
 // The folders of docs/ for users. Contributors, agents and ADRs stay on GitHub.
+// The only page that uses components. On GitHub, the README stands for it.
+export const HOME = 'site/src/accueil.mdx';
 export const FOLDERS = ['tutoriel', 'guides', 'reference', 'explications'];
 
 // The path of a page on the site, or null when it is not published.
 export function slugOf(file) {
-  if (file === 'README.md') return '';
+  if (file === 'README.md' || file === HOME) return '';
   if (file === 'docs/glossary.md') return 'glossary';
   const page = /^docs\/(.+)\.md$/.exec(file)?.[1];
   return page && FOLDERS.includes(page.split('/')[0]) ? page : null;
@@ -29,16 +31,11 @@ export function menuOf(folder) {
     .map((file) => ({ slug: `${folder}/${file.slice(0, -3).split(path.sep).join('/')}` }));
 }
 
-// The README names docs/ by full address, because the plugin's zip has no docs/.
-const ABSOLUTE = `${REPOSITORY}/blob/main/`;
-
 // Where `url`, written in `from`, leads on the site. `from` is relative to the
 // root of the repository. Throws on a link to a file that does not exist.
 export function resolveLink(url, from, { base, ref }) {
-  let target;
-  if (url.startsWith(ABSOLUTE)) target = url.slice(ABSOLUTE.length);
-  else if (/^([a-z][a-z+.-]*:|#|\/)/i.test(url)) return url;
-  else target = path.posix.join(path.posix.dirname(from), url);
+  if (/^([a-z][a-z+.-]*:|#|\/)/i.test(url)) return url;
+  const target = path.posix.join(path.posix.dirname(from), url);
   const [file, anchor] = target.split('#');
   if (!existsSync(path.join(ROOT, file))) throw new Error(`${from}: broken link ${url}`);
   const hash = anchor ? `#${anchor}` : '';

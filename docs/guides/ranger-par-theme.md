@@ -38,4 +38,4 @@ Au passage suivant, le briefing regroupe ses lignes par thème. En `live`, le do
 - [Feuilles du classeur](../reference/classeur.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Suivre un sujet](suivre-un-sujet.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

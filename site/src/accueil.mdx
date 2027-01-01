@@ -1,0 +1,58 @@
+---
+title: Mademoiselle Jeanne
+description: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers.
+template: splash
+hero:
+  tagline: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
+  # Relative to the page: the site has one base path per channel.
+  actions:
+    - text: Installer Jeanne
+      link: guides/installer-jeanne/
+      icon: right-arrow
+    - text: Avant d'installer
+      link: explications/avant-d-installer/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+
+Jeanne est gratuite. Il faut un compte Claude et un compte Google.
+
+## Ce que vous recevez
+
+Vous demandez un passage, et Jeanne vous répond par un briefing. En voici un, inventé :
+
+> **Ce qui attend une réponse**
+> - Maison : le syndic attend votre vote avant vendredi.
+> - École : l'école réclame une attestation d'assurance. L'avez-vous ?
+>
+> **Ce qui a été fait**
+>
+> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+
+## Ce qu'elle fait pour vous
+
+<CardGrid>
+  <Card title="Vos mails" icon="email">
+    Elle trie ce qui arrive et vous montre ce qui demande une réponse.
+  </Card>
+  <Card title="Vos papiers" icon="document">
+    Elle range vos pièces dans votre Google Drive et signale celles qui manquent.
+  </Card>
+  <Card title="Vos affaires en cours" icon="list-format">
+    Demandez-lui où en est le devis du plombier : elle retrouve la dernière trace écrite.
+  </Card>
+</CardGrid>
+
+## Avant de lui confier vos mails
+
+> [!WARNING]
+> Jeanne est expérimentale et sans garantie. Elle se trompe parfois. Elle n'a encore agi pour de bon que le 1er janvier 2027, chez une seule personne.
+
+- Ce qu'elle lit passe par les serveurs d'Anthropic. Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
+- Elle commence à blanc : elle dit ce qu'elle ferait, sans toucher à vos mails. Vous seul la laissez agir.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
+
+Lisez [les risques en deux minutes](../../docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](../../docs/reference/donnees.md).
+
+<LinkButton href="guides/installer-jeanne/" icon="right-arrow">Installer Jeanne</LinkButton>

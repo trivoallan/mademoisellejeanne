@@ -52,4 +52,4 @@ Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claud
 
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
 - [Débloquer un passage qui s'arrête](debloquer-un-passage.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

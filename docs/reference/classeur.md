@@ -90,4 +90,4 @@ Les mots anglais de cette page ne se traduisent pas.
 - [Réglages](reglages.md)
 - [Gérer ses actions](../guides/gerer-ses-actions.md)
 - [Suivre les mois et un budget](../guides/mois-et-budget.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

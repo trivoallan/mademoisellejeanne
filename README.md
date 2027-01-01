@@ -28,96 +28,24 @@ Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoiselleje
 
 ## Installation
 
-Il vous faut :
+Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans.
 
-- avoir 18 ans, l'âge que demande Claude ;
-- un compte Claude. Un compte gratuit devrait suffire, mais personne ne l'a encore essayé ;
-- un compte Google.
+1. Branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets dans [les connecteurs de Claude](https://claude.ai/customize/connectors).
+2. Dans la même page, bloquez [les outils qui envoient, partagent ou suppriment](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md#outils-à-bloquer).
+3. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
+4. Dans une conversation neuve, demandez « installe mademoisellejeanne ».
 
-### 1. Brancher les connecteurs
-
-Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
-
-### 2. Bloquer les outils dangereux
-
-Dans la même page, ouvrez chaque connecteur et bloquez les outils qui envoient, partagent ou suppriment. [La liste est ici](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md#outils-à-bloquer). Claude ne pourra plus s'en servir, même dans vos autres conversations.
-
-### 3. Ajouter le plugin
-
-**Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
-
-```text
-https://github.com/trivoallan/mademoisellejeanne
-```
-
-**Dans Claude Code**, lancez :
-
-```text
-/plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
-```
-
-### 4. Installer Jeanne
-
-Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle pose quatre questions, crée ses dossiers, puis fait un premier passage à blanc.
-
-Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
-
-La page [Votre première journée avec Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/tutoriel/premiere-journee.md) vous accompagne pas à pas.
-
-### Mettre à jour
-
-Dans Claude, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez une seule copie du plugin. Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) existe aussi, mais il faut l'importer de nouveau à chaque version.
+Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 
 ## Laisser Jeanne agir
 
-Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
-
-1. Lisez ses comptes rendus, et corrigez-la si elle se trompe. Un bon repère : trois comptes rendus de suite, à des jours différents, sans rien à corriger. C'est un conseil, pas une condition.
-2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
-3. Ouvrez une conversation neuve et demandez un passage.
-
-Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données à blanc, puis les applique.
-
-Avant le premier changement, elle annonce combien de mails, d'actions, de rendez-vous et de pièces vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce passage. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
-
-Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
+Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait. Vous seul la faites passer en `live`, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
 
 ## Documentation
 
+Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides, la référence et le glossaire, avec un menu et une recherche. Il décrit la dernière version publiée.
+
 Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas besoin de la connaître.
-
-**Comprendre**
-
-- [Votre première journée avec Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/tutoriel/premiere-journee.md)
-- [Avant d'installer](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/avant-d-installer.md)
-- [Comment Jeanne travaille](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/comment-jeanne-travaille.md)
-
-**Au quotidien**
-
-- [Demander et programmer un passage](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/programmer-un-passage.md)
-- [Répondre à Jeanne et la corriger](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/repondre-et-corriger.md)
-- [Gérer ses actions](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/gerer-ses-actions.md), dans le classeur ou dans Trello
-- [Suivre un sujet](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md)
-- [Faire sa revue de la semaine](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/faire-sa-revue.md)
-- [Vider une boîte mail pleine](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-sa-boite.md)
-- [Débloquer un passage qui s'arrête](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/debloquer-un-passage.md)
-- [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
-
-**Adapter Jeanne**, quand vous en aurez besoin
-
-- [Ranger par thème](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/ranger-par-theme.md)
-- [Partir d'un dossier déjà rempli](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/dossier-existant.md)
-- [Suivre les mois et un budget](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/mois-et-budget.md)
-- [Choisir ses comptes Google](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/comptes-google.md)
-- [Gérer plusieurs configurations](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/plusieurs-configurations.md)
-
-**Consulter**
-
-- [Réglages](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/reglages.md)
-- [Feuilles du classeur](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/classeur.md)
-- [Ce que Jeanne lit, change et garde](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/donnees.md)
-- [Modes et outils à bloquer](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md)
-- [Glossaire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/glossary.md)
 
 ## Aide et contributions
 

@@ -40,7 +40,7 @@ Le site, son hébergement et ses deux versions ne changent pas : la dernière ve
 
 - **Les pages restent en Markdown.** `site/src/pages.mjs` change les alertes de GitHub en encarts, et les listes numérotées en étapes.
 - **Trois encarts** : un risque, une chose jamais essayée, un conseil. Deux au plus par page, sinon les risques ne se voient plus.
-- **L'accueil devient une page du site**, avec des composants. Tant qu'elle n'est pas écrite, le README en tient lieu.
+- **L'accueil devient une page du site**, avec des composants : `site/src/accueil.mdx`. Sur GitHub, le README garde ce rôle, sans sommaire.
 - **Seules les pages pour l'utilisateur** sont publiées. Un lien vers un fichier absent, ou une alerte inconnue, fait échouer la construction.
 
 ## Consequences
