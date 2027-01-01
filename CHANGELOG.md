@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.5.0...v0.6.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **pass:** expliquer comment passer en live ([#43](https://github.com/trivoallan/mademoisellejeanne/issues/43)) ([c2a73bc](https://github.com/trivoallan/mademoisellejeanne/commit/c2a73bcb540026136cbe3c791910e29012117a6f))
+* **pass:** noter les thèmes dans le classeur dès les passages à blanc ([#46](https://github.com/trivoallan/mademoisellejeanne/issues/46)) ([4e6e695](https://github.com/trivoallan/mademoisellejeanne/commit/4e6e6950ea5334800318b375b34d72a541d48b48))
+
 ## [0.5.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.4.0...v0.5.0) (2027-01-01)
 
 
