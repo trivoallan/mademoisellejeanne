@@ -19,16 +19,11 @@ L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce qu
 
 Prenons un exemple inventé : le plombier vous envoie son devis.
 
-1. **Dans Gmail.** Le mail arrive. Jeanne n'en sait rien, car elle ne veille pas en continu.
-2. **Dans Claude.** Vous écrivez « fais le point ».
-3. **Dans Gmail.** Jeanne lit vos nouveaux mails et trouve le devis.
-4. **Dans Drive.** Elle range le devis et note son montant dans son journal. Elle ajoute « Répondre au plombier » à vos actions.
-5. **Dans Gmail.** Elle archive le mail. Il quitte la boîte de réception, mais reste dans « Tous les messages ».
-6. **Dans Claude.** Elle demande : « Le plombier propose 400 euros. Voulez-vous accepter ? » Vous dites oui, et elle prépare un brouillon.
-7. **Dans Gmail.** Vous relisez la réponse et vous l'envoyez.
-8. **Dans Claude, au point suivant.** Elle voit votre réponse partie et propose de clore l'action.
-9. **Dans Gmail, après les travaux.** La facture arrive. Au point suivant, Jeanne la range avec le devis et ajoute « Payer le plombier », avec l'échéance.
-10. **Dans Claude.** Vous payez, puis vous le lui dites. Elle le note dans son journal, et l'affaire est close.
+![Le plombier envoie son devis dans Gmail. Vous écrivez « fais le point » dans Claude. Jeanne trouve le devis, le range dans Drive, note son montant et archive le mail. Dans Claude, elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après les travaux, la facture arrive dans Gmail. Vous redemandez un point. Jeanne range la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
+
+Jeanne ne veille pas en continu : rien ne bouge tant que vous ne demandez pas un point. En chemin, elle tient aussi votre liste d'actions : « Répondre au plombier », puis « Payer le plombier ».
+
+Un mail archivé quitte la boîte de réception, mais reste dans « Tous les messages ».
 
 Au début, Jeanne se contente d'observer : elle dit ce qu'elle ferait, sans toucher à vos mails ni à vos papiers.
 
