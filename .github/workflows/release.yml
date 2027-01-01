@@ -70,3 +70,17 @@ jobs:
           fi
           { printf '## À retenir\n\n'; cat "$file"; printf '\n'; cat changelog.md; } > notes.md
           gh release edit "$TAG" --notes-file notes.md
+
+  # The new tag starts no workflow, since release-please pushes it with the
+  # built-in token. A dispatch does.
+  site:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main

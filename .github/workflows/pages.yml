@@ -1,0 +1,58 @@
+name: pages
+
+# Publishes the documentation (local ADR-0010). Every run rebuilds both channels,
+# because each deploy replaces the whole site.
+# The repository must publish from GitHub Actions (Settings > Pages > Source).
+on:
+  push:
+    branches: [main]
+    # Only for a tag pushed by hand: release-please's token starts no workflow,
+    # so release.yml dispatches this one.
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # main even when a tag starts the run: it is always one of the channels.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      # No cache in a workflow that deploys (ADR-0030, pipeline optimization).
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        with:
+          version: 2026.11.8
+          cache: false
+      - name: Build both channels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: TAG="$(gh release view --json tagName --jq .tagName)" mise run build:channels
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

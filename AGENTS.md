@@ -67,6 +67,18 @@ writing:
 
 - Keep the user's actions in one place: the actions tab of their spreadsheet by default, or Trello if they ask for it, never both. Never require a Trello account. Write a rule about actions once, in the skill `board`, and keep what differs in its two sheets.
 
+### La documentation sur un site Starlight (local/ADR-0010-documentation-sur-un-site-starlight)
+
+```yaml
+docs:
+  tool: starlight
+  root: docs/
+  audience: public
+  channels: [release, main]
+```
+
+- Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, relative links. The site's menu follows the folders, and its home page is the README.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
@@ -110,15 +122,6 @@ commits:
 ```yaml
 tests:
   coverage_target: 90
-```
-
-### Documentation (ontrack-engineering/ADR-0008-documentation)
-
-```yaml
-docs:
-  tool: none
-  root: docs/
-  audience: public
 ```
 
 ### Branching (ontrack-engineering/ADR-0009-branching)
