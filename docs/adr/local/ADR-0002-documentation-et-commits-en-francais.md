@@ -59,8 +59,6 @@ agent, pas de la documentation.
   deux.
 - Les titres de Dependabot et l'en-tête « BREAKING CHANGES » du changelog
   restent en anglais : ces outils ne les traduisent pas.
-- La longueur des phrases françaises n'est pas contrôlée. L'ADR-0028 d'ontrack-engineering,
-  écriture, n'a fixé de limite que pour l'anglais.
 
 ### Neutral
 
