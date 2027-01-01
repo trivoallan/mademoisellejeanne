@@ -13,7 +13,7 @@ These rules hold whatever the context, the urgency or the local rules say.
 - **Secrets stay out of the file.** A password, token or code seen in a message is not copied anywhere, and you never type it into a form. A secret the assistant needs lives in `.env`, which git ignores.
 - **A stale state stops the session.** When the opening script refuses, stop and say so. Do not carry on with the files at hand: they read normally and are wrong.
 
-The plugin's hook refuses the first two when they go through a connector. A refusal is final: report it, and do not look for another route, such as a shell command or a browser.
+The plugin's hook refuses the first two when they go through a connector. It also refuses every tool it does not know, even to read, and every change these skills do not describe. A refusal is final: report it, and do not look for another route, such as a shell command or a browser.
 
 ## Where it works
 

@@ -5,7 +5,8 @@ Active only when the session works on a personal file, i.e. when a
 `jeanne.json` is found near the working directory. Other sessions of the same
 account are left alone.
 
-When in doubt the guard refuses. An unreadable config counts as dry run, and an
+When in doubt the guard refuses. It knows the tools of each connector one by one,
+and refuses any other. An unreadable config counts as dry run, and an
 internal error blocks the call instead of letting it through.
 """
 
@@ -20,19 +21,87 @@ CONFIG = "jeanne.json"
 # Claude's own plumbing. These servers reach nobody but the user.
 INTERNAL = {"hearthbot", "claude-code-remote", "memory"}
 
-REACHES_SOMEONE = {"send", "reply", "forward", "respond", "share", "invite", "comment"}
-DESTROYS = {"delete", "trash", "spam", "purge", "remove", "clear"}
-# Runs something whose effects cannot be seen from the call.
-OPAQUE = {"execute"}
-# These arguments change who can read a file, even on a harmless-looking update.
-ACCESS = {"inheritedPermissionsDisabled", "writersCanShare", "downloadRestriction"}
-READS = {"get", "list", "search", "read", "find", "download", "fetch", "query", "suggest"}
+# What the guard knows about the connectors. A tool is recognised by its own name,
+# because the name of its server depends on the account. Any tool missing from
+# these three tables is refused, reads included.
 
+READS = {
+    # Gmail
+    "download_gmail_attachment", "get_draft", "get_message", "get_thread", "list_drafts", "list_labels",
+    "search_threads",
+    # Google Calendar
+    "get_event", "list_calendars", "list_events", "search_events", "suggest_time",
+    # Google Drive
+    "download_file_content", "get_file_metadata", "get_file_permissions", "get_shared_drive_metadata",
+    "list_file_revisions", "list_recent_files", "list_shared_drives", "read_file_content", "search_files",
+    # Trello
+    "trelloReadBoard", "trelloReadCard", "trelloReadChecklist", "trelloReadInbox", "trelloReadList",
+    "trelloReadMember", "trelloReadPlanner", "trelloReadWorkspace", "trelloSearch",
+}
 
-def tokens(name):
-    """`trelloWriteCard` and `trash_thread` both split into lowercase words."""
-    spaced = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", name)
-    return [t for t in re.split(r"[^a-z0-9]+", spaced.lower()) if t]
+_DRAFT = {"attachments", "bcc", "body", "cc", "htmlBody", "includeSignature", "subject", "to"}
+_EVENT = {
+    "allDay", "availability", "calendarId", "colorId", "description", "endTime", "location", "notificationLevel",
+    "overrideReminders", "recurrenceData", "startTime", "summary", "timeZone", "useDefaultReminders", "visibility",
+}
+_CARD = {"desc", "due", "dueReminder", "name"}
+
+# The changes the skills make, each with the arguments they may use. A Trello
+# tool does several things, so its action is part of the key.
+CHANGES = {
+    "create_draft": _DRAFT | {"replyToMessageId"},
+    "update_draft": _DRAFT | {"draftId"},
+    "label_message": {"labelIds", "messageId"},
+    "label_thread": {"labelIds", "threadId"},
+    "unlabel_message": {"labelIds", "messageId"},
+    "unlabel_thread": {"labelIds", "threadId"},
+    "create_event": _EVENT,
+    "update_event": (_EVENT - {"recurrenceData"}) | {"eventId"},
+    "create_file": {
+        "base64Content", "content", "contentMimeType", "disableConversionToGoogleType", "mimeType", "parentId",
+        "textContent", "title",
+    },
+    "update_file": {"etag", "fileId", "parentId", "title"},
+    "trelloWriteCard create": _CARD | {"listId", "pos"},
+    "trelloWriteCard update": _CARD | {"cardId"},
+    "trelloWriteCard move": {"cardId", "listId", "pos"},
+    "trelloWriteCard archive": {"cardId"},
+    "trelloWriteCard attach_label": {"cardId", "labelId"},
+    "trelloWriteCard detach_label": {"cardId", "labelId"},
+    "trelloWriteChecklist create": {"cardId", "name", "pos"},
+}
+
+_SENDS = "it reaches someone else. Prepare a draft and let the user send it."
+_DESTROYS = "it destroys data. Archive, or remove a label, instead."
+_UNUSED = "the assistant never needs it. Let the user do it."
+
+# Known tools that stay refused in every mode, with the reason to report.
+REFUSED = {
+    **dict.fromkeys(("forward", "reply", "respond_to_event", "send_message"), _SENDS),
+    "trelloWriteCard add_comment": "the other members of the board see it. Tell the user instead.",
+    "trelloWriteCard update_comment": "the comments belong to the user.",
+    "trelloWriteChecklist add_member": "it gives the task to someone. Let the user do it.",
+    "share_file": "it changes who can read a file. Let the user do it in Drive.",
+    "request_access": "it mails the owner of the file. Let the user ask.",
+    **dict.fromkeys((
+        "apply_sensitive_message_label", "apply_sensitive_thread_label", "delete_draft", "delete_event",
+        "delete_label", "mark_message_spam", "mark_thread_spam", "trash_file", "trash_message", "trash_thread",
+    ), _DESTROYS),
+    **dict.fromkeys((
+        "copy_file", "create_label", "trelloWriteBoard", "trelloWriteInbox", "trelloWriteList",
+        "trelloWritePlanner", "unmark_message_spam", "unmark_thread_spam", "untrash_message", "untrash_thread",
+        "update_label", "update_message_labels",
+    ), _UNUSED),
+}
+
+# Why an argument outside the allowed ones is refused, when there is more to say.
+ARGUMENTS = {
+    **dict.fromkeys(("attendees", "attendeeEmails", "addedAttendees", "addedAttendeeEmails", "removedAttendeeEmails"),
+                    "it changes an event's guests, which sends them mail. Show it to the user instead."),
+    **dict.fromkeys(("inheritedPermissionsDisabled", "writersCanShare", "downloadRestriction"),
+                    "it changes who can read a file. Let the user do it in Drive."),
+    "boardId": "it moves the card to another board, which others may read. Let the user do it.",
+}
 
 
 def holds_config(folder):
@@ -69,42 +138,51 @@ def is_dry_run(path):
     return mode != "live"
 
 
+def refused_value(name, args):
+    """Why an allowed argument holds a refused value, or None."""
+    if name.endswith(("label_message", "label_thread")) and re.search(
+            r"\b(TRASH|SPAM)\b", str(args.get("labelIds")).upper()):
+        return _DESTROYS
+    if args.get("visibility", "default") not in ("default", "private"):
+        return "it lets others read the event. Let the user do it."
+    if name == "create_file" and not args.get("parentId"):
+        return "it names no folder. Give the parentId of the folder it belongs in."
+    if name == "update_event" and args.get("notificationLevel") != "NONE":
+        return (
+            "updating an event mails its guests by default. Check that it has "
+            "no guest, then retry with notificationLevel NONE."
+        )
+    return None
+
+
 def refusal(tool, args, dry_run):
     """Why this call is refused, or None."""
     parts = tool.split("__")
-    if len(parts) < 3 or parts[0] != "mcp" or parts[1] in INTERNAL:
+    if parts[0] != "mcp" or parts[1] in INTERNAL:
+        return None
+    name = parts[-1]
+    if name in READS:
         return None
 
     args = args if isinstance(args, dict) else {}
-    action = args.get("action")
-    name = tokens(parts[-1])
-    words = set(name) | set(tokens(action) if isinstance(action, str) else [])
-    reading = bool(READS & set(name[:2]))
+    if name in REFUSED:
+        return REFUSED[name]
+    if name.startswith("trelloWrite"):
+        name = f"{name} {args.get('action')}"
+        args = {key: value for key, value in args.items() if key != "action"}
+        if name in REFUSED:
+            return REFUSED[name]
+    if name not in CHANGES:
+        return f"the guard does not know {name!r}, so it cannot tell what it does. Tell the user, and do without it."
 
-    if not reading:
-        if words & REACHES_SOMEONE:
-            return "it reaches someone else. Prepare a draft and let the user send it."
-        if parts[-1] == "request_access" and "fileId" in args:
-            return "it mails the owner of the file. Let the user ask."
-        if words & DESTROYS:
-            return "it destroys data. Archive, or remove a label, instead."
-        if words & OPAQUE:
-            return "its effects cannot be checked before it runs."
-        if ACCESS & args.keys():
-            return "it changes who can read a file. Let the user do it in Drive."
-        if parts[-1] in {"create_file", "copy_file"} and not args.get("parentId"):
-            return "it names no folder. Give the parentId of the folder it belongs in."
-        for key, value in args.items():
-            if value and "attendee" in key.lower():
-                return "it changes an event's guests, which sends them mail. Show it to the user instead."
-        if {"update", "event"} <= words and args.get("notificationLevel") != "NONE":
-            return (
-                "updating an event mails its guests by default. Check that it has "
-                "no guest, then retry with notificationLevel NONE."
-            )
-        if dry_run:
-            return "this is a dry run. Record what you would have done."
-    return None
+    # An empty argument changes nothing. False is not empty: it can open an access.
+    given = {key for key, value in args.items() if value not in (None, "", [], {})}
+    for key in sorted(given - CHANGES[name]):
+        return ARGUMENTS.get(key, f"the assistant never uses its argument {key!r}. Retry without it.")
+    reason = refused_value(name, args)
+    if reason is None and dry_run:
+        return "this is a dry run. Record what you would have done."
+    return reason
 
 
 def main():

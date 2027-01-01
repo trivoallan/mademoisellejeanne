@@ -74,7 +74,9 @@ Dans un dépôt GitHub privé :
 
 Le garde-fou se charge dans Claude Code et Cowork, pas dans le chat de Claude. Là, seule une consigne écrite retient l'assistant.
 
-Il voit les appels aux connecteurs et les juge à leur nom et à leurs arguments. Il ne voit ni les commandes shell ni les actions dans un navigateur, et il a besoin de `python3`.
+Il connaît un par un les outils de Gmail, Google Agenda, Google Drive et Trello. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+
+Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé. Il a besoin de `python3`.
 
 ## Développement
 
