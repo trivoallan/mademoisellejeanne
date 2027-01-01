@@ -83,7 +83,7 @@ If a source cannot be read, say so in the briefing. An unread calendar does not 
 
 ## 3. Pick up the signals
 
-Handle each of these once, in this order. With the actions tab, the opening already names the lines: [actions.md](../board/references/actions.md) says what each signal means.
+Handle each of these once, in this order. With the actions tab, the opening already names the lines: `references/actions.md`, in the skill `board`, says what each signal means.
 
 | Signal | What to do |
 | --- | --- |
@@ -185,7 +185,7 @@ In this order:
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
 3. Write the line of each month you closed: see `month`.
-4. With the actions tab, copy the state into "Last seen" for the lines the user changed: see [actions.md](../board/references/actions.md).
+4. With the actions tab, copy the state into "Last seen" for the lines the user changed: see the same sheet of `board`.
 5. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so the pass writes nothing after it.
 6. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
 

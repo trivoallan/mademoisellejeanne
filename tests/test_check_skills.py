@@ -43,6 +43,17 @@ class Format(unittest.TestCase):
                 self.assertEqual(len(found), 1, found)
                 self.assertIn(expected.strip(), found[0])
 
+    def test_refuses_a_link_to_another_skill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, link in (("demo", "../other/SKILL.md"), ("other", "references/a.md")):
+                (Path(tmp) / name / "references").mkdir(parents=True)
+                (Path(tmp) / name / "references" / "a.md").write_text("[up](../SKILL.md)")
+                (Path(tmp) / name / "SKILL.md").write_text(GOOD.replace("demo", name) + f"[a]({link})")
+            self.assertEqual(problems(Path(tmp) / "other"), [])
+            found = problems(Path(tmp) / "demo")
+            self.assertEqual(len(found), 1, found)
+            self.assertIn("links out of the skill: ../other/SKILL.md", found[0])
+
     def test_refuses_a_stray_file(self):
         self.assertIn("sheet.md belongs", self.found(GOOD, "sheet.md")[0])
 

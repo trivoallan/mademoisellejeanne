@@ -50,6 +50,8 @@ Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
 
 Dans le chat, claude.ai charge les skills sans la racine du plugin. Les skills `pass` et `setup` contiennent donc une copie de `shared.py` et de `settings.py`. Modifiez les fichiers de la racine, puis lancez `mise run build:skills`. Un test refuse une copie périmée.
 
+Pour la même raison, un skill ne contient aucun lien vers un fichier d'un autre skill. Il nomme le skill et le fichier, et Claude charge ce skill pour le lire.
+
 Il n'y a pas de dossier `bin/` à la racine : claude.ai refuse un plugin qui en a un.
 
 ## Documentation
