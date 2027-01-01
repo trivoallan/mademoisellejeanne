@@ -55,7 +55,7 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
-Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre qu'une fois, pour chercher [ce que vous avez pu oublier](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
 
 ### Laisser Jeanne agir
 
@@ -83,11 +83,9 @@ Après l'installation, glissez votre ancien dossier dans celui des pièces. Le p
 
 ### Suivre vos sujets
 
-Au premier passage que vous lancez vous-même, l'assistant demande ce que vous craignez d'avoir oublié. Une phrase floue suffit, et vous pouvez passer la question. Il cherche dans vos cartes, votre agenda, vos pièces et 12 mois de mails. Il n'ouvre que les mails qui s'y rapportent. Il vous dit ensuite si c'est réglé, où l'affaire en est, ou qu'il n'a rien trouvé.
+L'assistant cherche ce qui vous a échappé, sans rien vous demander. À chaque passage, il regarde vos mails récents restés sans réponse écrite. À la fin de l'installation, il remonte une fois à 12 mois de mails envoyés. Il en ouvre quelques-uns et signale une seule affaire, sous forme de question.
 
-Il peut ajouter une seule affaire que vous n'avez pas nommée, sous forme de question. Il la cherche parmi les mails que vous avez envoyés depuis 12 mois, et en ouvre quelques-uns.
-
-Chaque briefing dit ensuite où en sont les sujets qui ont bougé, ou qu'il est temps de revoir. Vous n'avez aucune fiche à remplir. Pour en ajouter un, dites « surveille le remboursement du dentiste ». Pour faire le point, demandez « où en est le devis ? ».
+Chaque briefing dit où en sont les sujets qui ont bougé, ou qu'il est temps de revoir. Vous n'avez aucune fiche à remplir. Pour en ajouter un, dites « surveille le remboursement du dentiste ». Pour faire le point, demandez « où en est le devis ? » : il cherche alors sur 12 mois, et n'ouvre que les mails qui s'y rapportent.
 
 L'assistant prépare les relances, et c'est vous qui les envoyez.
 
