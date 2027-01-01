@@ -49,7 +49,7 @@ in:inbox older_than:30d -has:attachment -is:starred
 1. List the kept senders: `label:"Clear-out/Kept"`. Leave those groups out.
 2. Read one page of 50 threads of the base, in `THREAD_VIEW_SUMMARY`. Note the senders that come back.
 3. Exclude them with `-from:`, and read one more page. Add `before:` to reach older years. Stop at six pages, or once you have ten senders. A page is large: never read the whole inbox.
-4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Keep a running total after each page, without showing it: 50, 100, 150, and so on. The pages you read in steps 2 and 3 do not count. Announce the last total, and nothing above it: "at least 450" at 450, "more than 500" only at 500 with a next page. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
+4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Keep a running total after each page: 50, 100, 150, and so on. While the user waits, you may show it once. The pages you read in steps 2 and 3 do not count. Announce the last total, and nothing above it: "at least 450" at 450, "more than 500" only at 500 with a next page. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
 
 **If the base returns nothing**, confirm it with a second search, `in:inbox older_than:30d`, then say that no old mail fills this inbox. Look at the recent mail once. If one machine fills it, such as a site that sends notifications, offer to archive its mail without the 30-day limit. Do it only if the user says yes, for that sender alone. Otherwise stop there.
 
@@ -119,9 +119,9 @@ Source: [the help of Gmail](https://support.google.com/mail/answer/15621070?hl=e
 
 After the groups, offer the next five, putting one back, or stopping here. For a very large inbox, a sheet counts and archives faster. After the first group, if more than 1,000 conversations remain, read [references/sheet.md](references/sheet.md). Long sessions use up the user's plan: say so after ten groups, and suggest another day.
 
-**To put a group back**, give a link to its sender and the dated label. The user selects everything as in step 5, sort by date included, and moves it to the inbox. Give these clicks each time, even in the goodbye: without them, only 50 conversations come back. To put back a whole session, search for the label alone. The mails return to their own date, not to the top.
+**To put a group back**, give a link to its sender and the dated label. The user selects everything as in step 5, sort by date included, and moves it to the inbox. Give these clicks each time they ask: without them, only 50 conversations come back. To put back a whole session, search for the label alone, written `label:"Grand tri/2027-01-15"` and encoded in the link. The mails return to their own date, not to the top.
 
-**To stop**, say how many groups left the inbox, with the counts, and how many they kept. Then say how to come back:
+**To stop**, say how many groups left the inbox, with the counts, and how many they kept. Then give the words to come back with, not the clicks. Keep the rest of this list for when they ask:
 
 - "put back the clear-out of 15 January" works for as long as the label exists;
 - to remove a label one day, delete it in Gmail. The mails stay;
