@@ -5,13 +5,14 @@ description: How the assistant keeps the user's journal and documents. Use befor
 
 # Records
 
-The paths come from `jeanne.json`. This skill calls the files by their role.
+The documents live in a Google Drive folder, `drive` in `jeanne.json`. The user opens it from a phone and may add files to it. Everything else is a file of the repository, which this skill calls by its role.
+
+Read [references/google-drive.md](references/google-drive.md) before your first call to Drive.
 
 | Role | What it holds |
 | --- | --- |
 | `journal` | Facts, one dated entry each, with the source |
-| `documents` | The files themselves |
-| `index` | What is present, and what each document established |
+| `index` | What is present, with a link to each document in Drive, and what it established |
 | `wanted` | What is missing |
 
 ## The journal
@@ -45,12 +46,48 @@ Folders follow the user's live subjects, such as `home/` or `car/`, never the ty
 - a **recurring series**, whose files keep only their period: `home/rent-notices/2030-01.pdf`;
 - a **counterpart** whose documents pile up: `home/building-manager/`.
 
+To file one:
+
+1. Check who can open the folder: see below.
+2. Look in the folder for a file of the same name. Drive accepts two of them.
+3. Upload the file as it is, without turning it into a Google Doc.
+4. Write its line in `index`, with the link Drive returns. The link survives a new name or a new folder.
+
+Never put a document in the repository. An index line without a link is a document filed there before Drive: leave both where they are, and do not call it missing.
+
+## Who can open the folder
+
+Check at every pass, before you file anything:
+
+- **Anyone with the link, or a whole organisation**, can open the folder or a file in it: file nothing. Say so first in the briefing. The user closes the access in Drive.
+- **Named people** can open it: go on, and name them in the briefing.
+
+If you cannot tell, file nothing.
+
+## What the user changed in Drive
+
+At every pass, compare the folder and its subfolders with the index, by the identifier in the link.
+
+| What you find | What to do |
+| --- | --- |
+| A file the index lacks | Open it, and add its line where it stands. Propose a name and a folder in the briefing |
+| A file renamed or moved | Correct its line. Ask nothing |
+| A line whose file is gone | Mark the line absent, with the date, and ask once in the briefing whether it was meant |
+
+Rename or move the user's file only after they agree. Drive may refuse, because you did not create it: then they do it themselves.
+
+A file is gone when Drive says so for that very file. An empty list proves nothing.
+
+## When Drive does not answer
+
+Go on with the pass. Leave in the inbox every thread whose document you could not file, without a label, and name them in the briefing. The next pass finds them there. Do the same when the folder is open to anyone, or when a file is too large to upload. In that last case, ask the user to add it to the folder.
+
 ## Two halves of one inventory
 
 `index` and `wanted` describe the same inventory and must agree. Before you write:
 
-- check that a document you are about to list as missing is not already filed;
-- check that a document you draw a conclusion from is actually in the folder. If it is not, list it as wanted.
+- check that a document you are about to list as missing is not already filed, in the index and in Drive;
+- check that a document you draw a conclusion from is actually in Drive. If it is not, list it as wanted.
 
 A document never appears in both. When it arrives, it leaves `wanted` and enters `index` with what it established.
 
@@ -64,8 +101,8 @@ The count follows from the range. Twelve months means twelve files.
 - **If an open series is behind the calendar**, list the missing period in `wanted`.
 - **If the source has stopped**, such as a lease that ended, mark the series closed at the same time. It is no longer compared with the calendar.
 
-## Extracted text
+## Searching the documents
 
-Text extracted from a document helps you find it. It is never a source. Open the document itself before you copy an amount, a date or a reference, because extraction can merge columns or lose a minus sign.
+Drive searches inside the documents. The text it shows helps you find one, and is never a source. Open the document itself before you copy an amount, a date or a reference, because extraction can merge columns or lose a minus sign.
 
-Keep extracted text outside the documents folder and out of git, regenerate it when needed, and never correct it by hand. When a document has no text, such as a scan, name it, so that a failed search does not pass for an absence.
+Drive may find no text in a document, such as a scan. Name those you know of, so that a failed search does not pass for an absence.

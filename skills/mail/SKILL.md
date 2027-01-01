@@ -36,7 +36,7 @@ Sections are not columns. A section holds threads and a column holds actions. On
 
 ## After a pass, the inbox is empty
 
-Mail older than the `mail.since` setting does not count: leave it where it is. Archive every other thread you read. Keeping one in the inbox confuses "I have seen it" with "I must deal with it". If you could not sort a thread, it goes to `review`.
+Mail older than the `mail.since` setting does not count: leave it where it is. Neither does a thread whose document could not be filed: see `records`. Archive every other thread you read. Keeping one in the inbox confuses "I have seen it" with "I must deal with it". If you could not sort a thread, it goes to `review`.
 
 ## Two sections empty themselves
 

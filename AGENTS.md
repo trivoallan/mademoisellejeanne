@@ -46,6 +46,10 @@ writing:
 - Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
 - Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
 
+### Pièces sur Google Drive (local/ADR-0004-pieces-sur-google-drive)
+
+- Keep the user's documents (PDFs, scans, photos) in their Google Drive folder only, never in their repository. The journal, the index, the list of wanted documents, the settings and the local rules stay in the repository.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
