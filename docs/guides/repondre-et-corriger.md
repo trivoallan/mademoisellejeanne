@@ -11,6 +11,10 @@ Vous pouvez en laisser de côté. Une action que vous n'avez pas choisie ne boug
 
 La question « qu'est-ce que cela a établi ? » n'est posée qu'une fois. Donnez le fait à retenir, comme un montant ou une date. Sinon, choisissez « rien à noter ».
 
+## Vous ou tu
+
+Jeanne vous vouvoie. Tutoyez-la, et elle vous tutoie jusqu'à la fin de la conversation.
+
 ## Répondre pendant un passage à blanc
 
 Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier passage en `live` les vérifie, puis les applique.

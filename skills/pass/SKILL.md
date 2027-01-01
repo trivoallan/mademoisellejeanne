@@ -51,7 +51,7 @@ If the settings name `tabs.boards`, leave `actions` out, and give `"boards": [["
 
 If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, change nothing.
 
-Write to the user in the **language** it prints. Read every **local rule** it lists, in full. A local rule wins over a skill, except over a prohibition in `guardrails`.
+Write to the user in the **language** it prints, and as "Your voice" in `guardrails` says. Read every **local rule** it lists, in full. A local rule wins over a skill, except over a prohibition in `guardrails`.
 
 It prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 

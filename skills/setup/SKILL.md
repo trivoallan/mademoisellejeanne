@@ -7,7 +7,7 @@ description: Set up the personal assistant for a new user, by interview. Creates
 
 Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for. When a step names a file of another skill, load that skill to reach it.
 
-Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
+Write to the user in their own language, in plain words, and as "Your voice" in `guardrails` says. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
 ## 1. Say what you read, then check the ground
 
