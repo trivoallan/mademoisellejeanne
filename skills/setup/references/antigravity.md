@@ -16,6 +16,8 @@ In step 1, what you read passes through Antigravity, so through Google's servers
 
 ## Check the ground
 
+**Only a Mac is supported here for now.** On Windows or Linux, say that nobody has tried it there, and stop the setup.
+
 1. **Python.** Run `python3 --version`. If it is missing, a window may offer to install Apple's tools: the user accepts, or installs Python from https://www.python.org/downloads/. Wait, and check again. Without Python, stop: the opening of a pass needs it.
 2. **Google.** In Plugins > Marketplace, the user installs Google's plugins for Gmail, Calendar, Drive, Docs and Sheets. Each asks them to sign in at its first use, with the same account. Make one read with each.
 3. **Trello**, only if they asked for it, and **YNAB**, only for a budget: Plugins > Installed, then Authenticate.

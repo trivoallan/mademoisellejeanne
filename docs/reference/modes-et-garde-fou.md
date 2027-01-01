@@ -37,7 +37,7 @@ regex:gdocs mutate (share|delete-doc)
 regex:gsheets mutate (share|delete|clear)
 ```
 
-Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a fait qu'un passage complet, à blanc.
+Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a fait qu'un passage complet, à blanc. Seul le Mac a été essayé.
 
 ## Si un outil reste ouvert
 

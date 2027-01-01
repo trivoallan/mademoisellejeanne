@@ -71,7 +71,7 @@ Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler 
 - avec Google AI Plus, l'installation et un passage à blanc sont allés au bout. Il restait ensuite 94 % de la limite affichée ;
 - avec un compte gratuit, la limite de la semaine s'est épuisée pendant l'installation, après d'autres essais le même jour.
 
-Le mode `live` n'y a pas encore servi.
+Le mode `live` n'y a pas encore servi. Ces essais ont eu lieu sur Mac. N'installez pas Jeanne dans Antigravity sur un autre système pour l'instant.
 
 Pour l'essayer :
 
