@@ -32,12 +32,13 @@ run = [
 ]
 
 [tasks.test]
-description = "Run the tests and fail under the coverage target of ADR-0007"
+description = "Run the tests, and fail when the Python ones go under the coverage target of ADR-0007"
 run = [
   "uv run --locked coverage erase",
   "uv run --locked coverage run -m unittest discover tests",
   "uv run --locked coverage combine --quiet",
   "uv run --locked coverage report",
+  "node --test tests/clear_out_sheet.test.mjs",
 ]
 
 [tasks.lint]
