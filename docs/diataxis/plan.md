@@ -738,7 +738,7 @@ Title: Réglages
 Path: Référence
 File: docs/reference/reglages.md
 Diátaxis classification: reference
-Purpose: Décrire chaque ligne du première feuille du classeur.
+Purpose: Décrire chaque ligne de la première feuille du classeur.
 Contents:
   - Général : mode, langue, fuseau, agenda
   - Mail : labels, date de départ, sources
@@ -1076,13 +1076,13 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 **Lot 3 : vivre avec Jeanne**
 
-- [ ] Écrire la fiche 14, Réglages.
-- [ ] Écrire la fiche 12, Débloquer un passage qui s'arrête.
-- [ ] Écrire la fiche 3, Demander et programmer un passage.
-- [ ] Écrire la fiche 4, Répondre à Jeanne et la corriger.
-- [ ] Écrire la fiche 11, Gérer ses actions.
-- [ ] Écrire la fiche 5, Suivre un sujet.
-- [ ] Écrire la fiche 13, Arrêter Jeanne.
+- [x] Écrire la fiche 14, Réglages.
+- [x] Écrire la fiche 12, Débloquer un passage qui s'arrête.
+- [x] Écrire la fiche 3, Demander et programmer un passage.
+- [x] Écrire la fiche 4, Répondre à Jeanne et la corriger.
+- [x] Écrire la fiche 11, Gérer ses actions.
+- [x] Écrire la fiche 5, Suivre un sujet.
+- [x] Écrire la fiche 13, Arrêter Jeanne.
 
 **Lot 4 : adapter Jeanne**
 
