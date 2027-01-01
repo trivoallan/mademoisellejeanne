@@ -5,11 +5,12 @@ Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires 
 Voici ce que vous recevez à chaque passage (exemple inventé) :
 
 > **Ce qui attend une réponse**
-> - Maison : le syndic attend votre vote avant vendredi.
-> - École : l'école réclame une attestation d'assurance. L'avez-vous ?
+> - Plombier : je ne trouve pas de réponse à votre mail du 12 mars. Vous a-t-il rappelé ?
+> - École : attestation d'assurance demandée avant vendredi. Je l'ai trouvée dans votre dossier « École ».
 >
 > **Ce qui a été fait**
-> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+> - Électricité : facture rangée, 84 € à payer le 15.
+> - Boîte de réception : 41 publicités archivées.
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Le mode `live`, où elle agit pour de bon, n'a servi que le 1er janvier 2027, chez une seule personne. Gardez-la en `dry-run`, son mode de départ, pour l'instant.
 >

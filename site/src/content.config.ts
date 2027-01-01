@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
 import { glob, type Loader } from 'astro/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
-import { FOLDERS, HOME, slugOf } from './pages.mjs';
+import { FOLDERS, HOME, slugOf, typeset } from './pages.mjs';
 
 const pages = glob({
   base: '..',
@@ -25,7 +25,7 @@ const loader: Loader = {
       ...context,
       parseData: async (entry) => {
         const title = /^# (.+)$/m.exec(await readFile(entry.filePath!, 'utf8'))?.[1];
-        return context.parseData({ ...entry, data: { title, ...(banner && { banner }), ...entry.data } });
+        return context.parseData({ ...entry, data: { title: title && typeset(title), ...(banner && { banner }), ...entry.data } });
       },
     }),
 };

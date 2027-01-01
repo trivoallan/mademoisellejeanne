@@ -18,6 +18,9 @@ Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branch
 
 Dans la même page, ouvrez chaque connecteur et bloquez les outils qui envoient, partagent ou suppriment. [La liste est ici](../reference/modes-et-garde-fou.md#outils-à-bloquer). Claude ne pourra plus s'en servir, même dans vos autres conversations.
 
+> [!WARNING]
+> Ne sautez pas cette étape. Sans ce blocage, seules ses consignes retiennent Jeanne d'envoyer, de partager ou de supprimer.
+
 ## 3. Ajouter le plugin
 
 **Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
@@ -32,7 +35,7 @@ https://github.com/trivoallan/mademoisellejeanne
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-## 4. Installer Jeanne
+## 4. Lancer l'installation
 
 Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle pose quatre questions, crée ses dossiers, puis fait un premier passage à blanc.
 

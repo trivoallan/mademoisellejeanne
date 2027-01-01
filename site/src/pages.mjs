@@ -62,10 +62,20 @@ function dressAlert(node, from) {
   Object.assign(node, { type: 'containerDirective', name, children: [label, ...node.children] });
 }
 
+// French typography, which the pages leave to the site: a space that never breaks
+// inside « » and before ; : ! ?, and curly apostrophes.
+export function typeset(text) {
+  return text
+    .replace(/ (?=[;!?])/g, '\u202f')
+    .replace(/ (?=[:»])|(?<=«) /g, '\u00a0')
+    .replace(/(?<=\p{L})'(?=\p{L})/gu, '\u2019');
+}
+
 // Starlight shows the title itself, so the first heading leaves the body.
 export function remarkPages(options) {
   const visit = (node, from) => {
     if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
+    if (node.type === 'text') node.value = typeset(node.value);
     if (node.type === 'blockquote') dressAlert(node, from);
     // Drawn by steps.css.
     if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
