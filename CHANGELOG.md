@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.12.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.11.0...v0.12.0) (2027-01-01)
+
+
+### Nouveautés
+
+* accueillir un nouvel utilisateur sur un simple bonjour ([#157](https://github.com/trivoallan/mademoisellejeanne/issues/157)) ([e596109](https://github.com/trivoallan/mademoisellejeanne/commit/e596109c636f877dd46f1f5fb22bbc8e5a644acc))
+* alléger la première installation de Jeanne ([#154](https://github.com/trivoallan/mademoisellejeanne/issues/154)) ([f7d5fb7](https://github.com/trivoallan/mademoisellejeanne/commit/f7d5fb7ee78eb639f2598ef90ee260adef4d4242))
+* dire ce qui se passe pendant le premier échange ([#170](https://github.com/trivoallan/mademoisellejeanne/issues/170)) ([6d36149](https://github.com/trivoallan/mademoisellejeanne/commit/6d361495a0887c2777098b7064ca6d3d0588f06e))
+
+
+### Corrections
+
+* annoncer l'ordinateur avant de proposer le grand tri ([#158](https://github.com/trivoallan/mademoisellejeanne/issues/158)) ([b5389ab](https://github.com/trivoallan/mademoisellejeanne/commit/b5389abd16f48e665c58740741d2e91dbad49440))
+* **pass:** écarter les affaires éteintes de la recherche d'oublis ([#155](https://github.com/trivoallan/mademoisellejeanne/issues/155)) ([42526d3](https://github.com/trivoallan/mademoisellejeanne/commit/42526d3c35be106b14f5be675c20c7accb42adb4))
+
 ## [0.11.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.10.0...v0.11.0) (2027-01-01)
 
 
