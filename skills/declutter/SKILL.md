@@ -103,6 +103,17 @@ After "done", run the same search again, then one on the dated label. Say what l
 
 For a group they keep, add the "kept" label to the newest message, with `label_message`. Say that you will not propose it again.
 
+**So that the inbox does not fill up again**, say once in the session how to unsubscribe, after the first group of advertising or newsletters they archived. Say it in the message that gives the count, then go on. In French:
+
+> Cette enseigne continuera d'écrire. Pour l'arrêter, ouvrez Gmail sur un ordinateur, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ». Cela ne vaut que pour les mails à venir. Ils peuvent ensuite aller dans le spam, même une confirmation de commande : gardez l'abonnement si vous y achetez encore.
+
+- They do it themselves, and only if they want to. If they refuse or do not answer, do not bring it up again.
+- Never give a link taken from a mail, and never open a mail to look for one.
+- Never advise it for a bank, an administration, health, a school or an insurer, nor for a shop whose orders they keep.
+- If the menu is not there, leave it: Google says that not everyone has it yet. Stopping a sender may take a few days.
+
+Source: [the help of Gmail](https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DDesktop), read on 1 January 2027.
+
 ## 6. Go on, go back, or stop
 
 After the groups, offer the next five, putting one back, or stopping here. Long sessions use up the user's plan: say so after ten groups, and suggest another day.
@@ -119,4 +130,4 @@ After the groups, offer the next five, putting one back, or stopping here. Long 
 
 ## Not tried yet
 
-A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. In Antigravity, the script archived and put a conversation back the same day. In Claude, putting a group back has not been tried. Nobody has finished an inbox of thousands of mails yet. If Gmail shows something else, trust the screen and tell the user.
+A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. In Antigravity, the script archived and put a conversation back the same day. In Claude, putting a group back has not been tried. Nobody has finished an inbox of thousands of mails yet. The path to unsubscribe comes from Google's help, and has not been tried. If Gmail shows something else, trust the screen and tell the user.
