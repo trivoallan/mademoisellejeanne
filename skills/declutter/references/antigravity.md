@@ -2,7 +2,7 @@
 
 Here you archive the groups the user names, with the two commands that a pass already uses: `add-label` and `archive`. **The user's blocking rules stay as they are.** You do not need the command that changes many messages at once, which can also delete. Never ask to unblock it.
 
-**Nobody has tried this on 1 January 2027.** So always start with "First, one conversation".
+**Tried once, on 1 January 2027**: the script archived, and a conversation came back to the inbox. A group of thousands takes long: say so before you start. Always start with "First, one conversation".
 
 The script [../scripts/inbox.py](../scripts/inbox.py) repeats these commands over a group. It can search, add one label and archive, and nothing else. Run it as it is. Never write another one, and never edit it. Keep its files in the temporary folder, and delete them at the end.
 

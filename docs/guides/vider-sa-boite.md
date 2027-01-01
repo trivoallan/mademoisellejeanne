@@ -2,7 +2,7 @@
 
 Votre boîte de réception contient des milliers de mails ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
 
-Vous pouvez commencer par là : il marche sans installation, et même si Jeanne est à blanc. Il a servi une fois, dans Claude, sur un seul expéditeur. Il n'a pas encore été essayé sur des milliers de mails.
+Vous pouvez commencer par là : il marche sans installation, et même si Jeanne est à blanc. Il est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
 
 ## Avant de commencer
 
@@ -16,7 +16,7 @@ Vous pouvez commencer par là : il marche sans installation, et même si Jeanne 
 2. Elle propose cinq paquets, chacun avec un nombre, quelques objets et un conseil.
 3. Répondez par numéros : « archive 1 et 3, garde 2 ». Les autres restent dans la boîte.
 4. **Dans Claude**, ouvrez le lien qu'elle donne pour chaque paquet. Suivez ses étapes dans Gmail, puis dites « c'est fait ».
-   **Dans Antigravity**, Jeanne archive elle-même les paquets que vous avez nommés.
+   **Dans Antigravity**, Jeanne archive elle-même les paquets que vous avez nommés. C'est long quand il y a des milliers de mails.
 5. Demandez les cinq suivants, ou arrêtez-vous là.
 
 Dans Claude, posez bien le label du jour avant d'archiver. C'est lui qui permet de tout remettre.

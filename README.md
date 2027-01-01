@@ -13,7 +13,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Le mode `live`, où elle agit pour de bon, n'a servi que le 1er janvier 2027, chez une seule personne. Gardez-la en `dry-run`, son mode de départ, pour l'instant.
 >
-> **Version décrite : la 0.10.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> **Version décrite : la 0.11.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, mettez le plugin à jour.
 
 ## Avant d'installer

@@ -119,4 +119,4 @@ After the groups, offer the next five, putting one back, or stopping here. Long 
 
 ## Not tried yet
 
-A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. Putting a group back, several groups in a row, an inbox of thousands of mails and Antigravity have not been tried. If Gmail shows something else, trust the screen and tell the user.
+A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. In Antigravity, the script archived and put a conversation back the same day. In Claude, putting a group back has not been tried. Nobody has finished an inbox of thousands of mails yet. If Gmail shows something else, trust the screen and tell the user.
