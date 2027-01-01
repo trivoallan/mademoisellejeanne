@@ -2,35 +2,41 @@
 title: Mademoiselle Jeanne
 description: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers.
 template: splash
+next: false
+head:
+  - tag: title
+    content: "Mademoiselle Jeanne : une assistante personnelle, dans Claude"
 hero:
   tagline: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
+  image:
+    html: |
+      <figure class="briefing">
+        <figcaption>Un briefing de Jeanne <small>Exemple inventé</small></figcaption>
+        <p><strong>Ce qui attend une réponse</strong></p>
+        <ul>
+          <li>Maison&nbsp;: le syndic attend votre vote avant vendredi.</li>
+          <li>École&nbsp;: l’école réclame une attestation d’assurance. L’avez-vous&nbsp;?</li>
+        </ul>
+        <p><strong>Ce qui a été fait</strong></p>
+        <p>41 mails archivés, 6 actions notées, 3 pièces rangées.</p>
+      </figure>
   # Relative to the page: the site has one base path per channel.
   actions:
     - text: Installer Jeanne
       link: guides/installer-jeanne/
       icon: right-arrow
-    - text: Avant d'installer
+    - text: Avant d’installer
       link: explications/avant-d-installer/
-      variant: minimal
+      variant: secondary
 ---
 
 import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
 
-Jeanne est gratuite. Il faut un compte Claude et un compte Google.
-
-## Ce que vous recevez
-
-Vous demandez un passage, et Jeanne vous répond par un briefing. En voici un, inventé :
-
-> **Ce qui attend une réponse**
-> - Maison : le syndic attend votre vote avant vendredi.
-> - École : l'école réclame une attestation d'assurance. L'avez-vous ?
->
-> **Ce qui a été fait**
->
-> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+**Jeanne est gratuite, et encore expérimentale.** Il faut un compte Claude et un compte Google.
 
 ## Ce qu'elle fait pour vous
+
+Vous demandez un passage : Jeanne regarde ce qui a bougé, fait le tri, puis vous répond par un briefing.
 
 <CardGrid>
   <Card title="Vos mails" icon="email">
@@ -49,10 +55,18 @@ Vous demandez un passage, et Jeanne vous répond par un briefing. En voici un, i
 > [!WARNING]
 > Jeanne est expérimentale et sans garantie. Elle se trompe parfois. Elle n'a encore agi pour de bon que le 1er janvier 2027, chez une seule personne.
 
-- Ce qu'elle lit passe par les serveurs d'Anthropic. Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
+- Elle lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc : elle dit ce qu'elle ferait, sans toucher à vos mails. Vous seul la laissez agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
 
 Lisez [les risques en deux minutes](../../docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](../../docs/reference/donnees.md).
 
 <LinkButton href="guides/installer-jeanne/" icon="right-arrow">Installer Jeanne</LinkButton>
+
+## Découvrir la suite
+
+- [Votre première journée avec Jeanne](../../docs/tutoriel/premiere-journee.md), pas à pas
+- [Vider une boîte mail pleine](../../docs/guides/vider-sa-boite.md)
+- [Demander et programmer un passage](../../docs/guides/programmer-un-passage.md)
+- [Comment Jeanne travaille](../../docs/explications/comment-jeanne-travaille.md)

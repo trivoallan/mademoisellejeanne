@@ -7,8 +7,36 @@ import { menuOf, remarkPages, REPOSITORY } from './src/pages.mjs';
 const base = process.env.SITE_BASE ?? '/mademoisellejeanne/';
 const ref = process.env.SITE_REF ?? 'main';
 
-const INSTALL = { slug: 'guides/installer-jeanne' };
-const GO_LIVE = { slug: 'guides/laisser-jeanne-agir' };
+const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
+const DAILY = guides(
+  'programmer-un-passage',
+  'repondre-et-corriger',
+  'gerer-ses-actions',
+  'suivre-un-sujet',
+  'faire-sa-revue',
+  'vider-sa-boite',
+  'debloquer-un-passage',
+  'arreter-jeanne',
+);
+const ADAPT = guides(
+  'ranger-par-theme',
+  'dossier-existant',
+  'mois-et-budget',
+  'comptes-google',
+  'plusieurs-configurations',
+);
+const START = [
+  { slug: 'index', label: 'Accueil' },
+  { slug: 'explications/avant-d-installer' },
+  ...guides('installer-jeanne'),
+  ...menuOf('tutoriel'),
+  ...guides('laisser-jeanne-agir'),
+];
+const placed = new Set([...START, ...DAILY, ...ADAPT].map(({ slug }) => slug));
+// The pages of a folder that no list above names: a new page needs no line here.
+const others = (folder) => menuOf(folder).filter(({ slug }) => !placed.has(slug));
+
+const PREVIEW = `https://trivoallan.github.io${base}apercu.png`;
 
 export default defineConfig({
   site: 'https://trivoallan.github.io',
@@ -20,14 +48,18 @@ export default defineConfig({
       locales: { root: { label: 'Français', lang: 'fr' } },
       // The pages live outside src/content/docs/, where Starlight looks for asides.
       markdown: { processedDirs: ['../docs', './src'] },
-      customCss: ['./src/steps.css'],
+      customCss: ['./src/steps.css', './src/accueil.css'],
+      // The picture a shared link shows. Its source is apercu.html.
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle dans Claude, et un exemple de briefing' } },
+      ],
       social: [{ icon: 'github', label: 'GitHub', href: REPOSITORY }],
-      // Each group follows its folder: a new page needs no line here. Only the
-      // newcomer's path is in a chosen order.
       sidebar: [
-        { label: 'Commencer', items: [{ slug: 'index', label: 'Accueil' }, INSTALL, ...menuOf('tutoriel'), GO_LIVE] },
-        { label: 'Comprendre', items: [...menuOf('explications')] },
-        { label: 'Guides', items: menuOf('guides').filter(({ slug }) => slug !== INSTALL.slug && slug !== GO_LIVE.slug) },
+        { label: 'Commencer', items: START },
+        { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
+        { label: 'Adapter Jeanne', items: ADAPT },
+        { label: 'Comprendre', items: others('explications') },
         { label: 'Référence', items: [...menuOf('reference'), { slug: 'glossary' }] },
       ],
     }),

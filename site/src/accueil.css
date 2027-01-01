@@ -1,0 +1,61 @@
+/* The home page, the only one with a hero. In no @layer, like steps.css. */
+[data-has-hero] .hero {
+  padding-block: clamp(1.5rem, 6vmin, 4rem) 1.5rem;
+}
+/* The briefing is the picture of the product: after the title on a phone,
+   beside it on a wide screen. */
+[data-has-hero] .hero > .hero-html {
+  order: 2;
+  width: 100%;
+  margin-block-start: 1rem;
+}
+.briefing {
+  width: 100%;
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.75rem;
+  background-color: var(--sl-color-bg-nav);
+  box-shadow: var(--sl-shadow-md);
+  color: var(--sl-color-gray-2);
+  line-height: 1.6;
+}
+.briefing figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+.briefing small {
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+  font-weight: 400;
+  line-height: 2;
+}
+.briefing p {
+  margin-block: 0.75rem 0;
+}
+.briefing ul {
+  margin-block: 0.25rem 0;
+  padding-inline-start: 1.25rem;
+}
+/* Lines short enough to read. */
+[data-has-hero] .sl-markdown-content > :is(p, ul, aside) {
+  max-width: 45rem;
+}
+@media (min-width: 50rem) {
+  [data-has-hero] .hero {
+    grid-template-columns: 6fr 5fr;
+  }
+  [data-has-hero] .hero > .hero-html {
+    width: 100%;
+    margin-block-start: 0;
+  }
+  [data-has-hero] .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
