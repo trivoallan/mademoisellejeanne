@@ -6,6 +6,8 @@ Here you archive the groups the user names, with the two commands that a pass al
 
 The script [../scripts/inbox.py](../scripts/inbox.py) repeats these commands over a group. It can search, add one label and archive, and nothing else. Run it as it is. Never write another one, and never edit it. Keep its files in the temporary folder, and delete them at the end.
 
+**Ask for one-time agreements.** Antigravity asks the user before the script runs. Tell them to allow it this time only, and never to always allow Python.
+
 ## What changes
 
 | Step | Here |
