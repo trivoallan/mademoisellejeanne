@@ -17,7 +17,7 @@ Le plugin porte la méthode, la même pour tout le monde. Vos données, vos rég
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
 | `dry-run` | Lire, et écrire son compte rendu dans le dossier privé. C'est le mode de départ |
-| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal, remplir les cases de budget que vous avez listées |
+| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal, créer l'étiquette d'un thème accepté, remplir les cases de budget que vous avez listées |
 
 Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.
 
@@ -34,6 +34,7 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les pièces |
 | `month` | Le bouclage du mois écoulé et les échéances du suivant |
+| `themes` | Les thèmes de votre vie, qui rangent les cartes, les pièces et le briefing |
 | `facts` | Comment un fait se vérifie avant d'être écrit |
 | `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
 
@@ -52,11 +53,23 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 [Ajoutez le plugin](#obtenir-le-plugin) sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
 
-L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite les deux dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
+L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite les deux dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
 Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
 
 **Pour qu'il puisse agir**, lisez quelques comptes rendus, puis écrivez vous-même `live` à la ligne `mode` du classeur. Le garde-fou refuse que l'assistant le fasse à votre place.
+
+### Ranger par thème
+
+Au premier passage, l'assistant cherche les thèmes de votre vie, comme la maison, la voiture ou l'école. Il regarde, sans rien ouvrir :
+
+- les expéditeurs, les objets et les extraits de 12 mois de mails ;
+- les titres de 12 mois de rendez-vous ;
+- les noms des dossiers et des fichiers de tout votre Drive.
+
+Il propose huit thèmes au plus, avec les indices qui l'y ont conduit. Rien n'est créé sans votre accord. Un thème accepté devient une étiquette du board, un dossier des pièces et un groupe de lignes dans le briefing. Si un nom est sensible, l'assistant vous prévient que d'autres peuvent le voir et en propose un plus neutre.
+
+La liste vit dans l'onglet « Thèmes » du classeur, que vous pouvez corriger.
 
 ### Suivre les mois, et un budget
 

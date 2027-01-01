@@ -24,7 +24,8 @@ Its folder is the **private folder**. Then read:
 2. the header, the first line and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
-5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out.
+5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
+6. only if the settings name it: the whole tab `tabs.themes`, and the `id` that `trelloReadBoard` returns for the link of each board.
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -36,7 +37,8 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "settings": [["Setting", "Value"], ["mode", "dry-run"]],
  "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
- "plans": [{"id": "<plan id>", "name": "Home"}]}
+ "plans": [{"id": "<plan id>", "name": "Home"}],
+ "themes": [["Theme"]], "board_ids": {"<link of the board>": "<its id>"}}
 JSON
 ```
 
@@ -49,6 +51,8 @@ It prints the **window**: the time of the previous pass. Everything that moved a
 If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
 
 If it prints a **month** line, load the skill `month` too. Step 5 says when to follow it.
+
+It prints the **themes** too, or says that there are none. Load the skill `themes` in both cases.
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
@@ -92,6 +96,7 @@ The inbox only shows what arrives. This step is the one that is easily forgotten
 - **Deadlines that approach with no mail about them.** Suggest a reminder.
 
 - **The month**, if the opening printed a month line. Follow `month`.
+- **The themes.** Draw the first list if there is none. Otherwise look for one change to propose. Follow `themes`.
 
 What you find here is a question, never a finding: the answer may have come by phone. See `facts`.
 
@@ -120,7 +125,8 @@ The user may read only the first lines, so start with what needs them. Keep this
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments;
-   4. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
+   4. the first list of themes, or the change to it: see `themes`;
+   5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
 3. **What to know**: overdue wake dates, card by card; people who can open the documents' folder; threads left in the inbox, with the reason.
 4. **What was done**, in short:
    - cards and events created or moved, one line each;
@@ -130,6 +136,8 @@ The user may read only the first lines, so start with what needs them. Keep this
    - machine noise, one line per problem;
    - mail archived, as a count for each category. Nothing disappears silently.
 5. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
+
+**Group by theme.** In parts 3 and 4, keep the lines of one theme together within each list, under its name. What fits no theme comes last, under "No theme", in the user's language. Machine noise and the counts of mail stay as they are. Without an accepted theme, do not group.
 
 Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one line per card. Say why you hesitate about a thread in Review in the question itself.
 
@@ -162,9 +170,9 @@ In this order:
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds, in this order:
+In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. The themes the user accepts are kept in a file of their own: see `themes`. The report holds, in this order:
 
-1. the briefing you would send;
+1. the briefing you would send, with the list of themes you propose;
 2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;
 3. one line per card or event you would create, change or move, with its full text;
 4. the journal entries and document changes you would write;

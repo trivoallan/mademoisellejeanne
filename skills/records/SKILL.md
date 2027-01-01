@@ -87,8 +87,9 @@ The date is the document's, not the day it arrived. A document with no useful da
 
 ## Filing a document
 
-Folders follow the user's live subjects, such as `home/` or `car/`, never the type of document. Only two kinds of subfolder are allowed:
+Folders follow the user's themes, such as `home/` or `car/`, never the type of document. `themes` says how a theme is born, and when to create its folder. A document that fits no theme goes at the root of the documents' folder. Only three kinds of subfolder are allowed:
 
+- a **subject** the user accepted, such as `home/works/`;
 - a **recurring series**, whose files keep only their period: `home/rent-notices/2030-01.pdf`;
 - a **counterpart** whose documents pile up: `home/building-manager/`.
 

@@ -6,10 +6,12 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
     {"book": "<id of the spreadsheet>", "folder": "<id of its folder>",
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
      "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
-     "flows": [[...]], "months": [[...]],
+     "flows": [[...]], "months": [[...]], "themes": [[...]],
+     "board_ids": {"<link of a board>": "<its id>"},
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
-The last four are only there when the settings name them.
+From `flows` on, each one is only there when the settings name it. `board_ids`
+goes with `themes`.
 
 Refuses, with exit code 1, whenever the answer could be wrong. Until it has
 accepted, the guard keeps the session in dry run.
@@ -26,7 +28,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import session  # noqa: E402
 from session import Refusal, drive_id  # noqa: E402
-from settings import COLUMNS, cells, due, read_boards, read_flows, read_months, read_settings  # noqa: E402
+from settings import COLUMNS, cells, due, read_boards, read_flows, read_months, read_settings, read_themes  # noqa: E402
 
 STREAK = 5
 QUIET = 3
@@ -162,6 +164,24 @@ def read_monthly(data, values, now):
     return lines, state, errors + more, warnings
 
 
+def read_subjects(data, values, boards):
+    """The lines about the themes, the boards that may get a label, the errors and the warnings."""
+    if "tabs.themes" not in values:
+        return ["themes      not set up: see the skill themes"], {}, [], []
+    if not data.get("themes"):
+        return [], {}, [f"the tab {values['tabs.themes']!r} was not read, header included"], []
+    themes, errors = read_themes(data["themes"])
+    if not themes:
+        lines = ["themes      none yet: propose a list, see the skill themes"]
+    else:
+        lines = [f"theme       {' > '.join(filter(None, (t['theme'], t['subject'])))}: {t['state']}"
+                 + "".join(f", {column} {t[column]}" for column in ("label", "folder") if t[column]) for t in themes]
+    known = data.get("board_ids") or {}
+    warnings = [f"the identifier of the board {b['name']!r} was not read: its labels cannot be created"
+                for b in boards if not known.get(b["url"])]
+    return lines, {"boards": [known[b["url"]] for b in boards if known.get(b["url"])]}, errors, warnings
+
+
 def report(data, now):
     """The text for the agent, and the state for the guard."""
     values, errors, warnings = read_settings(data["settings"])
@@ -170,9 +190,12 @@ def report(data, now):
         errors.append("mode is still setup: the setup is not finished")
     if not errors and values.get("mail.since", "") > f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}":
         errors.append(f"mail.since is in the future: {values['mail.since']!r}")
-    monthly, allowed = [], {}
+    steps, allowed = [], {}
     if not errors:
-        monthly, allowed, wrong, doubts = read_monthly(data, values, now)
+        steps, allowed, wrong, doubts = read_monthly(data, values, now)
+        errors, warnings = errors + wrong, warnings + doubts
+        subjects, labels, wrong, doubts = read_subjects(data, values, boards)
+        steps, allowed = steps + subjects, {**allowed, **labels}
         errors, warnings = errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
@@ -199,7 +222,7 @@ def report(data, now):
         lines.append(f"mail        only `after:{values['mail.since'].replace('-', '/')}`: leave older mail where it is")
     rules = data.get("rules") or []
     lines += [f"local rule  {r['title']}: read it, {r['id']}" for r in rules] or ["local rule  none"]
-    lines += monthly
+    lines += steps
     lines += [f"WARNING     {warning}" for warning in warnings]
     if advice := closure_advice(cells(data["closures"])):
         lines.append(advice)

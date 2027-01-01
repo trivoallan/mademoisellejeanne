@@ -27,7 +27,7 @@ A conversation resumed after a long pause may run on a new machine, without the 
 
 In a dry run the assistant changes nothing through the connectors, except for its report. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. The guard refuses to do it for them. Never propose it because a pass went well.
 
-When they ask, say first what changes, then give the link of the spreadsheet. The assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay refused. The change counts from the next opening.
+When they ask, say first what changes, then give the link of the spreadsheet. The assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay refused. The change counts from the next opening.
 
 Going back to `dry-run` needs no explanation: write it in the same cell at once, then open again.
 
