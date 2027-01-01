@@ -23,7 +23,7 @@ L'utilisateur attend que ses affaires soient suivies et ses oublis rattrapés. L
 
 ## Decision
 
-Les actions vivent par défaut dans un onglet du classeur. Trello reste possible pour qui le demande.
+Les actions vivent par défaut dans une feuille du classeur. Trello reste possible pour qui le demande.
 
 - **Un seul endroit par configuration.** L'ouverture refuse des réglages qui nomment les deux.
 - **Les mêmes règles.** Une ligne vaut une carte, et un état vaut une colonne.
@@ -55,7 +55,7 @@ Les actions vivent par défaut dans un onglet du classeur. Trello reste possible
 
 C'était le premier choix, le même jour. Il demandait un compte de plus à chaque nouveau.
 
-### L'onglet seul
+### La feuille seule
 
 Les installations existantes auraient dû déménager, et les boards partagés n'auraient plus eu de place.
 

@@ -15,6 +15,7 @@ Tried on 1 January 2027, unless stated otherwise. Connectors change: when a call
 - **Change a cell** with `updateCells`. Its `start` counts from zero, header included: `B2` is `"rowIndex": 1, "columnIndex": 1`. Set `fields` to `userEnteredValue`, or the link of the cell goes too. Give a `stringValue` to every cell in `rows`, and leave out the cells that do not change. Read the line again just before, because the user may have sorted the tab.
 - **Add a tab** with `addSheet` and its `title`, then its header with `appendCells`. The answer gives the `sheetId`.
 - **The user's budget is another file**, with its own rules: see the skill `month`.
+- **In French, call a tab a "feuille"**, as Google Sheets does, and never an "onglet".
 - **The actions tab** has rules of its own: see the skill `board`.
 - **Empty a cell** with an empty `stringValue`.
 - **`sheetId` is not the position of the tab.** Ask `get_spreadsheet` for `sheets.properties.title` and `sheets.properties.sheetId`.
