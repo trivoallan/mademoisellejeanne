@@ -15,7 +15,7 @@ The script [../scripts/inbox.py](../scripts/inbox.py) repeats these commands ove
 | 1. Ask | Say that you will archive the groups they name, and that Antigravity will ask for their agreement. What you read goes through the servers of Google. A phone is no obstacle |
 | 2. Find | Sample, then count, with the commands below |
 | 3. Leave out | The script leaves the mixed conversations in the inbox by itself |
-| 5. Archive | You do it, one group at a time. Give no link |
+| 5. Archive | You do it, one group at a time. Give no link to archive. What step 5 says about unsubscribing holds here |
 | 6. Go back | You do it |
 
 Type each query between single quotes: see `antigravity.md` of `guardrails`.
