@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="986" viewBox="0 0 520 986" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1e2530">
+  <title>Le trajet d’un mail</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="520" height="986" rx="12" fill="#f6f7f9"/>
+  <g fill="#eceff3">
+    <rect x="7" y="8" width="166" height="970" rx="8"/>
+    <rect x="177" y="8" width="166" height="970" rx="8"/>
+    <rect x="347" y="8" width="166" height="970" rx="8"/>
+  </g>
+  <g font-size="18" font-weight="700">
+    <text x="90" y="40">Gmail</text>
+    <text x="260" y="40">Claude</text>
+    <text x="430" y="40">Drive</text>
+  </g>
+  <g fill="none" stroke="#4a5568" stroke-width="2" marker-end="url(#a)">
+    <path d="M169 92H260V130"/>
+    <path d="M181 154H90V192"/>
+    <path d="M169 216H430V254"/>
+    <path d="M351 278H90V316"/>
+    <path d="M169 340H260V378"/>
+    <path d="M260 424V440"/>
+    <path d="M181 464H90V502"/>
+    <path d="M90 548V564"/>
+    <path d="M169 692H260V730"/>
+    <path d="M339 754H430V792"/>
+    <path d="M351 816H260V854"/>
+    <path d="M339 878H430V916"/>
+  </g>
+  <rect x="11" y="70" width="158" height="44" rx="8" fill="#fff" stroke="#6b7686" stroke-width="1.5"/>
+  <text x="90" y="89" fill="#1e2530">Le plombier envoie</text>
+  <text x="90" y="106" fill="#1e2530">son devis</text>
+  <rect x="181" y="132" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
+  <text x="260" y="151" fill="#fff">Vous écrivez</text>
+  <text x="260" y="168" fill="#fff">« fais le point »</text>
+  <rect x="11" y="194" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="90" y="213" fill="#1e2530">Jeanne trouve</text>
+  <text x="90" y="230" fill="#1e2530">le devis</text>
+  <rect x="351" y="256" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="430" y="275" fill="#1e2530">Jeanne le range et</text>
+  <text x="430" y="292" fill="#1e2530">note son montant</text>
+  <rect x="11" y="318" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="90" y="337" fill="#1e2530">Jeanne archive</text>
+  <text x="90" y="354" fill="#1e2530">le mail</text>
+  <rect x="181" y="380" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="260" y="399" fill="#1e2530">Jeanne demande</text>
+  <text x="260" y="416" fill="#1e2530">« Vous acceptez ? »</text>
+  <rect x="181" y="442" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
+  <text x="260" y="469" fill="#fff">Vous dites oui</text>
+  <rect x="11" y="504" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="90" y="523" fill="#1e2530">Jeanne prépare</text>
+  <text x="90" y="540" fill="#1e2530">un brouillon</text>
+  <rect x="11" y="566" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
+  <text x="90" y="585" fill="#fff">Vous le relisez</text>
+  <text x="90" y="602" fill="#fff">et vous l’envoyez</text>
+  <rect x="7" y="620" width="506" height="30" fill="#f6f7f9"/>
+  <text x="260" y="640" font-weight="700">Après les travaux</text>
+  <rect x="11" y="670" width="158" height="44" rx="8" fill="#fff" stroke="#6b7686" stroke-width="1.5"/>
+  <text x="90" y="689" fill="#1e2530">Le plombier envoie</text>
+  <text x="90" y="706" fill="#1e2530">sa facture</text>
+  <rect x="181" y="732" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
+  <text x="260" y="751" fill="#fff">Vous écrivez</text>
+  <text x="260" y="768" fill="#fff">« fais le point »</text>
+  <rect x="351" y="794" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="430" y="813" fill="#1e2530">Jeanne la range et</text>
+  <text x="430" y="830" fill="#1e2530">note l’échéance</text>
+  <rect x="181" y="856" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
+  <text x="260" y="875" fill="#fff">Vous payez et</text>
+  <text x="260" y="892" fill="#fff">vous le lui dites</text>
+  <rect x="351" y="918" width="158" height="44" rx="8" fill="#dbe7ff" stroke="#2f5bb7" stroke-width="1.5"/>
+  <text x="430" y="937" fill="#1e2530">Jeanne note</text>
+  <text x="430" y="954" fill="#1e2530">le paiement</text>
+</svg>
