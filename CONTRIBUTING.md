@@ -46,6 +46,8 @@ claude plugin validate .
 
 La première commande lance les tests, les règles d'écriture et les conventions. Une forme à éviter du glossaire bloque. Une longueur dépassée avertit seulement.
 
+Après un changement de l'accueil ou du grand tri, [jouez les scènes du lab](docs/contribuer/jouer-les-scenes.md). Elles consomment votre abonnement Claude.
+
 ## Ouvrir la pull request
 
 - Écrivez en français la documentation, les commits et la pull request. Gardez l'anglais pour les skills et le code.

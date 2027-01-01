@@ -10,6 +10,7 @@
 | `skills/` | La méthode, en anglais | Oui |
 | `scripts/` | Les scripts partagés et le contrôle des skills | Non |
 | `clear-out-sheet/` | Le script Google de [la feuille du grand tri](publier-la-feuille.md) | Non |
+| `lab/` | Les personnes simulées qui parlent à Jeanne, pour [jouer les scènes](jouer-les-scenes.md) | Non |
 | `tests/` | Les tests des scripts | Non |
 | `docs/` | La documentation et les décisions | Non |
 | `site/` | Le site de documentation, construit avec `mise run build:site` | Non |
@@ -73,4 +74,5 @@ Il n'y a pas de dossier `bin/` à la racine : claude.ai refuse un plugin qui en 
 ## Voir aussi
 
 - [Contribuer](../../CONTRIBUTING.md)
+- [Jouer les scènes du lab](jouer-les-scenes.md)
 - [Glossaire](../glossary.md)
