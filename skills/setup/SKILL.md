@@ -44,6 +44,8 @@ Copy [assets/draft.json](assets/draft.json) into the folder the session started 
 
 Then compare with what exists: the open boards, the Gmail labels, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never adopt or rename one.
 
+If the user already has other open boards, the new one may cover the same ground. Show their names, and ask what the new board is for. Write the answer as the board's `scope`, instead of "everything". If something else already sorts this mailbox, such as another assistant or a scheduled task, say that the two would undo each other's work once this one is `live`, and that one of them must stop first.
+
 ```bash
 python3 "<folder of this skill>/scripts/setup.py" book draft.json book.xlsx
 ```
