@@ -5,7 +5,9 @@ description: How the assistant helps the user empty a crowded Gmail inbox, one b
 
 # Declutter
 
-The user has an inbox of thousands of mails. Find the senders who fill it, and let the user decide for each one. They archive in Gmail, and you prepare each step. Nobody deletes anything.
+The user has an inbox of thousands of mails. Find the senders who fill it, and let the user decide for each one. In Claude they archive in Gmail, and you prepare each step. In Antigravity you archive the groups they name. Nobody deletes anything.
+
+**In Antigravity**, where Gmail is a command of the shell, read [references/antigravity.md](references/antigravity.md) first. It replaces parts of steps 1, 2, 3, 5 and 6.
 
 Load `guardrails` and read its voice first, then `mail` and its sheet for Gmail. This is not a pass: open nothing, and read no settings. It works before any setup, and in a dry run too, because the user names each group.
 
@@ -23,7 +25,7 @@ Two things only, in the account the user chose:
 | `Clear-out/2030-01-15`, with the date of the day | The user, on each group before archiving it | What this session archived. It lets them put it all back |
 | `Clear-out/Kept` | You, on the newest message of a group they keep | Do not propose this group again |
 
-The one exception is "A mixed conversation", below. Never remove a label, and never archive a group yourself: the connector would do it one thread at a time.
+The one exception is "A mixed conversation", below. Never remove a label, and in Claude never archive a group yourself: the connector would do it one thread at a time.
 
 ## 1. Ask before you read
 
@@ -114,10 +116,6 @@ After the groups, offer the next five, putting one back, or stopping here. Long 
 - to see a kept sender again, remove the "kept" label from its mail.
 
 **If Jeanne is set up**, leave a trace. Open as step 1 of `pass` says. Only in `live`, and only if the private folder is private, add one dated line to the journal: how many groups were archived and kept, and the label. Name no sender: a choice made for old mail is not a rule for the passes.
-
-## In Antigravity
-
-The steps are the same, and the user archives through the link. Search and label with the commands in the sheet `gmail-commands.md` of `mail`. Give `--max`, and count what comes back. The command that changes many messages at once stays blocked: never ask the user to unblock it.
 
 ## Not tried yet
 
