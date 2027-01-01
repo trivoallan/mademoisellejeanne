@@ -18,9 +18,14 @@ Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous
 ## Compter
 
 1. Ouvrez [la feuille](LINK_OF_THE_SHEET) et choisissez « Créer une copie ».
-2. Attendez que le menu « Grand tri » apparaisse, puis choisissez « 1. Compter les mails ».
-3. Donnez l'accès, puis choisissez à nouveau « 1. Compter les mails ».
+2. Attendez que le menu « Grand tri » apparaisse, puis choisissez un des deux comptes ci-dessous.
+3. Donnez l'accès, puis choisissez à nouveau le même compte.
 4. Recommencez tant que la feuille dit qu'il reste des mails à compter.
+
+| Compte | Ce qu'il montre |
+| --- | --- |
+| « Compter la boîte de réception » | Ce qui vous encombre aujourd'hui. Commencez par lui |
+| « Compter aussi les mails archivés » | Toute votre boîte, sauf les mails envoyés, le spam et la corbeille. C'est plus long |
 
 Les gros expéditeurs ont chacun leur ligne. Les lettres des petits sont réunies par année.
 

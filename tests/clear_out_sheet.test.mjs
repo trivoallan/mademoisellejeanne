@@ -31,6 +31,7 @@ class Mailbox {
     if (label) tests.push((m) => m.labels.includes(this.labels.find((l) => l.name === label[1])?.id));
     if (take(/-in:inbox/)) tests.push((m) => !m.labels.includes('INBOX'));
     if (take(/in:inbox/)) tests.push((m) => m.labels.includes('INBOX'));
+    for (const place of ['sent', 'drafts', 'chats']) if (take(new RegExp(`-in:${place}`))) tests.push((m) => !m.labels.includes(place));
     if (take(/older_than:30d/)) tests.push((m) => !m.recent);
     if (take(/-has:attachment/)) tests.push((m) => !m.attachment);
     if (take(/-is:starred/)) tests.push((m) => !m.starred);
@@ -190,8 +191,8 @@ test('counts each big sender exactly, across pages, and leaves protected mail ou
     ...many(40, { from: 'friend@home.example' }),
   ], ['friend@home.example']);
   const sheet = open(box);
-  sheet.run('countMails');
-  assert.deepEqual(sheet.rows().map((row) => row.slice(0, 4)), [[false, 'news@shop.example', 1235, 2015]]);
+  sheet.run('countInbox');
+  assert.deepEqual(sheet.rows().map((row) => row.slice(0, 5)), [[false, 'news@shop.example', 1235, 1235, 2015]]);
   assert.match(sheet.said.at(-1), /^Le compte est fini\. 40 mails/);
   assert.equal(box.inbox(), box.mails.length);
   // One mail read per sender, and two more subjects for a big one.
@@ -205,8 +206,8 @@ test('groups only the letters of small senders, one line per year', () => {
     { from: 'doctor@clinic.example', year: 2018 },
   ]);
   const sheet = open(box);
-  sheet.run('countMails');
-  assert.deepEqual(sheet.rows().map((row) => [row[1], row[2], row[4]]), [
+  sheet.run('countInbox');
+  assert.deepEqual(sheet.rows().map((row) => [row[1], row[2], row[5]]), [
     ['Lettres des petits expéditeurs, 2018', 3, 'De a@club.example'],
     ['Lettres des petits expéditeurs, 2019', 2, 'De b@club.example'],
   ]);
@@ -218,34 +219,61 @@ test('groups only the letters of small senders, one line per year', () => {
 test('a small sender keeps its mails without an unsubscribe header', () => {
   const box = new Mailbox([...many(4, { from: 'x@bank.example', unsubscribe: true }), { from: 'x@bank.example', subject: 'Contract' }]);
   const sheet = open(box);
-  sheet.run('countMails');
+  sheet.run('countInbox');
   for (const row of sheet.rows()) row[0] = true;
   sheet.run('archiveTicked');
   assert.ok(box.mails.at(-1).labels.includes('INBOX'));
 });
 
+test('the second count adds the archived mails, and never puts them in the inbox', () => {
+  const box = new Mailbox([
+    ...many(30, SHOP), ...many(50, { ...SHOP, labels: [] }), ...many(25, { from: 'old@shop.example', labels: [] }),
+    { ...SHOP, labels: ['sent'] }, ...many(2, { from: 'a@club.example', unsubscribe: true, labels: [] }),
+  ]);
+  const sheet = open(box);
+  sheet.run('countAll');
+  assert.deepEqual(sheet.rows().map((row) => row.slice(1, 4)), [
+    ['news@shop.example', 80, 30], ['old@shop.example', 25, 0], ['Lettres des petits expéditeurs, 2020', 2, 0]]);
+  for (const act of ['archiveTicked', 'restoreTicked']) {
+    for (const row of sheet.rows()) row[0] = true;
+    sheet.run(act);
+    assert.equal(box.inbox(), act === 'archiveTicked' ? 0 : 30);
+  }
+});
+
+test('the other count starts afresh, once the person agrees', () => {
+  const box = new Mailbox([...many(30, SHOP), ...many(50, { ...SHOP, labels: [] })]);
+  const sheet = open(box);
+  sheet.run('countInbox');
+  assert.equal(sheet.line('news@')[2], 30);
+  sheet.run('countAll');
+  assert.match(sheet.said.at(-2), /^Commencer un nouveau compte/);
+  assert.equal(sheet.line('news@')[2], 80);
+  assert.equal(sheet.rows().length, 1);
+});
+
 test('archives with the label of the day, then puts everything back', () => {
   const box = new Mailbox([...many(2500, SHOP), ...many(30, { from: 'bank@bank.example' })]);
   const sheet = open(box);
-  sheet.run('countMails');
+  sheet.run('countInbox');
   box.mails[0].starred = true; // Since the count.
   sheet.line('news@')[0] = true;
   sheet.run('archiveTicked');
   assert.equal(box.inbox(), 31);
   assert.deepEqual(box.labels.map((l) => l.name), ['Grand tri/2027-01-15']);
-  assert.equal(sheet.line('news@')[7], '2499 mails archivés');
+  assert.equal(sheet.line('news@')[8], '2499 mails archivés');
   assert.equal(sheet.line('news@')[0], false);
   sheet.line('news@')[0] = true;
   sheet.run('restoreTicked');
   assert.equal(box.inbox(), box.mails.length);
-  assert.equal(sheet.line('news@')[7], '2499 mails remis');
+  assert.equal(sheet.line('news@')[8], '2499 mails remis');
 });
 
 test('leaves the mails whose subject the person wants to keep', () => {
   const box = new Mailbox([...many(30, SHOP), ...many(2, { ...SHOP, subject: 'Your order' })]);
   const sheet = open(box);
-  sheet.run('countMails');
-  Object.assign(sheet.line('news@'), { 0: true, 6: 'order, "in:anywhere)' });
+  sheet.run('countInbox');
+  Object.assign(sheet.line('news@'), { 0: true, 7: 'order, "in:anywhere)' });
   sheet.run('archiveTicked');
   assert.equal(box.inbox(), 2);
 });
@@ -253,7 +281,7 @@ test('leaves the mails whose subject the person wants to keep', () => {
 test('changes nothing without a tick, or without a yes', () => {
   const box = new Mailbox(many(30, SHOP));
   const sheet = open(box, { answer: 'NO' });
-  sheet.run('countMails');
+  sheet.run('countInbox');
   sheet.run('archiveTicked');
   sheet.line('news@')[0] = true;
   sheet.run('archiveTicked');
@@ -266,29 +294,29 @@ test('a count cut by the clock goes on, keeps the advice, and ends the same', ()
   for (let i = 0; i < 40; i++) mails.push(...many(25, { from: `s${i}@shop.example`, year: 2010 + (i % 10) }));
   const box = new Mailbox(mails);
   const sheet = open(box, { tick: 5000 });
-  sheet.run('countMails');
+  sheet.run('countInbox');
   let runs = 1;
   while (!/^Le compte est fini/.test(sheet.said.at(-1))) {
-    for (const row of sheet.rows()) row[5] = `about ${row[1]}`;
-    sheet.run('countMails');
+    for (const row of sheet.rows()) row[6] = `about ${row[1]}`;
+    sheet.run('countInbox');
     assert.ok(++runs < 20);
   }
   assert.ok(runs > 1);
   assert.equal(sheet.rows().length, 40);
-  assert.ok(sheet.rows().every((row) => row[2] === 25 && (!row[5] || row[5] === `about ${row[1]}`)));
+  assert.ok(sheet.rows().every((row) => row[2] === 25 && (!row[6] || row[6] === `about ${row[1]}`)));
 });
 
 test('an archive finished on another day keeps its first label', () => {
   const box = new Mailbox(many(3000, SHOP));
   const sheet = open(box);
-  sheet.run('countMails');
+  sheet.run('countInbox');
   sheet.line('news@')[0] = true;
   let batches = 0;
   box.fail = (name) => (name === 'batchModify' && ++batches > 1 ? 'Service invoked too many times for one day' : null);
   sheet.run('archiveTicked');
   assert.match(sheet.said.at(-1), /^Google demande une pause/);
   assert.equal(box.inbox(), 2000);
-  assert.match(sheet.line('news@')[7], /^1000 mails archivés\. Ce n’est pas fini/);
+  assert.match(sheet.line('news@')[8], /^1000 mails archivés\. Ce n’est pas fini/);
   assert.equal(sheet.line('news@')[0], true);
   box.fail = () => null;
   sheet.days(1);
@@ -302,7 +330,7 @@ test('waits when Google says it goes too fast', () => {
   let failures = 2;
   box.fail = () => (failures-- > 0 ? 'Rate Limit Exceeded' : null);
   const sheet = open(box);
-  sheet.run('countMails');
+  sheet.run('countInbox');
   assert.equal(sheet.line('news@')[2], 30);
 });
 
@@ -312,9 +340,9 @@ test('a subject never becomes a formula, nor a sender a search', () => {
     ...many(25, { from: 'x} OR {in:inbox@evil.example' }),
   ]);
   const sheet = open(box);
-  sheet.run('countMails'); // The stand-ins refuse a formula and an unknown search.
+  sheet.run('countInbox'); // The stand-ins refuse a formula and an unknown search.
   assert.equal(sheet.rows().length, 1);
-  Object.assign(sheet.rows()[0], { 0: true, 8: 'a@b.example OR in:anywhere' });
+  Object.assign(sheet.rows()[0], { 0: true, 9: 'a@b.example OR in:anywhere' });
   sheet.run('archiveTicked');
   assert.equal(box.inbox(), 50);
 });

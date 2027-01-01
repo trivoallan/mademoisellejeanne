@@ -12,7 +12,10 @@
  * All that changes the mailbox goes through `change`, at the end.
  */
 
-const BASE = 'in:inbox older_than:30d -has:attachment -is:starred';
+const KEEP = 'older_than:30d -has:attachment -is:starred';
+const BASE = `in:inbox ${KEEP}`;
+// Without `in:inbox`, a search also returns the archived mails, and never the spam or the trash.
+const SCOPES = { inbox: BASE, all: `${KEEP} -in:sent -in:drafts -in:chats` };
 const BIG = 20; // From this many mails on, a sender has a line of its own.
 const SECONDS = 240; // Google stops a script after six minutes.
 const PAGE = 500;
@@ -20,24 +23,24 @@ const BATCH = 1000;
 const LETTERS = 'letters:';
 const LABEL = /^Grand tri\/\d{4}-\d{2}-\d{2}$/;
 
-const COLUMNS = ['Cocher', 'Expéditeur', 'Mails', 'Depuis', 'Exemples d’objets', 'Conseil de Jeanne',
+const COLUMNS = ['Cocher', 'Expéditeur', 'Mails', 'Dans la boîte', 'Depuis', 'Exemples d’objets', 'Conseil de Jeanne',
   'Garder si l’objet contient', 'Résultat', 'Clé', 'Label'];
-const [TICK, NAME, COUNT, SINCE, SUBJECTS, ADVICE, EXCEPT, RESULT, KEY, DAY] = COLUMNS.keys();
+const [TICK, NAME, COUNT, INBOX, SINCE, SUBJECTS, ADVICE, EXCEPT, RESULT, KEY, DAY] = COLUMNS.keys();
 
 // What the person reads. To translate the sheet, change these, COLUMNS and LABEL.
 const SAY = {
   menu: 'Grand tri',
-  count: '1. Compter les mails',
+  count: { inbox: '1. Compter la boîte de réception', all: '1. Compter aussi les mails archivés' },
   archive: '2. Archiver les lignes cochées',
   restore: 'Remettre les lignes cochées',
   table: 'Grand tri',
   mails: 'Mails à lire (ne pas modifier)',
   letters: (year) => `Lettres des petits expéditeurs, ${year}`,
   senders: (all) => `De ${all.slice(0, 10).join(', ')}${all.length > 10 ? `, et ${all.length - 10} autres` : ''}`,
-  more: (left) => `Il reste ${left} mails à compter. Choisissez encore « ${SAY.count} ».`,
-  moreYears: () => `Le compte n’est pas fini. Choisissez encore « ${SAY.count} ».`,
-  counted: (rest) => `Le compte est fini. ${rest} mails de petits expéditeurs, ou de personnes à qui vous avez écrit, restent dans la boîte.`,
-  again: 'Le compte est fini. En refaire un nouveau ? Les lignes actuelles seront effacées. Vos mails ne bougent pas.',
+  more: (left, scope) => `Il reste ${left} mails à compter. Choisissez encore « ${SAY.count[scope]} ».`,
+  moreYears: (scope) => `Le compte n’est pas fini. Choisissez encore « ${SAY.count[scope]} ».`,
+  counted: (rest) => `Le compte est fini. ${rest} mails de petits expéditeurs, ou de personnes à qui vous avez écrit, ne sont pas dans la liste.`,
+  again: 'Commencer un nouveau compte ? Les lignes actuelles seront effacées. Vos mails ne bougent pas.',
   nothing: 'Aucune ligne cochée ne convient.',
   sure: (rows, mails) => `Archiver ${rows} ligne(s), soit environ ${mails} mails ? Ils quittent la boîte de réception. Rien n’est supprimé.`,
   sureBack: (rows) => `Remettre ${rows} ligne(s) dans la boîte de réception ?`,
@@ -51,7 +54,8 @@ const SAY = {
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu(SAY.menu)
-    .addItem(SAY.count, 'countMails')
+    .addItem(SAY.count.inbox, 'countInbox')
+    .addItem(SAY.count.all, 'countAll')
     .addItem(SAY.archive, 'archiveTicked')
     .addSeparator()
     .addItem(SAY.restore, 'restoreTicked')
@@ -60,21 +64,31 @@ function onOpen() {
 
 // ---- The three choices of the menu
 
-function countMails() {
+function countInbox() {
+  count('inbox');
+}
+
+function countAll() {
+  count('all');
+}
+
+function count(scope) {
   alone(() => {
     const store = PropertiesService.getDocumentProperties();
-    if (store.getProperty('finished')) {
+    const before = store.getProperty('scope');
+    if (store.getProperty('finished') || (before && before !== scope)) {
       if (!confirmed(SAY.again)) return null;
       store.deleteAllProperties();
       clearSheet(table());
       clearSheet(hidden());
     }
+    store.setProperty('scope', scope);
     const clock = timer();
     const mails = readMails();
     const rows = readRows();
     try {
-      if (!listYears(mails, store, clock)) return SAY.moreYears();
-      nameSenders(mails, rows, clock);
+      if (!listYears(mails, store, clock, scope)) return SAY.moreYears(scope);
+      nameSenders(mails, rows, clock, SCOPES[scope]);
     } finally {
       // Even after an error: what was read is not read again.
       countLetters(mails, rows);
@@ -83,7 +97,7 @@ function countMails() {
     }
     const kinds = [...mails.values()].map((mail) => mail.kind);
     const left = kinds.filter((kind) => kind === 'todo' || kind === 'small').length;
-    if (left) return SAY.more(left);
+    if (left) return SAY.more(left, scope);
     store.setProperty('finished', 'yes');
     return SAY.counted(kinds.filter((kind) => kind === 'rest').length);
   });
@@ -94,7 +108,7 @@ function archiveTicked() {
     const rows = readRows();
     const chosen = rows.filter((row) => row[TICK] === true && row[KEY]);
     if (!chosen.length) return SAY.nothing;
-    if (!confirmed(SAY.sure(chosen.length, chosen.reduce((sum, row) => sum + Number(row[COUNT]), 0)))) return null;
+    if (!confirmed(SAY.sure(chosen.length, chosen.reduce((sum, row) => sum + Number(row[INBOX]), 0)))) return null;
     const clock = timer();
     const mails = readMails();
     const day = `Grand tri/${Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')}`;
@@ -146,15 +160,16 @@ function eachRow(rows, chosen, clock, plan) {
 // ---- Counting
 
 /** List the identifiers, one year at a time. False when time ran out. */
-function listYears(mails, store, clock) {
+function listYears(mails, store, clock, scope) {
   const now = new Date().getFullYear();
   // Gmail opened in 2004. What was imported from before goes with that year.
   for (let year = Number(store.getProperty('year') || now); year >= 2004; year--) {
     if (clock.over()) return false;
     const after = year === 2004 ? '' : ` after:${year}/1/1`;
-    for (const id of search(`${BASE}${after} before:${year + 1}/1/1`)) {
-      if (!mails.has(id)) mails.set(id, { year, kind: 'todo' });
-    }
+    const list = (base, inbox) => search(`${base}${after} before:${year + 1}/1/1`)
+      .forEach((id) => mails.has(id) || mails.set(id, { year, kind: 'todo', from: '', inbox }));
+    list(BASE, true);
+    if (scope === 'all') list(SCOPES.all, false);
     store.setProperty('year', String(year - 1));
   }
   return true;
@@ -164,7 +179,7 @@ function listYears(mails, store, clock) {
  * Read one mail, find its sender, then set aside all the mails of that sender
  * at once. Picking at random meets the biggest senders first.
  */
-function nameSenders(mails, rows, clock) {
+function nameSenders(mails, rows, clock, base) {
   const todo = shuffled([...mails].filter(([, mail]) => mail.kind === 'todo').map(([id]) => id));
   const small = [...mails].filter(([, mail]) => mail.kind === 'small').map(([id]) => id);
   for (const id of todo) {
@@ -173,7 +188,7 @@ function nameSenders(mails, rows, clock) {
     if (mails.get(id).kind !== 'todo') continue;
     const first = read(id);
     const address = addressOf(first.from);
-    const found = address ? search(`${BASE} from:${address}`).filter((one) => mails.has(one)) : [];
+    const found = address ? search(`${base} from:${address}`).filter((one) => mails.has(one)) : [];
     const group = [...new Set([id, ...found])].filter((one) => mails.get(one).kind === 'todo');
     const mark = (kind) => group.forEach((one) => { mails.get(one).kind = kind; });
     if (!address || retry(() => Gmail.Users.Messages.list('me', { q: `in:sent to:${address}`, maxResults: 1 })).messages) {
@@ -181,7 +196,8 @@ function nameSenders(mails, rows, clock) {
     } else if (group.length >= BIG) {
       const subjects = [first, ...[group[1], group[group.length - 1]].map(read)].map((mail) => mail.subject);
       const since = Math.min(...group.map((one) => mails.get(one).year));
-      rows.push(newRow(address, address, group.length, since, subjects));
+      const inbox = group.filter((one) => mails.get(one).inbox).length;
+      rows.push(newRow(address, address, group.length, inbox, since, subjects));
       mark('done');
     } else if (!first.letter) {
       mark('rest');
@@ -203,22 +219,23 @@ function isLetter(id, mails) {
 /** One line per year for the letters of the small senders. */
 function countLetters(mails, rows) {
   const years = new Map();
-  for (const { year, kind, from } of mails.values()) {
-    if (kind === 'letter') years.set(year, years.get(year) || []).get(year).push(from);
+  for (const mail of mails.values()) {
+    if (mail.kind === 'letter') years.set(mail.year, years.get(mail.year) || []).get(mail.year).push(mail);
   }
-  for (const [year, senders] of years) {
+  for (const [year, letters] of years) {
     let row = rows.find((one) => one[KEY] === LETTERS + year);
-    if (!row) rows.push(row = newRow(LETTERS + year, SAY.letters(year), 0, year, []));
-    row[COUNT] = senders.length;
-    row[SUBJECTS] = SAY.senders([...new Set(senders)]);
+    if (!row) rows.push(row = newRow(LETTERS + year, SAY.letters(year), 0, 0, year, []));
+    row[COUNT] = letters.length;
+    row[INBOX] = letters.filter((mail) => mail.inbox).length;
+    row[SUBJECTS] = SAY.senders([...new Set(letters.map((mail) => mail.from))]);
   }
   rows.sort((a, b) => b[COUNT] - a[COUNT]);
 }
 
-function newRow(key, name, count, since, subjects) {
+function newRow(key, name, count, inbox, since, subjects) {
   const row = COLUMNS.map(() => '');
   row[TICK] = false;
-  [row[KEY], row[NAME], row[COUNT], row[SINCE]] = [key, name, count, since];
+  [row[KEY], row[NAME], row[COUNT], row[INBOX], row[SINCE]] = [key, name, count, inbox, since];
   row[SUBJECTS] = [...new Set(subjects)].filter(Boolean).map((one) => one.slice(0, 80)).join(' | ');
   return row;
 }
@@ -336,19 +353,20 @@ function writeRows(rows) {
   sheet.getRange(2, TICK + 1, rows.length, 1).insertCheckboxes();
 }
 
-/** Each mail still to sort: its year, then `todo`, `small`, `letter`, `rest` or `done`, then the sender of a letter. */
+/** Each mail still to sort: its year, then `todo`, `small`, `letter`, `rest` or `done`, then
+ * the sender of a letter, and whether the inbox held it. */
 function readMails() {
   const sheet = hidden();
   const last = sheet.getLastRow();
-  const lines = last < 1 ? [] : sheet.getRange(1, 1, last, 4).getValues();
+  const lines = last < 1 ? [] : sheet.getRange(1, 1, last, 5).getValues();
   return new Map(lines.filter(([id]) => id)
-    .map(([id, year, kind, from]) => [String(id), { year: Number(year), kind, from }]));
+    .map(([id, year, kind, from, inbox]) => [String(id), { year: Number(year), kind, from, inbox }]));
 }
 
 function writeMails(mails) {
   const sheet = hidden();
-  const lines = [...mails].map(([id, { year, kind, from }]) => [asText(id), year, kind, asText(from || '')]);
-  if (lines.length) sheet.getRange(1, 1, lines.length, 4).setValues(lines);
+  const lines = [...mails].map(([id, { year, kind, from, inbox }]) => [asText(id), year, kind, asText(from), inbox]);
+  if (lines.length) sheet.getRange(1, 1, lines.length, 5).setValues(lines);
 }
 
 // ---- Running
