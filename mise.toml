@@ -48,7 +48,7 @@ run = "vale README.md docs skills"
 description = "Build the zip to import on claude.ai, from TAG or else from the last commit"
 run = '''
 name="${TAG:-HEAD}"
-git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md examples hooks scripts skills
+git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md hooks scripts skills
 '''
 
 [tasks."check:adrs"]

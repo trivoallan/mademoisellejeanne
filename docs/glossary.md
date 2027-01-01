@@ -4,15 +4,16 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 
 | english | french | avoid english | avoid french | definition |
 | --- | --- | --- | --- | --- |
-| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit. Son périmètre est fixé dans `jeanne.json`. |
+| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit. Son périmètre est fixé dans les réglages. |
 | briefing | briefing | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un passage dit à l'utilisateur quand il se termine. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui ne change rien par les connecteurs et écrit un compte rendu à la place. Le réglage s'écrit `dry-run`. |
 | guard | garde-fou | guardrail hook |  | Le hook qui refuse d'envoyer, de partager, d'inviter ou de supprimer. |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
-| local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un fichier daté, dans le dépôt de l'utilisateur, qui complète les skills ou les modifie. |
+| local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
 | pass | passage | triage run | tournée | Une exécution de l'assistant sur le board, l'agenda et la boîte mail. |
+| private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une carte en attente d'une date revient dans les choses à faire. |
 | window | fenêtre |  |  | Le temps écoulé depuis le passage précédent. Ce qui y a bougé revient à ce passage. |

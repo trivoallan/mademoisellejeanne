@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 import unittest
@@ -7,11 +8,7 @@ RECORDS = Path(__file__).parent.parent / "skills" / "records"
 SKILL = (RECORDS / "SKILL.md").read_text(encoding="utf-8")
 
 
-def columns(name):
-    """The header cells of the one table in a template."""
-    lines = (RECORDS / "assets" / name).read_text(encoding="utf-8").splitlines()
-    header = next(line for line in lines if line.startswith("|"))
-    return [cell.strip() for cell in header.strip("|").split("|")]
+HEADERS = json.loads((RECORDS.parent / "setup" / "assets" / "draft.json").read_text(encoding="utf-8"))["headers"]
 
 
 class Templates(unittest.TestCase):
@@ -26,10 +23,10 @@ class Templates(unittest.TestCase):
     def test_the_skill_describes_the_columns_of_the_index_in_order(self):
         section = SKILL.split("\n## The index\n")[1].split("\n\n| State |")[0]
         described = re.findall(r"^\| ([^|]+) \|", section, re.M)
-        self.assertEqual(columns("index.md"), [c for c in described if c not in ("Column", "---")])
+        self.assertEqual(HEADERS["index"], [c for c in described if c not in ("Column", "---")])
 
     def test_the_wanted_list_keeps_its_three_columns(self):
-        self.assertEqual(columns("wanted.md"), ["Document", "Why it is needed", "Who has it"])
+        self.assertEqual(HEADERS["wanted"], ["Document", "Why it is needed", "Who has it"])
 
 
 if __name__ == "__main__":
