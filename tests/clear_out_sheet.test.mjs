@@ -29,6 +29,8 @@ class Mailbox {
     const tests = [];
     const label = take(/label:"([^"]+)"/);
     if (label) tests.push((m) => m.labels.includes(this.labels.find((l) => l.name === label[1])?.id));
+    const trash = Boolean(take(/in:trash/)); // Gmail leaves the trash out of any other search.
+    tests.push((m) => m.labels.includes('TRASH') === trash);
     if (take(/-in:inbox/)) tests.push((m) => !m.labels.includes('INBOX'));
     if (take(/in:inbox/)) tests.push((m) => m.labels.includes('INBOX'));
     for (const place of ['sent', 'drafts', 'chats']) if (take(new RegExp(`-in:${place}`))) tests.push((m) => !m.labels.includes(place));
@@ -241,6 +243,36 @@ test('the second count adds the archived mails, and never puts them in the inbox
   }
 });
 
+test('trashes only what is out of the inbox, after an exact number, and takes it out again', () => {
+  const old = { ...SHOP, labels: [] };
+  const box = new Mailbox([...many(30, SHOP), ...many(1200, old), { ...old, starred: true }, { ...old, attachment: true },
+    { ...old, recent: true }, { ...old, subject: 'Your order' }, ...many(25, { from: 'other@shop.example', labels: [] })]);
+  const sheet = open(box);
+  const trash = () => box.mails.filter((m) => m.labels.includes('TRASH')).length;
+  sheet.run('countAll');
+  sheet.run('trashTicked');
+  assert.equal(trash(), 0);
+  Object.assign(sheet.line('news@'), { 0: true, 7: 'order' });
+  sheet.run('trashTicked');
+  assert.match(sheet.said.at(-2), /1200 mails déjà archivés, de 1 ligne/);
+  assert.equal(trash(), 1200);
+  assert.equal(box.inbox(), 30);
+  assert.equal(sheet.line('news@')[8], '1200 mails à la corbeille');
+  sheet.line('news@')[0] = true;
+  sheet.run('untrashTicked');
+  assert.equal(trash(), 0);
+  assert.equal(box.inbox(), 30);
+});
+
+test('trashes nothing without a yes', () => {
+  const box = new Mailbox(many(30, { ...SHOP, labels: [] }));
+  const sheet = open(box, { answer: 'NO' });
+  sheet.run('countAll');
+  sheet.line('news@')[0] = true;
+  sheet.run('trashTicked');
+  assert.ok(box.calls.every(([name]) => name !== 'batchModify' && name !== 'create'));
+});
+
 test('the other count starts afresh, once the person agrees', () => {
   const box = new Mailbox([...many(30, SHOP), ...many(50, { ...SHOP, labels: [] })]);
   const sheet = open(box);
@@ -347,9 +379,9 @@ test('a subject never becomes a formula, nor a sender a search', () => {
   assert.equal(box.inbox(), 50);
 });
 
-test('can only archive or put back', () => {
+test('can only archive, trash with its label, or undo', () => {
   const { world } = open(new Mailbox([]));
-  for (const [add, remove] of [[['TRASH'], []], [['SPAM'], ['INBOX']], [['TRASH'], ['INBOX']], [[], ['INBOX']], [['Label_1'], ['INBOX', 'UNREAD']]]) {
+  for (const [add, remove] of [[['TRASH'], []], [['SPAM'], ['INBOX']], [['TRASH'], ['INBOX']], [['Label_1', 'TRASH'], ['INBOX']], [[], ['INBOX']], [['Label_1'], ['INBOX', 'UNREAD']]]) {
     assert.throws(() => world.change(['1'], add, remove), /refused/);
   }
   // Nothing else of Gmail is called, and the access asked for stays the same.

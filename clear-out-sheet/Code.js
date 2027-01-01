@@ -3,12 +3,14 @@
  * mails. It runs in the Google account of the person who copied the sheet.
  * https://github.com/trivoallan/mademoisellejeanne, AGPL-3.0-or-later
  *
- * It does three things, and only when the person picks them in the menu:
+ * It does four things, and only when the person picks them in the menu:
  *   count     who fills the inbox, from the senders, subjects and dates
  *   archive   the ticked lines, after it has added the label of the day
- *   put back  the ticked lines that it archived
+ *   trash     what the ticked lines hold outside the inbox, for 30 days
+ *   put back  what it archived, or what it put in the trash
  *
- * It never deletes, sends, opens or forwards a mail, and it runs on no timer.
+ * It never sends, opens or forwards a mail, never empties the trash, and runs
+ * on no timer.
  * All that changes the mailbox goes through `change`, at the end.
  */
 
@@ -22,17 +24,20 @@ const PAGE = 500;
 const BATCH = 1000;
 const LETTERS = 'letters:';
 const LABEL = /^Grand tri\/\d{4}-\d{2}-\d{2}$/;
+const TRASH_LABEL = /^Grand tri\/Corbeille \d{4}-\d{2}-\d{2}$/;
 
 const COLUMNS = ['Cocher', 'Expéditeur', 'Mails', 'Dans la boîte', 'Depuis', 'Exemples d’objets', 'Conseil de Jeanne',
-  'Garder si l’objet contient', 'Résultat', 'Clé', 'Label'];
-const [TICK, NAME, COUNT, INBOX, SINCE, SUBJECTS, ADVICE, EXCEPT, RESULT, KEY, DAY] = COLUMNS.keys();
+  'Garder si l’objet contient', 'Résultat', 'Clé', 'Label', 'Label de la corbeille'];
+const [TICK, NAME, COUNT, INBOX, SINCE, SUBJECTS, ADVICE, EXCEPT, RESULT, KEY, DAY, TRASHED] = COLUMNS.keys();
 
-// What the person reads. To translate the sheet, change these, COLUMNS and LABEL.
+// What the person reads. To translate the sheet, change these, COLUMNS and both labels.
 const SAY = {
   menu: 'Grand tri',
   count: { inbox: '1. Compter la boîte de réception', all: '1. Compter aussi les mails archivés' },
   archive: '2. Archiver les lignes cochées',
-  restore: 'Remettre les lignes cochées',
+  trash: '3. Mettre à la corbeille les mails archivés des lignes cochées',
+  restore: 'Remettre dans la boîte les lignes cochées',
+  untrash: 'Ressortir de la corbeille les lignes cochées',
   table: 'Grand tri',
   mails: 'Mails à lire (ne pas modifier)',
   letters: (year) => `Lettres des petits expéditeurs, ${year}`,
@@ -44,6 +49,10 @@ const SAY = {
   nothing: 'Aucune ligne cochée ne convient.',
   sure: (rows, mails) => `Archiver ${rows} ligne(s), soit environ ${mails} mails ? Ils quittent la boîte de réception. Rien n’est supprimé.`,
   sureBack: (rows) => `Remettre ${rows} ligne(s) dans la boîte de réception ?`,
+  sureTrash: (rows, mails) => `Mettre à la corbeille ${mails} mails déjà archivés, de ${rows} ligne(s) ? Gmail les efface pour de bon après 30 jours. D’ici là, cette feuille peut les ressortir.`,
+  sureUntrash: (rows) => `Ressortir de la corbeille ${rows} ligne(s) ? Les mails redeviennent archivés.`,
+  trashed: (n) => `${n} mails à la corbeille`,
+  untrashed: (n) => `${n} mails ressortis de la corbeille`,
   archived: (n) => `${n} mails archivés`,
   restored: (n) => `${n} mails remis`,
   partly: (done) => `${done}. Ce n’est pas fini : recommencez.`,
@@ -57,12 +66,14 @@ function onOpen() {
     .addItem(SAY.count.inbox, 'countInbox')
     .addItem(SAY.count.all, 'countAll')
     .addItem(SAY.archive, 'archiveTicked')
+    .addItem(SAY.trash, 'trashTicked')
     .addSeparator()
     .addItem(SAY.restore, 'restoreTicked')
+    .addItem(SAY.untrash, 'untrashTicked')
     .addToUi();
 }
 
-// ---- The three choices of the menu
+// ---- The choices of the menu
 
 function countInbox() {
   count('inbox');
@@ -111,7 +122,7 @@ function archiveTicked() {
     if (!confirmed(SAY.sure(chosen.length, chosen.reduce((sum, row) => sum + Number(row[INBOX]), 0)))) return null;
     const clock = timer();
     const mails = readMails();
-    const day = `Grand tri/${Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')}`;
+    const day = `Grand tri/${today()}`;
     return eachRow(rows, chosen, clock, (row) => {
       // Search again: a mail may have got a star since the count.
       const ids = idsOf(row, `${BASE}${exceptions(row[EXCEPT])}`, mails);
@@ -132,6 +143,40 @@ function restoreTicked() {
     return eachRow(rows, chosen, timer(), (row) =>
       [idsOf(row, `label:"${row[DAY]}" -in:inbox`, mails), ['INBOX'], [], SAY.restored]);
   });
+}
+
+/** Only what is out of the inbox: what fills the inbox is archived first. */
+function trashTicked() {
+  alone(() => {
+    const rows = readRows();
+    const mails = readMails();
+    // The trash empties itself: the person agrees to an exact number.
+    const found = new Map(rows.filter((row) => row[TICK] === true && row[KEY])
+      .map((row) => [row, idsOf(row, `${SCOPES.all} -in:inbox${exceptions(row[EXCEPT])}`, mails)])
+      .filter(([, ids]) => ids.length));
+    if (!found.size) return SAY.nothing;
+    if (!confirmed(SAY.sureTrash(found.size, [...found.values()].reduce((sum, ids) => sum + ids.length, 0)))) return null;
+    return eachRow(rows, [...found.keys()], timer(), (row) => {
+      if (!TRASH_LABEL.test(row[TRASHED])) row[TRASHED] = `Grand tri/Corbeille ${today()}`;
+      return [found.get(row), [labelId(row[TRASHED]), 'TRASH'], [], SAY.trashed];
+    });
+  });
+}
+
+function untrashTicked() {
+  alone(() => {
+    const rows = readRows();
+    const chosen = rows.filter((row) => row[TICK] === true && row[KEY] && TRASH_LABEL.test(row[TRASHED]));
+    if (!chosen.length) return SAY.nothing;
+    if (!confirmed(SAY.sureUntrash(chosen.length))) return null;
+    const mails = readMails();
+    return eachRow(rows, chosen, timer(), (row) =>
+      [idsOf(row, `in:trash label:"${row[TRASHED]}"`, mails), [], ['TRASH'], SAY.untrashed]);
+  });
+}
+
+function today() {
+  return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
 }
 
 /** Apply `plan` to each chosen row, and write its result in the sheet at once. */
@@ -293,11 +338,11 @@ function labelId(name) {
   return (label || retry(() => Gmail.Users.Labels.create({ name }, 'me'))).id;
 }
 
-/** The only change to the mailbox besides the new label: out of the inbox, or back in. */
+/** The only changes to the mailbox besides the new labels: out of the inbox or the trash, or in. */
 function change(ids, add, remove) {
-  const out = remove.length === 1 && remove[0] === 'INBOX' && add.length === 1 && /^Label_\w+$/.test(add[0]);
-  const back = remove.length === 0 && add.length === 1 && add[0] === 'INBOX';
-  if (!out && !back) throw new Error('refused: only archive or put back');
+  // Our own label always goes with the trash: without it, nothing could be taken out again.
+  const plan = `+${add.map((id) => (/^Label_\w+$/.test(id) ? 'ours' : id))} -${remove}`;
+  if (!['+ours -INBOX', '+INBOX -', '+ours,TRASH -', '+ -TRASH'].includes(plan)) throw new Error(`refused: ${plan}`);
   retry(() => Gmail.Users.Messages.batchModify({ ids, addLabelIds: add, removeLabelIds: remove }, 'me'));
 }
 
@@ -347,7 +392,7 @@ function writeRows(rows) {
   const sheet = table();
   sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
-  sheet.hideColumns(KEY + 1, 2);
+  sheet.hideColumns(KEY + 1, 3);
   if (!rows.length) return;
   sheet.getRange(2, 1, rows.length, COLUMNS.length).setValues(rows.map((row) => row.map(asText)));
   sheet.getRange(2, TICK + 1, rows.length, 1).insertCheckboxes();

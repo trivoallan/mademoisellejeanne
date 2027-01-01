@@ -1,6 +1,6 @@
 # The clear-out sheet, for a very large inbox
 
-A spreadsheet that the user copies into their own Google account. The script inside counts the mails of every big sender, and archives the lines the user ticks. It deletes and sends nothing. Its code is in `clear-out-sheet/` of https://github.com/trivoallan/mademoisellejeanne .
+A spreadsheet that the user copies into their own Google account. The script inside counts the mails of every big sender, and archives the lines the user ticks. If the user asks for it in the menu, it also puts archived mail in the trash. Its code is in `clear-out-sheet/` of https://github.com/trivoallan/mademoisellejeanne .
 
 **Nobody has tried it on 1 January 2027.** Say so before you offer it. Use it in Claude and in Antigravity alike.
 
@@ -12,7 +12,7 @@ Tell them, then wait for a yes:
 
 - it counts exactly, and archives thousands of mails in a few clicks. It needs a computer, and is in French;
 - Google will warn that it has not verified this app. This is true: the script belongs to the user's copy;
-- the access they give also allows sending and trashing. The script does neither, and anyone can read its code;
+- the access they give also allows sending and trashing. The script sends nothing, trashes only what they ask for, and anyone can read its code;
 - the sheet will hold the addresses of their senders and some subjects. Nobody else sees it unless they share it. You will read it.
 
 ## Set it up
@@ -42,10 +42,20 @@ Advise 20 lines at a time, biggest first. Then stop, and let the user decide.
 
 They tick, then choose « 2. Archiver les lignes cochées ». The script asks for a last yes. It puts the label `Grand tri/` with the date of the day, then archives. Column I says what was done. If it says that it is not finished, they start it again.
 
-To put a line back, they tick it and choose « Remettre les lignes cochées ». A whole session goes back by its label, as in step 6 of `SKILL.md`.
+To put a line back, they tick it and choose « Remettre dans la boîte les lignes cochées ». A whole session goes back by its label, as in step 6 of `SKILL.md`.
 
 The script leaves in the inbox what the base leaves out, and the senders the user has written to. It changes mails, not conversations: a conversation stays if one of its mails stays.
 
+## The trash
+
+**You still delete nothing.** Only the user can start « 3. Mettre à la corbeille les mails archivés des lignes cochées ». Never suggest it. If they ask how to delete old mail, explain:
+
+- it takes what the ticked lines hold outside the inbox, and never what is still in it. So they archive first;
+- Gmail erases the trash after 30 days, and nothing brings a mail back after that;
+- until then, « Ressortir de la corbeille les lignes cochées » takes the mails out. They come back archived.
+
+Advise against it for banks, administrations, health, schools, insurers, and for orders and receipts. For a shop, fill column H before they start.
+
 ## When it is over
 
-Offer to clean up, and let them do it: move the copy to the trash in Drive, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail.
+Offer to clean up, and let them do it: move the copy to the trash in Drive, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail. If they used the trash, advise keeping the sheet for 30 days.

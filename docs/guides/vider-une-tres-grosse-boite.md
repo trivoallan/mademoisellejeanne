@@ -10,7 +10,7 @@ Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous
 ## Ce que vous acceptez
 
 > [!WARNING]
-> L'accès que Google vous demande permet aussi d'envoyer et de supprimer des mails. Le script ne fait ni l'un ni l'autre, et [son code est public](https://github.com/trivoallan/mademoisellejeanne/tree/main/clear-out-sheet).
+> L'accès que Google vous demande permet aussi d'envoyer des mails. Le script n'en envoie aucun, et [son code est public](https://github.com/trivoallan/mademoisellejeanne/tree/main/clear-out-sheet).
 
 - Google avertit qu'il n'a pas validé l'application. C'est normal : le script est dans votre copie, et vous en êtes le propriétaire.
 - Votre copie contient les adresses de vos expéditeurs et quelques objets. Ne la partagez pas.
@@ -39,16 +39,29 @@ Pour garder les commandes d'une boutique, écrivez des mots dans la colonne « G
 
 La feuille laisse dans la boîte les mails récents, étoilés ou avec une pièce jointe, et ceux des personnes à qui vous avez écrit.
 
+## Mettre à la corbeille
+
+Si vous voulez aussi vous débarrasser de vieux mails archivés :
+
+1. Cochez les lignes.
+2. Choisissez « 3. Mettre à la corbeille les mails archivés des lignes cochées ».
+3. Vérifiez le nombre annoncé, et confirmez.
+
+Les mails encore dans la boîte de réception ne partent pas. **Gmail efface la corbeille après 30 jours, pour de bon.**
+
 ## Revenir en arrière
 
-Cochez la ligne, puis choisissez « Remettre les lignes cochées ». Rien n'est supprimé.
+Cochez la ligne, puis choisissez :
+
+- « Remettre dans la boîte les lignes cochées », pour des mails archivés ;
+- « Ressortir de la corbeille les lignes cochées », dans les 30 jours.
 
 ## Terminer
 
 1. Mettez votre copie à la corbeille dans Google Drive.
 2. Retirez l'accès dans [les connexions de votre compte Google](https://myaccount.google.com/connections).
 
-Les labels restent dans Gmail : vous pourrez encore remettre les mails.
+Les labels restent dans Gmail : vous pourrez encore remettre les mails archivés. Si vous avez utilisé la corbeille, gardez la feuille 30 jours.
 
 ## Voir aussi
 
