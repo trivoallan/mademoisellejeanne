@@ -51,10 +51,19 @@ name="${TAG:-HEAD}"
 git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md hooks scripts skills
 '''
 
+[tasks."build:site"]
+description = "Build the documentation site, and fail on a link to a missing file"
+dir = "site"
+run = ["npm ci --ignore-scripts", "npm run build"]
+
+[tasks."build:channels"]
+description = "Build the site to publish: the release TAG at the root, main under next/"
+run = 'site/build-channels.sh "${TAG:-}"'
+
 [tasks."check:adrs"]
 description = "Fail on a convention to import, or on a ruling the repository does not follow"
 run = ["npx --no-install ontrack plan", "npx --no-install ontrack check"]
 
 [tasks.check]
 description = "Everything a pull request is checked on: run it before pushing"
-depends = ["test", "lint", "check:adrs"]
+depends = ["test", "lint", "build:site", "check:adrs"]

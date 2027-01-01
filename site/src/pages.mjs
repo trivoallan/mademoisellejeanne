@@ -1,0 +1,52 @@
+// What the site publishes, and where each link of a page goes. The pages stay
+// plain Markdown that GitHub also shows: no frontmatter, a title as the first
+// heading, relative links between them.
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+
+export const ROOT = path.resolve(import.meta.dirname, '../..');
+export const REPOSITORY = 'https://github.com/trivoallan/mademoisellejeanne';
+
+// The folders of docs/ for users. Contributors, agents and ADRs stay on GitHub.
+export const FOLDERS = ['tutoriel', 'guides', 'reference', 'explications'];
+
+// The path of a page on the site, or null when it is not published.
+export function slugOf(file) {
+  if (file === 'README.md') return '';
+  if (file === 'docs/glossary.md') return 'glossary';
+  const page = /^docs\/(.+)\.md$/.exec(file)?.[1];
+  return page && FOLDERS.includes(page.split('/')[0]) ? page : null;
+}
+
+// The README names docs/ by full address, because the plugin's zip has no docs/.
+const ABSOLUTE = `${REPOSITORY}/blob/main/`;
+
+// Where `url`, written in `from`, leads on the site. `from` is relative to the
+// root of the repository. Throws on a link to a file that does not exist.
+export function resolveLink(url, from, { base, ref }) {
+  let target;
+  if (url.startsWith(ABSOLUTE)) target = url.slice(ABSOLUTE.length);
+  else if (/^([a-z][a-z+.-]*:|#|\/)/i.test(url)) return url;
+  else target = path.posix.join(path.posix.dirname(from), url);
+  const [file, anchor] = target.split('#');
+  if (!existsSync(path.join(ROOT, file))) throw new Error(`${from}: broken link ${url}`);
+  const hash = anchor ? `#${anchor}` : '';
+  const slug = slugOf(file);
+  if (slug === null) return `${REPOSITORY}/blob/${ref}/${file}${hash}`;
+  return `${base}${slug}${slug ? '/' : ''}${hash}`;
+}
+
+const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
+
+// Starlight shows the title itself, so the first heading leaves the body.
+export function remarkPages(options) {
+  const visit = (node, from) => {
+    if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
+    node.children?.forEach((child) => visit(child, from));
+  };
+  return (tree, file) => {
+    const title = tree.children.findIndex((node) => node.type === 'heading' && node.depth === 1);
+    if (title !== -1) tree.children.splice(title, 1);
+    visit(tree, relative(file.path));
+  };
+}

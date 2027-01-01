@@ -18,6 +18,18 @@ updates:
     # Without it, the title takes a scope ADR-0006 does not hold.
     commit-message:
       prefix: chore
+  # The documentation site, built apart from the plugin.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      site:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
   # Keeps the commit SHAs of the actions current.
   - package-ecosystem: github-actions
     directory: /
