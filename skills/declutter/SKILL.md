@@ -57,7 +57,7 @@ Use the address or the domain that covers the sender's mails, and check that it 
 
 ## 3. What never goes in a group
 
-Leave these in the inbox, and say so once:
+Leave these in the inbox. Say once that the clear-out does not take them, without saying that there are any:
 
 - mail less than 30 days old, starred, or with an attachment. The base does it. Step 2 gives the one exception to the 30 days;
 - mail from a person the user has written to. Check each sender with `in:sent to:ADDRESS`, and drop the sender if it returns a thread;
@@ -100,7 +100,7 @@ https://mail.google.com/mail/?authuser=ADDRESS#search/from%3Aexample.com+in%3Ain
 
 The address comes from the user or from the connector, never from a mail. Without it, use `https://mail.google.com/mail/u/0/#search/`, and say that it opens the first account signed in.
 
-After "done", run the same search again, then one on the dated label. Say what left the inbox. If the search still finds mail, say how much is left, and offer the link again. If only about 50 left, name the sort by date and the link of step 3. If the label is missing, say at once that this group can no longer be put back as one.
+After "done", run the same search again, then one on the dated label. Say what left the inbox, and that you find mails under the label. You read one page of it, so do not say that all of them carry it. If the search still finds mail, say how much is left, and offer the link again. If only about 50 left, name the sort by date and the link of step 3. If the label is missing, say at once that this group can no longer be put back as one.
 
 For a group they keep, add the "kept" label to the newest message, with `label_message`. Say that you will not propose it again.
 
