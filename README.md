@@ -21,25 +21,6 @@ Pour aller plus loin :
 - [Comment Jeanne travaille](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/comment-jeanne-travaille.md)
 - [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md)
 
-## Les skills
-
-Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue de vos réglages.
-
-| Skill | Ce qu'il couvre |
-| --- | --- |
-| `setup` | L'entretien d'installation |
-| `pass` | Le passage quotidien, de l'ouverture au briefing |
-| `board` | Les actions, leurs états et la clôture |
-| `mail` | Le tri de la boîte mail |
-| `calendar` | Les rendez-vous |
-| `records` | Le journal et les pièces |
-| `month` | Le bouclage du mois écoulé et les échéances du suivant |
-| `themes` | Les thèmes de votre vie, qui rangent les actions, les pièces et le briefing |
-| `facts` | Comment un fait se vérifie avant d'être écrit |
-| `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
-
-Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `skills/mail/references/gmail.md`, avec la date de sa dernière vérification.
-
 ## Avant d'installer
 
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
@@ -190,34 +171,15 @@ Le garde-fou a répondu dans une conversation de claude.ai et dans une session c
 
 Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
-Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans connecteur. La page [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md) donne la liste complète de ce qu'il refuse et de ce qu'il ne voit pas.
+Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans connecteur. La page [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md) dit ce qu'il refuse et ce qu'il ne voit pas.
 
-## Développement
+## Contribuer
 
-Le plugin lui-même n'a besoin que de `python3`. Pour y travailler, installez [mise](https://mise.jdx.dev), qui apporte les autres outils aux versions de `mise.toml` :
+- **Modifier le plugin** : [le guide du contributeur](https://github.com/trivoallan/mademoisellejeanne/blob/main/CONTRIBUTING.md) et [la structure du dépôt](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/contribuer/structure-du-depot.md).
+- **Signaler un bug** : les [issues](https://github.com/trivoallan/mademoisellejeanne/issues). Elles sont publiques : n'y collez ni mail, ni nom, ni document.
+- **Signaler une faille** : [en privé](https://github.com/trivoallan/mademoisellejeanne/blob/main/SECURITY.md), jamais dans une issue.
 
-```bash
-mise trust && mise run setup   # une fois par clone, active aussi le hook qui refuse les secrets
-mise run check                 # avant de pousser : tests, règles d'écriture, conventions
-claude plugin validate .
-```
-
-`mise tasks` liste les autres commandes. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
-
-La documentation et les commits s'écrivent en français, les skills et le code en anglais. Le [glossaire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/glossary.md) donne les termes dans les deux langues.
-
-Le dépôt suit des conventions importées avec [ontrack](https://trivoallan.github.io/ontrack/). Celles qui sont décidées figurent dans `AGENTS.md`, et leurs raisons dans `docs/adr/`.
-
-Les skills suivent le [format Agent Skills](https://agentskills.io/specification), et `python3 scripts/check_skills.py` le contrôle. Un script lancé par un seul skill vit dans ce skill. Les autres restent dans `scripts/` : claude.ai refuse un plugin qui a un dossier `bin/` à sa racine.
-
-### Versions
-
-[release-please](https://github.com/googleapis/release-please) tient une PR ouverte, intitulée `chore: version X.Y.Z`, dès que `main` contient un `feat` ou un `fix`. Pour publier :
-
-1. Déposez `docs/releases/vX.Y.Z/highlights.md` sur `main` : ce que la version apporte et ce que l'utilisateur doit faire. Pas de titre, le workflow l'ajoute.
-2. Fusionnez la PR de version. La version GitHub contient alors le changelog, ce texte et le zip à importer sur claude.ai.
-
-La PR de version met aussi à jour le tag que propose la marketplace, dans `.claude-plugin/marketplace.json`. Ce tag et le numéro de version de `.claude-plugin/plugin.json` ne se modifient jamais à la main.
+Tout est lu, sans délai promis.
 
 ## Licence
 
