@@ -37,7 +37,7 @@ python3 "<folder of this skill>/scripts/setup.py" start
 
 ## 2. Ask four things
 
-Ask them together, each with the answer you propose first. Use the `AskUserQuestion` tool if you have it, with a second option for each, and a list otherwise:
+Ask them together, each with the answer you propose first. Use the `AskUserQuestion` tool, or the one that shows question cards under another name, with a second option for each. Search the tools that load on demand before you fall back on a list:
 
 1. **Language** the assistant speaks. Propose the one the user writes in.
 2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
