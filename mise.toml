@@ -42,7 +42,7 @@ run = [
 
 [tasks.lint]
 description = "Run Vale: the glossary blocks, the length rules warn"
-run = "vale README.md docs skills"
+run = "vale README.md CONTRIBUTING.md SECURITY.md docs skills"
 
 [tasks.build]
 description = "Build the zip to import on claude.ai, from TAG or else from the last commit"

@@ -1,0 +1,66 @@
+# Structure du dépôt
+
+## Premier niveau
+
+| Chemin | Contenu | Dans le zip |
+| --- | --- | --- |
+| `.claude-plugin/` | Fiche du plugin et marketplace | Oui |
+| `skills/` | La méthode, en anglais | Oui |
+| `hooks/` | Le branchement du garde-fou | Oui |
+| `scripts/` | Les scripts partagés | Oui |
+| `tests/` | Les tests des scripts | Non |
+| `docs/` | La documentation et les décisions | Non |
+| `.vale/` | Les règles d'écriture | Non |
+| `mise.toml` | Les outils et les commandes | Non |
+
+Le zip contient aussi le README et la licence. Les liens du README vers `docs/` sont donc des adresses complètes.
+
+## Skills
+
+| Skill | Ce qu'il couvre |
+| --- | --- |
+| `setup` | L'entretien d'installation |
+| `pass` | Le passage, de l'ouverture au briefing |
+| `board` | Les actions, leurs états et la clôture |
+| `mail` | Le tri de la boîte mail |
+| `calendar` | Les rendez-vous |
+| `records` | Le journal et les pièces |
+| `month` | Le bouclage du mois et les échéances suivantes |
+| `themes` | Les thèmes de la vie de l'utilisateur |
+| `facts` | La vérification d'un fait avant de l'écrire |
+| `guardrails` | Les interdits et les règles locales |
+
+Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
+
+| Dossier | Contenu |
+| --- | --- |
+| `references/` | Les textes lus à la demande, dont les fiches des connecteurs, datées de leur dernière vérification |
+| `scripts/` | Les scripts que ce skill est seul à lancer |
+| `assets/` | Les modèles et les données |
+
+## Scripts partagés
+
+| Fichier de `scripts/` | Rôle |
+| --- | --- |
+| `guard.py` | Le garde-fou : il juge chaque appel de connecteur |
+| `session.py` | Ce que les scripts partagent pendant une session |
+| `settings.py` | La description et le contrôle des réglages |
+| `check_skills.py` | Le contrôle du format des skills |
+
+Il n'y a pas de dossier `bin/` à la racine : claude.ai refuse un plugin qui en a un.
+
+## Documentation
+
+| Chemin | Contenu |
+| --- | --- |
+| `docs/glossary.md` | Les termes dans les deux langues |
+| `docs/adr/local/` | Les décisions du projet |
+| `docs/adr/ontrack-engineering/` | Les conventions importées avec [ontrack](https://trivoallan.github.io/ontrack/), à ne pas modifier ici |
+| `docs/agents/` | Les consignes des agents |
+| `docs/releases/` | Le texte de présentation de chaque version |
+| `docs/contribuer/` | Les pages du contributeur |
+
+## Voir aussi
+
+- [Contribuer](../../CONTRIBUTING.md)
+- [Glossaire](../glossary.md)
