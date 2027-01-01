@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.10.0...v0.11.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **mail:** ajouter le grand tri d'une boîte pleine ([#147](https://github.com/trivoallan/mademoisellejeanne/issues/147)) ([6f63a9b](https://github.com/trivoallan/mademoisellejeanne/commit/6f63a9b9f827f471238bb461df1aed7fc8f71fc8)), refs [#146](https://github.com/trivoallan/mademoisellejeanne/issues/146)
+* **mail:** laisser Jeanne archiver le grand tri dans Antigravity ([#150](https://github.com/trivoallan/mademoisellejeanne/issues/150)) ([e94bdec](https://github.com/trivoallan/mademoisellejeanne/commit/e94bdeca1c71864529475ed7d8c75e4e812849eb)), refs [#141](https://github.com/trivoallan/mademoisellejeanne/issues/141)
+
 ## [0.10.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.9.0...v0.10.0) (2027-01-01)
 
 
