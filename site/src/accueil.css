@@ -17,6 +17,10 @@
 [data-has-hero] .card-grid {
   gap: 1rem;
 }
+/* The longest title fits one line. */
+[data-has-hero] .sl-link-card .title {
+  font-size: var(--sl-text-base);
+}
 /* It would only hold links to other pages, which the text already gives. */
 [data-has-hero] main footer {
   display: none;
