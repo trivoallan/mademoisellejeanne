@@ -189,6 +189,22 @@ class Accounts(unittest.TestCase):
         self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, connections=drive)[0])
         self.assertNotIn("'Old'", self.open(self.CLUB, ["Old", "ignore"])[0])
 
+    def test_an_account_belongs_to_one_configuration(self):
+        text, state = self.open(connections=[self.GMAIL], configured=["club"])
+        self.assertNotIn("Club", text)
+        self.assertNotIn("accounts", state)
+        with self.assertRaisesRegex(Refusal, "holds another configuration"):
+            self.open(self.CLUB, connections=[self.GMAIL], configured=["Club"])
+
+    def test_a_chosen_configuration_can_follow_the_main_account(self):
+        plain = opening(settings=settings(tabs__accounts="Accounts"), accounts=[self.HEAD, self.CLUB],
+                        connections=[{"server": "Gmail", "account": "Club"}])
+        text, state = report(plain, NOW, ["Gmail_0a1b2c3e"])
+        self.assertEqual(state["accounts"], {"Gmail": "sort"})
+        self.assertNotIn("no Gmail tools", text)
+        with self.assertRaisesRegex(Refusal, "belongs to this configuration"):
+            report({**plain, "connections": [self.GMAIL]}, NOW, ["Gmail_0a1b2c3d"])
+
     def test_refuses_a_tab_it_cannot_trust(self):
         for rows, changes, reason in (((), {"accounts": None}, "'Accounts' was not read"),
                                       ((["Club", "sort"],), {}, "since is empty"),
@@ -281,6 +297,35 @@ class Script(unittest.TestCase):
         self.wake({"mode": "dry-run", "accounts": {"Gmail_0a1b2c3d": "read"}, "labels": []})
         self.assertEqual(self.open(opening(passes=[])).returncode, 1)
         self.assertEqual(json.loads(self.file.read_text()), {"mode": "dry-run"})
+
+    def choose(self, *servers):
+        return subprocess.run([sys.executable, str(SKILLS / "pass" / "scripts" / "choose.py"), *servers], env=self.env,
+                              capture_output=True, text=True)
+
+    def test_a_conversation_keeps_its_configuration(self):
+        own = [f"{name}_0a1b2c3{i}" for i, name in enumerate(
+            ("Gmail", "Google_Calendar", "Google_Docs", "Google_Drive", "Google_Sheets"))]
+        other = [name[:-1] + "f" for name in own]
+        self.assertIn("the guard did not see", self.choose(*own).stderr)
+        self.wake({})
+        for wrong in (own[:4], [*own[:4], own[0]], [*own[:4], "Google_Sheets"]):
+            self.assertEqual(self.choose(*wrong).returncode, 1)
+        for _ in range(2):
+            self.assertEqual(self.choose(*own).returncode, 0)
+        self.assertEqual(json.loads(self.file.read_text()), {"own": own})
+        self.assertIn("already has a configuration", self.choose(*other).stderr)
+        for mode in ("dry-run", "live"):
+            self.assertEqual(self.open(opening(settings=settings(mode=mode))).returncode, 0)
+        self.assertEqual(json.loads(self.file.read_text())["own"], own)
+        # A refused opening forgets neither the account nor the spreadsheet.
+        self.assertIn("another configuration", self.open(opening(book="OTHER")).stderr)
+        self.assertEqual(json.loads(self.file.read_text()), {"own": own, "opened": opening()["book"]})
+        self.assertEqual(self.choose(*other).returncode, 1)
+
+    def test_the_first_configuration_cannot_be_left_either(self):
+        self.wake({})
+        self.assertEqual(self.open(opening()).returncode, 0)
+        self.assertEqual(self.choose(*(f"{name}_0a1b2c3d" for name in "ABCDE")).returncode, 1)
 
     def test_a_refused_opening_lets_a_setup_go_on(self):
         self.wake({"mode": "setup", "book": "BOOK"})

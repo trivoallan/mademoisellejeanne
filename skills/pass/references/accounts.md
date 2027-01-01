@@ -10,7 +10,9 @@ Some tools load on demand: search for `gmail`, `calendar` and `drive` before you
 
 Give the opening script one line in `connections` for each of these servers, with its name and its label. Leave the main account out.
 
-The guard reads the name of the server. Until a pass has opened, and for an account the user did not choose, it refuses everything, even to read.
+If the configuration you opened lives in another account, that one is its main account, and the account with plain names is one of the others: see [configurations.md](configurations.md).
+
+The guard reads the name of the server. Until a pass has opened, and for an account the user did not choose, it refuses everything, even to read, except the search that lists the configurations.
 
 ## The list
 
@@ -27,7 +29,9 @@ It is in the tab `tabs.accounts`, one line per account other than the main one.
 | --- | --- |
 | `sort` | Everything you do in the main account: sort the mail, write drafts and events |
 | `read` | Read, and change nothing |
-| `ignore` | Nothing. Do not read it |
+| `ignore` | Nothing. Do not read it, except to list the configurations |
+
+An account that holds another configuration can only be ignored here. If the user says that another configuration already follows an account, ignore it here too: an account belongs to one configuration.
 
 Only the user chooses. Never change a `Use`, except to write down their answer. If Claude shows a new label for an account, the guard closes it until the user corrects the line.
 

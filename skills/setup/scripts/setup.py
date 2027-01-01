@@ -30,8 +30,11 @@ RULE = re.compile(r"\s*\|[\s:|-]*-[\s:|-]*")
 
 
 def start(book=None):
-    session_id, _ = session.current()
-    session.write(session_id, {"mode": "setup", "book": book})
+    session_id, before = session.current()
+    if "opened" in before:
+        raise Refusal("a pass was opened in this conversation. Ask for a new one to set up another configuration")
+    own = {"own": before["own"]} if "own" in before else {}  # the account choose.py was given
+    session.write(session_id, {**own, "mode": "setup", "book": book})
     return "The guard now accepts what a setup creates. It still refuses to send, to delete and to touch the mail."
 
 

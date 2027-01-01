@@ -97,6 +97,20 @@ Il n'y a qu'un briefing, un journal et un index. Les pièces vont dans le dossie
 
 Plusieurs comptes Gmail ont été observés le 1er janvier 2027. Les passages programmés, et les comptes multiples de l'agenda et de Drive, n'ont pas encore été essayés.
 
+### Tenir plusieurs configurations
+
+Jeanne peut s'occuper de plusieurs dossiers séparés depuis le même compte Claude, par exemple le vôtre et celui d'une association. Chaque configuration a son propre compte Google, avec son classeur, son journal, ses pièces, ses mails et son agenda.
+
+1. Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), ajoutez le compte dédié à Gmail, Google Agenda, Drive, Docs et Sheets.
+2. Dans une nouvelle conversation, demandez « installe une autre configuration » et donnez-lui un nom.
+3. Nommez la configuration dans chaque tâche programmée, y compris celles qui existaient déjà. Sinon, le passage s'arrête.
+
+Quand vous demandez un passage sans dire lequel, Jeanne vous pose la question. Une conversation ne sert qu'une configuration. Une fois celle-ci choisie, le garde-fou ferme les comptes Google des autres.
+
+Trello et YNAB restent communs, et seule la première configuration lit la boîte de réception de Trello. Jeanne ne travaille que sur les boards de la configuration ouverte, mais le garde-fou ne peut pas le garantir.
+
+Cette fonction n'a pas encore été essayée avec deux configurations réelles.
+
 ### Suivre vos sujets
 
 L'assistant cherche ce qui vous a échappé, sans rien vous demander. À chaque passage, il regarde vos mails récents restés sans réponse écrite. À la fin de l'installation, il remonte une fois à 12 mois de mails envoyés. Il en ouvre quelques-uns et signale une seule affaire, sous forme de question.

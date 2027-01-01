@@ -8,6 +8,8 @@ swap:
   "rapport quotidien": "briefing"
   "compte rendu du matin": "briefing"
   "question de fermeture": "question de clôture"
+  "instance": "configuration"
+  "profil": "configuration"
   "passage d'essai": "passage à blanc"
   "essai à blanc": "passage à blanc"
   "journal de bord": "journal"

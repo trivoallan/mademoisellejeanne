@@ -156,6 +156,12 @@ class Script(Case):
         file.write_text("{}")
         self.assertEqual(self.run_script("start", "BOOK").returncode, 0)
         self.assertEqual(json.loads(file.read_text()), {"mode": "setup", "book": "BOOK"})
+        file.write_text('{"own": ["Gmail_0a1b2c3d"]}')
+        self.assertEqual(self.run_script("start").returncode, 0)
+        self.assertEqual(json.loads(file.read_text()), {"own": ["Gmail_0a1b2c3d"], "mode": "setup", "book": None})
+        file.write_text('{"opened": "BOOK"}')
+        self.assertIn("a new one", self.run_script("start").stderr)
+        self.assertEqual(json.loads(file.read_text()), {"opened": "BOOK"})
 
     def test_reads_its_arguments(self):
         draft = self.root / "draft.json"

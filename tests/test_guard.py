@@ -9,6 +9,7 @@ from pathlib import Path
 GUARD = Path(__file__).parent.parent / "scripts" / "guard.py"
 sys.path.insert(0, str(GUARD.parent))
 from guard import CHANGES, PLAN_READS, READS, REFUSED, refusal  # noqa: E402
+from session import CONFIGURATIONS  # noqa: E402
 
 # A bare environment, plus what coverage needs to measure the subprocess.
 ENV = {"PATH": "/usr/bin:/bin",
@@ -257,6 +258,31 @@ class Guard(unittest.TestCase):
         self.refused(sort + "create_label", {"displayName": "Home"}, state=live)
         self.refused(sort + "create_label", {"displayName": "Sort/Today"}, state=dry)
         self.refused("mcp__Gmail__create_label", {"displayName": "Sort/Today"}, state=live)
+
+    def test_only_the_list_of_configurations_is_read_in_a_closed_account(self):
+        search, thread = "mcp__Google_Drive_0a1b2c3d__search_files", {"threadId": "1"}
+        for state in ({}, LIVE, {"own": ["Gmail_0a1b2c3e"]}):
+            self.allowed(search, CONFIGURATIONS, state=state)
+            for more in ({"excludeContentSnippets": False}, {"query": "title contains 'a'"}, {"includeRichMetadata": True}):
+                self.refused(search, {**CONFIGURATIONS, **more}, state=state)
+            self.refused("mcp__Gmail_0a1b2c3d__get_thread", thread, state=state)
+
+    def test_a_chosen_configuration_closes_the_other_accounts(self):
+        own = {"own": ["Gmail_0a1b2c3d", "Google_Drive_0a1b2c3d"]}
+        thread, label = {"threadId": "1"}, {"threadId": "1", "labelIds": ["Label_1"]}
+        for state in (own, {**SETUP, **own}, {**DRY, **own}, {**LIVE, **own}):
+            self.allowed("mcp__Gmail_0a1b2c3d__get_thread", thread, state=state)
+            for server in ("Gmail", "Gmail_0a1b2c3e", "claude_ai_Gmail"):
+                self.refused(f"mcp__{server}__get_thread", thread, state=state)
+            self.refused("mcp__Google_Drive__read_file_content", {"fileId": "1"}, state=state)
+            self.allowed("mcp__Trello__trelloReadBoard", {"action": "get"}, state=state)
+            self.allowed("mcp__YNAB__list_plans", state=state)
+        self.allowed("mcp__Gmail_0a1b2c3d__label_thread", label, state={**LIVE, **own})
+        self.refused("mcp__Gmail_0a1b2c3d__label_thread", label, state={**DRY, **own})
+        self.refused("mcp__Gmail_0a1b2c3d__send_message", state={**LIVE, **own})
+        self.allowed("mcp__Gmail_0a1b2c3d__create_label", {"displayName": "Sort/Today"}, state={**SETUP, **own})
+        # An account this configuration follows stays open, the main one included.
+        self.allowed("mcp__Gmail__get_thread", thread, state={**LIVE, **own, "accounts": {"Gmail": "read"}})
 
     def test_a_cell_changes_only_for_a_text(self):
         tool, dry = "mcp__Google_Sheets__update_spreadsheet", {**DRY, "themes_tab": 7}

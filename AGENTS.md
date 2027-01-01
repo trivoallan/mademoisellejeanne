@@ -59,6 +59,10 @@ writing:
 
 - Let the user adopt one Drive folder they own as the documents' folder. Never rename, move or delete what it already holds without their agreement. List many files at once by name only, and open one when a subject needs it.
 
+### Une configuration par compte Google (local/ADR-0008-une-configuration-par-compte-google)
+
+- Keep configurations sealed off: one Google account each, one configuration per conversation. Never let a pass read the Google account of another configuration, beyond the search that lists the spreadsheets by title.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

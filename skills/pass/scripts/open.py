@@ -7,12 +7,13 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
      "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
-     "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}],
+     "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}], "configured": ["<label>"],
      "board_ids": {"<link of a board>": "<its id>"}, "book_tabs": [{"title": "...", "sheetId": 0}],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
 From `flows` on, each one is only there when the settings name it. `board_ids`
-and `book_tabs` go with `themes`.
+and `book_tabs` go with `themes`. `configured` names the accounts that hold another
+configuration.
 
 Refuses, with exit code 1, whenever the answer could be wrong. Until it has
 accepted, the guard keeps the session in dry run.
@@ -190,7 +191,7 @@ def read_subjects(data, values, boards):
     return lines, state, errors, warnings
 
 
-def read_google(data, values, now):
+def read_google(data, values, now, own):
     """The lines about the other Google accounts, what the guard allows in them, the errors and the warnings."""
     accounts, errors, warnings = [], [], []
     if "tabs.accounts" in values:
@@ -202,11 +203,19 @@ def read_google(data, values, now):
                              "the private folder, or a folder in it")}
     lines, servers, kinds = [], {}, set()
     uses = {account["account"].casefold(): account["use"] for account in accounts}
+    configured = {name.strip().casefold() for name in data.get("configured") or []}
+    errors += [f"account {account['account']}: it holds another configuration, so this one cannot {account['use']} it"
+               for account in accounts if account["account"].casefold() in configured and account["use"] != "ignore"]
     for connection in data.get("connections") or []:
         server, name = connection["server"], connection["account"].strip()
-        if not session.OTHER_ACCOUNT.fullmatch(server):
+        if name.casefold() in configured:
+            continue
+        if server in own:
+            errors.append(f"the server {server!r} belongs to this configuration: leave it out of connections")
+        # With a chosen configuration, a plain name is another account too, and the guard closes it.
+        if not own and not session.OTHER_ACCOUNT.fullmatch(server):
             errors.append(f"the server {server!r} does not look like another account: the guard could not tell it apart")
-        kind = (name.casefold(), server.rpartition("_")[0])
+        kind = (name.casefold(), session.connector(server))
         if kind in kinds:
             errors.append(f"two connections of {kind[1]} are both called {name!r}: the user renames one of them in Claude")
         kinds.add(kind)
@@ -232,7 +241,7 @@ def read_google(data, values, now):
     return lines, {"accounts": servers, "labels": labels} if servers else {}, errors, warnings
 
 
-def report(data, now):
+def report(data, now, own=()):
     """The text for the agent, and the state for the guard."""
     values, errors, warnings = read_settings(data["settings"])
     boards, more = read_boards(data["boards"])
@@ -247,7 +256,7 @@ def report(data, now):
         subjects, labels, wrong, doubts = read_subjects(data, values, boards)
         steps, allowed = steps + subjects, {**allowed, **labels}
         errors, warnings = errors + wrong, warnings + doubts
-        accounts, known, wrong, doubts = read_google(data, values, now)
+        accounts, known, wrong, doubts = read_google(data, values, now, own)
         steps, allowed = accounts + steps, {**allowed, **known}
         errors, warnings = errors + wrong, warnings + doubts
     if errors + more:
@@ -291,11 +300,15 @@ def main():
     try:
         session_id, before = session.current()
         # Until this opening has succeeded, nothing is live and no other account is open.
-        closed = {} if before.get("mode") == "live" else {k: v for k, v in before.items() if k not in ("accounts", "labels")}
+        kept = {k: before[k] for k in ("own", "opened") if k in before}
+        closed = kept if before.get("mode") == "live" else {k: v for k, v in before.items() if k not in ("accounts", "labels")}
         if closed != before:
             session.write(session_id, closed)
-        text, state = report(json.load(sys.stdin), datetime.now(timezone.utc))
-        session.write(session_id, state)
+        data = json.load(sys.stdin)
+        if before.get("opened", data["book"]) != data["book"]:
+            raise Refusal("this conversation already opened another configuration. Ask for a new conversation")
+        text, state = report(data, datetime.now(timezone.utc), before.get("own") or [])
+        session.write(session_id, {**kept, **state, "opened": data["book"]})
         print(text)
     except Exception as error:  # whatever went wrong, the state is not known
         reason = error if isinstance(error, Refusal) else repr(error)
