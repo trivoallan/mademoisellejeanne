@@ -11,7 +11,7 @@ const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
 const FEATURES = [
   'ce-que-jeanne-sait-faire',
   'fonctions-suivi',
-  'fonctions-mails',
+  'fonctions-courriels',
   'fonctions-classement',
   'fonctions-point',
   'fonctions-controle',

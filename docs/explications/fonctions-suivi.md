@@ -4,7 +4,7 @@ Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous l
 
 ## Savoir où en est une affaire
 
-[Confiez-la en une phrase](../guides/suivre-un-sujet.md). Jeanne cherche la dernière trace écrite, et repère aussi vos mails restés sans réponse.
+[Confiez-la en une phrase](../guides/suivre-un-sujet.md). Jeanne cherche la dernière trace écrite, et repère aussi vos courriels restés sans réponse.
 
 > **Vous :** « Où en est le devis du plombier ? »
 >
@@ -16,7 +16,7 @@ Elle prépare la relance dans vos brouillons. Vous la relisez, et vous l'envoyez
 
 ## Réunir actions et rendez-vous
 
-Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans Trello](../guides/gerer-ses-actions.md). Un rendez-vous fixé par mail rejoint votre agenda.
+Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans Trello](../guides/gerer-ses-actions.md). Un rendez-vous fixé par courriel rejoint votre agenda.
 
 ## Choisir quoi faire maintenant
 
@@ -35,5 +35,5 @@ Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous la
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Trier vos mails](fonctions-mails.md)
+- [Trier vos courriels](fonctions-courriels.md)
 - [Accueil](../../README.md)

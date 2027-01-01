@@ -1,10 +1,10 @@
-# Trier vos mails
+# Trier vos courriels
 
 Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boîte pleine. Les exemples sont inventés.
 
 ## Trier ce qui arrive
 
-À chaque point, elle lit les nouveaux mails, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+À chaque point, elle lit les nouveaux courriels, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 > **Jeanne :** « L'école demande une attestation avant vendredi. Les 41 publicités sont archivées. »
 
@@ -14,7 +14,7 @@ C'est [le grand tri](../guides/vider-sa-boite.md) : elle repère les expéditeur
 
 > **Vous :** « Archive 1 et 3, garde 2. »
 
-Pour des milliers de mails, [une feuille de calcul](../guides/vider-une-tres-grosse-boite.md) les compte par expéditeur. Vous cochez, elle archive.
+Pour des milliers de courriels, [une feuille de calcul](../guides/vider-une-tres-grosse-boite.md) les compte par expéditeur. Vous cochez, elle archive.
 
 ## Recevoir moins de publicités
 
@@ -22,9 +22,9 @@ Elle vous montre [où vous désabonner](../guides/vider-sa-boite.md#arrêter-les
 
 ## Revenir en arrière
 
-Un mail archivé n'est pas supprimé. Un paquet entier peut [retrouver sa place](../guides/vider-sa-boite.md#revenir-en-arrière).
+Un courriel archivé n'est pas supprimé. Un paquet entier peut [retrouver sa place](../guides/vider-sa-boite.md#revenir-en-arrière).
 
-> **Vous :** « Remets les mails de cette boutique. »
+> **Vous :** « Remets les courriels de cette boutique. »
 
 ## Voir aussi
 

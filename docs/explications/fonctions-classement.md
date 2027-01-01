@@ -4,7 +4,7 @@ Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et
 
 ## Retrouver un papier
 
-Elle classe ceux qui arrivent par mail dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
+Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
 
 > **Jeanne :** « La facture d'électricité est classée dans Maison : 84 €, à payer le 15. »
 

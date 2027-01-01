@@ -22,7 +22,7 @@ Pour chaque compte, [vous choisissez](../guides/comptes-google.md) : elle le lit
 
 ## Séparer deux vies
 
-La vôtre et celle d'une association, par exemple. [Chaque configuration](../guides/plusieurs-configurations.md) a ses mails, ses papiers et ses règles.
+La vôtre et celle d'une association, par exemple. [Chaque configuration](../guides/plusieurs-configurations.md) a ses courriels, ses papiers et ses règles.
 
 > **Vous :** « Fais le point pour Club. »
 
