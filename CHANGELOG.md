@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.13.0...v0.14.0) (2027-01-01)
+
+
+### Nouveautés
+
+* parler d'affaires, de papiers et de courriels ([#190](https://github.com/trivoallan/mademoisellejeanne/issues/190)) ([df7c2df](https://github.com/trivoallan/mademoisellejeanne/commit/df7c2dfaecb15cb58bf1b5b40237b93d9a1fc041))
+
 ## [0.13.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.12.0...v0.13.0) (2027-01-01)
 
 
