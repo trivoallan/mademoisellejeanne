@@ -86,6 +86,7 @@ Say in a few sentences:
 - that nothing in their mail or calendar has changed;
 - **to correct the assistant**, they say so, and it proposes a local rule;
 - **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". Offer to create it if you have a tool for that, and do it only if they accept;
+- **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
 - **to let it act**, they write `live` in the spreadsheet, after reading a few reports: see `guardrails`.
 
 Do not suggest going live yourself on the first day.

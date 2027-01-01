@@ -19,7 +19,9 @@
     "tabs.index": "Index",
     "tabs.wanted": "Wanted",
     "tabs.passes": "Passes",
-    "tabs.closures": "Closures"
+    "tabs.closures": "Closures",
+    "tabs.flows": "Flows",
+    "tabs.months": "Months"
   },
   "boards": [
     {
@@ -42,6 +44,8 @@
     "index": ["Document", "Date", "What it established", "State", "Note"],
     "wanted": ["Document", "Why it is needed", "Who has it"],
     "passes": ["Date"],
-    "closures": ["Date", "Proposed", "Accepted"]
+    "closures": ["Date", "Proposed", "Accepted"],
+    "flows": ["Flow", "Document", "Document due", "Payment due", "Amount", "Source", "Budget cell", "Budget label"],
+    "months": ["Month", "Closed on", "Found", "Still missing"]
   }
 }

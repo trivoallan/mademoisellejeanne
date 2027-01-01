@@ -5,7 +5,11 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
 
     {"book": "<id of the spreadsheet>", "folder": "<id of its folder>",
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
-     "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]]}
+     "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
+     "flows": [[...]], "months": [[...]],
+     "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
+
+The last four are only there when the settings name them.
 
 Refuses, with exit code 1, whenever the answer could be wrong. Until it has
 accepted, the guard keeps the session in dry run.
@@ -22,16 +26,17 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import session  # noqa: E402
 from session import Refusal, drive_id  # noqa: E402
-from settings import COLUMNS, cells, read_boards, read_settings  # noqa: E402
+from settings import COLUMNS, cells, due, read_boards, read_flows, read_months, read_settings  # noqa: E402
 
 STREAK = 5
+QUIET = 3
 
 
-def window(passes, now):
-    """When the previous pass closed."""
+def window(passes, now, line=-1):
+    """When the previous pass closed, or the pass on another line."""
     if not passes:
         raise Refusal("no pass is recorded. Add a first line with the date to start from.")
-    raw = passes[-1][0]
+    raw = passes[line][0]
     try:
         closed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
@@ -66,6 +71,97 @@ def check_private(permissions, wanted):
             raise Refusal(f"the {what} is shared ({names}). Only the user may open it: they close the access in Drive")
 
 
+def to_close(months, first, now):
+    """The months that ended without a line in the tab, oldest first. Both dates are local."""
+    done = {m["month"] for m in months}
+    year, month = map(int, min(done, default=f"{first:%Y-%m}").split("-"))
+    left = []
+    while (year, month) < (now.year, now.month):
+        left += [f"{year}-{month:02}"] if f"{year}-{month:02}" not in done else []
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return left
+
+
+def month_lines(flows, months, left, now):
+    """What the monthly step has to do. Nothing in an ordinary pass."""
+    waiting = [m for m in months if m["missing"]]
+    lines = [f"month       {m['month']} still waits for: {m['missing']}" for m in waiting]
+    lines += [f"month       {month} has ended: close it" for month in left]
+    if not lines:
+        return []
+    lines += [f"month       {now:%Y-%m} has begun: prepare it"] if left else []
+    for month in [*left, f"{now:%Y-%m}"]:
+        for flow in flows:
+            what = {"document": flow["document"] or "document", "payment": flow["amount"] or "payment"}
+            lines += [f"  {month}   {kind} due  {flow['name']}: {text}" for kind, text in what.items()
+                      if int(month[-2:]) in (due(flow[f"{kind}_due"]) or ())]
+    lines += [f"  unknown   {kind} of {flow['name']}: ask, and expect nothing meanwhile"
+              for flow in flows for kind in ("document", "payment") if due(flow[f"{kind}_due"]) is None]
+    if not flows:
+        lines.append("  no flow is listed: propose a list")
+    last = sorted(months, key=lambda m: m["month"])[-QUIET:]
+    if len(last) == QUIET and all(m["found"] == "0" for m in last):
+        lines.append(f"  the last {QUIET} months brought nothing: offer to stop the monthly step")
+    return lines
+
+
+def read_budget(data, values, flows):
+    """What the guard allows around the budget, the errors and the warnings."""
+    state, errors, warnings = {}, [], []
+    listed = [flow for flow in flows if flow["cell"]]
+    if "budget.file" in values:
+        identifier = drive_id(values["budget.file"])
+        if identifier == data["book"]:
+            errors.append("budget.file is the assistant's own spreadsheet")
+        tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("budget_tabs") or []}
+        allowed = []
+        for flow in listed:
+            tab, row, column = session.cell(flow["cell"])
+            if tab in tabs:
+                allowed.append([tabs[tab], row, column])
+            else:
+                errors.append(f"flow {flow['name']!r}: the budget file has no tab {tab!r}")
+        state["budget"] = {"file": identifier, "cells": allowed}
+    elif listed:
+        errors.append("some flows name a cell of the budget, but budget.file is missing")
+    if names := values.get("budget.plans"):
+        plans = data.get("plans")
+        if plans is None:
+            warnings.append("YNAB was not read: say so, and leave the months waiting for it")
+        ids = {plan["name"]: plan["id"] for plan in plans or []}
+        errors += [f"budget.plans: YNAB has no plan {name!r}" for name in names if plans is not None and name not in ids]
+        state["plans"] = [ids[name] for name in names if name in ids]
+    return state, errors, warnings
+
+
+def read_monthly(data, values, now):
+    """The lines of the monthly step, what the guard allows for it, the errors and the warnings."""
+    named = [f"tabs.{tab}" in values for tab in ("flows", "months")]
+    if not all(named):
+        errors = ["tabs.flows and tabs.months go together: one of them is missing"] if any(named) else []
+        if not any(named) and ("budget.file" in values or "budget.plans" in values):
+            errors.append("the budget needs tabs.flows and tabs.months")
+        return ["month       not set up: see the skill month"], {}, errors, []
+    missing = [tab for tab in ("flows", "months") if not data.get(tab)]
+    if missing:
+        return [], {}, [f"the tab {values[f'tabs.{tab}']!r} was not read, header included" for tab in missing], []
+    flows, errors = read_flows(data["flows"])
+    months, more = read_months(data["months"])
+    errors += more
+    if errors:
+        return [], {}, errors, []
+    zone = ZoneInfo(values["timezone"])
+    here = now.astimezone(zone)
+    errors += [f"the month {m['month']} has not ended, so it cannot be closed"
+               for m in months if m["month"] >= f"{here:%Y-%m}"]
+    state, more, warnings = read_budget(data, values, flows)
+    left = to_close(months, window(cells(data["passes"]), now, 0).astimezone(zone), here)
+    lines = month_lines(flows, months, left, here)
+    lines += [f"budget      {values['budget.file']}"] if lines and "budget.file" in values else []
+    lines += [f"ynab        {name}" for name in values.get("budget.plans", []) if lines]
+    return lines, state, errors + more, warnings
+
+
 def report(data, now):
     """The text for the agent, and the state for the guard."""
     values, errors, warnings = read_settings(data["settings"])
@@ -74,6 +170,10 @@ def report(data, now):
         errors.append("mode is still setup: the setup is not finished")
     if not errors and values.get("mail.since", "") > f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}":
         errors.append(f"mail.since is in the future: {values['mail.since']!r}")
+    monthly, allowed = [], {}
+    if not errors:
+        monthly, allowed, wrong, doubts = read_monthly(data, values, now)
+        errors, warnings = errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
     journal = drive_id(values["files.journal"])
@@ -99,11 +199,12 @@ def report(data, now):
         lines.append(f"mail        only `after:{values['mail.since'].replace('-', '/')}`: leave older mail where it is")
     rules = data.get("rules") or []
     lines += [f"local rule  {r['title']}: read it, {r['id']}" for r in rules] or ["local rule  none"]
+    lines += monthly
     lines += [f"WARNING     {warning}" for warning in warnings]
     if advice := closure_advice(cells(data["closures"])):
         lines.append(advice)
     state = {"mode": values["mode"], "book": data["book"], "docs": [journal, *(r["id"] for r in rules)],
-             "folders": [data["folder"], *folders.values()]}
+             "folders": [data["folder"], *folders.values()], **allowed}
     return "\n".join(lines), state
 
 

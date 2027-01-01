@@ -7,7 +7,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from helpers import OWNER, SKILLS, opening, settings
+from helpers import OWNER, SKILLS, monthly, opening, settings
 from open import Refusal, closure_advice, report, window
 
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
@@ -69,6 +69,81 @@ class Report(unittest.TestCase):
 
     def test_warns_about_an_unknown_setting(self):
         self.assertIn("'x'", report(opening(settings=[*settings(), ["x", "y"]]), NOW)[0])
+
+
+class Monthly(unittest.TestCase):
+    RENT = ["Rent", "notice", "monthly", "monthly", "500", "lease", "Charges!F5", "Rent"]
+    TAX = ["Tax", "", "9", "unknown"]
+    FILE = "https://docs.google.com/spreadsheets/d/BUDGET/edit"
+
+    def text(self, *flows, now=NOW, **changes):
+        return report(monthly(*flows, **changes), now)[0]
+
+    def errors(self, **changes):
+        with self.assertRaises(Refusal) as caught:
+            report(monthly(self.RENT, **changes), NOW)
+        return str(caught.exception)
+
+    def test_an_ordinary_pass_says_nothing(self):
+        text = self.text(self.TAX, months=[["2029-12", "2030-01-02"]])
+        self.assertNotIn("month  ", text)
+        self.assertNotIn("Tax", text)
+        self.assertIn("not set up", report(opening(), NOW)[0])
+
+    def test_closes_every_month_that_ended_one_by_one(self):
+        # The first pass took place in November, whatever the later ones wrote.
+        passes = [["Date"], ["2029-11-20T06:00:00Z"], ["2030-01-04T06:00:00Z"]]
+        text = self.text(self.RENT[:6], self.TAX, passes=passes)
+        for part in ("2029-11 has ended", "2029-12 has ended", "2030-01 has begun", "2029-11   document due  Rent: notice",
+                     "2030-01   payment due  Rent: 500", "unknown   payment of Tax"):
+            self.assertIn(part, text)
+        self.assertNotIn("document due  Tax", text)
+        text = self.text(months=[["2029-10", "x"], ["2029-12", "x"]], passes=passes)
+        self.assertIn("2029-11 has ended", text)
+        self.assertNotIn("2029-12 has ended", text)
+        self.assertIn("no flow is listed", text)
+
+    def test_the_month_is_the_one_of_the_user(self):
+        late = datetime(2029, 12, 31, 23, 30, tzinfo=timezone.utc)
+        rows = {"months": [["2029-11", "x"]], "passes": [["Date"], ["2029-12-30T06:00:00Z"]], "now": late}
+        paris = settings(tabs__flows="F", tabs__months="M", timezone="Europe/Paris")
+        self.assertNotIn("2029-12 has ended", self.text(**rows))
+        self.assertIn("2029-12 has ended", self.text(**rows, settings=paris))
+
+    def test_a_month_in_waiting_and_a_useless_step(self):
+        text = self.text(months=[["2029-12", "x", "2", "YNAB"]])
+        self.assertIn("2029-12 still waits for: YNAB", text)
+        self.assertNotIn("has begun", text)
+        quiet = [["2029-10", "x", "0"], ["2029-11", "x", "0"]]
+        self.assertIn("offer to stop", self.text(months=[*quiet, ["2029-12", "x", "0", "y"]]))
+        self.assertNotIn("offer to stop", self.text(months=[*quiet, ["2029-12", "x", "1", "y"]]))
+
+    def budget(self, **changes):
+        rows = settings(tabs__flows="F", tabs__months="M", budget__file=self.FILE, budget__plans="Home")
+        return monthly(self.RENT, **{"settings": rows, "budget_tabs": [{"title": "Charges"}],
+                                     "plans": [{"id": "P1", "name": "Home"}, {"id": "P2", "name": "Old"}], **changes})
+
+    def test_tells_the_guard_the_cells_and_the_plans(self):
+        text, state = report(self.budget(), NOW)
+        self.assertEqual((state["budget"], state["plans"]), ({"file": "BUDGET", "cells": [[0, 4, 5]]}, ["P1"]))
+        self.assertIn(self.FILE, text)
+        text, state = report(self.budget(plans=None), NOW)
+        self.assertIn("YNAB was not read", text)
+        self.assertEqual(state["plans"], [])
+
+    def test_refuses_a_budget_it_cannot_place(self):
+        with self.assertRaises(Refusal) as caught:
+            report(self.budget(budget_tabs=[], plans=[], book="BUDGET"), NOW)
+        for part in ("no tab 'Charges'", "no plan 'Home'", "own spreadsheet"):
+            self.assertIn(part, str(caught.exception))
+        self.assertIn("budget.file is missing", self.errors())
+
+    def test_refuses_tabs_it_cannot_trust(self):
+        self.assertIn("has not ended", self.errors(months=[["2030-01", "x"]], flows=[["Flow"], self.TAX]))
+        self.assertIn("'Flows' was not read", self.errors(flows=None))
+        self.assertIn("is not a month", self.errors(months=[["x", "x"]]))
+        self.assertIn("go together", self.errors(settings=settings(tabs__flows="Flows")))
+        self.assertIn("budget needs", self.errors(settings=settings(budget__plans="Home")))
 
 
 class Script(unittest.TestCase):

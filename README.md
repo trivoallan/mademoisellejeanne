@@ -14,7 +14,7 @@ Le plugin porte la méthode, la même pour tout le monde. Vos données, vos rég
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
 | `dry-run` | Lire, et écrire son compte rendu dans le dossier privé. C'est le mode de départ |
-| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal |
+| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal, remplir les cases de budget que vous avez listées |
 
 Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.
 
@@ -30,6 +30,7 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 | `mail` | Le tri de la boîte mail |
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les pièces |
+| `month` | Le bouclage du mois écoulé et les échéances du suivant |
 | `facts` | Comment un fait se vérifie avant d'être écrit |
 | `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
 
@@ -44,6 +45,17 @@ L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du 
 Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
 
 **Pour qu'il puisse agir**, lisez quelques comptes rendus, puis écrivez vous-même `live` à la ligne `mode` du classeur. Le garde-fou refuse que l'assistant le fasse à votre place.
+
+### Suivre les mois, et un budget
+
+Au premier passage d'un nouveau mois, l'assistant boucle le précédent. Il réclame les pièces qui devaient arriver et signale les écarts de montant. Il liste ensuite les échéances à venir. Il s'appuie sur l'onglet des flux, où figure ce qui revient : loyer, salaire, prêts, abonnements. Il vous propose les lignes, et vous les acceptez.
+
+Deux réglages, facultatifs, ajoutent votre budget :
+
+- **`budget.plans`** nomme un plan YNAB, une ligne par plan. L'assistant le lit sans jamais le modifier. Vos comptes et vos paiements passent alors par Claude, et parfois ceux d'un proche. En ajoutant la ligne, vous donnez votre accord.
+- **`budget.file`** porte le lien de votre budget Google Sheets. L'assistant n'y écrit que des montants, dans les cases que vous avez inscrites vous-même dans l'onglet des flux.
+
+Quand vous avez rempli YNAB, dites-lui « c'est saisi » : il compare vos enveloppes aux échéances.
 
 ### Venir d'un dépôt GitHub
 
@@ -67,7 +79,7 @@ Le garde-fou a répondu dans une conversation de claude.ai et dans une session c
 
 Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
-Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets, Trello et YNAB. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
 
 Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé : l'ouverture le vérifie pour le dossier privé. Il a besoin de `python3`.
 

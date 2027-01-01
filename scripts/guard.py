@@ -39,6 +39,8 @@ READS = {
     "trelloReadMember", "trelloReadPlanner", "trelloReadWorkspace", "trelloSearch",
     # Google Docs and Sheets
     "read_doc", "get_spreadsheet", "get_values",
+    # YNAB: the names of the plans, and nothing of what they hold
+    "list_plans",
 }
 
 _DRAFT = {"attachments", "bcc", "body", "cc", "htmlBody", "includeSignature", "subject", "to"}
@@ -47,6 +49,9 @@ _EVENT = {
     "overrideReminders", "recurrenceData", "startTime", "summary", "timeZone", "useDefaultReminders", "visibility",
 }
 _CARD = {"desc", "due", "dueReminder", "name"}
+
+# YNAB is only read, and only the plans the user named in the settings.
+PLAN_READS = {"list_category_details", "list_current_month", "list_transactions"}
 
 # The changes the skills make, each with the arguments they may use. A Trello
 # tool does several things, so its action is part of the key.
@@ -87,12 +92,13 @@ SETUP = {
 # The edits the skills make inside a file. None removes a line.
 EDITS = {
     "update_doc": {"createParagraphBullets", "insertText", "updateParagraphStyle", "updateTextStyle"},
-    "update_spreadsheet": {"appendCells", "updateCells"},
+    "update_spreadsheet": {"addSheet", "appendCells", "updateCells"},
 }
 
 _SENDS = "it reaches someone else. Prepare a draft and let the user send it."
 _DESTROYS = "it destroys data. Archive, or remove a label, instead."
 _UNUSED = "the assistant never needs it. Let the user do it."
+_READ_ONLY = "the assistant only reads YNAB. Tell the user what to enter."
 _TYPES = "it reads a text as if it were typed, so one that starts with = runs. Use update_spreadsheet with stringValue."
 
 # Known tools that stay refused in every mode, with the reason to report.
@@ -110,6 +116,14 @@ REFUSED = {
     **dict.fromkeys(("append_values", "update_formulas", "update_values"), _TYPES),
     "batch_clear_values": _DESTROYS,
     **dict.fromkeys((
+        "create_category", "create_scheduled_transaction", "create_transaction", "update_categories",
+        "update_category_group", "update_month_categories", "update_scheduled_transaction", "update_transactions",
+    ), _READ_ONLY),
+    **dict.fromkeys((
+        "get_ynab_skill", "get_ynab_skill_data", "list_accounts", "list_months", "list_payee_activity",
+        "list_scheduled_transactions", "search_payees",
+    ), _UNUSED),
+    **dict.fromkeys((
         "copy_file", "copy_sheet_to_another_spreadsheet", "insert_dimension", "create_label", "trelloWriteBoard", "trelloWriteInbox", "trelloWriteList",
         "trelloWritePlanner", "unmark_message_spam", "unmark_thread_spam", "untrash_message", "untrash_thread",
         "update_label", "update_message_labels",
@@ -126,27 +140,55 @@ ARGUMENTS = {
 }
 
 
-def holds(value, key):
-    """Whether a key appears anywhere inside a request."""
+def found(value, key):
+    """Every value a key has, anywhere inside a request."""
     if isinstance(value, dict):
-        return key in value or any(holds(v, key) for v in value.values())
-    return isinstance(value, list) and any(holds(v, key) for v in value)
+        return [v for k, v in value.items() if k == key] + [hit for v in value.values() for hit in found(v, key)]
+    return [hit for v in value for hit in found(v, key)] if isinstance(value, list) else []
+
+
+def refused_budget(requests, cells):
+    """Why a change in the user's budget file is refused, or None.
+
+    Only an amount, and only in a cell the user listed. Anything else in the
+    request is refused, since a cell left out of a line is emptied.
+    """
+    for request in requests:
+        edit = request.get("updateCells")
+        if set(request) != {"updateCells"} or not isinstance(edit, dict) or set(edit) != {"start", "rows", "fields"}:
+            return "in the budget file, use updateCells alone, with start, rows and fields."
+        if edit["fields"] != "userEnteredValue":
+            return "in the budget file, set fields to userEnteredValue: the rest belongs to the user."
+        start = edit["start"]
+        place = [start.get(key, 0) for key in ("sheetId", "rowIndex", "columnIndex")]
+        if not edit["rows"] or edit["rows"] != [{"values": [{"userEnteredValue": {"numberValue": n}}]}
+                            for n in found(edit["rows"], "numberValue")[:1] if type(n) in (int, float)]:
+            return "in the budget file, write one amount at a time, as a numberValue."
+        if place not in cells:
+            return "the user did not list this cell of their budget. Give them the amount instead."
+    return None
 
 
 def refused_edit(name, args, state):
     """Why an edit inside a Google file is refused, or None."""
     sheet = name == "update_spreadsheet"
+    requests = args.get("requests")
+    readable = isinstance(requests, list) and all(isinstance(r, dict) for r in requests)
+    budget = state.get("budget") or {}
+    if sheet and readable and budget and args.get("spreadsheetId") == budget["file"]:
+        return refused_budget(requests, budget["cells"])
     ours = [state.get("book")] if sheet else state.get("docs") or []
     target = args.get("spreadsheetId" if sheet else "documentId")
     if not target or target not in ours:
         return "this file is not the user's spreadsheet, journal or rules. Open the pass first."
-    requests = args.get("requests")
-    if not isinstance(requests, list) or not all(isinstance(r, dict) for r in requests):
+    if not readable:
         return "its requests cannot be read."
     for kind in sorted({key for request in requests for key in request} - EDITS[name]):
         return f"the assistant never makes the edit {kind!r}. Nothing is removed from the file."
-    if holds(requests, "formulaValue"):
+    if found(requests, "formulaValue"):
         return "it writes a formula. Write the text with stringValue."
+    if sheet and any(session.cell(text) for text in found(requests, "stringValue")):
+        return "it names a cell of the budget. The user lists those cells themselves: show them the text to copy."
     if not sheet and not (args.get("writeControl") or {}).get("requiredRevisionId"):
         return "it may overwrite a newer version. Read the document, then give its revisionId as requiredRevisionId."
     return None
@@ -190,6 +232,10 @@ def refusal(tool, args, state):
         return None
 
     args = args if isinstance(args, dict) else {}
+    if name in PLAN_READS:
+        if args.get("plan_id") in (state.get("plans") or []):
+            return None
+        return "it reads a YNAB plan the settings do not name. Give the plan_id of one they name, once the pass is open."
     tool_name = name
     if name.startswith("trelloWrite"):
         name = f"{name} {args.get('action')}"

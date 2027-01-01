@@ -13,6 +13,8 @@ Tried on 1 January 2027, unless stated otherwise. Connectors change: when a call
   ```
 
 - **Change a cell** with `updateCells`. Its `start` counts from zero, header included: `B2` is `"rowIndex": 1, "columnIndex": 1`. Set `fields` to `userEnteredValue`, or the link of the cell goes too. Read the line again just before, because the user may have sorted the tab.
+- **Add a tab** with `addSheet` and its `title`, then its header with `appendCells`. The answer gives the `sheetId`.
+- **The user's budget is another file**, with its own rules: see the skill `month`.
 - **Empty a cell** with an empty `stringValue`.
 - **`sheetId` is not the position of the tab.** Ask `get_spreadsheet` for `sheets.properties.title` and `sheets.properties.sheetId`.
 - **Read a tab** with `get_values`, as `Index!A:E`. Put a name with a space between single quotes. Empty lines and cells at the end are left out, so a line may be shorter than the header.
