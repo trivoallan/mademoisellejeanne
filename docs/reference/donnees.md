@@ -1,6 +1,6 @@
 # Ce que Jeanne lit, change et garde
 
-Version 0.10.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
+Version 0.11.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
 
 ## Ce qu'elle lit à chaque passage
 
@@ -26,7 +26,7 @@ Elle ouvre aussi quelques mails envoyés ces 12 derniers mois, pour trouver une 
 
 ## Pendant un grand tri
 
-Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. C'est vous qui archivez.
+Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. Dans Claude, c'est vous qui archivez. Dans Antigravity, elle archive les paquets que vous nommez.
 
 ## Ce qu'elle change
 

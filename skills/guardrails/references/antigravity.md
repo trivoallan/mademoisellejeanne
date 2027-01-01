@@ -20,7 +20,7 @@ What you write in a command is read by the shell, and a mail can hold anything.
 - **Put long text, and text that came from a mail or a document, in a file**, whenever the command takes one. Write the file with your file tool, in the temporary folder.
 - **Put every other value between single quotes.** Replace each `'` inside it with `’`.
 - **Run one command at a time**, without `;`, `&&` or a pipe. The user reads what they are asked to allow.
-- **Use only the `mutate` commands that the sheets name.** Never reach the same result with another command, a script or a browser.
+- **Use only the `mutate` commands that the sheets name.** Never reach the same result with another command, a script or a browser. One script is allowed, `inbox.py` of `declutter`. It repeats two of these commands, `add-label` and `archive`, on a group the user has named.
 
 ## Block the commands
 
