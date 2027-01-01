@@ -33,7 +33,7 @@ Say what you will do, then wait for a yes:
 
 - you look at the sender, subject, date and first words of the mails in the inbox, and open none;
 - the user archives in Gmail the groups they choose, and you guide them. An archived mail leaves the inbox and a search still finds it;
-- nothing is deleted, and everything can be put back;
+- nothing is deleted, and everything can be put back. Claude asks for their agreement before each action, except in Auto mode: advise them to stay out of it;
 - what you read goes through the servers of Anthropic, or of Google in Antigravity.
 
 If several Gmail accounts are connected, ask which one. Ask whether they are at a computer: on a phone, Gmail selects 50 conversations at a time. On a phone, offer to start later.

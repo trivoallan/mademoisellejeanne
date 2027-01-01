@@ -16,11 +16,11 @@ Ouvrez une conversation neuve dans Claude et écrivez :
 installe mademoisellejeanne
 ```
 
-Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ». Elle vous demande ensuite de bloquer les outils qui envoient, partagent ou suppriment, si ce n'est pas déjà fait. Dans le même message, elle annonce quatre réglages.
+Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ». Elle annonce ensuite quatre réglages.
 
 ## 2. Vérifiez les quatre réglages
 
-Ce sont votre langue, votre fuseau, votre agenda et le dossier où ranger vos papiers. S'ils vous conviennent, répondez seulement pour le blocage. Sinon, corrigez-les d'une phrase. Tout pourra se changer plus tard.
+Ce sont votre langue, votre fuseau, votre agenda et le dossier où ranger vos papiers. S'ils vous conviennent, répondez « ok ». Sinon, corrigez-les d'une phrase. Tout pourra se changer plus tard.
 
 Claude peut aussi vous demander d'autoriser la création d'un dossier ou d'un fichier. Acceptez.
 

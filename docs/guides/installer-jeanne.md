@@ -14,14 +14,7 @@ Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 
 Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
 
-## 2. Bloquer les outils dangereux
-
-Dans la même page, ouvrez chaque connecteur et bloquez les outils qui envoient, partagent ou suppriment. [La liste est ici](../reference/modes-et-garde-fou.md#outils-à-bloquer). Claude ne pourra plus s'en servir, même dans vos autres conversations.
-
-> [!WARNING]
-> Ne sautez pas cette étape. Sans ce blocage, seules ses consignes retiennent Jeanne d'envoyer, de partager ou de supprimer.
-
-## 3. Ajouter le plugin
+## 2. Ajouter le plugin
 
 **Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
 
@@ -35,9 +28,14 @@ https://github.com/trivoallan/mademoisellejeanne
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-## 4. Lancer l'installation
+## 3. Lancer l'installation
+
+> [!WARNING]
+> Restez hors du mode Auto. Claude vous demande alors votre accord avant chaque action. Lisez-le avant de dire oui.
 
 Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers, puis fait un premier passage à blanc.
+
+Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous la laisserez agir.
 
 Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
 

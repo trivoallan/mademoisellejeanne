@@ -48,10 +48,6 @@ writing:
 
 - Keep the user's actions in one place: the actions tab of their spreadsheet by default, or Trello if they ask for it, never both. Never require a Trello account. Write a rule about actions once, in the skill `board`, and keep what differs in its two sheets.
 
-### Sans hook, les outils se bloquent dans Claude (local/ADR-0011-sans-hook-les-outils-se-bloquent-dans-claude)
-
-- Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`. An open one is a warning, and turns a scheduled pass into a dry run.
-
 ### Documentation, commits et fiche du plugin en français (local/ADR-0012-fiche-du-plugin-en-francais)
 
 ```yaml
@@ -79,6 +75,11 @@ docs:
 
 - Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
 - Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!NOTE]` for what was never tried, `[!TIP]` for advice. Number a list only when its items are steps: the site draws it as such.
+
+### Bloquer les outils au passage en live (local/ADR-0014-bloquer-les-outils-au-passage-en-live)
+
+- Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`.
+- Never ask the user to block a tool in Claude during a setup, a clear-out or a dry run. Advise it when they go live or schedule a pass. In `live`, an open tool is a warning, and turns a scheduled pass into a dry run.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
