@@ -21,6 +21,7 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 
 | Skill | Ce qu'il couvre |
 | --- | --- |
+| `welcome` | Le bonjour, et la première conversation avec un nouvel utilisateur |
 | `setup` | L'entretien d'installation |
 | `pass` | Le passage, de l'ouverture au briefing |
 | `board` | Les actions, leurs états et la clôture |
