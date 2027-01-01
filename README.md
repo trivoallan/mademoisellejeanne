@@ -14,12 +14,12 @@ Le plugin porte la méthode, la même pour tout le monde. Vos données, vos rég
 - **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, vos actions, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
 - **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient. Ce dossier peut être neuf, ou [celui que vous avez déjà](#partir-dun-dossier-déjà-rempli).
 
-| Mode | Ce que l'assistant peut faire par les connecteurs |
-| --- | --- |
-| `dry-run` | Lire, écrire son compte rendu dans le dossier privé, et noter dans le classeur les thèmes que vous avez décidés. C'est le mode de départ |
-| `live` | Lire, écrire des brouillons, étiqueter, archiver, tenir la liste des actions, déposer des pièces, tenir le journal, créer l'étiquette d'un thème accepté, remplir les cases de budget que vous avez listées |
+L'assistant commence en `dry-run` : il lit, et n'écrit que ses comptes rendus et vos thèmes. En `live`, il agit pour de bon. Dans les deux modes, un garde-fou refuse d'envoyer, de partager, d'inviter ou de supprimer.
 
-Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.
+Pour aller plus loin :
+
+- [Comment Jeanne travaille](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/comment-jeanne-travaille.md)
+- [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md)
 
 ## Les skills
 
@@ -39,6 +39,16 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 | `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
 
 Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `skills/mail/references/gmail.md`, avec la date de sa dernière vérification.
+
+## Avant d'installer
+
+- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
+- Elle commence à blanc, et vous seul la faites passer en `live`.
+- Un garde-fou lui refuse d'envoyer, de partager et de supprimer. Il réduit le risque sans l'annuler.
+- Elle se trompe parfois. C'est un logiciel expérimental, sans garantie.
+
+Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/donnees.md).
 
 ## Installation
 
@@ -180,11 +190,7 @@ Le garde-fou a répondu dans une conversation de claude.ai et dans une session c
 
 Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
-Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets, Trello et YNAB. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills. Il refuse d'écrire dans Trello quand vos actions sont dans le classeur.
-
-Il reconnaît un autre compte Google au nom de ses outils, tel que Claude le donne. Si Claude change cette façon de nommer, il faudra l'adapter.
-
-Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé : l'ouverture le vérifie pour le dossier privé. Il a besoin de `python3`.
+Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans connecteur. La page [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md) donne la liste complète de ce qu'il refuse et de ce qu'il ne voit pas.
 
 ## Développement
 

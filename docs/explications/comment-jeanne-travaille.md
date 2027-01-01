@@ -1,0 +1,40 @@
+# Comment Jeanne travaille
+
+Jeanne ne veille pas en continu. Elle travaille par passages, et chacun se termine par un briefing. Tout le reste découle de ce rythme.
+
+## Le passage et sa fenêtre
+
+Un passage regarde ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans passage n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux passages.
+
+Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage en `live` est le plus gros : il reprend tout depuis l'installation.
+
+## Une action ou un fait
+
+« Demander le devis au plombier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur onglet, les faits dans le journal, avec leur date et leur source.
+
+Cette séparation explique la question de clôture. Quand une action se termine, Jeanne demande ce qu'elle a établi, pour que le fait survive à l'action.
+
+## Sujets et thèmes
+
+Un sujet est une affaire précise, comme le devis du plombier. Jeanne ne tient aucune fiche pour lui : elle le reconstitue à partir des mails, des actions et des pièces. Un thème est plus large et dure, comme la maison. Il sert à ranger.
+
+## Elle demande au lieu d'affirmer
+
+Jeanne ne voit que les traces écrites. Si le plombier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Ses questions ne sont pas de la timidité : vous seul avez l'autre moitié de l'histoire.
+
+Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
+
+## Elle commence à blanc
+
+Chaque boîte mail a ses habitudes. À blanc, une erreur coûte une ligne dans un compte rendu. En `live`, elle coûte un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
+
+## Tout vit chez vous
+
+Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des pièces contient vos documents, et peut se partager.
+
+## Voir aussi
+
+- [Glossaire](../glossary.md)
+- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
+- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
+- [Sommaire](../../README.md)

@@ -1,0 +1,54 @@
+# Ce que Jeanne lit, change et garde
+
+Version 0.8.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
+
+## Ce qu'elle lit à chaque passage
+
+| Service | Lecture |
+| --- | --- |
+| Gmail | Les mails reçus et envoyés, depuis les 30 jours avant l'installation |
+| Google Agenda | L'agenda choisi à l'installation |
+| Google Drive | Le dossier privé et le dossier des pièces |
+| Trello, en option | Les boards inscrits dans les réglages, et la boîte de réception |
+| YNAB, en option | Les plans nommés dans les réglages |
+
+Elle lit aussi les autres comptes Google réglés sur `read` ou `sort`. Si vous lui nommez une affaire, elle cherche dans 12 mois de mails.
+
+## Ce qu'elle regarde une seule fois
+
+Au premier passage, pour trouver vos thèmes, elle voit sans rien ouvrir :
+
+- les expéditeurs, les objets et les extraits de 12 mois de mails ;
+- les titres de 12 mois de rendez-vous ;
+- les noms des dossiers et des fichiers de tout votre Drive.
+
+Elle ouvre aussi quelques mails envoyés ces 12 derniers mois, pour trouver une affaire restée sans réponse. Vous pouvez refuser ces deux recherches.
+
+## Ce qu'elle change
+
+| Moment | Changements |
+| --- | --- |
+| Installation | Elle crée le dossier privé, le classeur, le journal, les labels et le dossier des pièces, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
+| À blanc | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
+| En `live` | Elle étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des pièces, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
+
+Un mail archivé reste dans « Tous les messages ». Si elle reformule une action, seul le briefing garde vos mots d'origine.
+
+## Ce qui est gardé
+
+| Où | Quoi | Combien de temps |
+| --- | --- | --- |
+| Dossier privé | Réglages, actions, index, journal, règles locales, comptes rendus | Jusqu'à ce que vous le supprimiez |
+| Dossier des pièces | Vos documents | Jusqu'à ce que vous le supprimiez |
+| Anthropic | Vos conversations, avec ce que Claude y a lu | [30 jours après leur suppression](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), sauf exceptions |
+| Auteur de Jeanne | Rien | – |
+
+Si vous autorisez l'entraînement des modèles, Anthropic peut garder une copie sans votre identité jusqu'à cinq ans. Anthropic [n'entraîne pas ses modèles](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) sur vos mails, votre Drive et votre agenda. L'autorisation fait exception pour les réponses qui les citent, comme un briefing.
+
+Ces règles d'Anthropic ont été relues le 1er janvier 2027.
+
+## Voir aussi
+
+- [Avant d'installer](../explications/avant-d-installer.md)
+- [Modes et garde-fou](modes-et-garde-fou.md)
+- [Sommaire](../../README.md)
