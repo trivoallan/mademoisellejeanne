@@ -34,9 +34,15 @@ Every sorted thread lands in exactly one section, or in information or machine n
 
 Sections are not columns. A section holds threads and a column holds actions. One thread may lead to no card, or to three. Keep no link between the two.
 
-## After a pass, the inbox is empty
+## What stays in the inbox
 
-Archive every thread you read. Keeping one in the inbox confuses "I have seen it" with "I must deal with it". If you could not sort a thread, it goes to `review`.
+Archive every thread you sort. Keeping one in the inbox confuses "I have seen it" with "I must deal with it". If you could not sort a thread, it goes to `review`.
+
+Only three kinds of mail stay, without a label:
+
+- **Mail older than `mail.since`.** The user had it before the assistant. Never sort, label or archive it, at any pass.
+- **A thread whose document is not filed yet.** Label and archive it only once the document is in Drive. If the filing fails, the next pass finds the thread there. `records` says when a document cannot be filed.
+- **Mail that arrived during the pass.** The next pass sorts it.
 
 ## Two sections empty themselves
 

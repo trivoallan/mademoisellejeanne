@@ -4,6 +4,8 @@
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
+    // Dependabot starts its titles with a capital: "chore: Bump …".
+    'subject-case': [0],
     'scope-enum': [2, 'always', ['pass', 'board', 'mail', 'calendar', 'records', 'facts', 'guard']],
   },
 };

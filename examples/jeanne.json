@@ -37,13 +37,17 @@
       "review": "Sort/Review"
     },
     "draft_label": "paperwork",
+    "since": "2030-01-01",
     "ideas_sources": ["bandcamp.com"],
     "sent_query": "in:sent newer_than:45d -subject:backup"
   },
+  "drive": {
+    "name": "Paperwork",
+    "url": "https://drive.google.com/drive/folders/EXAMPLE3"
+  },
   "files": {
     "journal": "JOURNAL.md",
-    "documents": "documents",
-    "index": "documents/README.md",
+    "index": "INDEX.md",
     "wanted": "WANTED.md",
     "passes": "passes.csv",
     "closures": "closures.csv",

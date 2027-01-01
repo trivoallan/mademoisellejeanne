@@ -37,11 +37,16 @@ class Config(unittest.TestCase):
 
     def test_names_everything_missing(self):
         broken = json.loads(json.dumps(EXAMPLE))
-        del broken["boards"][1]["columns"]["done"], broken["mail"]["labels"]["review"], broken["files"]["journal"]
+        del broken["boards"][1]["columns"]["done"], broken["mail"]["labels"]["review"], broken["files"]["journal"], broken["drive"]
         with self.assertRaises(Refusal) as caught:
             check(broken)
-        for name in ("boards[1].columns.done", "mail.labels.review", "files.journal"):
+        for name in ("boards[1].columns.done", "mail.labels.review", "files.journal", "drive.name", "drive.url"):
             self.assertIn(name, str(caught.exception))
+
+    def test_refuses_an_unreadable_mail_date(self):
+        for since in ("last month", "", None, 2030):
+            with self.assertRaises(Refusal, msg=since):
+                check({**EXAMPLE, "mail": {**EXAMPLE["mail"], "since": since}})
 
 
 class Closures(unittest.TestCase):
@@ -86,7 +91,7 @@ class Opening(unittest.TestCase):
     def test_opens(self):
         done = self.open()
         self.assertEqual(done.returncode, 0, done.stderr)
-        for text in ("DRY RUN", "since 2026-01-02T06:00:00Z", "garden.md", "Garden club"):
+        for text in ("DRY RUN", "since 2026-01-02T06:00:00Z", "garden.md", "Garden club", "after:2030/01/01", "folders/EXAMPLE3"):
             self.assertIn(text, done.stdout)
         self.assertNotIn("WARNING", done.stdout)
 

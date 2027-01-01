@@ -35,12 +35,8 @@ The known bias is to dramatise: a report becomes a crisis, a coincidence a cause
 
 ## Searching the file
 
-1. **List every title in the journal, and read the list.** A word search misses synonyms, and a reader does not: a question about loan insurance should find the entry that only names the insurer.
-
-   ```bash
-   grep -nE '^\*\*[0-9]{2}/[0-9]{2}/[0-9]{4} — ' JOURNAL
-   ```
+1. **List every title in the journal, and read the list.** A word search misses synonyms, and a reader does not: a question about loan insurance should find the entry that only names the insurer. The command is in `records`, under "The journal".
 2. Read in full the entries you kept, at their line numbers.
-3. Then search by word, in the journal and in the documents.
+3. Then search by word, in the journal, in the index and inside the documents in Drive: see `records`.
 
 If you find nothing, say where you looked and with which words. Never write that the file knows nothing. Do not replace the list of titles with a tool that returns a selection, because you cannot see what it left out.

@@ -1,6 +1,6 @@
 ---
 name: pass
-description: Run the personal assistant's pass over the board, the calendar and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
+description: Run the personal assistant's pass over the board, the calendar, the documents and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
 ---
 
 # Pass
@@ -8,6 +8,8 @@ description: Run the personal assistant's pass over the board, the calendar and 
 A pass reads everything, sorts what came in, looks for what is missing, and reports. The order below prevents duplicates and lost items, so keep it.
 
 Write to the user in the `language` set in `jeanne.json`. Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `mail` and `records`. Then read every local rule the opening script lists. A local rule wins over a skill, except over a prohibition in `guardrails`.
+
+In a Claude chat the guard does not load. Stop there, as `guardrails` says under "Where it works".
 
 ## 1. Open
 
@@ -17,15 +19,17 @@ Before you read anything else, run [scripts/open.py](scripts/open.py). Stay in t
 python3 "<folder of this skill>/scripts/open.py"
 ```
 
-If it stops, stop too, and tell the user why. Stale files read normally and say something false, so never work around a refusal.
+If it stops, stop too, and tell the user why. If what it lacks is `drive`, offer to add the folder: see the last section of `setup`. Stale files read normally and say something false, so never work around a refusal.
 
 The script prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 
+If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
+
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
-## 2. Read the board, then the calendar
+## 2. Read the board, the calendar, then the documents
 
-Read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Only then open the mailbox, and write nothing before that.
+Read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Then check who can open the Drive folder, and compare it with the index, as `records` describes. Only then open the mailbox, and write nothing before that.
 
 Having read the board first is what lets you recognise a card that already exists. There is no lookup table to consult instead.
 
@@ -49,17 +53,15 @@ A card still visible in the done column has not been handled, whatever its date:
 
 ## 4. Sort the mailbox
 
-Read the inbox thread by thread, with the full body when the subject is not enough. Put each thread in one of seven piles: the five sections of `mail`, plus **information** and **machine noise**. The first five get their label. All seven are archived.
+Read the inbox thread by thread, with the full body when the subject is not enough. Put each thread in one of seven piles: the five sections of `mail`, plus **information** and **machine noise**. The first five get their label, and all seven are archived. Leave alone what `mail` lists under "What stays in the inbox". A thread that brings a document waits for step 6.
 
 Report machine noise as one line per problem. Twenty alerts about two outages are two lines.
-
-At the end, count the inbox again. It must be empty, except for mail that arrived during the pass.
 
 ## 5. Look for what is missing
 
 The inbox only shows what arrives. This step is the one that is easily forgotten, and the one that brings the most.
 
-- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one.
+- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one. Skip what machines send from the user's address, such as a server's alerts: nobody owes them an answer.
 - **Expected answers and documents.** Reread the board, the journal and the list of wanted documents, and search the mailbox for what they expect. Did the receipt arrive? Did that person answer?
 - **The follow-up section.** Compare it with what you found. If a thread no longer waits for anything, remove your label. Leave the user's star alone.
 - **Deadlines that approach with no mail about them.** Suggest a reminder.
@@ -72,11 +74,15 @@ What you find here is a question, never a finding: the answer may have come by p
 | --- | --- |
 | An action | A card, in to-do, or in triage when in doubt, on the board whose scope covers it |
 | A fact | The journal, dated, with its source |
-| A document received or expected | The documents folder and its index, or the list of wanted documents |
+| A document received or expected | The Drive folder and the index, or the list of wanted documents |
 
 A fact never goes on a card, and an action never goes in the journal. When one message brings both, the card points to the journal without copying it.
 
+Once a document is filed, label and archive the thread that brought it.
+
 Rewrite the cards the user wrote, as `board` describes.
+
+At the end, count the inbox again. Only what `mail` lets stay may be left.
 
 ## 7. Brief
 
@@ -85,7 +91,8 @@ The briefing says, in full sentences:
 - **What was archived**, by category. Nothing disappears silently.
 - **What you doubt.** For each thread sent to Review, why you hesitate.
 - **Overdue wake dates**, card by card.
-- **Questions**: closures, appointments, silences.
+- **Documents**: who else can open the folder, files you found there with the name and folder you propose, and threads left in the inbox.
+- **Questions**: closures, appointments, silences, documents gone from Drive.
 - **Proposed closures**: see `board`. Leave the section out when there are none, without comment.
 - **Rewritten cards**: the user's words next to yours, one line per card. It is the only place where a misreading shows.
 
