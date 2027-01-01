@@ -1,11 +1,11 @@
 ---
 name: setup
-description: Set up the personal assistant for a new user, by interview. Creates their Trello board, Gmail labels, Google Drive folders, journal and settings, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, or to move records kept in a GitHub repository to Google Drive.
+description: Set up the personal assistant for a new user, by interview. Creates their Gmail labels, Google Drive folders, journal, settings and list of actions, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, to move their actions from Trello to the spreadsheet, or to move records kept in a GitHub repository to Google Drive.
 ---
 
 # Setup
 
-Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the board, the labels and the Drive folders is what the user asked for.
+Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for.
 
 Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
@@ -14,7 +14,7 @@ Write to the user in their own language, in plain words. They know Claude and Go
 Before you read anything, say this in a few sentences, and wait for the user's "ok":
 
 - **if several Google accounts are connected**, you read only the main one, and those they will choose. Name them as Claude labels them: see [accounts.md](../pass/references/accounts.md);
-- **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, the board, and the assistant's two folders;
+- **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, and the assistant's two folders. Add their board if they asked for Trello;
 - **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
 - **once, during that same pass**, you open a few mails they sent in the last 12 months, to look for one matter they may have left without an answer;
 - what you read passes through Claude, so through Anthropic's servers. What you keep goes into their own Drive;
@@ -22,7 +22,7 @@ Before you read anything, say this in a few sentences, and wait for the user's "
 
 **If the user asks for another configuration**, follow [Add a configuration](#add-a-configuration) before you read anything.
 
-Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
+Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. Add Trello only if the user asked for it. If one is missing or signed out, name it, say where to connect it, and wait.
 
 Then look for the spreadsheet of this configuration, as the first step of `pass` does:
 
@@ -30,6 +30,7 @@ Then look for the spreadsheet of this configuration, as the first step of `pass`
 | --- | --- |
 | Nothing | Go on. If the user keeps their records in a repository, go to the last section |
 | `mode` is `setup` | An interrupted setup: take the answers from it, and go on from step 4 |
+| `mode` is anything else, and they ask to leave Trello | Follow [Move the actions out of Trello](#move-the-actions-out-of-trello) |
 | `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
 
 Then tell the guard that a setup begins. If the script refuses, stop, as `guardrails` says under "Where it works":
@@ -43,11 +44,13 @@ python3 "<folder of this skill>/scripts/setup.py" start
 Ask them together, each with the answer you propose first. Use the `AskUserQuestion` tool, or the one that shows question cards under another name, with a second option for each. Search the tools that load on demand before you fall back on a list:
 
 1. **Language** the assistant speaks. Propose the one the user writes in.
-2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
+2. **Time zone.** Propose the one their calendar gives, as an IANA name such as `Europe/Paris`.
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
-4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork", which the board takes too. For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
+4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork". For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
 **Only if several Google accounts are connected**, ask one more question for each account other than the main one, except those that hold another configuration: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. The guard keeps these accounts closed until the first pass opens, so read nothing in them during the setup.
+
+**The actions go in a tab of the spreadsheet.** Do not ask about it. If the user says that they want Trello, set `trello` to `true` in the draft of step 3, and give the board the name of the documents' folder. It needs a Trello account and its connector. Say that the setup keeps the actions in one place, and that only Trello lets them follow actions with others.
 
 Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 
@@ -66,15 +69,17 @@ Then tell them, and wait for their agreement:
 - you file new documents in their subfolders, and never rename, move or delete what is already there;
 - who can open the folder will see the documents you add. Name these people. If the folder itself is open by a link or to an organisation, nothing is filed until they close that access.
 
-Write its title as `drive.name` and its link as `drive.url` in the draft of step 3, before you build the spreadsheet. Otherwise a setup that resumes would create another folder. Give the board the same name, unless they want another.
+Write its title as `drive.name` and its link as `drive.url` in the draft of step 3, before you build the spreadsheet. Otherwise a setup that resumes would create another folder.
 
 ## 3. Write the spreadsheet first
 
-Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty, except the one of an adopted folder.
+Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, states, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty, except the one of an adopted folder.
 
-Then compare with what exists: the open boards, the Gmail labels, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never take over or rename one. The only exception is the documents' folder they gave you the link of.
+Then compare with what exists: the Gmail labels, the open boards with Trello, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never take over or rename one. The only exception is the documents' folder they gave you the link of.
 
-If the user already has other open boards, the new one may cover the same ground. Show their names, and ask what the new board is for. Write the answer as the board's `scope`, instead of "everything". If something else already sorts this mailbox, such as another assistant or a scheduled task, say that the two would undo each other's work once this one is `live`, and that one of them must stop first.
+With Trello, if the user already has other open boards, the new one may cover the same ground. Show their names, and ask what the new board is for. Write the answer as the board's `scope`, instead of "everything".
+
+If something else already sorts this mailbox, such as another assistant or a scheduled task, say that the two would undo each other's work once this one is `live`, and that one of them must stop first.
 
 ```bash
 python3 "<folder of this skill>/scripts/setup.py" book draft.json book.xlsx
@@ -96,7 +101,7 @@ Write each link in its cell as soon as you have it, with `updateCells`: see the 
 
 - **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template of `records`, [journal.md](../records/assets/journal.md), translated, with today's date on its first entry.
 - **The documents' folder**, at the root of Drive, only if `drive.url` is empty. Look for it by name once more, because Drive accepts two of the same name.
-- **The board.** Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the spreadsheet. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
+- **The board**, only with Trello. Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the boards tab. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
 - **The labels**: the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
 
 Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`. It comes last on purpose: it says that the setup is complete.
@@ -105,18 +110,19 @@ Read everything back, and compare with the spreadsheet. Then write `dry-run` bes
 
 Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the guard refuses to create a board or a label.
 
-It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It looks for one matter they may have forgotten: see `pass`. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
+It is a dry run: it reads the actions, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It looks for one matter they may have forgotten: see `pass`. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
 
 ## 6. Hand over
 
 Say in a few sentences:
 
-- what was created, with a link to each: board, labels, folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
+- what was created, with a link to each: labels, folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
 - that they can add documents to the documents' folder themselves, and share it. If they have an older folder of documents, they can move it inside in Drive: the next pass lists it, and changes nothing in it. The private folder must stay private, or the assistant stops;
 - that nothing in their mail or calendar has changed;
 - that they can ask you to watch a matter, or where it stands, in one sentence;
+- that their actions are in a tab of the spreadsheet, which they never have to open. To note an idea between two passes, they tell you, send themselves a mail, or add a line;
 - **to correct the assistant**, they say so, and it proposes a local rule;
-- **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
+- **to run it regularly**, they schedule a task that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
 - **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
 - **to let it act**, they first read a few reports, then write `live` in the spreadsheet themselves. Explain the four points of "Going live" in `guardrails`, the way back included.
 
@@ -130,14 +136,28 @@ A second configuration lives in its own Google account, and shares nothing with 
 2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there.
 3. That account needs its own connection to Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. If one is missing, say where to add it: https://claude.ai/customize/connectors, the connector, then "Add another account". Wait.
 4. If it is not the account with plain names, choose it with `choose.py`, as `configurations.md` describes. Use only its tools from now on.
-5. Follow this setup from the reads of step 1. Call the spreadsheet `Mademoiselle Jeanne - <name>`, and the private folder too. Propose a board and a documents' folder that carry the name.
+5. Follow this setup from the reads of step 1. Call the spreadsheet `Mademoiselle Jeanne - <name>`, and the private folder too. Propose a documents' folder that carries the name.
 6. At the end, give the text of its scheduled task, which names it: "Run the `pass` skill of mademoisellejeanne for the configuration Club". **The tasks that already exist must name theirs too**, or they will stop: show the user which text to change. The first configuration is called "Mademoiselle Jeanne".
 
 Change nothing in the other configurations. To resume an interrupted one, choose its account first, then go on from step 4 of the setup.
 
+## Move the actions out of Trello
+
+An existing setup keeps Trello until the user asks for this. Work in a new conversation, outside a pass, and only when the user is there. It works in `dry-run` and in `live`.
+
+1. Read the settings, the boards tab, and who can open the private folder. If it is not private, stop.
+2. Read every open card of every board in the settings, with its comments and checklists, page by page. Show the number of cards per column. Say that the boards will stay as they are, and that their scopes disappear, because one tab holds everything. If others can open a board, say that they will no longer see what follows. Wait for the user's agreement.
+3. Run `setup.py start <id of the spreadsheet>`, and add the tab with `addSheet` and its header: the `actions` header of [assets/draft.json](assets/draft.json), translated. If an earlier attempt left the tab there, compare it with the boards and add only what is missing.
+4. Write one line per card, in the order of the header. The label gives the theme, today is the creation date, and "Last seen" repeats the state. The notes take the comments and every checklist, word for word. It is the only time you write in them. Keep the rest of a description in the context. Leave "Last seen" empty for a card without a `Context` line or a `Notes` checklist, because the user wrote it.
+5. Read the tab back. Compare the number of lines with the number of cards, in each state, and every date. If something is missing, name it, add it, and do not go on before the two agree.
+6. Add one setting per state, from `actions.triage` to `actions.closed`, with the words you used. Change the line `tabs.boards` last, in one call: `tabs.actions`, and the name of the new tab. Until then the next pass still uses Trello.
+7. Say that the next pass uses the tab, and that the user may close the boards themselves. Change nothing in Trello.
+
+To use Trello later, the user creates a board with its columns. They fill in a boards tab, with the `boards` header of the draft, then write `tabs.boards` in place of `tabs.actions`. Nothing copies the actions back: say so first.
+
 ## Move records kept in a repository
 
-Before version 0.5.0, the journal, the index, the settings and the rules lived in a GitHub repository, with a `jeanne.json` at its root. The user opens a session on that repository, up to date, and asks for the move. The board, the labels and the documents' folder stay as they are.
+Before version 0.5.0, the journal, the index, the settings and the rules lived in a GitHub repository, with a `jeanne.json` at its root. The user opens a session on that repository, up to date, and asks for the move. The Trello board, the labels and the documents' folder stay as they are.
 
 1. Check the ground as in step 1, and run `setup.py start`.
 2. Copy `assets/draft.json` outside the repository, and translate its tabs and headers. Then run `setup.py move <repository> draft.json book.xlsx`. It prints the number of lines it took from each file, and the lines it could not place. Show the latter to the user.

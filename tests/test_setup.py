@@ -10,7 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from helpers import SKILLS
-from settings import ACCOUNT, BOARD, FLOW, MONTH, SETTINGS, THEME, read_boards, read_settings
+from settings import ACCOUNT, ACTION, BOARD, FLOW, MONTH, SETTINGS, STATES, THEME, read_actions, read_boards, read_settings
 from setup import Refusal, book, move
 from workbook import MAIN, RELS
 
@@ -50,7 +50,7 @@ class Book(Case):
     def test_writes_a_spreadsheet_the_pass_understands(self):
         text = book(self.draft, self.out, NOW)
         tabs, _ = load(self.out)
-        self.assertEqual(list(tabs), ["Settings", "Boards", "Index", "Wanted", "Passes", "Closures", "Flows", "Months",
+        self.assertEqual(list(tabs), ["Settings", "Actions", "Index", "Wanted", "Passes", "Closures", "Flows", "Months",
                                       "Themes", "Accounts"])
         values, errors, warnings = read_settings(tabs["Settings"])
         self.assertEqual((values["mode"], values["mail.since"], warnings), ("setup", "2029-12-08", []))
@@ -62,6 +62,15 @@ class Book(Case):
         for key in [*left, "mode"]:
             row = [r[0] for r in tabs["Settings"]].index(key) + 1
             self.assertIn(f"Settings!B{row}  {key}", text)
+        self.assertNotIn("Boards", text)
+        self.assertNotIn("tabs.boards", values)
+        self.assertEqual(read_actions(tabs["Actions"], {state: values[f"actions.{state}"] for state in STATES}), ([], []))
+
+    def test_writes_a_board_when_the_user_asks_for_trello(self):
+        text = book({**self.draft, "trello": True}, self.out, NOW)
+        tabs, _ = load(self.out)
+        self.assertNotIn("Actions", tabs)
+        self.assertFalse([row for row in tabs["Settings"] if row[0].startswith("actions.") or row[0] == "tabs.actions"])
         self.assertIn("Boards!B2", text)
         self.assertEqual(len(read_boards(tabs["Boards"])[1]), 1)
 
@@ -80,18 +89,20 @@ class Book(Case):
 
     def test_the_draft_knows_every_required_setting(self):
         required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
-        self.assertEqual(set(self.draft["settings"]), required | {"tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts"})
+        self.assertEqual(set(self.draft["settings"]), required | {"tabs.actions", "tabs.boards", *(f"actions.{state}" for state in STATES),
+                                                                "tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts"})
         self.assertEqual(len(self.draft["headers"]["flows"]), len(FLOW))
         self.assertEqual(len(self.draft["headers"]["months"]), len(MONTH))
         self.assertEqual(len(self.draft["headers"]["themes"]), len(THEME))
         self.assertEqual(len(self.draft["headers"]["accounts"]), len(ACCOUNT))
+        self.assertEqual(len(self.draft["headers"]["actions"]), len(ACTION))
         self.assertEqual(list(self.draft["boards"][0]), list(BOARD))
 
     def test_refuses_a_bad_draft(self):
         self.draft["settings"]["timezone"] = "Paris"
         with self.assertRaises(Refusal):
             book(self.draft, self.out, NOW)
-        self.draft["settings"].update({"timezone": "Europe/Paris", "tabs.index": "Boards"})
+        self.draft["settings"].update({"timezone": "Europe/Paris", "tabs.index": "Actions"})
         with self.assertRaises(Refusal):
             book(self.draft, self.out, NOW)
         self.assertFalse(self.out.exists())

@@ -21,7 +21,7 @@ It is in the tab `tabs.themes`, one line per theme and one per subject. The open
 | Theme | Its name, in the user's language |
 | Subject | Empty on the line of the theme itself |
 | State | `open`, `closed` or `refused`. These words stay in English, like `live` |
-| Label | The name of its Trello label, once it exists. Empty for a subject |
+| Label | The name of its Trello label, once it exists. Empty for a subject, and without Trello |
 | Folder | The link of its folder in Drive, once it exists |
 
 **During the dry runs** too, write in this tab what the user accepts or refuses. It is the only tab a dry run may change. Check first who can open the private folder, as in `live`. Use `update_spreadsheet`, with `appendCells`, or `updateCells` and `start`, and always give the `sheetId` of the tab. Leave the columns Label and Folder empty for what does not exist yet: a dry run creates neither.
@@ -41,7 +41,7 @@ Look at names, and open nothing:
 1. **Mail, the last 12 months.** Use `search_threads` with `newer_than:1y -category:promotions -category:social`. Keep the senders, the subjects and the previews. The limit in `mail.since` does not apply here, because you only look: never label or archive what you find.
 2. **Calendar, the last 12 months.** Keep the titles of the events, and what comes back.
 3. **Drive.** Search with `owner = 'me'` and `excludeContentSnippets`. Read the names of the folders first, because they show how the user already divides their life. Then read the names of the files.
-4. **The boards.** Read the labels with `list_labels`. Take the name of a label that fits as the name of the theme.
+4. **The Trello boards**, if the user has some in the settings. Read the labels with `list_labels`. Take the name of a label that fits as the name of the theme.
 
 If the mailbox is too full to list, take one page of 50 threads for each month. Say in the briefing that you read a sample.
 
@@ -62,17 +62,17 @@ Give one line per theme, with the traces that led to it:
 
 It makes one question in the briefing: accept the list, or change it. The user may rename, merge or drop themes in their answer. Write what they accept as `open`. Write what they drop as `refused`.
 
-**A sensitive theme**, such as health, a divorce, debts or a trial, is proposed like the others, but never without a warning. Say that anyone who can open the board or the documents' folder will see its name. Offer a neutral name, such as "Personal", and let the user choose. Use the name they chose everywhere, and never explain it in a card, a label or a folder.
+**A sensitive theme**, such as health, a divorce, debts or a trial, is proposed like the others, but never without a warning. Say that anyone who can open the Trello board or the documents' folder will see its name. Offer a neutral name, such as "Personal", and let the user choose. Use the name they chose everywhere, and never explain it in a card, a label or a folder.
 
 ## Use it
 
-- **Cards.** Give a card the label of its theme: see `board`.
+- **Cards.** Give a card the label of its theme. In the actions tab, write its name in the theme column: see `board`.
 - **Documents.** File a document in the folder of its theme, or of its subject: see `records`.
 - **What fits no theme** stays without a label. Never force it into the nearest one.
 
 In `live`, create what an accepted theme needs, when a first card or document calls for it:
 
-1. **The label**, on the board of the card. Look for it with `list_labels` first. If it is missing, use `create_label` with a color the board does not use yet, then write its name in the tab.
+1. **The label**, only with Trello, on the board of the card. Look for it with `list_labels` first. If it is missing, use `create_label` with a color the board does not use yet, then write its name in the tab.
 2. **The folder**, in the documents' folder. If one of the user's own folders already fits, use it as it is, whatever its name. Otherwise create it. Write its link in the tab.
 
 ## Review it at every pass

@@ -1,6 +1,6 @@
 ---
 name: pass
-description: Run the personal assistant's pass over the board, the calendar, the documents and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
+description: Run the personal assistant's pass over the actions, the calendar, the documents and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
 ---
 
 # Pass
@@ -18,12 +18,12 @@ Find the user's spreadsheet, and read nothing else yet. Each Google account may 
 
 Its folder is the **private folder**. Then read:
 
-1. the whole first tab, which holds the settings, and the tab that `tabs.boards` names;
+1. the whole first tab, which holds the settings, and the whole tab that `tabs.actions` or `tabs.boards` names. The settings hold only one of the two;
 2. the header, the first line and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
-6. only if the settings name it: the whole tab `tabs.themes`, the title and `sheetId` of each tab of the spreadsheet, and the `id` that `trelloReadBoard` returns for the link of each board;
+6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`. With both `tabs.themes` and `tabs.boards`, the `id` that `trelloReadBoard` returns for the link of each board;
 7. only if the settings name it: the whole tab `tabs.accounts`. In every case, the other Google accounts connected to Claude, as `connections`: see [references/accounts.md](references/accounts.md).
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
@@ -34,14 +34,16 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "permissions": {"<id>": [<what the tool returned>]},
  "rules": [{"id": "<document id>", "title": "<title>"}],
  "settings": [["Setting", "Value"], ["mode", "dry-run"]],
- "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
+ "actions": [["Action", "State"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
- "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}], "board_ids": {"<link of the board>": "<its id>"},
+ "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}],
  "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}],
  "configured": ["<label of an account that holds another configuration>"]}
 JSON
 ```
+
+If the settings name `tabs.boards`, leave `actions` out, and give `"boards": [["Name", "Link"]]` and `"board_ids": {"<link of the board>": "<its id>"}` instead.
 
 If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, the guard keeps the session in dry run.
 
@@ -63,17 +65,17 @@ Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), wha
 
 Read [references/subjects.md](references/subjects.md) at every pass: it says how to follow a subject until its end.
 
-## 2. Read the board, the calendar, then the documents
+## 2. Read the actions, the calendar, then the documents
 
-Read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Then check who can open the Drive folder, and compare it with the index, as `records` describes. Only then open the mailbox, and write nothing before that.
+Read the whole actions tab, notes included. With Trello instead, read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Then check who can open the Drive folder, and compare it with the index, as `records` describes. Only then open the mailbox, and write nothing before that.
 
-Having read the board first is what lets you recognise a card that already exists. There is no lookup table to consult instead.
+Having read the actions first is what lets you recognise a card that already exists. There is no lookup table to consult instead.
 
 If a source cannot be read, say so in the briefing. An unread calendar does not mean that no appointment took place.
 
 ## 3. Pick up the signals
 
-Handle each of these once, in this order:
+Handle each of these once, in this order. With the actions tab, the opening already names the lines: [actions.md](../board/references/actions.md) says what each signal means.
 
 | Signal | What to do |
 | --- | --- |
@@ -111,7 +113,7 @@ What you find here is a question, never a finding: the answer may have come by p
 
 | What you found | Where it goes |
 | --- | --- |
-| An action | A card, in to-do, or in triage when in doubt, on the board whose scope covers it |
+| An action | A card, in to-do, or in triage when in doubt, and with Trello on the board whose scope covers it |
 | A fact | The journal, dated, with its source |
 | A document received or expected | The Drive folder and the index, or the list of wanted documents |
 
@@ -175,8 +177,9 @@ In this order:
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
 3. Write the line of each month you closed: see `month`.
-4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so the pass writes nothing after it.
-5. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
+4. With the actions tab, copy the state into "Last seen" for the lines the user changed: see [actions.md](../board/references/actions.md).
+5. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so the pass writes nothing after it.
+6. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
 

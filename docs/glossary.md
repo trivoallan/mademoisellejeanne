@@ -4,7 +4,8 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 
 | english | french | avoid english | avoid french | definition |
 | --- | --- | --- | --- | --- |
-| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit. Son périmètre est fixé dans les réglages. |
+| actions tab | onglet des actions |  |  | L'onglet du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
+| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à l'onglet des actions. Son périmètre est fixé dans les réglages. |
 | briefing | briefing | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un passage dit à l'utilisateur quand il se termine. |
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
@@ -25,5 +26,5 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des pièces manquantes. |
 | subject | sujet |  | sous-thème | Une affaire précise, suivie du début à la fin, comme le devis du plombier. Il a un sous-dossier quand ses pièces s'accumulent, jamais d'étiquette. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des pièces. |
-| wake date | date de réveil | wake-up date | date de rappel | Le jour où une carte en attente d'une date revient dans les choses à faire. |
+| wake date | date de réveil | wake-up date | date de rappel | Le jour où une action en attente d'une date revient dans les choses à faire. |
 | window | fenêtre |  |  | Le temps écoulé depuis le passage précédent. Ce qui y a bougé revient à ce passage. |
