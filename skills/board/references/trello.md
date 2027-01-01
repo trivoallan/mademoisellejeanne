@@ -9,4 +9,5 @@ Checked on 1 January 2027, unless stated otherwise. Connectors change: when a ca
 - **Dates are in UTC.** Convert them to the user's time zone before you show them.
 - **The Trello inbox** is not a board. Read it with the inbox tool.
 - **`mark_done` is not the done column.** It ticks the card where it stands. Use `move`.
+- **The hook allows few changes:** create, update, move, archive and label a card, and create a checklist. It refuses a move that names a `boardId`, so leave it out.
 - **Comments reach other members of the board**, so the hook refuses them.

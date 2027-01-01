@@ -50,6 +50,10 @@ writing:
 
 - Keep the user's documents (PDFs, scans, photos) in their Google Drive folder only, never in their repository. The journal, the index, the list of wanted documents, the settings and the local rules stay in the repository.
 
+### Un garde-fou à liste fermée (local/ADR-0005-garde-fou-a-liste-fermee)
+
+- Give every connector tool a ruling in `scripts/guard.py`: read, change or refused. The guard refuses any tool or argument it does not list, reads included. When a skill needs a new one, add it there with a test, in the same pull request, and never guess from a tool's name what it does.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
