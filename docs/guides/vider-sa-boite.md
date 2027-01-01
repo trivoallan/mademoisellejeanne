@@ -2,7 +2,7 @@
 
 Votre boîte de réception contient des milliers de mails ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
 
-Vous pouvez commencer par là : il marche sans installation, et même si Jeanne est à blanc. Il n'a pas encore servi sur une vraie boîte.
+Vous pouvez commencer par là : il marche sans installation, et même si Jeanne est à blanc. Il a servi une fois, sur un seul expéditeur. Il n'a pas encore été essayé sur des milliers de mails.
 
 ## Avant de commencer
 
@@ -22,7 +22,8 @@ Posez bien le label du jour avant d'archiver. C'est lui qui permet de tout remet
 
 ## Ce que Jeanne laisse dans la boîte
 
-- Les mails de moins de 30 jours, ceux qui ont une étoile et ceux qui ont une pièce jointe.
+- Les mails de moins de 30 jours, sauf si vous acceptez une exception pour un site qui envoie beaucoup de notifications.
+- Ceux qui ont une étoile ou une pièce jointe.
 - Les mails des personnes à qui vous avez déjà écrit.
 - Les avis de connexion à vos comptes.
 

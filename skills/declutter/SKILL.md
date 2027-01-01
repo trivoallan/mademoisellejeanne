@@ -9,13 +9,13 @@ The user has an inbox of thousands of mails. Find the senders who fill it, and l
 
 Load `guardrails` and read its voice first, then `mail` and its sheet for Gmail. This is not a pass: open nothing, and read no settings. It works before any setup, and in a dry run too, because the user names each group.
 
-Use the user's language for every label and sentence. The examples below are in English.
+Use the user's language for every sentence **and for both labels**. The examples below are in English. In French, the labels are `Grand tri/2030-01-15` and `Grand tri/Gardé`.
 
 ## What you may change
 
 Two things only, in the account the user chose:
 
-- create the two labels below;
+- create the two labels below, named in the user's language;
 - add the "kept" label to one message per sender the user keeps.
 
 | Label | Who adds it | What it means |
@@ -47,7 +47,9 @@ in:inbox older_than:30d -has:attachment -is:starred
 1. List the kept senders: `label:"Clear-out/Kept"`. Leave those groups out.
 2. Read one page of 50 threads of the base, in `THREAD_VIEW_SUMMARY`. Note the senders that come back.
 3. Exclude them with `-from:`, and read one more page. Add `before:` to reach older years. Stop at six pages, or once you have ten senders. A page is large: never read the whole inbox.
-4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`, one page. `resultCountEstimate` gives the count. It is a minimum: say "at least 800 conversations". Without that field, count the pages, up to five.
+4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Beyond that, say "more than 500 conversations". Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
+
+**If the base returns nothing**, confirm it with a second search, `in:inbox older_than:30d`, then say that no old mail fills this inbox. Look at the recent mail once. If one machine fills it, such as a site that sends notifications, offer to archive its mail without the 30-day limit. Do it only if the user says yes, for that sender alone. Otherwise stop there.
 
 Use the address or the domain that covers the sender's mails, and check that it catches nobody else.
 
@@ -55,7 +57,7 @@ Use the address or the domain that covers the sender's mails, and check that it 
 
 Leave these in the inbox, and say so once:
 
-- mail less than 30 days old, starred, or with an attachment. The base does it;
+- mail less than 30 days old, starred, or with an attachment. The base does it. Step 2 gives the one exception to the 30 days;
 - mail from a person the user has written to. Check each sender with `in:sent to:ADDRESS`, and drop the sender if it returns a thread;
 - notices about access to an account: a new sign-in, a password reset, a new application.
 
@@ -70,7 +72,7 @@ Two kinds need care:
 
 Number them, biggest first. For each, give the count, the year of the oldest mail you saw, two or three real subjects, and your advice with its reason.
 
-> **1. Example Shop, advertising** · at least 800 conversations, since 2018. "Winter sale", "Last chance". I would archive it: these offers are over.
+> **1. Example Shop, advertising** · more than 500 conversations, since 2018. "Winter sale", "Last chance". I would archive it: these offers are over.
 
 If you do not know a sender, say so, show three subjects, and give no advice. The user decides.
 
@@ -105,7 +107,7 @@ After the groups, offer the next five, putting one back, or stopping here. Long 
 
 **To put a group back**, give a link to its sender and the dated label. The user selects everything and moves it to the inbox. To put back a whole session, search for the label alone. The mails return to their own date, not to the top.
 
-**To stop**, say how many groups left the inbox, with the counts as minimums, and how many they kept. Then say how to come back:
+**To stop**, say how many groups left the inbox, with the counts, and how many they kept. Then say how to come back:
 
 - "put back the clear-out of 15 January" works for as long as the label exists;
 - to remove a label one day, delete it in Gmail. The mails stay;
@@ -119,4 +121,4 @@ The steps are the same, and the user archives through the link. Search and label
 
 ## Not tried yet
 
-The two forms of link open the right search, and archiving a group takes about four clicks (1 January 2027). The rest of this skill has not been used on a real mailbox. If Gmail shows something else, trust the screen and tell the user.
+A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. Putting a group back, several groups in a row, an inbox of thousands of mails and Antigravity have not been tried. If Gmail shows something else, trust the screen and tell the user.
