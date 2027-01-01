@@ -86,15 +86,21 @@ def _use(value):
     return None if value in USES else "must be " + ", ".join(USES)
 
 
+def _weekday(value):
+    return None if value in WEEKDAYS else "must be " + ", ".join(WEEKDAYS)
+
+
 def _web(value):
     return None if value.startswith("https://") else "is not a link"
 
 
 THEME_STATES = ("open", "closed", "refused")
 USES = ("sort", "read", "ignore")
+WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
-# The states of an action in the actions tab. The first five are also the columns of a board.
-COLUMNS = ("triage", "scheduled", "todo", "waiting", "done")
+# The states of an action in the actions tab. All but the last are also the columns of a board.
+# `someday` is missing from a file made before the weekly review.
+COLUMNS = ("triage", "scheduled", "todo", "waiting", "done", "someday")
 STATES = (*COLUMNS, "closed")
 
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
@@ -134,6 +140,9 @@ SETTINGS = {
     "tabs.themes": (OPTIONAL, _text),
     # Missing from a file made before several accounts.
     "tabs.accounts": (OPTIONAL, _text),
+    # Both are missing from a file made before the weekly review. Without a day, it is friday.
+    "tabs.reviews": (OPTIONAL, _text),
+    "review.day": (OPTIONAL, _weekday),
     "budget.plans": (LIST, _text),
     "budget.file": (OPTIONAL, _sheet),
 }
@@ -175,6 +184,13 @@ ACCOUNT = {
     "folder": (OPTIONAL, _folder),
 }
 
+# The columns of the reviews tab, in order. The first line only says when the count began, so it shows nothing.
+REVIEW = {
+    "date": (REQUIRED, day),
+    "shown": (OPTIONAL, _text),
+    "left": (OPTIONAL, _text),
+}
+
 # The columns of the boards tab, in order.
 BOARD = {
     "name": (REQUIRED, _text),
@@ -185,11 +201,12 @@ BOARD = {
     "todo": (REQUIRED, _text),
     "waiting": (REQUIRED, _text),
     "done": (REQUIRED, _text),
+    "someday": (OPTIONAL, _text),
 }
 
 # The columns of the actions tab, in order. The user edits it by hand, so nothing
 # is refused here: the opening reports what it cannot read.
-ACTION = ("action", "state", "date", "theme", "done_when", "context", "notes", "created", "seen")
+ACTION = ("action", "state", "date", "theme", "done_when", "context", "notes", "created", "seen", "moved")
 
 
 def cells(rows):
@@ -303,6 +320,14 @@ def read_accounts(rows):
     return accounts, errors
 
 
+def read_reviews(rows):
+    """Returns the weekly reviews already made, and the errors."""
+    reviews, errors = _table(rows, REVIEW, "review")
+    if not day(_header(rows, 0)):
+        errors.append("the header line of the reviews is gone: put a first line back above them")
+    return reviews, errors
+
+
 def read_boards(rows):
     """Returns the boards and the errors."""
     boards, errors = _table(rows, BOARD, "board")
@@ -322,7 +347,7 @@ def read_actions(rows, names):
     hold the state behind the word, or None when it is none of them.
     """
     roles = {name.casefold(): state for state, name in names.items()}
-    errors = [f"actions.{state} is missing" for state in STATES if state not in names]
+    errors = [f"actions.{state} is missing" for state in STATES if state not in names and state != "someday"]
     if len(roles) != len(names):
         errors.append("two states of the actions have the same name")
     cells(rows)  # refuses what is not a list of rows

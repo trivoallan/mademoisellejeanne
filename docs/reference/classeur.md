@@ -9,7 +9,7 @@ Les noms suivent votre langue. La première feuille est décrite dans [Réglages
 | Colonne | Contenu | Qui la remplit |
 | --- | --- | --- |
 | Action | Une chose à faire | Jeanne |
-| État | L'un des six états des réglages | Les deux |
+| État | L'un des états des réglages | Les deux |
 | Date | Échéance, ou date de réveil pour les états d'attente | Jeanne |
 | Thème | Nom du thème | Jeanne |
 | Fini quand | Ce qui montre que c'est fait | Jeanne |
@@ -17,6 +17,7 @@ Les noms suivent votre langue. La première feuille est décrite dans [Réglages
 | Notes | Ce que vous voulez | Vous |
 | Créée le | Jour d'ajout | Jeanne |
 | Vu par Jeanne | État qu'elle a laissé | Jeanne |
+| Bougé le | Jour du dernier changement | Jeanne |
 
 Vous pouvez corriger chaque case.
 
@@ -33,12 +34,15 @@ Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son li
 
 L'état d'une pièce est « rangé », « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
 
-## Passages et clôtures
+## Passages, clôtures et revues
 
 | Feuille | Colonnes |
 | --- | --- |
 | Passages | Heure de fin, en temps universel |
 | Clôtures | Date, actions proposées, actions acceptées |
+| Revues | Date, affaires montrées, affaires remises à la fois suivante |
+
+La première ligne des revues n'a qu'une date : elle dit quand le compte commence.
 
 ## Flux
 

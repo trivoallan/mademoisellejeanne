@@ -41,7 +41,7 @@ Part 3 of the briefing, "Where your subjects stand", tells the user what they wo
 - the wake date of one of its cards has come or has passed;
 - in a dry run, you watch it. The window does not move then, so it gets its line at every pass, even if nothing moved.
 
-The others stay out. Write three sentences at most for each: the last dated trace with its link, whose move it seems to be, and the next step you propose.
+The others stay out: the weekly review finds them, see `review`. Write three sentences at most for each: the last dated trace with its link, whose move it seems to be, and the next step you propose.
 
 > **The plumber's quote** · Home. You wrote to him on 7 January. I see no written answer: did he call? If not, here is a reminder to read over.
 
@@ -56,5 +56,5 @@ To "where does the quote stand?", answer in the same form, without a whole pass.
 
 ## End a subject
 
-- **It is settled**: in `live`, the closing question of `board` records what it established, in the journal. In a dry run, write it with the answers.
+- **It is settled**: in `live`, the closing question of `board` records what it established, in the journal. If nothing shows the end, ask what step is left: see "The next step" in `board`. In a dry run, write it with the answers.
 - **"Drop it"**: in `live`, record the decision in "Known and settled", and propose to close its cards. In a dry run, write it with the answers. Do not bring it up again.

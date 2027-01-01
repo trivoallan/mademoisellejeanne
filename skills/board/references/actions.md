@@ -9,7 +9,7 @@ The opening prints the tab, its `sheetId`, the user's word for each state, and t
 | Column | What it holds | Whose it is |
 | --- | --- | --- |
 | Action | One action, in the imperative | Yours |
-| State | One of the six states, in the user's words | Both |
+| State | One of the states of the settings, in the user's words | Both |
 | Date | The due date, as `2030-01-07`, or nothing | Yours |
 | Theme | The name of its theme, or nothing | Yours |
 | Done when | The criterion, in one sentence | Yours |
@@ -17,16 +17,19 @@ The opening prints the tab, its `sheetId`, the user's word for each state, and t
 | Notes | Whatever they want | The user's. Read it, and never write in it |
 | Created on | The day the line was written | Yours |
 | Last seen | The state you left the line in | Yours |
+| Moved on | The day the line last changed, as `2030-01-07` | Yours |
 
 The user may correct any cell. Their correction stands.
 
-`closed` is the sixth state: the line has been dealt with. Nothing removes a line.
+`closed` is the last state: the line has been dealt with. Nothing removes a line.
+
+**Moved on** feeds the weekly review. Write today in it whenever you create a line, or change its action, its state or its date. Do the same for a state the user changed, when you copy it into Last seen. If the column is not there yet, see "Set it up" in `review`.
 
 ## Write
 
 - **A new action** is a new line at the end, with `appendCells`. Leave the notes empty. Write the same word in State and in Last seen.
 - **Find the line again just before each change.** Read the tab, and look for the action by its text. The user may have sorted it, so a line number from the opening may be wrong by now. If two lines have the same text, compare the other cells. If you still cannot tell, change neither, and ask.
-- **When you change a state**, write Last seen with the same word, in the same call. These cells stand on each side of the notes, so they take two `updateCells`. The hook refuses a change that covers the notes.
+- **When you change a state**, write Last seen with the same word, in the same call. State and Last seen stand on each side of the notes, so they take two `updateCells`. Moved on goes with the second. The hook refuses a change that covers the notes.
 
 ## What the user changed
 
@@ -42,7 +45,7 @@ The tab keeps no history. **Last seen** replaces it: when it differs from State,
 | `the user wrote it` | Rewrite it to the standard anatomy, and fill in the empty columns. If it has no state, choose one |
 | `wake date` | It has come or has passed: see "The columns" in `board` |
 | its date `cannot be read` | Rewrite it as `2030-01-07` if only one day is possible, such as "13/01/2030". Otherwise ask |
-| `none of the six` | Ask which state they meant, and change nothing |
+| `not one of the settings` | Ask which state they meant, and change nothing |
 
 **Copy State into Last seen at the end**, in step 8 of `pass`, just before the line that closes the window. Do it for the lines the user changed, once their question is in the briefing. Done earlier, a pass that fails would lose the question. Leave a line you could not read as it is.
 
