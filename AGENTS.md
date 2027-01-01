@@ -13,26 +13,45 @@ skills:
 - Write every skill to the Agent Skills specification, https://agentskills.io/specification. In the frontmatter of a `SKILL.md`, use only the fields it defines, and give `name` the name of the folder.
 - Keep only `SKILL.md` at the root of a skill. What an agent reads on demand goes in `references/`, what it runs in `scripts/`, and templates or data in `assets/`, each linked from `SKILL.md` by a relative path.
 
+### Documentation et commits en français (local/ADR-0002-documentation-et-commits-en-francais)
+
+```yaml
+localization:
+  language:
+    default: english
+    documentation: french
+    commits: french
+    code:
+    comments:
+```
+
+- Write the documentation in French: the README, `docs/`, new ADRs in `docs/adr/local/` and release highlights. So are commit messages, pull request titles and bodies. Keep the Conventional Commits types and scopes, and the section headings of an ADR, as they are.
+- Write skills, code, comments, script messages and the plugin's metadata in English.
+
+### Longueur des phrases françaises (local/ADR-0003-longueur-des-phrases-francaises)
+
+```yaml
+writing:
+  glossary: docs/glossary.md
+  loanwords: keep
+  sentence_length:
+    english: 25
+    french: 25
+  summary:
+    adr: 40
+    change: none
+    track: none
+```
+
+- Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
+- Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
 record-architecture-decisions:
   format: nygard
 ```
-
-### Localization (ontrack-engineering/ADR-0002-localization)
-
-```yaml
-localization:
-  language:
-    default: english
-    documentation:
-    commits:
-    code:
-    comments:
-```
-
-- Write documentation, commit messages, code and comments in the language the matching `localization.language` key rules (`localization.language.default` when that key is empty) from the first draft, and never write English first to translate it.
 
 ### Software architecture (ontrack-engineering/ADR-0003-architecture)
 
@@ -228,24 +247,6 @@ tools:
 agent:
   identity: maintainer
 ```
-
-### Writing (ontrack-engineering/ADR-0028-writing)
-
-```yaml
-writing:
-  glossary: docs/glossary.md
-  loanwords: keep
-  sentence_length:
-    english: 25
-    french: none
-  summary:
-    adr: 40
-    change: none
-    track: none
-```
-
-- Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
-- Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
 
 ### Reading load (ontrack-engineering/ADR-0029-reading-load)
 
