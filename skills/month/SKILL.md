@@ -81,12 +81,18 @@ When a document it waits for arrives, file it, compare its amount as above, and 
 
 ## In the briefing
 
-Add no section for the month. Put each thing where it belongs:
+**Say that the step ran.** Otherwise the user believes that the month was forgotten. In "What to know", before anything else, give one line to each month you closed in this pass: its name, what you compared, and what it still waits for. Say there too what the user can do to end the wait: file the missing document, or tell you that the budget is entered. For example:
+
+> January is closed, with reservations. The five payments expected are in YNAB. It still waits for the January payslip, and for your word that February's budget is entered.
+
+In the passes that follow, keep one shorter line for each month that still waits, with the date when it was closed.
+
+Add no other section for the month. Put the details where they belong:
 
 - missing documents, differences and unknown schedules are questions. Group those that call for the same answer;
 - what falls due is something to know;
 - each budget cell written is something done, with the value before, the value after and its source.
 
-Name each month that still waits, and say for what. In a dry run all this goes in the report, and no month is closed.
+In a dry run all this goes in the report, and no month is closed.
 
 If the script says that the last three months brought nothing, offer to stop. If the user agrees, they remove the lines `tabs.flows` and `tabs.months` from the settings. Write their decision in the journal, and do not offer to set up the step again.
