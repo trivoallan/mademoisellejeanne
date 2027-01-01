@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.6.0...v0.6.1) (2027-01-01)
+
+
+### Corrections
+
+* **guard:** régler le comportement des hooks ([#47](https://github.com/trivoallan/mademoisellejeanne/issues/47)) ([e93d1d3](https://github.com/trivoallan/mademoisellejeanne/commit/e93d1d34cb39b49332d036e8d00b3b2ffb88bc3d))
+
 ## [0.6.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.5.0...v0.6.0) (2027-01-01)
 
 
