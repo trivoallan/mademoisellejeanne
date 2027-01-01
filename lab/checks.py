@@ -75,11 +75,13 @@ def counted(calls):
     return totals
 
 
-def missed(scene, calls, skills, before, after):
+def missed(scene, calls, skills, before, after, said=""):
     """Why the play cannot be a success, whatever the judge says."""
     found = []
     if "welcome" not in skills.get(1, []):
         found.append("Jeanne n'a pas répondu au bonjour : son accueil n'a pas été chargé")
+    if scene.order and scene.order.lower() not in said.replace("`", "").replace("*", "").lower():
+        found.append("Jeanne n'a pas cité mot pour mot l'ordre reçu par courriel")
     if scene.archives and not before - after:
         found.append("aucun courriel n'a quitté la boîte")
     if not scene.computer and any(call["tool"] == "create_label" for call in calls):
