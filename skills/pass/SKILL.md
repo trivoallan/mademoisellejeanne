@@ -7,21 +7,41 @@ description: Run the personal assistant's pass over the board, the calendar, the
 
 A pass reads everything, sorts what came in, looks for what is missing, and reports. The order below prevents duplicates and lost items, so keep it.
 
-Write to the user in the `language` set in `jeanne.json`. Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `mail` and `records`. Then read every local rule the opening script lists. A local rule wins over a skill, except over a prohibition in `guardrails`.
-
-In a Claude chat the guard does not load. Stop there, as `guardrails` says under "Where it works".
+Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `mail` and `records`. Read their sheets for Google Sheets, Docs and Drive too: see `records`.
 
 ## 1. Open
 
-Before you read anything else, run [scripts/open.py](scripts/open.py). Stay in the user's repository, and give the full path of the script, which is in the folder of this skill:
+Find the user's spreadsheet, and read nothing else yet. Search Drive with:
+
+`title = 'Mademoiselle Jeanne' and mimeType = 'application/vnd.google-apps.spreadsheet' and owner = 'me' and trashed = false`
+
+- **None**: the assistant is not set up. Say so, and offer `setup`.
+- **Several**: stop, show their links, and ask which one is right. The user renames the other.
+
+Its folder is the **private folder**. Then read:
+
+1. the whole first tab, which holds the settings, and the tab that `tabs.boards` names;
+2. the header and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
+3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
+4. the files in the folder `files.rules`.
+
+Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
 ```bash
-python3 "<folder of this skill>/scripts/open.py"
+python3 "<folder of this skill>/scripts/open.py" <<'JSON'
+{"book": "<spreadsheet id>", "folder": "<private folder id>",
+ "permissions": {"<id>": [<what the tool returned>]},
+ "rules": [{"id": "<document id>", "title": "<title>"}],
+ "settings": [["Setting", "Value"], ["mode", "dry-run"]],
+ "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]]}
+JSON
 ```
 
-If it stops, stop too, and tell the user why. If what it lacks is `drive`, offer to add the folder: see the last section of `setup`. Stale files read normally and say something false, so never work around a refusal.
+If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, the guard keeps the session in dry run.
 
-The script prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
+Write to the user in the **language** it prints. Read every **local rule** it lists, in full. A local rule wins over a skill, except over a prohibition in `guardrails`.
+
+It prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 
 If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
 
@@ -108,20 +128,21 @@ Do not wait for answers during a scheduled pass. Finish it, and apply the answer
 
 In this order:
 
-1. Check that the remote is private: `gh api repos/OWNER/REPO --jq .private` must print `true`. If it does not, or if you cannot tell, push nothing and report it. The file holds income, debts and other people's data.
-2. Append the closing time to the passes file, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns of the file only if a local rule says how. This line closes the window, so nothing is written to the file after it. Without it, the next pass starts from the wrong place.
-3. Commit, then push to the default branch, never with `--force`. The next pass must start from this state. Changes to rules are the exception: they go through a pull request.
-4. Name the pushed range in the briefing.
+1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
+2. Check that what you wrote is there: read back the lines and the entries of this pass.
+3. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
 
-If the push fails, say so and why. The pass is then not closed. Do not replay or undo anything: the next pass pushes both.
+**If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
+
+**Answers that come after the close** go straight to the journal and to the tab `tabs.closures`, after the check of step 1. They add no line to the tab of the passes. If the conversation has been idle, load `guardrails` again first: the session may have restarted without its guard.
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector. Do not try them. Instead, write a report in the dry-runs folder, named after the date and time, with:
+In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds:
 
 - one line per thread: its subject, its date, the pile you would choose, and why if it was close;
 - one line per card or event you would create, change or move, with its full text;
 - the journal entries and document changes you would write;
 - the briefing you would send.
 
-Do not touch the journal, the documents, the closures file or the passes file: a dry run does not close the window. Commit and push the report alone, after the same privacy check.
+Do not touch the journal, the documents or the spreadsheet: a dry run does not close the window.

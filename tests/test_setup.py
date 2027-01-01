@@ -1,93 +1,151 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+from xml.etree import ElementTree
 
-ROOT = Path(__file__).parent.parent
-SETUP = ROOT / "skills" / "setup"
-sys.path.insert(0, str(SETUP / "scripts"))
-from finish import Refusal, check, finish  # noqa: E402
+from helpers import SKILLS
+from settings import BOARD, SETTINGS, read_boards, read_settings
+from setup import Refusal, book, move
+from workbook import MAIN, RELS
 
-TEMPLATE = json.loads((SETUP / "assets" / "jeanne.setup.json").read_text())
+SETUP = SKILLS / "setup"
 # Already the 7th in Paris.
 NOW = datetime(2030, 1, 6, 23, 30, tzinfo=timezone.utc)
+NS = {"m": MAIN}
 
 
-class Finish(unittest.TestCase):
+def load(path):
+    """The tabs of a spreadsheet file, and its links by tab and cell."""
+    tabs, links = {}, {}
+    with zipfile.ZipFile(path) as file:
+        for i, sheet in enumerate(ElementTree.fromstring(file.read("xl/workbook.xml")).iterfind(".//m:sheet", NS), 1):
+            tree = ElementTree.fromstring(file.read(f"xl/worksheets/sheet{i}.xml"))
+            tabs[sheet.get("name")] = [[c.find(".//m:t", NS).text or "" for c in row] for row in tree.iterfind(".//m:row", NS)]
+            if anchors := tree.findall(".//m:hyperlink", NS):
+                targets = {r.get("Id"): r.get("Target")
+                           for r in ElementTree.fromstring(file.read(f"xl/worksheets/_rels/sheet{i}.xml.rels"))}
+                links[sheet.get("name")] = {a.get("ref"): targets[a.get(f"{{{RELS}}}id")] for a in anchors}
+    return tabs, links
+
+
+class Case(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.config = json.loads(json.dumps(TEMPLATE))
-        self.config.update(mode="live", language="fr", timezone="Europe/Paris", calendar="alex@example.com")
-        self.config["boards"][0].update(name="Éphémère", url="https://trello.com/b/EXAMPLE1")
-        self.config["drive"].update(name="Éphémère", url="https://drive.google.com/drive/folders/EXAMPLE1")
-        for name in ("JOURNAL.md", "INDEX.md", "WANTED.md"):
-            (self.root / name).write_text("# x\n")
-        self.draft()
+        self.out = self.root / "book.xlsx"
+        self.draft = json.loads((SETUP / "assets" / "draft.json").read_text())
+        self.draft["settings"].update({"language": "fr", "timezone": "Europe/Paris", "calendar": "alex@example.com",
+                                       "drive.name": 'Éphémère & "co"'})
+        self.draft["boards"][0]["name"] = "Éphémère"
 
-    def draft(self):
-        (self.root / "jeanne.setup.json").write_text(json.dumps(self.config))
 
-    def refused(self, *words):
-        with self.assertRaises(Refusal) as caught:
-            finish(self.root, NOW)
-        for word in words:
-            self.assertIn(word, str(caught.exception))
-        self.assertTrue((self.root / "jeanne.setup.json").exists())
+class Book(Case):
+    def test_writes_a_spreadsheet_the_pass_understands(self):
+        text = book(self.draft, self.out, NOW)
+        tabs, _ = load(self.out)
+        self.assertEqual(list(tabs), ["Settings", "Boards", "Index", "Wanted", "Passes", "Closures"])
+        values, errors, warnings = read_settings(tabs["Settings"])
+        self.assertEqual((values["mode"], values["mail.since"], warnings), ("setup", "2029-12-08", []))
+        self.assertEqual(values["drive.name"], 'Éphémère & "co"')
+        self.assertEqual(tabs["Passes"], [["Date"], ["2030-01-06T23:30:00Z"]])
+        # Only the links are left, and the script names their cells.
+        left = ["drive.url", "files.journal", "files.rules", "files.dry_runs"]
+        self.assertEqual(errors, [f"{key} is empty" for key in left])
+        for key in [*left, "mode"]:
+            row = [r[0] for r in tabs["Settings"]].index(key) + 1
+            self.assertIn(f"Settings!B{row}  {key}", text)
+        self.assertIn("Boards!B2", text)
+        self.assertEqual(len(read_boards(tabs["Boards"])[1]), 1)
 
-    def test_writes_a_config_that_opens_in_dry_run(self):
-        finish(self.root, NOW)
-        text = (self.root / "jeanne.json").read_text()
-        config = json.loads(text)
-        check(config)
-        self.assertEqual(config["mode"], "dry-run")
-        self.assertEqual(config["mail"]["since"], "2029-12-08")
-        self.assertIn("Éphémère", text)
-        self.assertEqual((self.root / "passes.csv").read_text(), "date\n2030-01-06T23:30:00Z\n")
-        self.assertEqual((self.root / "closures.csv").read_text(), "date,proposed,accepted\n")
-        self.assertFalse((self.root / "jeanne.setup.json").exists())
+    def test_the_draft_knows_every_required_setting(self):
+        required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
+        self.assertEqual(set(self.draft["settings"]), required)
+        self.assertEqual(list(self.draft["boards"][0]), list(BOARD))
 
-    def test_keeps_what_is_already_there(self):
-        self.config["mail"]["since"] = "2029-01-01"
-        self.draft()
-        (self.root / "passes.csv").write_text("date\n2030-01-05T06:00:00Z\n")
-        finish(self.root, NOW)
-        self.assertIn("2030-01-05", (self.root / "passes.csv").read_text())
-        self.assertEqual(json.loads((self.root / "jeanne.json").read_text())["mail"]["since"], "2029-01-01")
+    def test_refuses_a_bad_draft(self):
+        self.draft["settings"]["timezone"] = "Paris"
+        with self.assertRaises(Refusal):
+            book(self.draft, self.out, NOW)
+        self.draft["settings"].update({"timezone": "Europe/Paris", "tabs.index": "Boards"})
+        with self.assertRaises(Refusal):
+            book(self.draft, self.out, NOW)
+        self.assertFalse(self.out.exists())
 
-    def test_refuses_an_unfinished_draft(self):
-        self.config["boards"][0]["url"] = ""
-        self.draft()
-        (self.root / "WANTED.md").unlink()
-        self.refused("boards[0].url")
-        self.config["drive"]["url"] = ""
-        self.draft()
-        self.refused("drive.url")
-        self.config["drive"]["url"] = "https://drive.google.com/drive/folders/EXAMPLE1"
-        self.config["boards"][0]["url"] = "https://trello.com/b/EXAMPLE1"
-        self.draft()
-        self.refused("WANTED.md")
-        self.assertFalse((self.root / "jeanne.json").exists())
 
-    def test_refuses_a_second_setup(self):
-        (self.root / "jeanne.json").write_text("{}")
-        self.refused("already exists")
-        self.assertEqual((self.root / "jeanne.json").read_text(), "{}")
+class Move(Case):
+    def setUp(self):
+        super().setUp()
+        self.repository = self.root / "file"
+        (self.repository / "rules").mkdir(parents=True)
+        columns = {"triage": "Received", "todo": "To do", "waiting": "Waiting", "done": "Done"}
+        config = {
+            "mode": "live", "language": "en", "timezone": "Europe/London", "calendar": "alex@example.com",
+            "boards": [{"name": "Garden", "url": "https://trello.com/b/EXAMPLE2", "scope": "all", "columns": columns}],
+            "mail": {"labels": {"today": "T", "todo": "D", "follow_up": "F", "ideas": "I", "review": "R"},
+                     "draft_label": "paperwork", "ideas_sources": ["a.example", "b.example"]},
+            "drive": {"name": "Paperwork", "url": "https://drive.google.com/drive/folders/EXAMPLE3"},
+            "files": {"journal": "JOURNAL.md", "index": "INDEX.md", "wanted": "WANTED.md", "passes": "passes.csv",
+                      "closures": "closures.csv", "rules": "rules", "dry_runs": "dry-runs"}}
+        for name, text in {
+            "jeanne.json": json.dumps(config),
+            "INDEX.md": "# Index\n\nAn introduction.\n\n| Document | Date | Established |\n| --- | :-: | --- |\n"
+                        "| [Quote](https://drive.google.com/file/d/EX1/view) | 007 | =1+1 a \\| b |\n| Old | 2029 | |\n",
+            "WANTED.md": "| a | b | c |\n|---|---|---|\n",
+            "JOURNAL.md": "# J\n\n**07/01/2030 — One.** x\n\n**08/01/2030 — Two.** y\n",
+            "passes.csv": "date,count\n2030-01-05T06:00:00Z,12\n", "closures.csv": "date,proposed,accepted\n",
+            "rules/garden.md": "# A rule\n",
+        }.items():
+            (self.repository / name).write_text(text)
 
-    def test_runs_as_a_script(self):
-        run = [sys.executable, str(SETUP / "scripts" / "finish.py")]
-        done = subprocess.run(run, cwd=self.root, capture_output=True, text=True)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        again = subprocess.run(run, cwd=self.root, capture_output=True, text=True)
-        self.assertEqual(again.returncode, 1)
-        self.assertIn("STOP: jeanne.json already exists", again.stderr)
-        (self.root / "jeanne.json").unlink()
-        none = subprocess.run(run, cwd=self.root, capture_output=True, text=True)
-        self.assertIn("no jeanne.setup.json", none.stderr)
+    def test_moves_every_line(self):
+        text = move(self.repository, self.draft, self.out, NOW)
+        for part in ("index: 2 lines", "NOT MOVED  An introduction.", "wanted: 0 lines", "2 dated titles", "garden.md"):
+            self.assertIn(part, text)
+        tabs, links = load(self.out)
+        self.assertEqual(tabs["Index"][1:], [["Quote", "007", "=1+1 a | b"], ["Old", "2029", ""]])
+        self.assertEqual(links, {"Index": {"A2": "https://drive.google.com/file/d/EX1/view"}})
+        self.assertEqual(tabs["Passes"], [["date", "count"], ["2030-01-05T06:00:00Z", "12"]])
+        values, errors, warnings = read_settings(tabs["Settings"])
+        self.assertEqual((values["mode"], values["timezone"], warnings), ("setup", "Europe/London", []))
+        self.assertEqual(values["mail.ideas_sources"], ["a.example", "b.example"])
+        self.assertEqual(errors, [f"files.{name} is empty" for name in ("journal", "rules", "dry_runs")])
+        self.assertEqual(read_boards(tabs["Boards"])[1], [])
+
+    def test_refuses_a_line_it_cannot_place(self):
+        (self.repository / "WANTED.md").write_text("| a | b | c |\n|---|---|---|\n| 1 | 2 | 3 | 4 |\n")
+        with self.assertRaises(Refusal):
+            move(self.repository, self.draft, self.out, NOW)
+        self.assertFalse(self.out.exists())
+
+
+class Script(Case):
+    def run_script(self, *args):
+        env = {**os.environ, "HOME": str(self.root), "CLAUDE_CODE_SESSION_ID": "s1"}
+        return subprocess.run([sys.executable, str(SETUP / "scripts" / "setup.py"), *map(str, args)], env=env,
+                              capture_output=True, text=True)
+
+    def test_starts_only_under_the_guard(self):
+        file = self.root / ".claude" / "mademoisellejeanne" / "s1.json"
+        self.assertEqual(self.run_script("start").returncode, 1)
+        file.parent.mkdir(parents=True)
+        file.write_text("{}")
+        self.assertEqual(self.run_script("start", "BOOK").returncode, 0)
+        self.assertEqual(json.loads(file.read_text()), {"mode": "setup", "book": "BOOK"})
+
+    def test_reads_its_arguments(self):
+        draft = self.root / "draft.json"
+        draft.write_text(json.dumps(self.draft))
+        self.assertEqual(self.run_script("book", draft, self.out).returncode, 0)
+        self.assertTrue(self.out.exists())
+        self.assertIn("jeanne.json", self.run_script("move", self.root, draft, self.out).stderr)
+        self.assertIn("setup.py book", self.run_script().stderr)
 
 
 if __name__ == "__main__":

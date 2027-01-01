@@ -5,7 +5,7 @@ description: How the assistant reads and writes the user's Trello board. Use bef
 
 # Board
 
-Read [references/trello.md](references/trello.md) before your first Trello call. Column and label names come from `jeanne.json`. This skill calls the columns by their role.
+Read [references/trello.md](references/trello.md) before your first Trello call. Column names come from the boards the opening script checked. This skill calls the columns by their role.
 
 ## What belongs here
 
@@ -92,4 +92,4 @@ Propose a card when a trace you can observe satisfies its `Done when`. Give thre
 - Move only the cards the user names. Silence about a line is not agreement.
 - An answer is valid for the pass that asked, until the next pass opens. After that, propose again from the board as it is.
 
-**Stop when it becomes a ritual.** When you propose two cards or more, add a line to the closures file with the date of the pass and the number proposed. When the user answers, fill in the number accepted. If the opening script says that five such lists in a row were accepted whole, tell the user, and stop proposing until they ask for it again. Then write their request as a line with `0` proposed and `0` accepted, which resets the count. A list of one card does not count: accepting it means it was read.
+**Stop when it becomes a ritual.** When you propose two cards or more, add a line to the tab `tabs.closures` with the date of the pass and the number proposed. When the user answers, fill in the number accepted. If the opening script says that five such lists in a row were accepted whole, tell the user, and stop proposing until they ask for it again. Then write their request as a line with `0` proposed and `0` accepted, which resets the count. A list of one card does not count: accepting it means it was read.

@@ -1,0 +1,60 @@
+"""What the guard knows about the current session.
+
+The hook marks a session when one of the plugin's skills loads. The scripts then
+add what they read in the user's settings. Both sides only share this file: the
+hook cannot call a connector, and the settings live behind one.
+
+Without a mark the guard leaves the session alone. A mark without a readable
+mode counts as a dry run.
+"""
+
+import json
+import os
+import re
+from pathlib import Path
+
+
+class Refusal(Exception):
+    """The assistant must stop here, and say why."""
+
+
+def path(session_id):
+    name = re.sub(r"[^A-Za-z0-9-]", "_", str(session_id or ""))
+    if not name:
+        raise Refusal("this session has no identifier, so the guard cannot be told what to allow")
+    return Path.home() / ".claude" / "mademoisellejeanne" / f"{name}.json"
+
+
+def read(session_id):
+    """The state of a marked session, or None when it is not one of ours."""
+    try:
+        state = json.loads(path(session_id).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    except ValueError:
+        return {}
+    return state if isinstance(state, dict) else {}
+
+
+def write(session_id, state):
+    target = path(session_id)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_suffix(".tmp")
+    partial.write_text(json.dumps(state), encoding="utf-8")
+    partial.replace(target)
+
+
+def current():
+    """The identifier and the state of the session a script runs in."""
+    session_id = os.environ.get("CLAUDE_CODE_SESSION_ID")
+    state = read(session_id)
+    if state is None:
+        raise Refusal("the guard did not see this skill load, so nothing here would stop a send or a deletion. "
+                      "Load the skill through Claude, or work where the plugin's hooks run.")
+    return session_id, state
+
+
+def drive_id(url):
+    """The identifier in the link of a Google file or folder, or None."""
+    found = re.search(r"/(?:d|folders)/([A-Za-z0-9_-]+)", str(url or ""))
+    return found[1] if found else None

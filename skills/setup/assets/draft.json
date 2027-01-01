@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "mode": "setup",
+    "language": "",
+    "timezone": "",
+    "calendar": "",
+    "mail.labels.today": "Sort/Today",
+    "mail.labels.todo": "Sort/To do",
+    "mail.labels.follow_up": "Sort/Follow up",
+    "mail.labels.ideas": "Sort/Ideas",
+    "mail.labels.review": "Sort/Review",
+    "mail.draft_label": "assistant",
+    "drive.name": "",
+    "drive.url": "",
+    "files.journal": "",
+    "files.rules": "",
+    "files.dry_runs": "",
+    "tabs.boards": "Boards",
+    "tabs.index": "Index",
+    "tabs.wanted": "Wanted",
+    "tabs.passes": "Passes",
+    "tabs.closures": "Closures"
+  },
+  "boards": [
+    {
+      "name": "",
+      "url": "",
+      "scope": "everything",
+      "triage": "To sort",
+      "scheduled": "Waiting for a date",
+      "todo": "To do",
+      "waiting": "Waiting for someone",
+      "done": "Done"
+    }
+  ],
+  "titles": {
+    "settings": "Settings"
+  },
+  "headers": {
+    "settings": ["Setting", "Value"],
+    "boards": ["Name", "Link", "Scope", "Triage", "Scheduled", "To do", "Waiting", "Done"],
+    "index": ["Document", "Date", "What it established", "State", "Note"],
+    "wanted": ["Document", "Why it is needed", "Who has it"],
+    "passes": ["Date"],
+    "closures": ["Date", "Proposed", "Accepted"]
+  }
+}

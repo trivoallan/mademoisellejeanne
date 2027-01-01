@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""PreToolUse hook: refuse what the assistant must never do.
+"""Hook: refuse what the assistant must never do.
 
-Active only when the session works on a personal file, i.e. when a
-`jeanne.json` is found near the working directory. Other sessions of the same
-account are left alone.
+Active from the moment one of the plugin's skills loads in the session. Other
+sessions of the same account are left alone. The session is in dry run until the
+opening script has read the user's settings.
 
 When in doubt the guard refuses. It knows the tools of each connector one by one,
-and refuses any other. An unreadable config counts as dry run, and an
+and refuses any other. An unreadable state counts as dry run, and an
 internal error blocks the call instead of letting it through.
 """
 
 import json
-import os
 import re
 import sys
-from pathlib import Path
 
-CONFIG = "jeanne.json"
+import session
+
+PLUGIN = "mademoisellejeanne:"
 
 # Claude's own plumbing. These servers reach nobody but the user.
 INTERNAL = {"hearthbot", "claude-code-remote", "memory"}
@@ -37,6 +37,8 @@ READS = {
     # Trello
     "trelloReadBoard", "trelloReadCard", "trelloReadChecklist", "trelloReadInbox", "trelloReadList",
     "trelloReadMember", "trelloReadPlanner", "trelloReadWorkspace", "trelloSearch",
+    # Google Docs and Sheets
+    "read_doc", "get_spreadsheet", "get_values",
 }
 
 _DRAFT = {"attachments", "bcc", "body", "cc", "htmlBody", "includeSignature", "subject", "to"}
@@ -69,11 +71,29 @@ CHANGES = {
     "trelloWriteCard attach_label": {"cardId", "labelId"},
     "trelloWriteCard detach_label": {"cardId", "labelId"},
     "trelloWriteChecklist create": {"cardId", "name", "pos"},
+    "update_doc": {"documentId", "requests", "writeControl"},
+    "update_spreadsheet": {"requests", "spreadsheetId", "writeControl"},
+}
+
+# A setup creates, and changes nothing else. These calls are refused once it is over.
+SETUP = {
+    "create_label": {"autoCreateParentLabels", "colorPreset", "displayName"},
+    "create_file": CHANGES["create_file"],
+    "trelloWriteBoard create": {"desc", "name", "visibility", "workspaceId"},
+    "trelloWriteList create": {"boardId", "name", "pos"},
+    "update_spreadsheet": CHANGES["update_spreadsheet"],
+}
+
+# The edits the skills make inside a file. None removes a line.
+EDITS = {
+    "update_doc": {"createParagraphBullets", "insertText", "updateParagraphStyle", "updateTextStyle"},
+    "update_spreadsheet": {"appendCells", "updateCells"},
 }
 
 _SENDS = "it reaches someone else. Prepare a draft and let the user send it."
 _DESTROYS = "it destroys data. Archive, or remove a label, instead."
 _UNUSED = "the assistant never needs it. Let the user do it."
+_TYPES = "it reads a text as if it were typed, so one that starts with = runs. Use update_spreadsheet with stringValue."
 
 # Known tools that stay refused in every mode, with the reason to report.
 REFUSED = {
@@ -87,8 +107,10 @@ REFUSED = {
         "apply_sensitive_message_label", "apply_sensitive_thread_label", "delete_draft", "delete_event",
         "delete_label", "mark_message_spam", "mark_thread_spam", "trash_file", "trash_message", "trash_thread",
     ), _DESTROYS),
+    **dict.fromkeys(("append_values", "update_formulas", "update_values"), _TYPES),
+    "batch_clear_values": _DESTROYS,
     **dict.fromkeys((
-        "copy_file", "create_label", "trelloWriteBoard", "trelloWriteInbox", "trelloWriteList",
+        "copy_file", "copy_sheet_to_another_spreadsheet", "insert_dimension", "create_label", "trelloWriteBoard", "trelloWriteInbox", "trelloWriteList",
         "trelloWritePlanner", "unmark_message_spam", "unmark_thread_spam", "untrash_message", "untrash_thread",
         "update_label", "update_message_labels",
     ), _UNUSED),
@@ -104,42 +126,39 @@ ARGUMENTS = {
 }
 
 
-def holds_config(folder):
-    """Whether this is a personal file. The plugin's own example is not one."""
-    example = folder.name == "examples" and (folder.parent / ".claude-plugin" / "plugin.json").is_file()
-    return not example and (folder / CONFIG).is_file()
+def holds(value, key):
+    """Whether a key appears anywhere inside a request."""
+    if isinstance(value, dict):
+        return key in value or any(holds(v, key) for v in value.values())
+    return isinstance(value, list) and any(holds(v, key) for v in value)
 
 
-def find_config(starts):
-    """Look in each start, its parents, then its direct children.
-
-    Cloud sessions may start one level above the cloned repository, hence the
-    children.
-    """
-    for start in starts:
-        for folder in (start, *start.parents):
-            if holds_config(folder):
-                return folder / CONFIG
-        try:
-            children = sorted(p for p in start.iterdir() if p.is_dir())
-        except OSError:
-            children = []
-        for folder in children:
-            if holds_config(folder):
-                return folder / CONFIG
+def refused_edit(name, args, state):
+    """Why an edit inside a Google file is refused, or None."""
+    sheet = name == "update_spreadsheet"
+    ours = [state.get("book")] if sheet else state.get("docs") or []
+    target = args.get("spreadsheetId" if sheet else "documentId")
+    if not target or target not in ours:
+        return "this file is not the user's spreadsheet, journal or rules. Open the pass first."
+    requests = args.get("requests")
+    if not isinstance(requests, list) or not all(isinstance(r, dict) for r in requests):
+        return "its requests cannot be read."
+    for kind in sorted({key for request in requests for key in request} - EDITS[name]):
+        return f"the assistant never makes the edit {kind!r}. Nothing is removed from the file."
+    if holds(requests, "formulaValue"):
+        return "it writes a formula. Write the text with stringValue."
+    if not sheet and not (args.get("writeControl") or {}).get("requiredRevisionId"):
+        return "it may overwrite a newer version. Read the document, then give its revisionId as requiredRevisionId."
     return None
 
 
-def is_dry_run(path):
-    try:
-        mode = json.loads(path.read_text(encoding="utf-8"))["mode"]
-    except (OSError, ValueError, KeyError, TypeError):
-        return True
-    return mode != "live"
-
-
-def refused_value(name, args):
+def refused_value(name, args, state):
     """Why an allowed argument holds a refused value, or None."""
+    if name in EDITS:
+        return refused_edit(name, args, state)
+    if name == "trelloWriteBoard create":
+        private = str(args.get("visibility") or "PRIVATE").upper() == "PRIVATE"
+        return None if private else "it lets others read the board. Create it private."
     if name.endswith(("label_message", "label_thread")) and re.search(
             r"\b(TRASH|SPAM)\b", str(args.get("labelIds")).upper()):
         return _DESTROYS
@@ -155,8 +174,14 @@ def refused_value(name, args):
     return None
 
 
-def refusal(tool, args, dry_run):
+def writes_a_report(name, args, state):
+    """A new file in the user's private folders, which a dry run may create."""
+    return name == "create_file" and args.get("parentId") in (state.get("folders") or [])
+
+
+def refusal(tool, args, state):
     """Why this call is refused, or None."""
+    mode = state.get("mode")
     parts = tool.split("__")
     if parts[0] != "mcp" or parts[1] in INTERNAL:
         return None
@@ -165,34 +190,50 @@ def refusal(tool, args, dry_run):
         return None
 
     args = args if isinstance(args, dict) else {}
-    if name in REFUSED:
-        return REFUSED[name]
+    tool_name = name
     if name.startswith("trelloWrite"):
         name = f"{name} {args.get('action')}"
         args = {key: value for key, value in args.items() if key != "action"}
-        if name in REFUSED:
-            return REFUSED[name]
-    if name not in CHANGES:
+    allowed = SETUP if mode == "setup" and name in SETUP else CHANGES
+    if allowed is CHANGES and (tool_name in REFUSED or name in REFUSED):
+        return REFUSED.get(name) or REFUSED[tool_name]
+    if name not in allowed:
         return f"the guard does not know {name!r}, so it cannot tell what it does. Tell the user, and do without it."
 
     # An empty argument changes nothing. False is not empty: it can open an access.
     given = {key for key, value in args.items() if value not in (None, "", [], {})}
-    for key in sorted(given - CHANGES[name]):
+    for key in sorted(given - allowed[name]):
         return ARGUMENTS.get(key, f"the assistant never uses its argument {key!r}. Retry without it.")
-    reason = refused_value(name, args)
-    if reason is None and dry_run:
+    if mode == "setup" and allowed is CHANGES:
+        return "a setup only creates. Open a pass to work."
+    reason = refused_value(name, args, state)
+    if reason is None and mode not in ("live", "setup") and not writes_a_report(name, args, state):
         return "this is a dry run. Record what you would have done."
     return reason
 
 
+def loaded_skill(event):
+    """The skill this event loads, whether Claude or the user asked for it."""
+    if event.get("hook_event_name") == "UserPromptExpansion":
+        return str(event.get("command_name"))
+    if event.get("tool_name") == "Skill":
+        return str((event.get("tool_input") or {}).get("skill")).removeprefix("/")
+    return None
+
+
 def main():
     event = json.load(sys.stdin)
-    places = [event.get("cwd"), os.environ.get("CLAUDE_PROJECT_DIR")]
-    config = find_config([Path(p).resolve() for p in places if p])
-    if config is None:
+    state = session.read(event["session_id"])
+    skill = loaded_skill(event)
+    if skill is not None:
+        # A skill loaded later must not undo what the opening script wrote.
+        if skill.startswith(PLUGIN) and state is None:
+            session.write(event["session_id"], {})
+        return
+    if state is None:
         return
     tool = event["tool_name"]
-    reason = refusal(tool, event.get("tool_input"), is_dry_run(config))
+    reason = refusal(tool, event.get("tool_input"), state)
     if reason:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",

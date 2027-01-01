@@ -8,24 +8,33 @@ from pathlib import Path
 
 GUARD = Path(__file__).parent.parent / "scripts" / "guard.py"
 sys.path.insert(0, str(GUARD.parent))
-from guard import CHANGES, READS, REFUSED, find_config, refusal  # noqa: E402
+from guard import CHANGES, READS, REFUSED, refusal  # noqa: E402
 
 # A bare environment, plus what coverage needs to measure the subprocess.
 ENV = {"PATH": "/usr/bin:/bin",
        **{k: v for k, v in os.environ.items() if k.startswith("COVERAGE_")}}
 
 
-def run(tool, args=None, config='{"mode": "live"}', below=""):
-    """Run the hook as Claude Code does. Returns (refused, exit code)."""
-    with tempfile.TemporaryDirectory() as tmp:
-        home = Path(tmp) / below
-        home.mkdir(parents=True, exist_ok=True)
-        if config is not None:
-            (home / "jeanne.json").write_text(config)
-        event = json.dumps({"tool_name": tool, "tool_input": args or {}, "cwd": tmp})
-        done = subprocess.run([sys.executable, str(GUARD)], input=event, text=True,
-                              capture_output=True, env=ENV)
+SESSION = "a-session"
+LIVE = {"mode": "live", "book": "BOOK", "docs": ["JOURNAL", "RULE"], "folders": ["PRIVATE", "REPORTS"]}
+DRY = {**LIVE, "mode": "dry-run"}
+SETUP = {"mode": "setup", "book": "BOOK"}
+
+
+def hook(home, event):
+    done = subprocess.run([sys.executable, str(GUARD)], input=json.dumps({"session_id": SESSION, **event}), text=True,
+                          capture_output=True, env={**ENV, "HOME": str(home)})
     return '"deny"' in done.stdout, done.returncode
+
+
+def run(tool, args=None, state=LIVE):
+    """Run the hook as Claude Code does. Returns (refused, exit code)."""
+    with tempfile.TemporaryDirectory() as home:
+        if state is not None:
+            file = Path(home) / ".claude" / "mademoisellejeanne" / f"{SESSION}.json"
+            file.parent.mkdir(parents=True)
+            file.write_text(state if isinstance(state, str) else json.dumps(state))
+        return hook(home, {"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": args or {}})
 
 
 CONNECTOR_TOOLS = """
@@ -45,6 +54,11 @@ trash_file update_file
 trelloReadBoard trelloReadCard trelloReadChecklist trelloReadInbox trelloReadList trelloReadMember
 trelloReadPlanner trelloReadWorkspace trelloSearch trelloWriteBoard trelloWriteCard trelloWriteChecklist
 trelloWriteInbox trelloWriteList trelloWritePlanner
+
+read_doc update_doc
+
+append_values batch_clear_values copy_sheet_to_another_spreadsheet get_spreadsheet get_values insert_dimension
+update_formulas update_spreadsheet update_values
 """
 
 
@@ -76,9 +90,9 @@ class Guard(unittest.TestCase):
 
     def test_refuses_what_it_does_not_know(self):
         for tool in ("Gmail__purge_everything", "Other__find_and_delete", "Other__get_weather",
-                     "claude-in-chrome__computer", "Google_Docs__read_doc", "Trello"):
-            for config in ('{"mode": "live"}', '{"mode": "dry-run"}'):
-                self.refused("mcp__" + tool, config=config)
+                     "claude-in-chrome__computer", "Google_Slides__read_presentation", "Trello"):
+            for state in (LIVE, DRY, SETUP):
+                self.refused("mcp__" + tool, state=state)
         for action in ("copy", None, ["create"]):
             self.refused("mcp__Trello__trelloWriteCard", {"action": action})
         self.refused("mcp__Trello__trelloWriteCard", {"action": "create", "memberId": "1"})
@@ -95,13 +109,13 @@ class Guard(unittest.TestCase):
         self.refused("mcp__Google_Calendar__create_event", {**event, "guestPermissions": {"guestsCanModify": True}})
 
     def test_every_listed_tool_has_one_ruling(self):
-        """The tools of the four connectors, as listed on 1 January 2027."""
+        """The tools of the six connectors, as listed on 1 January 2027."""
         reads = refused = 0
         for tool in CONNECTOR_TOOLS.split():
             families = {key.split()[0] for key in CHANGES} if tool.startswith("trelloWrite") else set(CHANGES)
             rulings = (tool in READS) + (tool in REFUSED) + (tool in families)
             self.assertEqual(rulings, 1, tool)
-            reads += refusal(f"mcp__x__{tool}", {}, True) is None
+            reads += refusal(f"mcp__x__{tool}", {}, DRY) is None
             refused += tool in REFUSED
         self.assertEqual((reads, refused), (len(READS), len([r for r in REFUSED if " " not in r])))
 
@@ -124,8 +138,8 @@ class Guard(unittest.TestCase):
         self.refused(update, {"fileId": "1", "inheritedPermissionsDisabled": False})
         self.refused(update, {"fileId": "1", "writersCanShare": True})
         self.refused("mcp__Google_Drive__request_access", {"fileId": "1", "role": "reader"})
-        self.allowed("mcp__Google_Drive__get_file_permissions", {"fileId": "1"}, config='{"mode": "dry-run"}')
-        self.refused(create, {"title": "x", "parentId": "1"}, config='{"mode": "dry-run"}')
+        self.allowed("mcp__Google_Drive__get_file_permissions", {"fileId": "1"}, state=DRY)
+        self.refused(create, {"title": "x", "parentId": "1"}, state=DRY)
 
     def test_allows_daily_work(self):
         for tool in ("Gmail__create_draft", "Gmail__update_draft", "Gmail__search_threads",
@@ -138,43 +152,100 @@ class Guard(unittest.TestCase):
         self.allowed("mcp__Trello__trelloReadCard", {"action": "list_comments"})
 
     def test_dry_run_only_reads(self):
-        dry = '{"mode": "dry-run"}'
-        self.refused("mcp__Gmail__label_thread", config=dry)
-        self.refused("mcp__Trello__trelloWriteCard", {"action": "move"}, config=dry)
-        self.allowed("mcp__Gmail__get_thread", config=dry)
-        self.allowed("mcp__Trello__trelloReadCard", {"action": "get"}, config=dry)
+        self.refused("mcp__Gmail__label_thread", state=DRY)
+        self.refused("mcp__Trello__trelloWriteCard", {"action": "move"}, state=DRY)
+        self.allowed("mcp__Gmail__get_thread", state=DRY)
+        self.allowed("mcp__Trello__trelloReadCard", {"action": "get"}, state=DRY)
 
-    def test_a_broken_config_counts_as_dry_run(self):
-        for config in ("", "[]", "{}", '{"mode": "lvie"}'):
-            self.refused("mcp__Gmail__label_thread", config=config)
+    def test_a_broken_state_counts_as_dry_run(self):
+        for state in ("", "[]", "{}", '{"mode": "lvie"}'):
+            self.refused("mcp__Gmail__label_thread", state=state)
 
     def test_scope(self):
-        self.allowed("mcp__Gmail__send_message", config=None)
-        self.refused("mcp__Gmail__send_message", below="my-file")
+        self.allowed("mcp__Gmail__send_message", state=None)
+        self.refused("mcp__Gmail__send_message")
         self.allowed("mcp__hearthbot__message_thread")
         self.allowed("mcp__claude-code-remote__send_message")
 
-    def test_the_example_of_the_plugin_is_not_a_personal_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            plugin = Path(tmp)
-            for folder in (".claude-plugin", "examples", "my-file"):
-                (plugin / folder).mkdir()
-            (plugin / ".claude-plugin" / "plugin.json").write_text("{}")
-            example = plugin / "examples" / "jeanne.json"
-            example.write_text('{"mode": "dry-run"}')
-            self.assertIsNone(find_config([plugin]))
-            self.assertIsNone(find_config([plugin / "examples"]))
-            # A real file is still found, next to the example or in its place.
-            real = plugin / "my-file" / "jeanne.json"
-            real.write_text('{"mode": "dry-run"}')
-            self.assertEqual(find_config([plugin]), real)
-            real.unlink()
-            (plugin / ".claude-plugin" / "plugin.json").unlink()
-            self.assertEqual(find_config([plugin]), example)
+    def test_wakes_up_when_a_skill_of_the_plugin_loads(self):
+        send = {"hook_event_name": "PreToolUse", "tool_name": "mcp__Gmail__send_message", "tool_input": {}}
+        label = {**send, "tool_name": "mcp__Gmail__label_thread"}
+        read = {**send, "tool_name": "mcp__Gmail__get_thread"}
 
-    def test_a_real_file_in_dry_run_still_blocks(self):
-        for below in ("", "my-file", "examples"):
-            self.refused("mcp__Google_Drive__create_file", config='{"mode": "dry-run"}', below=below)
+        def skill(name):
+            return {"hook_event_name": "PreToolUse", "tool_name": "Skill", "tool_input": {"skill": name}}
+
+        def typed(name):
+            return {"hook_event_name": "UserPromptExpansion", "command_name": name}
+        for load in (skill, typed):
+            with tempfile.TemporaryDirectory() as home:
+                hook(home, load("other:pass"))
+                self.assertEqual(hook(home, send), (False, 0))
+                self.assertEqual(hook(home, load("mademoisellejeanne:pass")), (False, 0))
+                self.assertEqual([hook(home, e)[0] for e in (send, label, read)], [True, True, False])
+                self.assertEqual(hook(home, {**send, "session_id": "another"}), (False, 0))
+                # Another skill must not undo what the opening wrote.
+                file = Path(home) / ".claude" / "mademoisellejeanne" / f"{SESSION}.json"
+                file.write_text(json.dumps(LIVE))
+                hook(home, load("mademoisellejeanne:mail"))
+                self.assertEqual(hook(home, label), (False, 0))
+
+    def test_a_dry_run_writes_its_report_and_nothing_else(self):
+        create = "mcp__Google_Drive__create_file"
+        self.allowed(create, {"title": "Report", "parentId": "REPORTS"}, state=DRY)
+        self.refused(create, {"title": "Report", "parentId": "DOCUMENTS"}, state=DRY)
+        self.refused(create, {"title": "Report"}, state=DRY)
+        self.refused(create, {"title": "Report", "parentId": "REPORTS"}, state={})
+
+    def test_sheets(self):
+        tool = "mcp__Google_Sheets__update_spreadsheet"
+
+        def append(value, **more):
+            rows = [{"values": [{"userEnteredValue": value}]}]
+            return {"spreadsheetId": "BOOK", "requests": [{"appendCells": {"sheetId": 1, "rows": rows}}], **more}
+        text = append({"stringValue": "=1+1"})
+        self.allowed(tool, text)
+        self.allowed(tool, text, state=SETUP)
+        self.refused(tool, text, state=DRY)
+        self.refused(tool, append({"formulaValue": "=1+1"}))
+        self.refused(tool, {**text, "spreadsheetId": "OTHER"})
+        self.refused(tool, {**text, "spreadsheetId": "OTHER"}, state=SETUP)
+        self.refused(tool, {"requests": text["requests"]}, state={"mode": "setup"})
+        for requests in ([{"deleteDimension": {}}], [{"appendCells": {}, "deleteSheet": {}}], "[]", ["x"]):
+            self.refused(tool, {"spreadsheetId": "BOOK", "requests": requests})
+        for other in ("update_values", "append_values", "batch_clear_values"):
+            self.refused("mcp__Google_Sheets__" + other, {"spreadsheetId": "BOOK"})
+        self.allowed("mcp__Google_Sheets__get_values", state=DRY)
+
+    def test_docs(self):
+        tool = "mcp__Google_Docs__update_doc"
+        edit = {"documentId": "JOURNAL", "requests": [{"insertText": {"text": "x"}}],
+                "writeControl": {"requiredRevisionId": "r"}}
+        self.allowed(tool, edit)
+        self.allowed(tool, {**edit, "documentId": "RULE"})
+        self.refused(tool, edit, state=DRY)
+        self.refused(tool, edit, state=SETUP)
+        self.refused(tool, {**edit, "documentId": "OTHER"})
+        self.refused(tool, {**edit, "writeControl": {}})
+        for kind in ("deleteContentRange", "replaceAllText", "insertInlineImage"):
+            self.refused(tool, {**edit, "requests": [{kind: {}}]})
+
+    def test_a_setup_creates_and_changes_nothing(self):
+        board, lists = "mcp__Trello__trelloWriteBoard", "mcp__Trello__trelloWriteList"
+        calls = [("mcp__Gmail__create_label", {"displayName": "Sort/Today"}),
+                 (board, {"action": "create", "name": "x", "workspaceId": "1"}),
+                 (lists, {"action": "create", "name": "x", "boardId": "1", "pos": 1}),
+                 ("mcp__Google_Drive__create_file", {"title": "x", "parentId": "root"})]
+        for tool, args in calls:
+            self.allowed(tool, args, state=SETUP)
+        for tool, args in calls[:3]:
+            for state in (LIVE, DRY):
+                self.refused(tool, args, state=state)
+        self.refused(board, {"action": "create", "name": "x", "visibility": "PUBLIC"}, state=SETUP)
+        self.refused(board, {"action": "archive", "boardId": "1"}, state=SETUP)
+        self.refused("mcp__Google_Drive__create_file", {"title": "x"}, state=SETUP)
+        for tool in ("Gmail__send_message", "Gmail__label_thread", "Google_Drive__trash_file", "Google_Drive__share_file"):
+            self.refused("mcp__" + tool, state=SETUP)
 
     def test_an_internal_error_blocks(self):
         done = subprocess.run([sys.executable, str(GUARD)], input="not json", text=True, capture_output=True)

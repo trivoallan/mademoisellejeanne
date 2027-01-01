@@ -5,25 +5,42 @@ description: How the assistant keeps the user's journal and documents. Use befor
 
 # Records
 
-The documents live in a Google Drive folder, `drive` in `jeanne.json`. The user opens it from a phone and may add files to it. Everything else is a file of the repository, which this skill calls by its role.
+Everything is in the user's Google Drive, in two places:
 
-Read [references/google-drive.md](references/google-drive.md) before your first call to Drive.
+- **the documents' folder**, `drive.url` in the settings. The user opens it from a phone, adds files to it, and may share it with someone;
+- **the private folder**, which holds the rest. Only the user may open it.
 
-| Role | What it holds | Template |
+| Role | Where | What it holds |
 | --- | --- | --- |
-| `journal` | Facts, one dated entry each, with the source | [assets/journal.md](assets/journal.md) |
-| `index` | The documents filed, with what each one established | [assets/index.md](assets/index.md) |
-| `wanted` | The documents still to get | [assets/wanted.md](assets/wanted.md) |
+| `journal` | A Google Doc, `files.journal` | Facts, one dated entry each, with the source |
+| `index` | The tab `tabs.index` of the spreadsheet | The documents filed, with what each one established |
+| `wanted` | The tab `tabs.wanted` | The documents still to get: what, why it is needed, who has it |
 
-The user's files carry the templates' headings and columns, translated. Recognise a column by its position.
+Headings and columns are in the user's language. Recognise a tab by its name in the settings, and a column by its position.
+
+Read these sheets before your first call to each connector:
+
+- [references/google-drive.md](references/google-drive.md)
+- [references/google-docs.md](references/google-docs.md), for the journal, the rules and the reports
+- [references/google-sheets.md](references/google-sheets.md), for the settings and the lists
+
+## The private folder stays private
+
+The journal holds income, debts and other people's data, and the local rules command the assistant. **Check who can open the private folder when a pass opens, and again just before you write in it**, dry-run reports and late answers included. Its only entry must be the user, as owner. Check the file you are about to change in the same way.
+
+If anyone else can open it, write nothing, say who, and stop the pass. The user closes the access in Drive.
 
 ## The journal
 
-Each entry opens with a dated title in bold, in the form `**DD/MM/YYYY — One sentence.**`, then the detail and the source. Keep the exact form, because this search relies on it to list every title:
+Each entry opens with a dated title in bold, in the form `**DD/MM/YYYY — One sentence.**`, then the detail and the source. Keep the exact form: it is how a reader, and you, pick out the titles.
+
+**To list every title**, read the whole journal with `read_file_content`, which returns it as Markdown, and take each line that starts with `**` and a date. If the tool saves a long journal to a file, this lists them:
 
 ```bash
 grep -nE '^\*\*[0-9]{2}/[0-9]{2}/[0-9]{4} — ' JOURNAL
 ```
+
+A new fact goes at the end of the document, and a decision at the end of its section.
 
 The journal never loses a line. If an entry turns out to be wrong, write a dated correction beside it and leave the original readable.
 
@@ -37,7 +54,7 @@ One table, with one line per document or series:
 
 | Column | What it holds |
 | --- | --- |
-| Document | The name, linked to the file in Drive, or to the folder for a series |
+| Document | The name, linked to the file in Drive, or to the folder for a series. The link is on the cell |
 | Date | The document's date, or the range of a series |
 | What it established | The facts drawn from it |
 | State | One of the four states below |
@@ -45,14 +62,14 @@ One table, with one line per document or series:
 
 | State | Meaning |
 | --- | --- |
-| filed | The document is in Drive, or in the repository if it was filed before Drive |
+| filed | The document is in Drive, or still in an old repository |
 | absent | The file is gone from Drive |
 | open | A series that still receives files |
 | closed | A series that has ended |
 
 Write the state in the user's language, with the same word every time.
 
-**An index with three columns** predates State and Note. At the next pass in `live`, add both columns to the right and fill in the state of each line. Keep the text of the first three columns as it is, and say in the briefing that you did it. In a dry run, only announce it in the report.
+**A line without a state** comes from an older file. At the next pass in `live`, fill it in, keep the rest of the line as it is, and say in the briefing that you did it. In a dry run, only announce it in the report.
 
 ## Naming a document
 
@@ -82,9 +99,9 @@ To file one:
 3. Upload the file as it is, without turning it into a Google Doc.
 4. Write its line in `index`, with the link Drive returns. The link survives a new name or a new folder.
 
-Never put a document in the repository. An index line without a link is a document filed there before Drive: leave both where they are, and do not call it missing.
+Never put a document in the private folder. An index line without a link is a document that stayed in an old repository: leave its line as it is, and do not call it missing.
 
-## Who can open the folder
+## Who can open the documents' folder
 
 Check at every pass, before you file anything:
 
@@ -120,7 +137,7 @@ Go on with the pass. The threads whose document you could not file stay in the i
 - check that a document you are about to list as missing is not already filed, in the index and in Drive;
 - check that a document you draw a conclusion from is actually in Drive. If it is not, list it as wanted.
 
-When a document arrives, it leaves `wanted` and enters `index` with what it established. Only an absent document the user wants back is in both.
+When a document arrives, it enters `index` and leaves `wanted`: empty the cells of its line, because nothing removes a line. Ignore empty lines when you read. The document enters with what it established. Only an absent document the user wants back is in both.
 
 ## Series
 

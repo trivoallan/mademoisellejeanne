@@ -1,21 +1,31 @@
 ---
 name: setup
-description: Set up the personal assistant for a new user, by interview. Creates their private repository, Trello board, Gmail labels, Google Drive folder and settings, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, or when a setup lacks its Drive folder.
+description: Set up the personal assistant for a new user, by interview. Creates their Trello board, Gmail labels, Google Drive folders, journal and settings, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, or to move a file kept in a GitHub repository to Google Drive.
 ---
 
 # Setup
 
-Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the repository, the board, the labels and the Drive folder is what the user asked for.
+Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the board, the labels and the Drive folders is what the user asked for.
 
-Write to the user in their own language, in plain words. They know GitHub and Claude Code, not this plugin.
-
-In a Claude chat the guard does not load. Stop before the first question, as `guardrails` says under "Where it works".
+Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
 ## 1. Check the ground
 
-- **Connectors.** Make one read with each of Gmail, Google Calendar, Google Drive and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
-- **GitHub.** `gh api user --jq .login` gives the owner of the repository to come.
-- **No file yet.** If the session already has a `jeanne.json` nearby, the assistant is set up. Say so and stop: settings are changed by editing that file, not by a second setup. The one exception is a file without `drive`: go to the last section.
+Make one read with each of Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
+
+Then look for the spreadsheet, as the first step of `pass` does:
+
+| What you find | What to do |
+| --- | --- |
+| Nothing | Go on. If the user has a file in a repository, go to the last section |
+| `mode` is `setup` | An interrupted setup: take the answers from it, and go on from step 4 |
+| `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet |
+
+Then tell the guard that a setup begins. If the script refuses, stop, as `guardrails` says under "Where it works":
+
+```bash
+python3 "<folder of this skill>/scripts/setup.py" start
+```
 
 ## 2. Ask four things
 
@@ -24,83 +34,70 @@ Ask them together, each with the answer you propose:
 1. **Language** the assistant speaks. Propose the one the user writes in.
 2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
-4. **Name** of the file, such as "Paperwork". It names the board and the Drive folder, and in lowercase with hyphens the repository.
+4. **Name** of the file, such as "Paperwork". It names the board and the documents' folder.
 
-Ask nothing else. Everything else has a default, and the user changes it later in `jeanne.json`, once they have seen a pass.
+Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 
-## 3. Create the repository
+## 3. Write the spreadsheet first
 
-Look for a repository of that name first. On the user's computer, run `gh api repos/OWNER/NAME`. In a cloud session GitHub only answers for the repositories attached to it, so try to attach this one, with push access. A refusal means that it does not exist, or that you may not see it.
+Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty.
 
-| What you find | What to do |
-| --- | --- |
-| No such repository | Create it |
-| It holds `jeanne.setup.json` | An interrupted setup: clone it, and go on from step 4 |
-| It holds `jeanne.json` | Already set up. Say so and stop |
-| Anything else | Not yours. Ask for another name |
-
-Create it with `gh api user/repos -f name=NAME -F private=true`. Cloud sessions refuse this call, and that refusal is normal: do not look for another way. Give the user this link, already filled in, and wait until they say it is created:
-
-`https://github.com/new?name=NAME&visibility=private`
-
-Then attach it, in a cloud session. If that still fails, the Claude GitHub app has no access to it: the user grants it on GitHub, in the settings of the app.
-
-Clone it into the folder the session started in, so that the guard finds it. **Before every push**, `gh api repos/OWNER/NAME --jq .private` must print `true`. Otherwise push nothing, and say so. Push to the default branch: `main` when the repository is still empty.
-
-## 4. Write the draft, before creating anything else
-
-Start from [assets/jeanne.setup.json](assets/jeanne.setup.json). Copy it to the root of the repository under the same name, and fill in the answers. Translate the names of the columns, of the labels and of the files into the user's language, and leave the keys alone. Leave the `url` of the board and of the Drive folder empty.
-
-Then compare with what exists: the open boards, the Gmail labels from `list_labels`, and the folders at the root of Drive. If the board, the folder or one of the labels is already there, it belongs to the user. Stop, show them, and choose other names together. Never adopt or rename one.
-
-Commit and push the draft. From then on, anything with one of these names is yours. That is what lets an interrupted setup resume: **create what the draft names and you cannot find, and nothing else.**
-
-## 5. Create the board, the labels and the Drive folder
-
-- **Board.** Look for it by name once more, because Trello accepts two boards of the same name. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the draft. On 1 January 2027 a new board came without any list. If Trello added some, archive the empty ones. Write its URL in the draft.
-- **Labels.** Create the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
-- **Drive folder.** Look for it by name once more, because Drive too accepts two of the same name. Create it at the root of the user's Drive, with `parentId` set to `root`, and share it with nobody. Write its URL in the draft.
-
-Read all three back, and compare with the draft. Then commit and push.
-
-## 6. Write the files
-
-Copy the templates of `journal`, `index` and `wanted`, which `records` links, to the paths in the draft. Translate them into the user's language, and keep the order of the columns. In the journal, give the first entry today's date.
-
-Then, from the repository:
+Then compare with what exists: the open boards, the Gmail labels, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never adopt or rename one.
 
 ```bash
-python3 "<folder of this skill>/scripts/finish.py"
+python3 "<folder of this skill>/scripts/setup.py" book draft.json book.xlsx
 ```
 
-It checks the settings, sets the oldest mail to handle to 30 days ago, starts the window now, and writes `jeanne.json` in dry run. If it stops, fix what it names and run it again. Commit and push.
+It sets the oldest mail to handle to 30 days ago, starts the window now, and prints the cells still to fill in. Then:
 
-`jeanne.json` comes last on purpose: once it exists, the guard refuses to create a board, a label or a folder.
+1. Create the private folder "Mademoiselle Jeanne" at the root of Drive, with `parentId` set to `root`. Share it with nobody.
+2. Upload `book.xlsx` into it under the title `Mademoiselle Jeanne`, which a pass looks for. Let Google turn it into a spreadsheet: see below.
+3. Let the guard accept this one spreadsheet: `setup.py start <its id>`.
 
-## 7. Run the first pass
+**Uploading a file.** Give `create_file` a reference to the file, as its description explains. Only if the reference is refused, give its content in base64. The type is `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
 
-Follow the `pass` skill. It is a dry run: it reads the board, the calendar, the Drive folder and the last 30 days of mail, and writes a report. Show the user the briefing, and link the report.
+From then on, anything with a name from this spreadsheet is yours. That is what lets an interrupted setup resume: **create what the spreadsheet names and you cannot find, and nothing else.** When you resume, run `setup.py start <its id>` again.
 
-## 8. Hand over
+## 4. Create the rest
+
+Write each link in its cell as soon as you have it, with `updateCells`: see the Sheets sheet of `records`.
+
+- **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template of `records`, [journal.md](../records/assets/journal.md), translated, with today's date on its first entry.
+- **The documents' folder**, at the root of Drive. Look for it by name once more, because Drive accepts two of the same name.
+- **The board.** Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the spreadsheet. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
+- **The labels**: the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
+
+Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`. It comes last on purpose: it says that the setup is complete.
+
+## 5. Run the first pass
+
+Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the guard refuses to create a board or a label.
+
+It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. Show the user the briefing, and link the report.
+
+## 6. Hand over
 
 Say in a few sentences:
 
-- what was created, with a link to each: repository, board, labels, Drive folder;
-- that they can add documents to that folder themselves, and the next pass indexes them;
+- what was created, with a link to each: board, labels, the two folders, spreadsheet, journal;
+- that they can add documents to the documents' folder themselves, and share it. The private folder must stay private, or the assistant stops;
 - that nothing in their mail or calendar has changed;
 - **to correct the assistant**, they say so, and it proposes a local rule;
-- **to run it regularly**, they schedule a session on this repository that asks for a pass, with the four connectors. Offer to create it if you have a tool for that, and do it only if they accept;
-- **to let it act**, they ask you to go live, after reading a few reports: see `guardrails`.
+- **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". Offer to create it if you have a tool for that, and do it only if they accept;
+- **to let it act**, they write `live` in the spreadsheet, after reading a few reports: see `guardrails`.
 
 Do not suggest going live yourself on the first day.
 
-## Add the Drive folder to an older setup
+## Move a file kept in a repository
 
-Setups made before documents moved to Drive have no `drive` in `jeanne.json`, and the pass refuses to open. Once the user agrees:
+Before version 0.5.0, the journal, the index, the settings and the rules lived in a GitHub repository, with a `jeanne.json` at its root. The user opens a session on that repository, up to date, and asks for the move. The board, the labels and the documents' folder stay as they are.
 
-1. Check that the Drive connector answers.
-2. Get an empty folder, named after the file. In `live`, create it as in step 5. In a dry run the hook refuses: ask the user to create it in Drive and to give you its link. Do not go live for this.
-3. Add `drive` to `jeanne.json`, with its `name` and `url`, and remove `files.documents`. Leave the other settings alone, `files.index` included.
-4. Commit and push, after the privacy check of step 3.
+1. Check the ground as in step 1, and run `setup.py start`.
+2. Copy `assets/draft.json` outside the repository, and translate its tabs and headers. Then run `setup.py move <repository> draft.json book.xlsx`. It prints the number of lines it took from each file, and the lines it could not place. Show the latter to the user.
+3. Create the private folder and upload `book.xlsx`, as in step 3.
+4. Upload the journal and each local rule as a Google Doc, from the files themselves, with the type `text/markdown`.
+5. Create the folder of the dry-run reports. If the settings have no `drive.url`, create the documents' folder too. Fill in the remaining cells.
+6. **Compare before you finish.** Read back each tab, the journal and the rules. The number of lines, of dated titles and of rules must match what the script printed. Otherwise say what is missing, and leave `mode` on `setup`.
+7. Write `dry-run` beside `mode`, whatever the old file said, and run a pass.
 
-Do not move the documents already in the repository. They stay readable there, and moving them is a separate decision of the user's.
+Change nothing in the repository, and delete nothing: the user decides what becomes of it. Say that the old dry-run reports and the documents filed in it stay there, and that a pass scheduled on it must be replaced.

@@ -1,25 +1,26 @@
 # Mademoiselle Jeanne
 
-Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive et Trello.
+Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
 
 > **État : jamais éprouvé.** Le passage quotidien est écrit, mais n'a encore tourné sur aucune vraie boîte mail. Gardez-le en `dry-run`.
 
 ## Fonctionnement
 
-Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans un dépôt GitHub privé qui vous appartient, reconnaissable au fichier `jeanne.json` placé à sa racine. Partez de [l'exemple](examples/jeanne.json), qui montre tous les réglages.
+Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans votre Google Drive, à deux endroits :
 
-Les pièces (PDF, scans, photos) font exception : elles vivent dans un dossier Google Drive. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Si le dossier est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient.
+- **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
+- **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient.
 
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
-| `dry-run` | Lire seulement. Toute valeur autre que `live` compte comme un passage à blanc |
-| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces |
+| `dry-run` | Lire, et écrire son compte rendu dans le dossier privé. C'est le mode de départ |
+| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal |
 
-Dans les deux modes, un hook refuse d'envoyer, de partager, d'inviter ou de supprimer. Il n'agit que dans les sessions où il trouve un `jeanne.json` : vos autres sessions ne changent pas.
+Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.
 
 ## Les skills
 
-Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue réglée dans `jeanne.json`.
+Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue de vos réglages.
 
 | Skill | Ce qu'il couvre |
 | --- | --- |
@@ -36,15 +37,17 @@ Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `ski
 
 ## Installation
 
-Il faut un compte GitHub, et les connecteurs Gmail, Google Agenda, Google Drive et Trello branchés sur Claude. Activez le plugin sur votre compte Claude, ouvrez une session, et demandez « installe mademoisellejeanne ».
+Il faut les connecteurs Gmail, Google Agenda, Google Drive, Google Docs, Google Sheets et Trello, branchés sur Claude. Activez le plugin sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
 
-L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite un dépôt privé, un board, des labels et un dossier Drive neufs, puis fait un premier passage à blanc. S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
+L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite les deux dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
-Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans `jeanne.json`, sous `mail.since`.
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
 
-Une installation faite avant l'arrivée de Drive n'a pas ce dossier : le passage s'arrête et propose de l'ajouter. Les pièces déjà dans le dépôt y restent.
+**Pour qu'il puisse agir**, lisez quelques comptes rendus, puis écrivez vous-même `live` à la ligne `mode` du classeur. Le garde-fou refuse que l'assistant le fasse à votre place.
 
-Pour qu'il puisse agir, lisez quelques comptes rendus, puis demandez-lui de passer en `live`.
+### Venir d'un dépôt GitHub
+
+Jusqu'à la version 0.4.0, le dossier vivait dans un dépôt GitHub privé. Ouvrez une session sur ce dépôt et demandez « déménage mon dossier vers Google Drive ». L'assistant recopie le journal, l'index, les réglages et les règles, puis compare les deux. Il ne change rien au dépôt. Les pièces et les anciens comptes rendus qui s'y trouvent y restent.
 
 ### Obtenir le plugin
 
@@ -56,27 +59,17 @@ Dans Claude Code, la marketplace `trivoallan` propose la dernière version publi
 
 Dans Cowork et les sessions cloud, importez le zip de la [dernière version](https://github.com/trivoallan/mademoisellejeanne/releases/latest) sur votre compte Claude, sous *Personnaliser > Plugins*.
 
-Le plugin refuse de travailler dans le chat de Claude, car le garde-fou ne s'y charge pas.
-
-### À la main
-
-Dans un dépôt GitHub privé :
-
-1. Copiez `examples/jeanne.json` à la racine et adaptez-le. Les boards, les colonnes, les labels et le dossier Drive qu'il nomme doivent exister.
-2. Créez `passes.csv` avec un en-tête `date` et une ligne : l'heure UTC de départ, comme `2030-01-07T06:00:00Z`.
-3. Créez `closures.csv` avec l'en-tête `date,proposed,accepted`.
-4. Créez le journal, l'index, la liste des pièces manquantes et les dossiers que `files` nomme.
-5. Activez le plugin sur votre compte Claude, ouvrez une session sur le dépôt, et demandez un passage.
-
-`skills/pass/scripts/open.py` ouvre chaque passage. Il refuse de continuer quand le dépôt n'est pas à jour, quand un réglage manque, ou quand le dernier passage n'a pas de date utilisable.
+`skills/pass/scripts/open.py` ouvre chaque passage. Il refuse de continuer quand le garde-fou ne répond pas, quand un réglage est faux, quand le dossier privé est partagé, ou quand le dernier passage n'a pas de date utilisable.
 
 ## Limites du garde-fou
 
-Le garde-fou se charge dans Claude Code et Cowork, pas dans le chat de Claude. Là, seule une consigne écrite retient l'assistant.
+Le garde-fou a répondu dans une conversation de claude.ai et dans une session cloud de Claude Code, le 1er janvier 2027. Là où il ne répond pas, l'installation et le passage s'arrêtent.
 
-Il connaît un par un les outils de Gmail, Google Agenda, Google Drive et Trello. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
-Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé. Il a besoin de `python3`.
+Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+
+Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé : l'ouverture le vérifie pour le dossier privé. Il a besoin de `python3`.
 
 ## Développement
 
