@@ -33,6 +33,12 @@ def tokens(name):
     return [t for t in re.split(r"[^a-z0-9]+", spaced.lower()) if t]
 
 
+def holds_config(folder):
+    """Whether this is a personal file. The plugin's own example is not one."""
+    example = folder.name == "examples" and (folder.parent / ".claude-plugin" / "plugin.json").is_file()
+    return not example and (folder / CONFIG).is_file()
+
+
 def find_config(starts):
     """Look in each start, its parents, then its direct children.
 
@@ -41,14 +47,14 @@ def find_config(starts):
     """
     for start in starts:
         for folder in (start, *start.parents):
-            if (folder / CONFIG).is_file():
+            if holds_config(folder):
                 return folder / CONFIG
         try:
             children = sorted(p for p in start.iterdir() if p.is_dir())
         except OSError:
             children = []
         for folder in children:
-            if (folder / CONFIG).is_file():
+            if holds_config(folder):
                 return folder / CONFIG
     return None
 

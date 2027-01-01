@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 GUARD = Path(__file__).parent.parent / "scripts" / "guard.py"
+sys.path.insert(0, str(GUARD.parent))
+from guard import find_config  # noqa: E402
+
 # A bare environment, plus what coverage needs to measure the subprocess.
 ENV = {"PATH": "/usr/bin:/bin",
        **{k: v for k, v in os.environ.items() if k.startswith("COVERAGE_")}}
@@ -79,6 +82,28 @@ class Guard(unittest.TestCase):
         self.refused("mcp__Gmail__send_message", below="my-file")
         self.allowed("mcp__hearthbot__message_thread")
         self.allowed("mcp__claude-code-remote__send_message")
+
+    def test_the_example_of_the_plugin_is_not_a_personal_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            plugin = Path(tmp)
+            for folder in (".claude-plugin", "examples", "my-file"):
+                (plugin / folder).mkdir()
+            (plugin / ".claude-plugin" / "plugin.json").write_text("{}")
+            example = plugin / "examples" / "jeanne.json"
+            example.write_text('{"mode": "dry-run"}')
+            self.assertIsNone(find_config([plugin]))
+            self.assertIsNone(find_config([plugin / "examples"]))
+            # A real file is still found, next to the example or in its place.
+            real = plugin / "my-file" / "jeanne.json"
+            real.write_text('{"mode": "dry-run"}')
+            self.assertEqual(find_config([plugin]), real)
+            real.unlink()
+            (plugin / ".claude-plugin" / "plugin.json").unlink()
+            self.assertEqual(find_config([plugin]), example)
+
+    def test_a_real_file_in_dry_run_still_blocks(self):
+        for below in ("", "my-file", "examples"):
+            self.refused("mcp__Google_Drive__create_file", config='{"mode": "dry-run"}', below=below)
 
     def test_an_internal_error_blocks(self):
         done = subprocess.run([sys.executable, str(GUARD)], input="not json", text=True, capture_output=True)
