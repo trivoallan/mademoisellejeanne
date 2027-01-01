@@ -2,7 +2,7 @@
    It fits one laptop screen, 1280 by 720, without scrolling: check it after a
    change to the text. */
 [data-has-hero] .hero {
-  padding-block: 1.75rem;
+  padding-block: 1rem;
 }
 [data-has-hero] .hero h1 {
   font-size: clamp(1.75rem, 3.4vw, 3rem);
