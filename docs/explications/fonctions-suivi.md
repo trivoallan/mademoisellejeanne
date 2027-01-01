@@ -26,7 +26,7 @@ Dites le temps que vous avez. Elle propose [trois actions au plus](../guides/fai
 
 ## Réveiller ce qui dort
 
-Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou gardez pour un jour.
+Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou remettez à plus tard.
 
 > **Jeanne :** « La caution n'a pas bougé depuis deux semaines. Je prépare une relance ? »
 
