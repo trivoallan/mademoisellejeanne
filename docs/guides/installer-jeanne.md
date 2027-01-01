@@ -12,11 +12,15 @@ Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 
 ## 1. Brancher les connecteurs
 
+Un connecteur ouvre à Claude un de vos comptes, comme Gmail.
+
 Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail. Il suffit pour faire connaissance.
 
 L'installation complète demande aussi Google Agenda, Google Drive, Google Docs et Google Sheets. Branchez-les maintenant, ou quand Jeanne vous le proposera.
 
 ## 2. Ajouter le plugin
+
+Un plugin apprend à Claude une façon de travailler : ici, celle de Jeanne. Une marketplace est l'adresse où Claude le trouve et cherche ses mises à jour.
 
 **Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
 

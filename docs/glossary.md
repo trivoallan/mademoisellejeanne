@@ -10,6 +10,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
+| connector | connecteur |  |  | Ce qui ouvre à Claude un compte de l'utilisateur, comme Gmail ou Trello. L'utilisateur le branche et le débranche dans Claude. |
 | declutter | grand tri |  | grand ménage | Une séance, hors de tout point, où l'utilisateur vide sa boîte mail par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
 | documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
 | dry run | point d'essai | dryrun, trial run, test run | passage d'essai, essai à blanc | Un point qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. Les anciennes notes de version disent « passage à blanc ». |
@@ -19,9 +20,11 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
 | local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
 | main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
+| marketplace | marketplace |  |  | L'adresse où Claude trouve un plugin et cherche ses mises à jour. Celle de Jeanne est son dépôt GitHub. |
 | month close | bouclage |  | clôture du mois | La vérification, au premier point d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
 | open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
 | pass | point | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les pièces et la boîte mail. L'utilisateur la demande par « fais le point ». Les anciennes notes de version disent « passage ». |
+| plugin | plugin |  |  | Ce qui apprend à Claude une façon de travailler. Jeanne en est un : des consignes et quelques scripts, sans aucune donnée de l'utilisateur. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le briefing. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
