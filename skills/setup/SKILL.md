@@ -20,15 +20,17 @@ Before you read anything, say this in a few sentences, and wait for the user's "
 - what you read passes through Claude, so through Anthropic's servers. What you keep goes into their own Drive;
 - if they refuse the wider look, the rest works without it. Add their refusal to the journal you create in step 4, under "Known and settled", so that no pass asks again.
 
+**If the user asks for another configuration**, follow [Add a configuration](#add-a-configuration) before you read anything.
+
 Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
 
-Then look for the spreadsheet, as the first step of `pass` does:
+Then look for the spreadsheet of this configuration, as the first step of `pass` does:
 
 | What you find | What to do |
 | --- | --- |
 | Nothing | Go on. If the user keeps their records in a repository, go to the last section |
 | `mode` is `setup` | An interrupted setup: take the answers from it, and go on from step 4 |
-| `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet |
+| `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
 
 Then tell the guard that a setup begins. If the script refuses, stop, as `guardrails` says under "Where it works":
 
@@ -45,7 +47,7 @@ Ask them together, each with the answer you propose first. Use the `AskUserQuest
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
 4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork", which the board takes too. For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
-**Only if several Google accounts are connected**, ask one more question for each account other than the main one: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. The guard keeps these accounts closed until the first pass opens, so read nothing in them during the setup.
+**Only if several Google accounts are connected**, ask one more question for each account other than the main one, except those that hold another configuration: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. The guard keeps these accounts closed until the first pass opens, so read nothing in them during the setup.
 
 Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 
@@ -114,11 +116,24 @@ Say in a few sentences:
 - that nothing in their mail or calendar has changed;
 - that they can ask you to watch a matter, or where it stands, in one sentence;
 - **to correct the assistant**, they say so, and it proposes a local rule;
-- **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". Offer to create it if you have a tool for that, and do it only if they accept;
+- **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
 - **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
 - **to let it act**, they first read a few reports, then write `live` in the spreadsheet themselves. Explain the four points of "Going live" in `guardrails`, the way back included.
 
 Do not suggest going live yourself on the first day.
+
+## Add a configuration
+
+A second configuration lives in its own Google account, and shares nothing with the first: see [configurations.md](../pass/references/configurations.md). If a pass was opened in this conversation, ask for a new one.
+
+1. List the configurations. If one is unfinished, offer to resume it.
+2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there.
+3. That account needs its own connection to Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. If one is missing, say where to add it: https://claude.ai/customize/connectors, the connector, then "Add another account". Wait.
+4. If it is not the account with plain names, choose it with `choose.py`, as `configurations.md` describes. Use only its tools from now on.
+5. Follow this setup from the reads of step 1. Call the spreadsheet `Mademoiselle Jeanne - <name>`, and the private folder too. Propose a board and a documents' folder that carry the name.
+6. At the end, give the text of its scheduled task, which names it: "Run the `pass` skill of mademoisellejeanne for the configuration Club". **The tasks that already exist must name theirs too**, or they will stop: show the user which text to change. The first configuration is called "Mademoiselle Jeanne".
+
+Change nothing in the other configurations. To resume an interrupted one, choose its account first, then go on from step 4 of the setup.
 
 ## Move records kept in a repository
 

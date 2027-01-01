@@ -18,6 +18,13 @@ from pathlib import Path
 # other account ends with an identifier. The main account keeps the plain name.
 OTHER_ACCOUNT = re.compile(r".+_[0-9a-f]{8}")
 
+# The one search allowed in an account that is not open: it lists the configurations, by title.
+CONFIGURATIONS = {
+    "query": "title contains 'Mademoiselle Jeanne' and mimeType = 'application/vnd.google-apps.spreadsheet' "
+             "and owner = 'me' and trashed = false",
+    "excludeContentSnippets": True,
+}
+
 
 class Refusal(Exception):
     """The assistant must stop here, and say why."""
@@ -57,6 +64,11 @@ def current():
         raise Refusal("the guard did not see this skill load, so nothing here would stop a send or a deletion. "
                       "Load the skill through Claude, or work where the plugin's hooks run.")
     return session_id, state
+
+
+def connector(server):
+    """The name of a server without the identifier of its account."""
+    return server.rpartition("_")[0] if OTHER_ACCOUNT.fullmatch(server) else server
 
 
 def drive_id(url):

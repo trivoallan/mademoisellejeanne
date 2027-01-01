@@ -11,12 +11,10 @@ Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `m
 
 ## 1. Open
 
-Find the user's spreadsheet, and read nothing else yet. Search Drive with:
-
-`title = 'Mademoiselle Jeanne' and mimeType = 'application/vnd.google-apps.spreadsheet' and owner = 'me' and trashed = false`
+Find the user's spreadsheet, and read nothing else yet. Each Google account may hold one, for its own configuration. Follow [references/configurations.md](references/configurations.md): it says how to search each Drive, and which spreadsheet to open.
 
 - **None**: the assistant is not set up. Say so, and offer `setup`.
-- **Several**: stop, show their links, and ask which one is right. The user renames the other.
+- **Several**: open the one the user named. If they named none, ask which one. In a scheduled pass, stop and say that the task must name it.
 
 Its folder is the **private folder**. Then read:
 
@@ -40,7 +38,8 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
  "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}], "board_ids": {"<link of the board>": "<its id>"},
- "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}]}
+ "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}],
+ "configured": ["<label of an account that holds another configuration>"]}
 JSON
 ```
 
