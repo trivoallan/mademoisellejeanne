@@ -56,6 +56,8 @@ It prints the **themes** too, or says that there are none. Load the skill `theme
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
+Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
+
 ## 2. Read the board, the calendar, then the documents
 
 Read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Then check who can open the Drive folder, and compare it with the index, as `records` describes. Only then open the mailbox, and write nothing before that.
@@ -181,3 +183,17 @@ In a dry run the hook refuses every change made through a connector, except one:
 Some threads are never only counted: those from a person, and those that bring a document or a deadline. Give each its own line in its pile.
 
 Do not touch the journal, the documents or the spreadsheet: a dry run does not close the window.
+
+### Answers given in a dry run
+
+**Keep them.** When the user answers a question of a dry run, write the answers in a new Google Doc in `files.dry_runs`, after the check of step 1. Title it "Answers", in the user's language, with the date and time. For each answer give the question, the user's words, and the link of the card, thread, event or document. Tell the user that nothing moves for now: the first pass in `live` will check these answers again, then apply them.
+
+**Read them at every opening.** List the Docs created in `files.dry_runs` since the window, and read those that hold answers, whatever their title. When two answers disagree, the later one counts. A question that has its answer is not asked again.
+
+**Apply them in `live`**, once the board, the calendar and the documents are read, and before step 3. Check each one against what you see now:
+
+- nothing has changed: do what the answer asks, as if the user had just given it;
+- it is already done: leave it;
+- the card moved, someone wrote since, or the date has passed: do not apply it, and ask again in the briefing.
+
+An answer never lifts a prohibition of `guardrails`. In part 4 of the briefing, name what you applied and what you left aside. The close of this pass moves the window, so these answers are not read again.

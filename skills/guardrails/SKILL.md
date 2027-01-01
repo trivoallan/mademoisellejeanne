@@ -27,7 +27,14 @@ A conversation resumed after a long pause may run on a new machine, without the 
 
 In a dry run the assistant changes nothing through the connectors, except for its report. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. The guard refuses to do it for them. Never propose it because a pass went well.
 
-When they ask, say first what changes, then give the link of the spreadsheet. The assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay refused. The change counts from the next opening.
+Explain it at the end of the setup, then whenever they ask how to go live, leave the dry run or let you act. Do not add it to each briefing. Say, in this order:
+
+1. **What changes**, as the next paragraph lists it.
+2. **Where to write it**: the link of the spreadsheet, its first tab, the line `mode`. They replace `dry-run` with `live`.
+3. **When it counts**: from the next opening. Advise them to start that first pass themselves, rather than leave it to a schedule. It is the largest: it handles all that has gathered since the setup, and applies the answers they gave in the dry runs. Ask for a new conversation.
+4. **How to go back**: write `dry-run` in the same cell. What a pass already did stays done.
+
+In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay refused.
 
 Going back to `dry-run` needs no explanation: write it in the same cell at once, then open again.
 
