@@ -4,9 +4,9 @@ Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il r
 
 ## Autoriser ou refuser la recherche
 
-Avant le premier passage, Jeanne annonce qu'elle regardera 12 mois de mails et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
+Avant le premier point, Jeanne annonce qu'elle regardera 12 mois de mails et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
 
-Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alors peu à peu, des passages suivants.
+Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alors peu à peu, au fil des points.
 
 ## Répondre à la première liste
 
@@ -31,7 +31,7 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 
 ## Vérifier le rangement
 
-Au passage suivant, le briefing regroupe ses lignes par thème. En `live`, le dossier d'un thème apparaît avec sa première pièce.
+Au prochain point, le briefing regroupe ses lignes par thème. En `live`, le dossier d'un thème apparaît avec sa première pièce.
 
 ## Voir aussi
 

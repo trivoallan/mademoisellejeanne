@@ -35,7 +35,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 | Avant d'installer | Sérieux et direct | « Jeanne lit vos mails, votre agenda et vos pièces. » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
 | Briefing | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
-| Passage à blanc | Au conditionnel | « Ce que j'aurais fait : 41 mails archivés. » |
+| Point d'essai | Au conditionnel | « Ce que j'aurais fait : 41 mails archivés. » |
 | Revue | Calme, sans jugement | « Le devis n'a pas bougé depuis trois semaines. Où en est-il ? » |
 | Erreur | Le fait, puis la suite | « J'ai mal rangé cette facture. Je l'ai remise dans *Maison*. » |
 | Sujet sensible | Sobre, sans commentaire | « Un courrier de l'hôpital attend une réponse avant le 12. » |
@@ -61,8 +61,8 @@ Le glossaire du dépôt fait foi. Les plus utiles :
 | Écrire | Éviter |
 |---|---|
 | feuille | onglet |
-| passage | tournée |
-| passage à blanc | essai à blanc |
+| point | passage, tournée |
+| point d'essai | passage à blanc, essai à blanc |
 | briefing | rapport quotidien |
 | bouclage | clôture du mois |
 | gérer ses actions | tenir ses actions |

@@ -9,13 +9,13 @@ const ref = process.env.SITE_REF ?? 'main';
 
 const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
 const DAILY = guides(
-  'programmer-un-passage',
+  'programmer-un-point',
   'repondre-et-corriger',
   'gerer-ses-actions',
   'suivre-un-sujet',
   'faire-sa-revue',
   'vider-sa-boite',
-  'debloquer-un-passage',
+  'debloquer-jeanne',
   'arreter-jeanne',
 );
 const ADAPT = guides(
@@ -41,6 +41,11 @@ const PREVIEW = `https://trivoallan.github.io${base}apercu.png`;
 export default defineConfig({
   site: 'https://trivoallan.github.io',
   base,
+  // Pages that changed names: their old addresses still lead somewhere.
+  redirects: {
+    '/guides/programmer-un-passage': `${base}guides/programmer-un-point/`,
+    '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
+  },
   markdown: { processor: unified({ remarkPlugins: [[remarkPages, { base, ref }]] }) },
   integrations: [
     starlight({

@@ -1,6 +1,6 @@
 ---
 name: pass
-description: Run the personal assistant's pass over the actions, the calendar, the documents and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, or when a scheduled pass starts.
+description: Run the personal assistant's pass over the actions, the calendar, the documents and the mailbox, ending with a briefing. Use when the user asks for a pass, a triage or their inbox, says "fais le point" or "fais un passage", or when a scheduled pass starts.
 ---
 
 # Pass

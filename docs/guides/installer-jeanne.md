@@ -1,6 +1,6 @@
 # Installer Jeanne
 
-Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence à blanc.
+Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence par des essais.
 
 Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 
@@ -39,7 +39,7 @@ Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présent
 
 ## 4. Installer la suite
 
-À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce que lit un passage, attend votre « ok », et en fait un premier à blanc.
+À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit quand elle fait le point, attend votre « ok », et fait un premier essai.
 
 Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous la laisserez agir.
 
@@ -57,5 +57,5 @@ Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) exist
 
 - [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
 - [Laisser Jeanne agir](laisser-jeanne-agir.md)
-- [Débloquer un passage qui s'arrête](debloquer-un-passage.md)
+- [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
 - [Accueil](../../README.md)

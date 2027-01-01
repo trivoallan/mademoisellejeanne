@@ -20,12 +20,12 @@ Pendant l'installation, Jeanne pose la question pour chaque compte. Dans le dout
 2. Changez le mot dans la colonne de l'usage.
 3. Pour `read` ou `sort`, donnez la date du plus ancien mail à traiter, comme `2030-01-07`.
 
-Le choix vaut dès le passage suivant.
+Le choix vaut dès le prochain point.
 
 ## Ajouter un compte plus tard
 
 1. Ajoutez-le dans [les connecteurs de Claude](https://claude.ai/customize/connectors), et donnez-lui un nom clair.
-2. Demandez un passage. Le briefing signale le nouveau compte, sans rien y lire.
+2. Demandez un point. Le briefing signale le nouveau compte, sans rien y lire.
 3. Répondez par l'un des trois choix.
 
 Si vous renommez ce compte dans Claude, corrigez aussi son nom dans la feuille.

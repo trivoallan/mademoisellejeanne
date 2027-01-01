@@ -1,6 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par un passage à blanc, une sorte de répétition.
+À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par un point d'essai, une sorte de répétition.
 
 Tous les exemples sont inventés.
 
@@ -35,11 +35,11 @@ Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
 - **« Mademoiselle Jeanne »** est son dossier privé. Ne le partagez pas. Il contient son classeur, où sont ses réglages et vos actions.
 - **Le dossier des pièces** attend vos documents.
 
-Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run` quand l'installation est finie. C'est le nom du passage à blanc.
+Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run` quand l'installation est finie. C'est le nom du point d'essai.
 
 ## 4. Lisez votre premier briefing
 
-Jeanne dit ce que lit un passage. Répondez « ok » : elle fait le premier. Le briefing arrive dans la conversation et ressemble à ceci :
+Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier essai. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
 > - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre mail). Je ne vois pas de réponse écrite. Où en est cette affaire ?
@@ -51,7 +51,7 @@ Jeanne dit ce que lit un passage. Répondez « ok » : elle fait le premier. Le 
 
 La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 
-« J'aurais fait » est le mot important. Ouvrez Gmail : ce passage n'a rien déplacé.
+« J'aurais fait » est le mot important. Ouvrez Gmail : ce point n'a rien déplacé.
 
 ## 5. Répondez à une question
 
@@ -75,7 +75,7 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 ## Ce que vous savez faire
 
-Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ».
+Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais le point ».
 
 > [!TIP]
 > Pour y penser, mettez cette phrase en rappel dans votre agenda.
@@ -84,5 +84,5 @@ Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une 
 
 - [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
 - [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
-- [Demander et programmer un passage](../guides/programmer-un-passage.md)
+- [Demander et programmer un point](../guides/programmer-un-point.md)
 - [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md), et à quoi reconnaître que c'est le moment

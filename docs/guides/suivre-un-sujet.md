@@ -7,7 +7,7 @@ Un sujet est une affaire précise, du début à la fin : un devis, un remboursem
 Dites « surveille le remboursement du dentiste ». Donnez un nom ou une date si vous en avez un.
 
 - En `live`, Jeanne crée une action, ou retrouve celle qui existe.
-- À blanc, elle le note dans ses comptes rendus. L'action viendra au premier passage en `live`.
+- Pendant un essai, elle le note dans ses comptes rendus. L'action viendra au premier point en `live`.
 
 Si l'affaire est sensible et que d'autres voient vos actions, elle vous propose un titre plus neutre.
 
@@ -24,11 +24,11 @@ Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre age
 
 ## Chercher ce que vous avez oublié
 
-Demandez « qu'est-ce que j'ai oublié ? ». À chaque passage, Jeanne regarde aussi vos envois récents restés sans réponse écrite.
+Demandez « qu'est-ce que j'ai oublié ? ». À chaque point, Jeanne regarde aussi vos envois récents restés sans réponse écrite.
 
 ## Relancer quelqu'un
 
-En `live`, Jeanne prépare la relance dans vos brouillons Gmail. Relisez-la, puis envoyez-la vous-même. À blanc, le texte est dans le compte rendu.
+En `live`, Jeanne prépare la relance dans vos brouillons Gmail. Relisez-la, puis envoyez-la vous-même. Pendant un essai, le texte est dans le compte rendu.
 
 ## Clore ou abandonner
 

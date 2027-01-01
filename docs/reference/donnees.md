@@ -6,7 +6,7 @@ Version 0.12.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d
 
 Elle cherche d'abord son classeur dans votre Drive, par son titre, pour savoir si vous vous connaissez. Si c'est la première fois, elle demande votre accord. Elle regarde alors l'expéditeur, l'objet et les premiers mots des mails de votre boîte, et vos rendez-vous des sept prochains jours. Elle n'ouvre aucun mail.
 
-## Ce qu'elle lit à chaque passage
+## Ce qu'elle lit à chaque point
 
 | Service | Lecture |
 | --- | --- |
@@ -20,7 +20,7 @@ Elle lit aussi les autres comptes Google réglés sur `read` ou `sort`. Si vous 
 
 ## Ce qu'elle regarde une seule fois
 
-Au premier passage, pour trouver vos thèmes, elle voit sans rien ouvrir :
+Au premier point, pour trouver vos thèmes, elle voit sans rien ouvrir :
 
 - les expéditeurs, les objets et les extraits de 12 mois de mails ;
 - les titres de 12 mois de rendez-vous ;
@@ -37,7 +37,7 @@ Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre 
 | Moment | Changements |
 | --- | --- |
 | Installation | Elle crée le dossier privé, le classeur, le journal et le dossier des pièces, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
-| À blanc | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
+| Pendant un essai | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
 | En `live` | Elle crée ses labels dans Gmail, étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des pièces, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
 
 Un mail archivé reste dans « Tous les messages ». Si elle reformule une action, seul le briefing garde vos mots d'origine.

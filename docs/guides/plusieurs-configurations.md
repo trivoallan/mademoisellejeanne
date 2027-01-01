@@ -30,11 +30,11 @@ Nommez la configuration dans le texte de chaque tâche, y compris les anciennes 
 Run the `pass` skill of mademoisellejeanne for the configuration Club
 ```
 
-Sans nom, le passage s'arrête.
+Sans nom, le point s'arrête.
 
-## Demander un passage
+## Demander un point
 
-Dites « fais un passage pour Club ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
+Dites « fais le point pour Club ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
 
 ## Savoir ce qui reste commun
 
@@ -47,5 +47,5 @@ Le titre du briefing porte le nom de la configuration.
 ## Voir aussi
 
 - [Choisir ses comptes Google](comptes-google.md)
-- [Demander et programmer un passage](programmer-un-passage.md)
+- [Demander et programmer un point](programmer-un-point.md)
 - [Accueil](../../README.md)

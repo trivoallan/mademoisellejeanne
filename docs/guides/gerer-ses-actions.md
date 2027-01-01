@@ -3,9 +3,9 @@
 Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au briefing suffit. Ce guide sert quand vous voulez agir vous-même.
 
 > [!NOTE]
-> Cette feuille n'a pas encore servi dans un passage réel.
+> Cette feuille n'a pas encore servi pour de vrai.
 
-## Noter une action entre deux passages
+## Noter une action entre deux points
 
 Choisissez le plus simple :
 
@@ -13,7 +13,7 @@ Choisissez le plus simple :
 - envoyez-vous un mail ;
 - ajoutez une ligne à la feuille, avec vos mots.
 
-Au passage suivant, Jeanne la reformule et la complète. Le briefing montre vos mots à côté des siens.
+Au prochain point, Jeanne la reformule et la complète. Le briefing montre vos mots à côté des siens.
 
 ## Avancer ou écarter une action
 
@@ -25,7 +25,7 @@ Pour une envie sans date, choisissez l'état « un jour » : voir [la revue de l
 
 La colonne « Notes » est à vous : Jeanne la lit et n'y écrit jamais.
 
-Jeanne relève vos changements au passage suivant. Rien ne vous prévient d'une échéance entre deux passages.
+Jeanne relève vos changements au prochain point. Rien ne vous prévient d'une échéance entre deux points.
 
 ## Choisir Trello à la place
 

@@ -2,7 +2,7 @@
 
 Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
 
-Voici ce que vous recevez à chaque passage (exemple inventé) :
+Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 
 > **Ce qui attend une réponse**
 > - Plombier : je ne trouve pas de réponse à votre mail du 12 mars. Vous a-t-il rappelé ?
@@ -21,7 +21,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence à blanc, et vous seul la faites passer en `live`.
+- Elle commence par des essais, et vous seul la faites passer en `live`.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto : restez en dehors de ce mode.
 - Elle se trompe parfois. C'est un logiciel expérimental, sans garantie.
 
@@ -39,7 +39,7 @@ Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blo
 
 ## Laisser Jeanne agir
 
-Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait. Vous seul la faites passer en `live`, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
+Après l'installation, chaque point est un essai : Jeanne dit ce qu'elle ferait, sans rien changer. Vous seul la faites passer en `live`, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
 
 ## Documentation
 

@@ -1,12 +1,12 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle travaille par passages, et chacun se termine par un briefing. Tout le reste découle de ce rythme.
+Jeanne ne veille pas en continu. Elle fait le point quand vous le demandez, et finit chaque fois par un briefing. Tout le reste découle de ce rythme.
 
-## Le passage et sa fenêtre
+## Le point et sa fenêtre
 
-Un passage regarde ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans passage n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux passages.
+Un point couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans point n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux points.
 
-Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage en `live` est le plus gros : il reprend tout depuis l'installation. Jeanne l'annonce donc avant d'agir.
+Un point d'essai ne ferme pas la fenêtre. C'est pourquoi le premier point en `live` est le plus gros : il reprend tout depuis l'installation. Jeanne l'annonce donc avant d'agir.
 
 ## Une action ou un fait
 
@@ -24,9 +24,9 @@ Jeanne ne voit que les traces écrites. Si le plombier a téléphoné, elle n'en
 
 Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
 
-## Elle commence à blanc
+## Elle commence par des essais
 
-Chaque boîte mail a ses habitudes. À blanc, une erreur coûte une ligne dans un compte rendu. En `live`, elle coûte un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
+Chaque boîte mail a ses habitudes. Pendant un essai, une erreur coûte une ligne dans un compte rendu. En `live`, elle coûte un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
 
 ## Tout vit chez vous
 

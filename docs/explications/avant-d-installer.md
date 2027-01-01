@@ -6,7 +6,7 @@ Jeanne vous demande beaucoup de confiance. Cette page vous aide à décider si e
 
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence à blanc, et vous seul la faites passer en `live`.
+- Elle commence par des essais, et vous seul la faites passer en `live`.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.
 - Elle se trompe parfois. C'est un logiciel expérimental.
 
@@ -18,14 +18,14 @@ Le vrai pari porte donc sur la lecture. Si vous ne voulez pas que Claude lise vo
 
 ## Ses limites sont des consignes
 
-Jeanne suit des règles écrites. Aucun programme ne vérifie qu'elle les respecte, même à blanc. Deux choses réduisent le risque :
+Jeanne suit des règles écrites. Aucun programme ne vérifie qu'elle les respecte, même pendant un essai. Deux choses réduisent le risque :
 
 - **Garder l'accord demandé par Claude** avant chaque action. En mode Auto, ou pour un outil réglé sur « Toujours autoriser », Claude peut s'en passer.
 - **Bloquer les outils** qui envoient, partagent ou suppriment, avant de la laisser agir. Claude les refuse alors, quoi que Jeanne décide. [La liste et ses limites](../reference/modes-et-garde-fou.md) tiennent en une page.
 
 Un mail peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, il reste votre refus quand Claude demande, et les outils bloqués.
 
-Rien n'empêche non plus de mal lire une date. C'est la raison du départ à blanc : vous jugez son travail avant qu'il ait des effets.
+Rien n'empêche non plus de mal lire une date. C'est la raison de ces essais : vous jugez son travail avant qu'il ait des effets.
 
 ## Vos mails parlent aussi d'autres gens
 
@@ -34,9 +34,9 @@ Vos correspondants n'ont rien demandé. Si vous partagez le dossier des pièces,
 > [!WARNING]
 > N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.
 
-## Un passage programmé travaille sans vous
+## Un point programmé travaille sans vous
 
-C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque passage.
+C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque point vous-même.
 
 ## Sans garantie
 

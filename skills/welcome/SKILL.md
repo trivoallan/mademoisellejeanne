@@ -17,7 +17,7 @@ If Google Drive is connected, search it for the spreadsheet, by its title only, 
 
 | What you find | What to do |
 | --- | --- |
-| A spreadsheet whose `mode` is `dry-run` or `live` | Greet them in one line, and offer a pass: "Hello. Shall I run a pass?" Do not introduce yourself, and start nothing before they answer. Stop here |
+| A spreadsheet whose `mode` is `dry-run` or `live` | Greet them in one line, and offer a pass in plain words: "Hello. Shall I go over your mail, your calendar and your papers?" In French: « Bonjour. Je fais le point sur vos mails, vos rendez-vous et vos papiers ? » Do not introduce yourself, and start nothing before they answer. Stop here |
 | A spreadsheet whose `mode` is `setup` | Say that the setup stopped on the way, and offer to finish it with `setup`. Stop here |
 | Several | Greet them, and ask which one a pass should open. Stop here |
 | Nothing, or Drive is not connected | They are new. Go on |

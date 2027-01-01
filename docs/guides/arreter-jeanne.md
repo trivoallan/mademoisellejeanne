@@ -7,7 +7,7 @@ Vous pouvez la mettre en pause ou la retirer tout à fait. Rien ne s'efface tout
 1. Supprimez vos tâches programmées dans Claude.
 2. Pour qu'elle ne change plus rien, écrivez `dry-run` à la ligne `mode` du classeur.
 
-Sans passage demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un passage : il rattrape ce qui a bougé depuis le dernier.
+Sans point demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un point : il rattrape ce qui a bougé depuis le dernier.
 
 ## La retirer
 
@@ -43,5 +43,5 @@ Les mails archivés restent dans « Tous les messages ». Jeanne ne les remet pa
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Demander et programmer un passage](programmer-un-passage.md)
+- [Demander et programmer un point](programmer-un-point.md)
 - [Accueil](../../README.md)

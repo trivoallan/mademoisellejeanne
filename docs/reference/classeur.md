@@ -37,11 +37,11 @@ Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son li
 
 L'état d'une pièce est « rangé », « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
 
-## Passages, clôtures et revues
+## Points, clôtures et revues
 
 | Feuille | Colonnes |
 | --- | --- |
-| Passages | Heure de fin, en temps universel |
+| Points, ou Passages dans un classeur plus ancien | Heure de fin, en temps universel |
 | Clôtures | Date, actions proposées, actions acceptées |
 | Revues | Date, affaires montrées, affaires remises à la fois suivante |
 
