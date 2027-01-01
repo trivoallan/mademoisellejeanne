@@ -1,6 +1,6 @@
 # Open a pass in Antigravity
 
-Nobody has run a whole pass there yet, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
+One whole pass has run there, a dry run, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
 
 Read `references/antigravity.md` in the skill `guardrails` first. Then follow step 1 of `pass`, with what changes here. From `mail`, `calendar` and `records`, read the sheets named `...-commands.md`.
 

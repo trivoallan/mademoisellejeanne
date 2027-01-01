@@ -66,7 +66,12 @@ La page [Votre première journée avec Jeanne](https://github.com/trivoallan/mad
 
 ### Dans Antigravity, à l'essai
 
-Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler Gemini. Deux personnes l'y ont essayée le 1er janvier 2027. Pour la première, tout s'est bien passé. Pour la seconde, le quota gratuit de la semaine s'est épuisé pendant l'installation. Préférez Claude pour l'instant.
+Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler Gemini. Deux personnes l'y ont essayée le 1er janvier 2027 :
+
+- avec Google AI Plus, l'installation et un passage à blanc sont allés au bout. Il restait ensuite 94 % de la limite affichée ;
+- avec un compte gratuit, la limite de la semaine s'est épuisée pendant l'installation, après d'autres essais le même jour.
+
+Le mode `live` n'y a pas encore servi.
 
 Pour l'essayer :
 

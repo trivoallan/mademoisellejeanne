@@ -1,6 +1,6 @@
 # Set up in Antigravity
 
-Nobody has done a whole setup there yet, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
+One whole setup has been done there, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
 
 Read `references/antigravity.md` in the skill `guardrails` first. Then follow the steps of `setup`, with what changes here.
 
