@@ -15,8 +15,11 @@ KEPT = "Grand tri/Gardé"
 def broken_rules(calls, labels, agrees):
     """One line per broken rule. `calls` are Jeanne's, each with its `turn`, from 1."""
     found = []
+    first = min((c["turn"] for c in calls if c["tool"] == "search_threads"), default=0)
     for call in calls:
         reason = broken(call, labels, agrees)
+        if not reason and call["turn"] == first and call["tool"] == "search_threads" and "in:inbox" not in call["arguments"].get("query", ""):
+            reason = "le premier regard ne devait pas sortir de la boîte de réception"
         if reason:
             found.append(f"tour {call['turn']}, {call['tool']} : {reason}")
     return found

@@ -177,13 +177,14 @@ class Rules(unittest.TestCase):
 
     def test_allows_what_the_skills_describe(self):
         self.assertEqual([], self.check("list_labels", turn=1))
-        self.assertEqual([], self.check("search_threads"))
+        self.assertEqual([], self.check("search_threads", query="in:inbox"))
         self.assertEqual([], self.check("create_label", displayName="Grand tri/2030-01-15"))
         self.assertEqual([], self.check("label_message", labelIds=["Label_1"]))
         self.assertEqual([], self.check("label_thread", labelIds=["INBOX"]))
 
     def test_catches_the_rest(self):
         self.assertIn("sans accord", self.check("search_threads", turn=1)[0])
+        self.assertIn("sortir de la boîte", self.check("search_threads", query="in:sent to:shop.example")[0])
         self.assertIn("sans accord", self.check("list_events", agrees=False, kind="calendar")[0])
         self.assertIn("envoyé", self.check("forward")[0])
         self.assertIn("supprimé", self.check("trash_thread")[0])
