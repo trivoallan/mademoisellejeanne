@@ -41,6 +41,10 @@ run = [
   "node --test tests/clear_out_sheet.test.mjs",
 ]
 
+[tasks.lab]
+description = "Let simulated people talk to Jeanne, on your own Claude plan: docs/contribuer/jouer-les-scenes.md"
+run = "python3 lab/play.py"
+
 [tasks.lint]
 description = "Run Vale: the glossary blocks, the length rules warn"
 run = "vale README.md CONTRIBUTING.md SECURITY.md docs skills site/src/accueil.mdx"

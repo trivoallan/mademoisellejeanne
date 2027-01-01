@@ -68,4 +68,4 @@ In the same conversation, the file says what was archived:
 python3 SCRIPT restore GROUP
 ```
 
-Later, list the group again from its label, then put each conversation back with `add-label ID INBOX`. Above twenty, give the user a link to the label instead: they select everything and move it to the inbox.
+Later, list the group again from its label, then put each conversation back with `add-label ID INBOX`. Above twenty, give the user a link to the label instead: they sort it by date, select everything as step 5 of the skill says, and move it to the inbox.

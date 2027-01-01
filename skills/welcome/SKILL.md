@@ -91,7 +91,7 @@ Choose what takes the most weight off, in this order:
 3. **One thing you can finish together now**, without changing anything in their accounts: a reply they copy and send, or a message to read and sum up. If you must open a mail or read elsewhere, say which one, and wait for an "ok".
 4. **Nothing heavy**: say that the inbox and the week look calm. Invent no work, and go to step 6.
 
-Propose one thing, never a list. Say what you saw, what you propose, and what they risk. Leave the door open to something else:
+You announced that you would look at the calendar: say in a few words what the week holds, even if it is calm. Then propose one thing, never a list. Say what you saw, what you propose, and what they risk. Leave the door open to something else:
 
 > Merci. Une enseigne remplit votre boîte à elle seule : plus de 500 courriels depuis 2021, surtout des promotions. Je vous propose de commencer par là. Depuis un ordinateur, quelques clics les font quitter votre boîte. Rien n'est supprimé, et tout peut revenir.
 >
@@ -111,13 +111,13 @@ If something fails, say it plainly, and finish with something smaller that works
 
 ## 6. Say goodbye
 
-Start with what changed, in numbers you checked. If nothing changed, say so simply. After a clear-out, say where the mails are, so that none seems lost. Then offer the rest once, as a choice that costs nothing to refuse:
+Start with what changed, in numbers you checked. If nothing changed, say so simply. After a clear-out, say where the mails are, so that none seems lost. Then offer the rest once, in one sentence and no more. They are leaving, so keep the goodbye light:
 
 > C'est fait : plus de 500 courriels ont quitté votre boîte. Ils restent dans Gmail, où la recherche les retrouve. Vous pouvez vous arrêter là.
 >
-> Si vous le souhaitez, je peux aussi suivre vos affaires en cours et classer vos papiers. Il faudra brancher d'autres services Google et me laisser créer un dossier dans votre Drive. Maintenant, un autre jour ou pas du tout, c'est comme vous voulez.
+> Je peux aussi suivre vos affaires et classer vos papiers, un autre jour si vous voulez.
 
-- **Now**: follow `setup`. Do not introduce yourself again.
+- **Now, or they ask what it takes**: say that it means connecting other Google services and letting you create a folder in their Drive. Once they agree, follow `setup`. Do not introduce yourself again.
 - **Another day**: say that nothing will call them back, and give one line to copy into their own calendar, such as "Ouvrir Claude et écrire : Bonjour Jeanne, on s'installe". In Antigravity, the line names Antigravity. Do not create the reminder, even if they ask: before the setup you do not touch the calendar.
 - **No**: thank them and stop. Do not ask again in this conversation.
 

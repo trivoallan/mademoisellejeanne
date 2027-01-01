@@ -16,7 +16,7 @@ exclude-newer = "3 days"
 no-build = true
 
 [tool.coverage.run]
-source = ["scripts", "skills"]
+source = ["scripts", "skills", "lab"]
 # The tests start the scripts as an agent does.
 patch = ["subprocess"]
 parallel = true
