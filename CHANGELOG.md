@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.7.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.6.1...v0.7.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **pass:** suivre les sujets jusqu'à leur fin ([#64](https://github.com/trivoallan/mademoisellejeanne/issues/64)) ([87ca1f5](https://github.com/trivoallan/mademoisellejeanne/commit/87ca1f5fcc910877d6e0216ae5769add2fc30cb8))
+
+
+### Corrections
+
+* **guard:** préciser les changements permis dans le classeur ([#67](https://github.com/trivoallan/mademoisellejeanne/issues/67)) ([0dbd21c](https://github.com/trivoallan/mademoisellejeanne/commit/0dbd21cf41b0597f2f55afd6414baf246f146206))
+
+## [0.6.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.6.0...v0.6.1) (2027-01-01)
+
+
+### Corrections
+
+* **guard:** régler le comportement des hooks ([#47](https://github.com/trivoallan/mademoisellejeanne/issues/47)) ([e93d1d3](https://github.com/trivoallan/mademoisellejeanne/commit/e93d1d34cb39b49332d036e8d00b3b2ffb88bc3d))
+
 ## [0.6.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.5.0...v0.6.0) (2027-01-01)
 
 

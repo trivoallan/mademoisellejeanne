@@ -234,6 +234,33 @@ class Guard(unittest.TestCase):
             self.refused("mcp__Google_Sheets__" + other, {"spreadsheetId": "BOOK"})
         self.allowed("mcp__Google_Sheets__get_values", state=DRY)
 
+    def test_a_cell_changes_only_for_a_text(self):
+        tool, dry = "mcp__Google_Sheets__update_spreadsheet", {**DRY, "themes_tab": 7}
+        link = "userEnteredValue,userEnteredFormat.textFormat.link"
+
+        def edit(*cells, **more):
+            return {"spreadsheetId": "BOOK", "requests": [{"updateCells": {
+                "start": {"sheetId": 7}, "fields": "userEnteredValue", "rows": [{"values": list(cells)}], **more}}]}
+        text = {"userEnteredValue": {"stringValue": "Home"}}
+        for state in (LIVE, SETUP, dry):
+            for right in (edit(text), edit(text, fields=link), edit({"userEnteredValue": {"stringValue": ""}})):
+                self.allowed(tool, right, state=state)
+            for wrong in (edit(text, fields="*"), edit(text, fields=None), edit(text, fields="note"), edit(text, rows=[]),
+                          edit(text, rows="x"), edit(text, rows=[{}]), edit(text, rows=["x"]), edit(text, start=None),
+                          edit(text, range={"sheetId": 7}), edit(), edit({}), edit(text, {}), edit("x"),
+                          edit({"userEnteredValue": None}), edit({"userEnteredValue": {"numberValue": 1}}),
+                          {"spreadsheetId": "BOOK", "requests": [{"updateCells": "x"}]}):
+                self.refused(tool, wrong, state=state)
+
+    def test_only_the_user_writes_live(self):
+        tool = "mcp__Google_Sheets__update_spreadsheet"
+        for state in (LIVE, SETUP):
+            for text, ok in (("live", False), (" live\n", False), ("dry-run", True), ("live music", True)):
+                rows = [{"values": [{"userEnteredValue": {"stringValue": text}}]}]
+                for edit in ({"appendCells": {"sheetId": 0, "rows": rows}},
+                             {"updateCells": {"start": {"sheetId": 0}, "rows": rows, "fields": "userEnteredValue"}}):
+                    (self.allowed if ok else self.refused)(tool, {"spreadsheetId": "BOOK", "requests": [edit]}, state=state)
+
     def test_a_dry_run_writes_in_the_themes_tab_only(self):
         tool, dry = "mcp__Google_Sheets__update_spreadsheet", {**DRY, "themes_tab": 7}
         rows = [{"values": [{"userEnteredValue": {"stringValue": "Home"}}]}]

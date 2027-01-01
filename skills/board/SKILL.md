@@ -33,7 +33,7 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 - **`waiting` after something was sent.** Note the sending date and the person expected in the description. The wake date is ten days after sending.
 - **`waiting` for something nobody asked for.** The wake date is a date to review the card.
 - **Waking up.** When the wake date of a `scheduled` card has come, move it to `todo` and say so. This states a fact about the calendar and nothing else. Leave the others alone, and do not mention them.
-- **Overdue.** Name in the briefing every card of a waiting column whose wake date has passed. The size of a column is not a problem in itself.
+- **Overdue.** Name in the briefing every card of a waiting column whose wake date has passed, under its subject: see `pass`. The size of a column is not a problem in itself.
 - **Parking needs agreement.** A wake date is your guess. List the cards you would park and their dates in the briefing, and move them once the user agrees.
 
 ## Anatomy of a card
@@ -46,7 +46,7 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 | Label | The label of its theme, or none if it fits no theme: see `themes` |
 | `Notes` checklist | Empty. It belongs to the user |
 
-Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards.
+Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards. No card tells the story of a subject: the briefing does.
 
 `Context` is a pointer a human can read, such as "Context: journal, 7 January 2030, heating". Keep no identifier, lookup table or state file to link cards and the file. Reading the board at the start of each pass is what prevents duplicates, and a visible duplicate costs less than an index to maintain.
 

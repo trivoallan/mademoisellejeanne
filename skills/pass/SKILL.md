@@ -69,6 +69,8 @@ It also prints the **mode**. In a dry run, follow every step but change nothing 
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
 
+Read [references/subjects.md](references/subjects.md) at every pass: it says how to follow a subject until its end.
+
 ## 2. Read the board, the calendar, then the documents
 
 Read every column of every configured board, the cards archived from the triage column, and the Trello inbox. Then read the calendar. Then check who can open the Drive folder, and compare it with the index, as `records` describes. Only then open the mailbox, and write nothing before that.
@@ -140,17 +142,18 @@ The user may read only the first lines, so start with what needs them. Keep this
    3. closing questions, for cards and appointments;
    4. the first list of themes, or the change to it: see `themes`;
    5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
-3. **What to know**: overdue wake dates, card by card; people who can open the documents' folder; threads left in the inbox, with the reason.
-4. **What was done**, in short:
+3. **Where your subjects stand**: those that moved, and those whose wake date has come or has passed. Follow [references/subjects.md](references/subjects.md).
+4. **What to know**: the months closed in this pass or still waiting, as `month` says; people who can open the documents' folder; threads left in the inbox, with the reason.
+5. **What was done**, in short:
    - cards and events created or moved, one line each;
    - cards rewritten, one line each, with the user's words next to yours. It is the only place where a misreading shows:
 
      > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
    - machine noise, one line per problem;
    - mail archived, as a count for each category. Nothing disappears silently.
-5. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
+6. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
 
-**Group by theme.** In parts 3 and 4, keep the lines of one theme together within each list, under its name. What fits no theme comes last, under "No theme", in the user's language. Machine noise and the counts of mail stay as they are. Without an accepted theme, do not group.
+**Group by theme.** In parts 3 to 5, keep the lines of one theme together within each list, under its name. What fits no theme comes last, under "No theme", in the user's language. Machine noise and the counts of mail stay as they are. Without an accepted theme, do not group.
 
 Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one line per card. Say why you hesitate about a thread in Review in the question itself.
 
@@ -158,15 +161,20 @@ A proposed closure asks "is it done?" before the card moves. A closing question 
 
 ### Ask the questions
 
-**When the user is there**, because they started the pass or came back to it, ask with the `AskUserQuestion` tool, after the close of step 8. Part 2 of the briefing then only says how many questions follow.
+**The user is there** when they asked for the pass themselves, or came back to it. The prompt of a scheduled task does not count, even if it reads like a message from them. Settle this before you write the briefing, because part 2 depends on it.
 
-- A call takes four questions, each with two to four options. Make a second call for the rest.
+**When the user is there**, ask on cards they can click, never as a list in the briefing. Part 2 then only says how many questions follow, and step 8 ends with the cards.
+
+- Use the `AskUserQuestion` tool, or the one that does the same under another name. If you see none, search the tools that load on demand before you conclude that there is none.
+- A call to `AskUserQuestion` takes four questions, each with two to four options. Make a second call for the rest. For another tool, follow its own limits.
 - The user can always type another answer. For an open question, such as what a closure established, offer "Nothing to record" and "Later". Add an answer of your own only if a trace supports it, and quote the trace.
-- Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 5. A card left unselected is not agreed to. For a single card, offer yes and no.
+- Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 6. A card left unselected is not agreed to. For a single card, offer yes and no.
 - Recommend no option for a closure or an access to an account.
 - If the user closes the questions, write those left as a numbered list, and do not ask again.
 
-**In a scheduled pass, or without that tool**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool in a scheduled pass: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
+**In a scheduled pass**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool there: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
+
+**If the user is there but the search finds no such tool, or the call fails**, write the questions as the same numbered list, and say above it that the cards could not be shown.
 
 ## 8. Close
 
@@ -175,7 +183,8 @@ In this order:
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
 3. Write the line of each month you closed: see `month`.
-4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
+4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so the pass writes nothing after it.
+5. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
 
@@ -197,7 +206,7 @@ Do not touch the journal, the documents or the other tabs of the spreadsheet: a 
 
 ### Answers given in a dry run
 
-**Keep them.** When the user answers a question of a dry run, write the answers in a new Google Doc in `files.dry_runs`, after the check of step 1. Title it "Answers", in the user's language, with the date and time. For each answer give the question, the user's words, and the link of the card, thread, event or document. The themes they accept or refuse go in their tab instead. Tell the user that nothing moves for now: the first pass in `live` will check these answers again, then apply them.
+**Keep them.** When the user answers a question of a dry run, write the answers in a new Google Doc in `files.dry_runs`, after the check of step 1. Title it "Answers", in the user's language, with the date and time. For each answer give the question, the user's words, and the link of the card, thread, event or document. Keep there too what they ask you to watch. The themes they accept or refuse go in their tab instead. Tell the user that nothing moves for now: the first pass in `live` will check these answers again, then apply them.
 
 **Read them at every opening.** List the Docs created in `files.dry_runs` since the window, and read those that hold answers, whatever their title. When two answers disagree, the later one counts. A question that has its answer is not asked again.
 
@@ -207,4 +216,4 @@ Do not touch the journal, the documents or the other tabs of the spreadsheet: a 
 - it is already done: leave it;
 - the card moved, someone wrote since, or the date has passed: do not apply it, and ask again in the briefing.
 
-An answer never lifts a prohibition of `guardrails`. In part 4 of the briefing, name what you applied and what you left aside. The close of this pass moves the window, so these answers are not read again.
+An answer never lifts a prohibition of `guardrails`. In part 5 of the briefing, name what you applied and what you left aside. The close of this pass moves the window, so these answers are not read again.
