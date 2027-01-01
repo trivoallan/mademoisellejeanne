@@ -2,9 +2,9 @@
 
 Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit vos affaires en cours à votre place : ce que vous attendez, ce qui traîne, ce qu'il faut relancer. Pour cela, il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
 
-> **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
+> **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a servi que ce jour-là, chez une seule personne : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
 >
-> **Version décrite : la 0.7.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> **Version décrite : la 0.7.1.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, mettez le plugin à jour.
 
 ## Fonctionnement
