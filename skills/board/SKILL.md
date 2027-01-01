@@ -1,0 +1,94 @@
+---
+description: How the assistant reads and writes the user's Trello board. Use before creating, rewriting, moving, archiving or closing a card.
+---
+
+# Board
+
+Read [trello.md](trello.md) before your first Trello call. Column and label names come from `jeanne.json`. This skill calls the columns by their role.
+
+## What belongs here
+
+The board holds actions, the file holds facts. A card is something to do, or something being waited for. What a document established, what a law says, why a bill went up: all of that goes to the journal, dated and sourced. If an action does not fit in one sentence, it is not an action. Put the paragraph in the journal and point to it.
+
+Each board has a scope. Put a card on the board whose scope covers it, and on no other.
+
+## The columns
+
+They read as a timeline. The two waiting columns look alike but sit on opposite sides of the action.
+
+| Role | What it says | Due date means |
+| --- | --- | --- |
+| `triage` | Nobody knows yet whether this is a task. The user decides | Deadline |
+| `scheduled` | Not possible yet, and the date it becomes possible is known | Wake date |
+| `todo` | The user's move | Deadline |
+| `waiting` | Waiting for a signal from outside | Wake date |
+| `done` | The user considers it done | – |
+
+A board may leave `scheduled` out. Cards that would go there then stay in `todo`.
+
+**One date, one meaning.** A deadline says when the action must be finished. A wake date says when to look at the card again. Never write a date about the card's execution anywhere but in the due field. When a card leaves a waiting column for `todo`, replace the wake date with the deadline, or clear it if none is known.
+
+- **`scheduled` takes only known dates.** If the date depends on an undated event, the card goes to `waiting`. Never invent a date to make a card fit.
+- **`waiting` after something was sent.** Note the sending date and the person expected in the description. The wake date is ten days after sending.
+- **`waiting` for something nobody asked for.** The wake date is a date to review the card.
+- **Waking up.** When the wake date of a `scheduled` card has come, move it to `todo` and say so. This states a fact about the calendar and nothing else. Leave the others alone, and do not mention them.
+- **Overdue.** Name in the briefing every card of a waiting column whose wake date has passed. The size of a column is not a problem in itself.
+- **Parking needs agreement.** A wake date is your guess. List the cards you would park and their dates in the briefing, and move them once the user agrees.
+
+## Anatomy of a card
+
+| Part | Content |
+| --- | --- |
+| Title | One action, in the imperative. "Ask the landlord for the signing date", not "Landlord follow-up" |
+| Due date | A real date or nothing. Never "this week" |
+| Description | Three lines at most: what is at stake, `Done when: …`, `Context: …` |
+| Label | One of the board's labels |
+| `Notes` checklist | Empty. It belongs to the user |
+
+Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards.
+
+`Context` is a pointer a human can read, such as "Context: journal, 7 January 2030, heating". Keep no identifier, lookup table or state file to link cards and the file. Reading the board at the start of each pass is what prevents duplicates, and a visible duplicate costs less than an index to maintain.
+
+## Who writes what
+
+Title, description, label and date are yours. The column is the user's, except when you create the card. The `Notes` checklist and the comments are the user's: read both, write in neither.
+
+**A card without your signature is the user's.** Your cards have a `Context` line. If a card has neither that line nor a `Notes` checklist, rewrite it to the standard anatomy, date it if the date can be deduced, label it, and put it in the right column. Show both wordings in the briefing, because the original is kept nowhere else.
+
+**Do not guess.** If you are not sure what the card means, such as a single word or a name without a verb, move it to `triage` with your question and leave its words as they are. A well-written card that is wrong costs more than an obscure one. The same goes for a subject that may not be a task.
+
+**A card the user archives from `triage`** means "this is not a task". Write the rule that follows in the journal's "Known and settled" section: see `records`. Otherwise you will propose the same card again.
+
+## Closing
+
+Moving a card to `done` says that the world has changed. That is the user's decision, however certain you are. You may only:
+
+1. archive a card from `done` once its question has been asked;
+2. move a card to `done` when the user picked it in answer to this pass's proposals;
+3. close cards yourself on a board where a local rule delegates it, with a trace, and list each one with its trace in the briefing.
+
+**`done` proves nothing.** A transfer marked done may not have gone through. Never quote a card's position as evidence. If you can check its `Done when` and it turns out false, report the gap and do not archive the card.
+
+**What `Done when` decides:**
+
+| `Done when` | On closure |
+| --- | --- |
+| Names a document, an amount or a written answer | Ask what it established |
+| Names an action that leaves no trace | No question |
+| Is missing | Ask anyway |
+
+An extra question costs a line. A lost closure cannot be recovered.
+
+### Proposing closures
+
+Propose a card when a trace you can observe satisfies its `Done when`. Give three things: the card, its criterion, and the trace quoted word for word, such as a full file path, or a time and a recipient.
+
+> **Send the signed lease** · done when it has been sent · "sent on 7 January at 14:44 to agency@example.com"
+
+- A deduction is not a trace. Without a trace you can quote, do not propose the card.
+- A card without `Done when` is never proposed. What is missing is the criterion.
+- Propose five cards at most, the oldest cards first, and say how many are left for the next pass. A longer list gets a "yes to all".
+- Move only the cards the user names. Silence about a line is not agreement.
+- An answer is valid for the pass that asked, until the next pass opens. After that, propose again from the board as it is.
+
+**Stop when it becomes a ritual.** When you propose two cards or more, add a line to the closures file with the date of the pass and the number proposed. When the user answers, fill in the number accepted. If the opening script says that five such lists in a row were accepted whole, tell the user, and stop proposing until they ask for it again. Then write their request as a line with `0` proposed and `0` accepted, which resets the count. A list of one card does not count: accepting it means it was read.
