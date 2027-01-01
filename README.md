@@ -46,7 +46,7 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
-Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md). La date se change dans le classeur, à la ligne `mail.since`.
 
 ### Laisser Jeanne agir
 
@@ -102,27 +102,15 @@ Si vous utilisez Trello ou YNAB, ils restent communs, et seule la première conf
 
 Cette fonction n'a pas encore été essayée avec deux configurations réelles.
 
-### Retrouver vos actions
+### Vivre avec Jeanne
 
-Ce que vous avez à faire, et ce que vous attendez, tient dans la feuille « Actions » du classeur, une ligne par action. Vous n'avez pas besoin de l'ouvrir : vous répondez aux questions du briefing. Vous pouvez quand même corriger chaque case, et la colonne « Notes » est à vous.
-
-Pour noter une idée entre deux passages, dites-la à Jeanne, envoyez-vous un mail ou ajoutez une ligne. Pour écarter une action, passez-la à l'état « classé » au lieu de supprimer sa ligne.
-
-Rien ne vous prévient d'une échéance entre deux passages.
-
-**Vous préférez Trello ?** Dites-le pendant l'installation. Il faut alors un compte Trello et son connecteur. C'est le seul moyen de suivre des actions à plusieurs, car le classeur est privé.
-
-**Vous utilisiez déjà Trello ?** Rien ne change. Pour passer au classeur, ouvrez une conversation neuve et demandez « déménage mes actions de Trello vers le classeur ». L'assistant recopie les cartes ouvertes, compare les deux et laisse vos boards tels quels.
-
-Cette feuille n'a pas encore servi dans un passage réel.
-
-### Suivre vos sujets
-
-L'assistant cherche ce qui vous a échappé, sans rien vous demander. À chaque passage, il regarde vos mails récents restés sans réponse écrite. À la fin de l'installation, il remonte une fois à 12 mois de mails envoyés. Il en ouvre quelques-uns et signale une seule affaire, sous forme de question.
-
-Chaque briefing dit où en sont les sujets qui ont bougé, ou qu'il est temps de revoir. Vous n'avez aucune fiche à remplir. Pour en ajouter un, dites « surveille le remboursement du dentiste ». Pour faire le point, demandez « où en est le devis ? » : il cherche alors sur 12 mois, et n'ouvre que les mails qui s'y rapportent.
-
-L'assistant prépare les relances, et c'est vous qui les envoyez.
+- [Demander et programmer un passage](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/programmer-un-passage.md)
+- [Répondre à Jeanne et la corriger](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/repondre-et-corriger.md)
+- [Gérer ses actions](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/gerer-ses-actions.md), dans le classeur ou dans Trello
+- [Suivre un sujet](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md), et demander « où en est le devis ? »
+- [Débloquer un passage qui s'arrête](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/debloquer-un-passage.md)
+- [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
+- [Tous les réglages](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/reglages.md)
 
 ### Ranger par thème
 
