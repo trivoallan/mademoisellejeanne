@@ -236,7 +236,7 @@ Le tutoriel renvoie aux guides dès qu'un choix se présente. Il ne décrit aucu
 ```text
 Task group: Au quotidien
 User goal: Garder ses affaires à jour sans effort.
-Likely documents: Programmer un passage, répondre et corriger, tenir ses actions, suivre un sujet.
+Likely documents: Programmer un passage, répondre et corriger, gérer ses actions, suivre un sujet.
 Related reference: Modes et garde-fou.
 Related explanation: Comment Jeanne travaille.
 
@@ -317,14 +317,14 @@ Guides
   - Au quotidien
     - Demander et programmer un passage
     - Répondre à Jeanne et la corriger
-    - Tenir ses actions
+    - Gérer ses actions
     - Suivre un sujet
   - Adapter Jeanne
     - Ranger par thème
     - Partir d'un dossier déjà rempli
     - Suivre les mois et un budget
     - Choisir ses comptes Google
-    - Tenir plusieurs configurations
+    - Gérer plusieurs configurations
   - Résoudre et arrêter
     - Débloquer un passage qui s'arrête
     - Arrêter Jeanne
@@ -607,7 +607,7 @@ Contents:
 Depends on:
   - README
 Related documents:
-  - Tenir plusieurs configurations
+  - Gérer plusieurs configurations
   - Onglets du classeur
 Priority: Recommended
 Status: Split
@@ -622,10 +622,10 @@ Transformation:
 
 Ouvrir par une phrase qui distingue cette page de la suivante : un seul briefing ici, des dossiers séparés là.
 
-#### 10. Tenir plusieurs configurations
+#### 10. Gérer plusieurs configurations
 
 ```text
-Title: Tenir plusieurs configurations
+Title: Gérer plusieurs configurations
 Path: Guides > Adapter Jeanne
 File: docs/guides/plusieurs-configurations.md
 Diátaxis classification: how-to
@@ -650,12 +650,12 @@ Transformation:
   Reason: Usage avancé qui alourdit l'accueil.
 ```
 
-#### 11. Tenir ses actions
+#### 11. Gérer ses actions
 
 ```text
-Title: Tenir ses actions
+Title: Gérer ses actions
 Path: Guides > Au quotidien
-File: docs/guides/tenir-ses-actions.md
+File: docs/guides/gerer-ses-actions.md
 Diátaxis classification: how-to
 Purpose: Ajouter, avancer et finir une action dans le classeur, ou choisir Trello à la place.
 Contents:
@@ -676,7 +676,7 @@ Transformation:
   Source:
     - README.md, « Retrouver vos actions »
   Target:
-    - docs/guides/tenir-ses-actions.md
+    - docs/guides/gerer-ses-actions.md
   Reason: Un geste quotidien mérite sa page, hors de l'installation.
 ```
 
@@ -1060,11 +1060,11 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 **Lot 1 : contribuer et signaler**
 
-- [ ] Écrire la fiche 24, Signaler une faille.
-- [ ] Écrire la fiche 21, Contribuer.
-- [ ] Écrire la fiche 22, Structure du dépôt.
-- [ ] Écrire la fiche 23, Publier une version.
-- [ ] Retirer du README les sections déplacées.
+- [x] Écrire la fiche 24, Signaler une faille.
+- [x] Écrire la fiche 21, Contribuer.
+- [x] Écrire la fiche 22, Structure du dépôt.
+- [x] Écrire la fiche 23, Publier une version.
+- [x] Retirer du README les sections déplacées.
 
 **Lot 2 : décider et comprendre**
 
@@ -1080,7 +1080,7 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 - [ ] Écrire la fiche 12, Débloquer un passage qui s'arrête.
 - [ ] Écrire la fiche 3, Demander et programmer un passage.
 - [ ] Écrire la fiche 4, Répondre à Jeanne et la corriger.
-- [ ] Écrire la fiche 11, Tenir ses actions.
+- [ ] Écrire la fiche 11, Gérer ses actions.
 - [ ] Écrire la fiche 5, Suivre un sujet.
 - [ ] Écrire la fiche 13, Arrêter Jeanne.
 
