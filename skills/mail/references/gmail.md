@@ -16,6 +16,7 @@ Checked on 1 January 2027, unless stated otherwise. Connectors change: when a ca
 
   Only the yellow one was checked again on that date.
 - **Labels in a search** go by their displayed name: `label:Sort/Ideas`. An identifier such as `label:Label_12` returns nothing. The labelling tools want the identifier instead. Get it from `list_labels`.
+- **Creating a label**: `create_label` with its full name, such as `Sort/Today`. Gmail creates the parent by itself.
 - **Search results are previews.** They show at most five messages of a thread, and the newest may be missing. `get_thread` returned all 16 messages of a 16-message thread. In the past it stopped at five without saying so, hence the count to compare.
 - **Addresses in previews can be altered.** Copy an address from `get_thread` only.
 - **Archiving** is removing the `INBOX` label from the thread.

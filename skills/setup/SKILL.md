@@ -1,11 +1,11 @@
 ---
 name: setup
-description: Set up the personal assistant for a new user, by interview. Creates their Gmail labels, Google Drive folders, journal, settings and list of actions, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, to move their actions from Trello to the spreadsheet, or to move records kept in a GitHub repository to Google Drive.
+description: Set up the personal assistant for a new user. Creates their Google Drive folders, journal, settings and list of actions, then runs a first dry run. Use when the user asks to install, set up or resume setting up mademoisellejeanne, to move their actions from Trello to the spreadsheet, or to move records kept in a GitHub repository to Google Drive.
 ---
 
 # Setup
 
-Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for. When a step names a file of another skill, load that skill to reach it.
+Announce four choices that the user can correct, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the board if they want one, and the Drive folders, is what the user asked for. When a step names a file of another skill, load that skill to reach it.
 
 Write to the user in their own language, in plain words, and as "Your voice" in `guardrails` says. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
@@ -35,20 +35,22 @@ Then look for the spreadsheet of this configuration, as the first step of `pass`
 | `mode` is anything else, and they ask to leave Trello | Follow [Move the actions out of Trello](#move-the-actions-out-of-trello) |
 | `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
 
-Then ask the user to **block the tools that send, share and delete**, as `guardrails` says under "Block the tools". Give them the link and the list, in plain words, connector by connector, and say what it costs. Wait for their answer. If they refuse or cannot find the setting, say that only your instructions will hold you back, and go on.
+Then ask the user to **block the tools that send, share and delete**, as `guardrails` says under "Block the tools". Give them the link and the list, in plain words, connector by connector, and say what it costs. In the same message, unless you resume an interrupted setup, announce the four choices of step 2. Wait for their answer, which covers both. If they refuse or cannot find the setting, say that only your instructions will hold you back, and go on.
 
 Until the first pass opens, create only what this skill lists. Send nothing, delete nothing, and do not touch the mail.
 
-## 2. Ask four things
+## 2. Announce four choices
 
-Ask them together, each with the answer you propose first. Use the `AskUserQuestion` tool, or the one that shows question cards under another name, with a second option for each. Search the tools that load on demand before you fall back on a list:
+Do not ask about them. Say what you chose, in one short list, and that one sentence is enough to correct any of it:
 
-1. **Language** the assistant speaks. Propose the one the user writes in.
-2. **Time zone.** Propose the one their calendar gives, as an IANA name such as `Europe/Paris`.
-3. **Calendar** to read and write. List their calendars, and propose the primary one.
-4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork". For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
+1. **Language** the assistant speaks: the one the user writes in.
+2. **Time zone**: the one their calendar gives, as an IANA name such as `Europe/Paris`.
+3. **Calendar** to read and write: the primary one. If they have others, name them.
+4. **Documents' folder**: a new one, with a name such as "Paperwork". If they already keep their documents in a folder, they can paste its link instead: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
-**Only if several Google accounts are connected**, ask one more question for each account other than the main one, except those that hold another configuration: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. Read nothing in these accounts before the first pass opens.
+An answer that corrects nothing accepts all four. Ask about one only if your reads do not settle it, such as a calendar without a time zone.
+
+**Only if several Google accounts are connected**, ask one question for each account other than the main one, except those that hold another configuration: what may you do there? Use the `AskUserQuestion` tool, or the one that shows question cards under another name. Search the tools that load on demand before you fall back on a list. Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. Read nothing in these accounts before the first pass opens.
 
 **The actions go in a tab of the spreadsheet.** Do not ask about it. If the user says that they want Trello, set `trello` to `true` in the draft of step 3, and give the board the name of the documents' folder. It needs a Trello account and its connector. Say that the setup keeps the actions in one place, and that only Trello lets them follow actions with others.
 
@@ -73,7 +75,7 @@ Write its title as `drive.name` and its link as `drive.url` in the draft of step
 
 ## 3. Write the spreadsheet first
 
-Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, states, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty, except the one of an adopted folder.
+Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the choices. Translate the names of the columns, states, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty, except the one of an adopted folder.
 
 Then compare with what exists: the Gmail labels, the open boards with Trello, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never take over or rename one. The only exception is the documents' folder they gave you the link of.
 
@@ -92,7 +94,7 @@ It sets the oldest mail to handle to 30 days ago, starts the window now, and pri
 
 **Uploading a file.** Give `create_file` a reference to the file, as its description explains. Only if the reference is refused, give its content in base64. The type is `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
 
-From then on, anything with a name from this spreadsheet is yours. That is what lets an interrupted setup resume: **create what the spreadsheet names and you cannot find, and nothing else.**
+From then on, anything with a name from this spreadsheet is yours. That is what lets an interrupted setup resume: **create what the spreadsheet names and you cannot find, and nothing else.** The Gmail labels are the exception: see step 4.
 
 ## 4. Create the rest
 
@@ -101,7 +103,8 @@ Write each link in its cell as soon as you have it, with `updateCells`: see the 
 - **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template `assets/journal.md` of the skill `records`, translated, with today's date on its first entry.
 - **The documents' folder**, at the root of Drive, only if `drive.url` is empty. Look for it by name once more, because Drive accepts two of the same name.
 - **The board**, only with Trello. Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 6, in the order of the boards tab. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
-- **The labels**: the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
+
+**Do not create the Gmail labels.** A dry run uses none. The skill `mail` creates them in `live`, under the names of the spreadsheet.
 
 Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`. It comes last on purpose: it says that the setup is complete.
 
@@ -115,9 +118,9 @@ It is a dry run: it reads the actions, the calendar, the documents' folder and t
 
 Say in a few sentences:
 
-- what was created, with a link to each: labels, folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
+- what was created, with a link to each: folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
 - that they can add documents to the documents' folder themselves, and share it. If they have an older folder of documents, they can move it inside in Drive: the next pass lists it, and changes nothing in it. The private folder must stay private, or the assistant stops;
-- that nothing in their mail or calendar has changed;
+- that nothing in their mail or calendar has changed. Your labels will appear in Gmail only once they let you act;
 - that they can ask you to watch a matter, or where it stands, in one sentence;
 - that their actions are in a tab of the spreadsheet, which they never have to open. To note an idea between two passes, they tell you, send themselves a mail, or add a line;
 - **to correct the assistant**, they say so, and it proposes a local rule;

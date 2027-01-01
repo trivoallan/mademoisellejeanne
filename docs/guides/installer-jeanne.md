@@ -37,7 +37,7 @@ https://github.com/trivoallan/mademoisellejeanne
 
 ## 4. Lancer l'installation
 
-Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle pose quatre questions, crée ses dossiers, puis fait un premier passage à blanc.
+Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers, puis fait un premier passage à blanc.
 
 Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
 
