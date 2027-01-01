@@ -49,7 +49,7 @@ in:inbox older_than:30d -has:attachment -is:starred
 1. List the kept senders: `label:"Clear-out/Kept"`. Leave those groups out.
 2. Read one page of 50 threads of the base, in `THREAD_VIEW_SUMMARY`. Note the senders that come back.
 3. Exclude them with `-from:`, and read one more page. Add `before:` to reach older years. Stop at six pages, or once you have ten senders. A page is large: never read the whole inbox.
-4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Read pages of 50, five at most, without a word between them. If the last page you read has a next page, stop there and say "several hundred conversations", with no number. If the pages end before that, add them up and give the exact count. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
+4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Read pages of 50, five at most. If the last page you read has a next page, stop there and say "several hundred conversations", with no number. If the pages end before that, add them up and give the exact count. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
 
 **If the base returns nothing**, confirm it with a second search, `in:inbox older_than:30d`, then say that no old mail fills this inbox. Look at the recent mail once. If one machine fills it, such as a site that sends notifications, offer to archive its mail without the 30-day limit. Do it only if the user says yes, for that sender alone. Otherwise stop there.
 

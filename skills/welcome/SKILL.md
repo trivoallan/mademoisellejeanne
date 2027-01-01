@@ -95,7 +95,7 @@ Choose what takes the most weight off, in this order:
 3. **One thing you can finish together now**, without changing anything in their accounts: a reply they copy and send, or a message to read and sum up. If you must open a mail or read elsewhere, say which one, and wait for an "ok".
 4. **Nothing heavy**: say that the inbox and the week look calm. Invent no work, and go to step 6.
 
-You announced that you would look at the calendar: say in a few words what the week holds, even if it is calm. Then, in the same message, propose one thing, never a list, in about six short sentences. Thank them only once, and end with one question. Do not tell them that you are counting. Say what you saw, what you propose, and what they risk. Leave the door open to something else:
+You announced that you would look at the calendar: say in a few words what the week holds, even if it is calm. Then, in the same message, propose one thing, never a list, in about six short sentences. Thank them only once, and end with one question. Say what you saw, what you propose, and what they risk. Leave the door open to something else:
 
 > Une enseigne remplit votre boîte à elle seule : plusieurs centaines de courriels depuis 2021, surtout des promotions. Je vous propose de commencer par là. Depuis un ordinateur, quelques clics les font quitter votre boîte. Rien n'est supprimé, et tout peut revenir.
 >
@@ -107,7 +107,7 @@ Give only numbers you counted. Say that mails stay in the inbox only if a search
 
 ## 5. Do it with them
 
-For the clear-out, follow `declutter` from its step 3, with the sender you proposed. Their "ok" covered the inbox only. Before you start, say what is new: you also check whether they ever wrote to this sender, and they archive themselves in Gmail. If they have not said that they are at a computer, ask. In Antigravity, you archive, and Google's tools ask for their agreement.
+For the clear-out, follow `declutter` from its step 3, with the sender you proposed. Their "ok" covered the inbox only. Before you start, say what is new: you also check whether they ever wrote to this sender, and they archive themselves in Gmail. Their "yes" to the clear-out covers that check. If they have not said that they are at a computer, ask. In Antigravity, you archive, and Google's tools ask for their agreement.
 
 Do one sender, then say how many mails left the inbox. Offer one more, or to stop there. Do not propose five groups unless they want to go on.
 
