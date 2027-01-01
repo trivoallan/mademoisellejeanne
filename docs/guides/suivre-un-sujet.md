@@ -19,7 +19,8 @@ Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre age
 - voici la dernière trace, et à qui semble être le tour ;
 - rien trouvé, avec les endroits où elle a cherché.
 
-Elle ne voit ni les appels ni les conversations de vive voix. Complétez si besoin : « il m'a téléphoné hier ».
+> [!TIP]
+> Elle ne voit ni les appels ni les conversations de vive voix. Complétez si besoin : « il m'a téléphoné hier ».
 
 ## Chercher ce que vous avez oublié
 

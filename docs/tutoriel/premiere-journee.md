@@ -71,7 +71,10 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 ## Ce que vous savez faire
 
-Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ». Pour y penser, mettez cette phrase en rappel dans votre agenda.
+Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ».
+
+> [!TIP]
+> Pour y penser, mettez cette phrase en rappel dans votre agenda.
 
 ## La suite
 

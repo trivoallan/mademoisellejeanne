@@ -48,7 +48,10 @@ Une écriture a échoué en route. N'annulez rien et demandez un nouveau passage
 
 ## Rien n'y fait
 
-Ouvrez une [issue](https://github.com/trivoallan/mademoisellejeanne/issues) avec le message d'arrêt et la version du plugin. Elle est publique : retirez-en les noms, les mails et les liens. Pour une faille, suivez [Signaler une faille](../../SECURITY.md).
+Ouvrez une [issue](https://github.com/trivoallan/mademoisellejeanne/issues) avec le message d'arrêt et la version du plugin.
+
+> [!WARNING]
+> Une issue est publique : retirez-en les noms, les mails et les liens. Pour une faille, suivez [Signaler une faille](../../SECURITY.md).
 
 ## Voir aussi
 

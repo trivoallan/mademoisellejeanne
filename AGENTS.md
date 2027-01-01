@@ -48,18 +48,6 @@ writing:
 
 - Keep the user's actions in one place: the actions tab of their spreadsheet by default, or Trello if they ask for it, never both. Never require a Trello account. Write a rule about actions once, in the skill `board`, and keep what differs in its two sheets.
 
-### La documentation sur un site Starlight (local/ADR-0010-documentation-sur-un-site-starlight)
-
-```yaml
-docs:
-  tool: starlight
-  root: docs/
-  audience: public
-  channels: [release, main]
-```
-
-- Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, relative links. The site's menu follows the folders, and its home page is the README.
-
 ### Sans hook, les outils se bloquent dans Claude (local/ADR-0011-sans-hook-les-outils-se-bloquent-dans-claude)
 
 - Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`. An open one is a warning, and turns a scheduled pass into a dry run.
@@ -78,6 +66,19 @@ localization:
 
 - Write in French what newcomers and contributors read: the README, `docs/`, new ADRs in `docs/adr/local/`, release highlights, and the descriptions in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. So are commit messages, pull request titles and bodies. Keep the Conventional Commits types and scopes, and the section headings of an ADR, as they are.
 - Write skills, code, comments and script messages in English.
+
+### Les pages en Markdown, habillées par le site (local/ADR-0013-pages-markdown-habillees-par-le-site)
+
+```yaml
+docs:
+  tool: starlight
+  root: docs/
+  audience: public
+  channels: [release, main]
+```
+
+- Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
+- Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!NOTE]` for what was never tried, `[!TIP]` for advice. Number a list only when its items are steps: the site draws it as such.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds the site into site/_site: the released pages at the root, those of main
-# under next/ (local ADR-0010). Each channel builds from its own checkout.
+# under next/ (local ADR-0013). Each channel builds from its own checkout.
 # Usage: build-channels.sh [<tag of the latest release>]
 set -eu
 cd "$(git rev-parse --show-toplevel)"

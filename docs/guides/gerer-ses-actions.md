@@ -2,7 +2,8 @@
 
 Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au briefing suffit. Ce guide sert quand vous voulez agir vous-même.
 
-Cette feuille n'a pas encore servi dans un passage réel.
+> [!NOTE]
+> Cette feuille n'a pas encore servi dans un passage réel.
 
 ## Noter une action entre deux passages
 
