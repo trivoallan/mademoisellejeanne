@@ -1,0 +1,12 @@
+# Trello connector
+
+Checked on 1 January 2027, unless stated otherwise. Connectors change: when a call contradicts this sheet, trust the call and report the difference.
+
+- **Cards come with their checklists and comments**, up to 25 of each. `checklistsHasMore` and `commentsHasMore` say when there are more. The comments field was there on every card read, but none of them had a comment.
+- **Lists are paginated.** `list_by_board` returns a few columns at a time. Continue while `hasNextPage` is true, or whole columns go missing.
+- **Archived cards** need `filter: "archived"`. They keep the column they were archived from.
+- **Moves and archiving** appear in the board's `list_activity`, with their dates. Use it to find what changed since the window. From the tool's description, not yet tried.
+- **Dates are in UTC.** Convert them to the user's time zone before you show them.
+- **The Trello inbox** is not a board. Read it with the inbox tool.
+- **`mark_done` is not the done column.** It ticks the card where it stands. Use `move`.
+- **Comments reach other members of the board**, so the hook refuses them.

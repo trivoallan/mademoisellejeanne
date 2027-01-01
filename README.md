@@ -2,15 +2,11 @@
 
 An experimental personal assistant, packaged as a Claude plugin. It keeps a GTD loop (mail, board, calendar, briefing) and a personal file (journal and documents), on Gmail, Google Calendar and Trello.
 
-> **Status: groundwork.** Only the guardrails exist. Nothing here sorts your mail yet.
+> **Status: untried.** The daily pass is written and has not run on a real mailbox yet. Keep it in `dry-run`.
 
 ## How it works
 
-The plugin holds the method and is the same for everyone. Your data, your settings and your own rules live in a private GitHub repository of yours, marked by a `jeanne.json` file at its root:
-
-```json
-{ "mode": "dry-run" }
-```
+The plugin holds the method and is the same for everyone. Your data, your settings and your own rules live in a private GitHub repository of yours, marked by a `jeanne.json` file at its root. Start from [the example](examples/jeanne.json), which shows every setting.
 
 | Mode | What the assistant may do through connectors |
 | --- | --- |
@@ -19,6 +15,32 @@ The plugin holds the method and is the same for everyone. Your data, your settin
 
 In both modes, a hook refuses to send, share, invite or delete. It acts only in sessions where it finds a `jeanne.json`, so your other sessions are unaffected.
 
+## The skills
+
+| Skill | What it covers |
+| --- | --- |
+| `pass` | The daily pass, from opening to briefing |
+| `board` | Cards, columns and closing |
+| `mail` | Sorting the mailbox |
+| `calendar` | Appointments |
+| `records` | The journal and the documents |
+| `facts` | How a fact is checked before it is written |
+| `guardrails` | What never happens, and how your own rules are added |
+
+What is specific to a connector lives in a sheet next to its skill, such as `skills/mail/gmail.md`, with the date it was last checked.
+
+## Setting up by hand
+
+There is no installer yet. In a private GitHub repository:
+
+1. Copy `examples/jeanne.json` to the root and adapt it. The boards, columns and labels it names must exist.
+2. Create `passes.csv` with a `date` header and one line: the UTC time to start from, such as `2030-01-07T06:00:00Z`.
+3. Create `closures.csv` with the header `date,proposed,accepted`.
+4. Create the journal, the two lists of documents and the folders it names.
+5. Turn the plugin on for your Claude account, open a session on the repository, and ask for a pass.
+
+`scripts/open.py` starts every pass. It refuses to go on when the repository is out of date, a setting is missing, or the last pass has no usable date.
+
 ## Limits of the guard
 
 The guard sees connector calls and judges them by their name and arguments. It does not see shell commands or browser actions, and it needs `python3`.
@@ -26,7 +48,7 @@ The guard sees connector calls and judges them by their name and arguments. It d
 ## Development
 
 ```bash
-python3 tests/test_guard.py
+python3 -m unittest discover tests
 claude plugin validate .
 ```
 

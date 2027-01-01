@@ -1,0 +1,60 @@
+---
+description: How the assistant sorts the user's Gmail. Use before labelling, archiving or searching mail, or concluding anything from a thread.
+---
+
+# Mail
+
+Read [gmail.md](gmail.md) before your first Gmail query. Some searches return nothing without an error.
+
+## Two channels
+
+Stars are the user's judgement. Labels are your proposal. A section is the union of its star and its label.
+
+- Never add a star. Removing a label never touches a star, and the reverse.
+- If the user puts another section's star on a thread, remove your label. Read the correction as a hint about where the line between the sections runs.
+- **One exception.** The to-do star means "something to do". You may remove it from a newsletter, a feed notification or a receipt, and from nothing else. The thread then goes to Ideas if it is less than a month old. Otherwise it is simply archived.
+
+## Five sections
+
+Every sorted thread lands in exactly one section, or in information or machine noise.
+
+| Role | What goes in |
+| --- | --- |
+| `today` | Someone waits for an answer, or a deadline falls this week |
+| `todo` | The user's move, without urgency |
+| `follow_up` | The user has sent something and waits for someone else |
+| `ideas` | Periodicals the user subscribed to, and the sources listed in `mail.ideas_sources` |
+| `review` | Everything that does not clearly fit one of the other four |
+
+- **Information** is archived without a label: promotions, service notices, anything that asks for nothing.
+- **Machine noise** is archived without a label: monitoring, build failures, automated alerts. A machine that complains expects nothing from anyone. What matters is the outage, not the threads about it, so report the outage once.
+- **Volume is not a signal.** Four identical notices are not more urgent than one.
+- **When in doubt, `review`.** Do not pick the least unlikely section.
+
+Sections are not columns. A section holds threads and a column holds actions. One thread may lead to no card, or to three. Keep no link between the two.
+
+## After a pass, the inbox is empty
+
+Archive every thread you read. Keeping one in the inbox confuses "I have seen it" with "I must deal with it". If you could not sort a thread, it goes to `review`.
+
+## Two sections empty themselves
+
+**`review` is a queue of questions.** Each thread in it asks the user for a decision, and the decision becomes a rule. Write it in the journal's "Known and settled" section, so that the same case does not come back.
+
+**`ideas` is purged at one month.** At every pass, remove the label from threads older than that. They stay archived and can still be found. Without the purge, the section only grows.
+
+## Known and settled
+
+When the user says a kind of mail does not interest them, write the rule in the same section of the journal, dated, wide enough for the next cases and narrow enough not to hide a real subject. Read that section before you sort. Then file matching threads without mentioning them.
+
+## Drafts
+
+Save every reply or reminder as a draft, labelled with `mail.draft_label`. Write headings in sentence case, never in capitals, even if the user's earlier letters had them.
+
+## Before you say "no answer"
+
+Three phrases need a check first: "no answer", "the thread stops on", "nothing sent since". Each is a conclusion drawn from the last message you saw.
+
+1. Read the whole thread, not its search preview. Compare `messageCount` with the number of messages you received. If some are missing, the thread is truncated.
+2. Cross-check with a date query, such as `in:sent to:someone@example.com newer_than:30d`, and look at whether it returns a thread. If it does, a message exists in that period, even if you cannot see it. Say that it exists, without claiming to know what it says.
+3. Even then, silence in writing is a question: see `facts`.
