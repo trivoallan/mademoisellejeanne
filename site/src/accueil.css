@@ -5,7 +5,7 @@
   padding-block: clamp(1.5rem, 5vmin, 5rem);
 }
 [data-has-hero] .hero h1 {
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
+  font-size: clamp(min(1.75rem, 6.2vw), 3.4vw, 3rem);
   text-wrap: balance;
 }
 [data-has-hero] .content-panel {
