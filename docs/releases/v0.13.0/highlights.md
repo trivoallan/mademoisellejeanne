@@ -1,22 +1,22 @@
-**Une feuille pour les très grosses boîtes**
+**Vider une très grosse boîte en quelques clics**
 
-Il reste plus de 1 000 conversations après un premier paquet ? Jeanne vous propose une feuille de calcul à copier. Elle compte vos gros expéditeurs. Vous cochez, puis elle archive des milliers de mails en quelques clics. Suivez le guide [Vider une très grosse boîte](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-une-tres-grosse-boite.md).
+Il reste plus de 1 000 conversations après un premier paquet ? Jeanne vous propose une feuille de calcul à copier. Elle compte vos gros expéditeurs, vous cochez, puis elle archive. Il faut un ordinateur. Suivez le guide [Vider une très grosse boîte](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-une-tres-grosse-boite.md).
 
-- **L'accès que Google demande est large** : il permet aussi d'envoyer des mails. Le script n'en envoie aucun, et son code est public.
-- **Ce qui a été essayé** sur une vraie boîte : compter, mettre à la corbeille et en ressortir. Archiver depuis la boîte de réception ne l'a pas encore été.
+- **Vous pouvez revenir en arrière.** Les mails archivés se remettent dans la boîte depuis la feuille. Si vous choisissez la corbeille, Gmail l'efface après 30 jours.
+- **L'accès que Google demande est large** : il permet aussi d'envoyer des mails. Le script n'en envoie aucun, et [son code est public](https://github.com/trivoallan/mademoisellejeanne/tree/main/clear-out-sheet).
 
 **Des mots plus clairs**
 
-Jeanne ne parle plus de « passage », de « `dry-run` » ni de « `live` ».
+Plus besoin de connaître « passage », « `dry-run` » ou « `live` ».
 
-- **Elle fait le point.** Dites « fais le point ». « Fais un passage » marche toujours.
-- **Elle observe, puis vous la laissez agir.** Tant qu'elle observe, elle dit ce qu'elle ferait, sans rien changer.
-- **Dans le classeur**, la ligne `mode` s'écrit maintenant `observer` ou `agir`. Vous seul la changez.
+- **Jeanne fait le point.** Dites « fais le point ». « Fais un passage » marche toujours.
+- **Elle observe, puis vous la laissez agir.** Tant qu'elle observe, elle dit ce qu'elle ferait, sans rien ranger ni archiver.
+- **Dans le classeur**, la ligne `mode` accepte maintenant `observer` et `agir`. C'est toujours vous qui écrivez `agir`.
 
-**Un grand tri dont l'effet dure**
+**Une boîte qui se remplit moins vite**
 
-- **Jeanne vous reconnaît.** Vous avez allégé votre boîte sans l'installer ? À votre retour, elle propose de continuer. Pour cela, elle lit d'abord les noms de vos labels Gmail, et aucun mail.
-- **Elle dit où se désabonner**, après un premier paquet de publicités archivé. Vous le faites vous-même dans Gmail. Évitez-le pour une boutique dont vous gardez les commandes : ses mails suivants iraient dans le spam.
+- **Jeanne dit où se désabonner**, après un premier paquet de publicités archivé. Vous le faites vous-même dans Gmail. Évitez-le pour une boutique dont vous gardez les commandes : ses mails suivants pourraient aller dans le spam.
+- **Elle vous reconnaît.** Vous avez allégé votre boîte sans installer Jeanne ? À votre retour, elle propose de continuer. Pour cela, elle lit les noms de vos labels Gmail, et aucun mail.
 
 **Deux pages pour comprendre Jeanne**
 
@@ -31,4 +31,9 @@ Jeanne ne parle plus de « passage », de « `dry-run` » ni de « `live` ».
 
 Votre classeur n'a pas besoin de changer : `dry-run` et `live` marchent toujours. Si vous préférez les mots français, mettez d'abord le plugin à jour, car la 0.12.0 les refuse.
 
-À part la feuille, rien de tout cela n'a encore servi pour de vrai.
+**Ce qui n'a pas encore été essayé**
+
+- **La feuille** a su compter, mettre à la corbeille et en ressortir des mails, sur une vraie boîte. Archiver depuis la boîte de réception et y remettre des mails n'ont pas été essayés : commencez par une seule ligne.
+- **Le reste** n'a encore servi dans aucune vraie conversation.
+
+Quelque chose cloche ? [Signalez-le](https://github.com/trivoallan/mademoisellejeanne/issues). Cette page est publique : n'y collez ni mail, ni nom, ni document.
