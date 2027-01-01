@@ -1,4 +1,4 @@
-Jeanne explique maintenant comment sortir des passages à blanc, et elle tient compte des réponses que vous y avez données.
+Jeanne explique maintenant comment sortir des passages à blanc, et elle tient compte des réponses et des thèmes que vous y avez donnés.
 
 **Passer en `live`**
 
@@ -7,6 +7,10 @@ Jeanne explique maintenant comment sortir des passages à blanc, et elle tient c
 **Vos réponses données à blanc**
 
 Jeanne les garde dans un document du dossier privé, et ne repose pas la question au passage suivant. Le premier passage en `live` les vérifie, puis les applique. Si la situation a changé, elle vous redemande.
+
+**Vos thèmes, dès les passages à blanc**
+
+Jeanne note les thèmes que vous acceptez ou refusez dans l'onglet des thèmes de votre classeur, et non plus dans un document à part. Si vous aviez déjà accepté une liste, elle la recopie dans l'onglet au prochain passage. Vous pourrez alors mettre l'ancien document à la corbeille.
 
 **Ce que vous devez faire**
 
