@@ -16,10 +16,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-sys.path[:0] = [str(Path(__file__).resolve().parents[3] / "scripts"), str(Path(__file__).resolve().parent)]
-import settings  # noqa: E402
-import workbook  # noqa: E402
-from shared import Refusal  # noqa: E402
+# Beside this script: claude.ai loads each skill without the root of the plugin.
+import settings
+import workbook
+from shared import Refusal
 
 BACKLOG = timedelta(days=30)
 TABS = ("actions", "boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts", "reviews")

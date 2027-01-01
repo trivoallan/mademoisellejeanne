@@ -44,11 +44,19 @@ run = [
 description = "Run Vale: the glossary blocks, the length rules warn"
 run = "vale README.md CONTRIBUTING.md SECURITY.md docs skills"
 
+# claude.ai loads each skill without the root of the plugin. A test compares the copies.
+[tasks."build:skills"]
+description = "Copy the shared scripts into the skills that run them: after any change to them"
+run = [
+  "cp scripts/settings.py scripts/shared.py skills/pass/scripts/",
+  "cp scripts/settings.py scripts/shared.py skills/setup/scripts/",
+]
+
 [tasks.build]
 description = "Build the zip to import on claude.ai, from TAG or else from the last commit"
 run = '''
 name="${TAG:-HEAD}"
-git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md scripts skills
+git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md skills
 '''
 
 [tasks."build:site"]

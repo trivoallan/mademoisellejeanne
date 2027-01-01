@@ -20,6 +20,8 @@ source = ["scripts", "skills"]
 # The tests start the scripts as an agent does.
 patch = ["subprocess"]
 parallel = true
+# Copies of scripts/, measured there.
+omit = ["skills/*/scripts/settings.py", "skills/*/scripts/shared.py"]
 
 [tool.coverage.report]
 # tests.coverage_target in ADR-0007.

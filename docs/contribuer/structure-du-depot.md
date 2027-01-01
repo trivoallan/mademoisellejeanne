@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | `.claude-plugin/` | Fiche du plugin et marketplace | Oui |
 | `skills/` | La méthode, en anglais | Oui |
-| `scripts/` | Les scripts partagés | Oui |
+| `scripts/` | Les scripts partagés et le contrôle des skills | Non |
 | `tests/` | Les tests des scripts | Non |
 | `docs/` | La documentation et les décisions | Non |
 | `site/` | Le site de documentation, construit avec `mise run build:site` | Non |
@@ -37,7 +37,7 @@ Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
 | Dossier | Contenu |
 | --- | --- |
 | `references/` | Les textes lus à la demande, dont les fiches des connecteurs, datées de leur dernière vérification |
-| `scripts/` | Les scripts que ce skill est seul à lancer |
+| `scripts/` | Les scripts que ce skill lance, et une copie des scripts partagés dont ils ont besoin |
 | `assets/` | Les modèles et les données |
 
 ## Scripts partagés
@@ -47,6 +47,8 @@ Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
 | `shared.py` | Ce que les scripts partagent : le refus, et la lecture des liens Google |
 | `settings.py` | La description et le contrôle des réglages |
 | `check_skills.py` | Le contrôle du format des skills |
+
+Dans le chat, claude.ai charge les skills sans la racine du plugin. Les skills `pass` et `setup` contiennent donc une copie de `shared.py` et de `settings.py`. Modifiez les fichiers de la racine, puis lancez `mise run build:skills`. Un test refuse une copie périmée.
 
 Il n'y a pas de dossier `bin/` à la racine : claude.ai refuse un plugin qui en a un.
 
