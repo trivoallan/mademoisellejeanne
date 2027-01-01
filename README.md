@@ -2,7 +2,10 @@
 
 Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
 
-> **État : jamais éprouvé.** Le passage quotidien est écrit, mais n'a encore tourné sur aucune vraie boîte mail. Gardez-le en `dry-run`.
+> **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run`.
+>
+> **Version décrite : la 0.5.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> Sinon, suivez le [README de la 0.4.0](https://github.com/trivoallan/mademoisellejeanne/blob/v0.4.0/README.md), qui demande encore un compte GitHub.
 
 ## Fonctionnement
 
@@ -38,7 +41,16 @@ Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `ski
 
 ## Installation
 
-Il faut les connecteurs Gmail, Google Agenda, Google Drive, Google Docs, Google Sheets et Trello, branchés sur Claude. Activez le plugin sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
+Il vous faut :
+
+- avoir 18 ans, l'âge que demande Claude ;
+- un forfait Claude payant, à partir de Pro ;
+- un compte Google et un compte Trello ;
+- les connecteurs Gmail, Google Agenda, Google Drive, Google Docs, Google Sheets et Trello, branchés sur Claude.
+
+Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou ne se charge pas, et l'assistant refuse de travailler.
+
+[Ajoutez le plugin](#obtenir-le-plugin) sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
 
 L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite les deux dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
@@ -69,7 +81,9 @@ Dans Claude Code, la marketplace `trivoallan` propose la dernière version publi
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-Dans Cowork et les sessions cloud, importez le zip de la [dernière version](https://github.com/trivoallan/mademoisellejeanne/releases/latest) sur votre compte Claude, sous *Personnaliser > Plugins*.
+Dans Cowork, ouvrez *Personnaliser > Plugins*, ajoutez une marketplace et donnez l'adresse `https://github.com/trivoallan/mademoisellejeanne`. Choisissez ensuite le plugin.
+
+Vous pouvez aussi importer au même endroit le zip de la [dernière version](https://github.com/trivoallan/mademoisellejeanne/releases/latest). Il faudra alors importer vous-même chaque nouvelle version.
 
 `skills/pass/scripts/open.py` ouvre chaque passage. Il refuse de continuer quand le garde-fou ne répond pas, quand un réglage est faux, quand le dossier privé est partagé, ou quand le dernier passage n'a pas de date utilisable.
 
@@ -95,7 +109,7 @@ claude plugin validate .
 
 `mise tasks` liste les autres commandes. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
 
-La documentation et les commits s'écrivent en français, les skills et le code en anglais. Le [glossaire](docs/glossary.md) donne les termes dans les deux langues.
+La documentation et les commits s'écrivent en français, les skills et le code en anglais. Le [glossaire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/glossary.md) donne les termes dans les deux langues.
 
 Le dépôt suit des conventions importées avec [ontrack](https://trivoallan.github.io/ontrack/). Celles qui sont décidées figurent dans `AGENTS.md`, et leurs raisons dans `docs/adr/`.
 
