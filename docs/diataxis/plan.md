@@ -8,7 +8,7 @@
 
 ---
 
-Plan établi le 1er janvier 2027, sur `main` après la version 0.7.1. C'est un document de travail : la dernière tâche le supprime. Il dépasse donc exprès le budget de lecture de deux minutes.
+Plan établi le 1er janvier 2027, sur `main` à la version 0.8.0. C'est un document de travail : la dernière tâche le supprime. Il dépasse donc exprès le budget de lecture de deux minutes.
 
 ## Project Summary
 
@@ -27,7 +27,7 @@ Plan établi le 1er janvier 2027, sur `main` après la version 0.7.1. C'est un d
 - Le passage, sa fenêtre et son briefing.
 - Le passage à blanc et le mode `live`.
 - Le dossier privé, son classeur, et le dossier des pièces.
-- L'action, qui va sur une carte, et le fait, qui va au journal.
+- L'action, qui va dans l'onglet des actions, et le fait, qui va au journal.
 - Le sujet et le thème.
 - Le garde-fou, les interdits et les règles locales.
 
@@ -64,7 +64,7 @@ flowchart TB
         DOCS[Dossier des pièces]
     end
 
-    EXT["Gmail, Google Agenda,<br/>Trello, YNAB en option"]
+    EXT["Gmail, Google Agenda,<br/>Trello et YNAB en option"]
 
     U -- "installe" --> SETUP
     U -- "demande un passage" --> PASS
@@ -125,7 +125,7 @@ File: docs/glossary.md
 Purpose: Fixer les termes du projet en français et en anglais.
 Classification: Reference
 
-File: docs/adr/local/*.md (8 fichiers)
+File: docs/adr/local/*.md (9 fichiers)
 Purpose: Garder les décisions propres au projet et leurs raisons.
 Classification: Explanation
 
@@ -162,11 +162,11 @@ Les fichiers de `skills/` sont le produit lui-même, pas sa documentation. Ils s
 
 ### Problèmes de structure
 
-- **Document mélangé.** Le README fait environ 2 400 mots. Il sert à la fois d'accueil, de guide, de référence, d'explication et de manuel du contributeur.
-- **Ordre confus.** L'installation demande d'abord d'ajouter le plugin, mais la marche à suivre arrive huit sections plus bas. La plupart de ces sections sont facultatives.
+- **Document mélangé.** Le README fait environ 2 500 mots. Il sert à la fois d'accueil, de guide, de référence, d'explication et de manuel du contributeur.
+- **Ordre confus.** L'installation demande d'abord d'ajouter le plugin, mais la marche à suivre arrive neuf sections plus bas. La plupart de ces sections sont facultatives.
 - **Aucun tutoriel.** Rien ne montre un briefing ni un premier passage.
 - **Vie quotidienne absente.** Rien n'explique comment programmer un passage, répondre au briefing, corriger Jeanne ou l'arrêter.
-- **Réglages presque muets.** Le README en explique quatre : `mode`, `mail.since`, `budget.plans` et `budget.file`. Le code en connaît 29.
+- **Réglages presque muets.** Le README en explique quatre : `mode`, `mail.since`, `budget.plans` et `budget.file`. Le code en connaît 36.
 - **Refus sans remède.** L'ouverture s'arrête avec un message précis, mais aucune page ne dit quoi faire.
 - **Risques dispersés.** Ce que Jeanne lit, garde et change est réparti entre plusieurs sections.
 - **Texte périssable.** L'état et la version décrite se corrigent à la main.
@@ -236,13 +236,13 @@ Le tutoriel renvoie aux guides dès qu'un choix se présente. Il ne décrit aucu
 ```text
 Task group: Au quotidien
 User goal: Garder ses affaires à jour sans effort.
-Likely documents: Programmer un passage, répondre et corriger, suivre un sujet.
+Likely documents: Programmer un passage, répondre et corriger, tenir ses actions, suivre un sujet.
 Related reference: Modes et garde-fou.
 Related explanation: Comment Jeanne travaille.
 
 Task group: Adapter Jeanne
 User goal: La faire coller à sa vie et à ses outils.
-Likely documents: Thèmes, dossier existant, mois et budget, comptes Google, configurations, Trello.
+Likely documents: Thèmes, dossier existant, mois et budget, comptes Google, configurations.
 Related reference: Réglages, onglets du classeur.
 Related explanation: Comment Jeanne travaille.
 
@@ -290,7 +290,7 @@ Il n'y a ni API ni ligne de commande pour l'utilisateur.
 | Constat | Action |
 | --- | --- |
 | Glossaire, ADR, pages des agents, textes de version | Garder tels quels |
-| Six sections d'usage du README, des sujets aux configurations | Déplacer chacune vers son guide |
+| Sept sections d'usage du README, des actions aux configurations | Déplacer chacune vers son guide |
 | « Fonctionnement » et « Limites du garde-fou » | Découper entre explication et référence |
 | « Venir d'un dépôt GitHub » | Retirer : le texte de la 0.5.0 le décrit déjà |
 | « Les skills », « Développement » et « Versions » | Déplacer hors du README |
@@ -303,7 +303,6 @@ Le plan suit chaque fois la recommandation.
 
 1. **Couper « Avant d'installer » en deux.** Le brouillon approuvé fait 800 mots, le double du budget. Les risques vont dans une explication, les données lues et gardées dans une référence. L'autre voie serait d'accepter l'écart et de garder une seule page.
 2. **Retirer la section sur le dépôt GitHub.** Elle ne sert qu'aux installations d'avant la 0.5.0. L'autre voie serait un guide de plus.
-3. **Écrire après l'onglet « Actions ».** La pull request #78 (actions dans le classeur) change l'installation, les réglages et le vocabulaire. Écrire avant obligerait à refaire une partie des pages.
 
 ## Documentation Plan
 
@@ -318,6 +317,7 @@ Guides
   - Au quotidien
     - Demander et programmer un passage
     - Répondre à Jeanne et la corriger
+    - Tenir ses actions
     - Suivre un sujet
   - Adapter Jeanne
     - Ranger par thème
@@ -325,7 +325,6 @@ Guides
     - Suivre les mois et un budget
     - Choisir ses comptes Google
     - Tenir plusieurs configurations
-    - Utiliser Trello
   - Résoudre et arrêter
     - Débloquer un passage qui s'arrête
     - Arrêter Jeanne
@@ -390,7 +389,7 @@ Transformation:
     - README.md
   Target:
     - README.md
-    - Les pages des fiches 5 à 10, 17 et 20 à 23
+    - Les pages des fiches 5 à 11, 17 et 20 à 23
   Reason: Le README mélange cinq usages et cache l'installation.
 ```
 
@@ -651,28 +650,37 @@ Transformation:
   Reason: Usage avancé qui alourdit l'accueil.
 ```
 
-#### 11. Utiliser Trello
+#### 11. Tenir ses actions
 
 ```text
-Title: Utiliser Trello
-Path: Guides > Adapter Jeanne
-File: docs/guides/trello.md
+Title: Tenir ses actions
+Path: Guides > Au quotidien
+File: docs/guides/tenir-ses-actions.md
 Diátaxis classification: how-to
-Purpose: Suivre ses actions dans un board plutôt que dans le classeur, ou revenir au classeur.
+Purpose: Ajouter, avancer et finir une action dans le classeur, ou choisir Trello à la place.
 Contents:
-  - Demander Trello pendant l'installation
-  - Écrire et déplacer des cartes
-  - Déménager ses actions vers le classeur
+  - Ajouter une action depuis son téléphone
+  - Changer son état ou sa date
+  - Écrire dans la colonne « Notes »
+  - Choisir Trello pendant l'installation
+  - Déménager ses actions de Trello vers le classeur
 Depends on:
-  - La fusion de la pull request #78 (actions dans le classeur)
+  - Votre première journée avec Jeanne
 Related documents:
-  - Réglages
-  - Comment Jeanne travaille
-Priority: Optional
-Status: New
+  - Suivre un sujet
+  - Onglets du classeur
+Priority: Required
+Status: Split
+Transformation:
+  Type: Move
+  Source:
+    - README.md, « Retrouver vos actions »
+  Target:
+    - docs/guides/tenir-ses-actions.md
+  Reason: Un geste quotidien mérite sa page, hors de l'installation.
 ```
 
-Si la pull request #78 (actions dans le classeur) est refusée, retirer cette page : Trello reste alors dans le parcours principal.
+Source : le skill `board` et sa fiche `actions.md`. Trello reste en fin de page, car c'est l'option.
 
 #### 12. Débloquer un passage qui s'arrête
 
@@ -734,6 +742,7 @@ Purpose: Décrire chaque ligne du premier onglet du classeur.
 Contents:
   - Général : mode, langue, fuseau, agenda
   - Mail : labels, date de départ, sources
+  - Noms des états d'une action
   - Pièces et fichiers
   - Noms des onglets
   - Budget
@@ -757,7 +766,7 @@ File: docs/reference/classeur.md
 Diátaxis classification: reference
 Purpose: Décrire les colonnes de chaque onglet, et qui les remplit.
 Contents:
-  - Actions ou boards
+  - Actions, ou boards avec Trello
   - Index et pièces manquantes
   - Passages et clôtures
   - Flux et mois
@@ -1049,7 +1058,7 @@ Transformation:
 
 Une pull request par lot, un commit par page. Pour chaque page : lire la fiche et ses sources, écrire, lancer `mise run lint`, suivre chaque lien, puis créer le commit. Une section ne quitte le README que dans la pull request qui publie sa page.
 
-**Lot 1 : ce qui ne dépend pas de la pull request #78 (actions dans le classeur)**
+**Lot 1 : contribuer et signaler**
 
 - [ ] Écrire la fiche 24, Signaler une faille.
 - [ ] Écrire la fiche 21, Contribuer.
@@ -1057,7 +1066,7 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 - [ ] Écrire la fiche 23, Publier une version.
 - [ ] Retirer du README les sections déplacées.
 
-**Lot 2 : décider et comprendre, après la pull request #78 (actions dans le classeur)**
+**Lot 2 : décider et comprendre**
 
 - [ ] Écrire la fiche 16, Ce que Jeanne lit, change et garde.
 - [ ] Écrire la fiche 17, Modes et garde-fou.
@@ -1071,6 +1080,7 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 - [ ] Écrire la fiche 12, Débloquer un passage qui s'arrête.
 - [ ] Écrire la fiche 3, Demander et programmer un passage.
 - [ ] Écrire la fiche 4, Répondre à Jeanne et la corriger.
+- [ ] Écrire la fiche 11, Tenir ses actions.
 - [ ] Écrire la fiche 5, Suivre un sujet.
 - [ ] Écrire la fiche 13, Arrêter Jeanne.
 
@@ -1078,7 +1088,7 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 - [ ] Écrire la fiche 15, Onglets du classeur.
 - [ ] Écrire les fiches 6, 7, 8 et 9, un commit chacune.
-- [ ] Écrire les fiches 10 et 11, facultatives.
+- [ ] Écrire la fiche 10, facultative.
 
 **Lot 5 : l'accueil**
 
