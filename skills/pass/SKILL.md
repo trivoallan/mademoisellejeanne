@@ -140,7 +140,7 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
 1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
-2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. In the pass that ends the setup, the matter found in the last 12 months is the first question, before all the others: see [references/subjects.md](references/subjects.md). When there are more than seven, choose in this order:
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments, with the step left if there is one: see `board`;

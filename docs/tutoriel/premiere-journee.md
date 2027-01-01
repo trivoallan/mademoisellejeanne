@@ -38,11 +38,14 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run
 Jeanne fait ensuite son premier passage. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
+> - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre mail). Je ne vois pas de réponse écrite. Où en est cette affaire ?
 > - Maison : le syndic attend votre vote avant vendredi.
 > - École : l'école réclame une attestation d'assurance. Je ne l'ai pas trouvée. L'avez-vous ?
 >
 > **Ce que j'aurais fait**
 > 41 mails archivés, 6 actions notées, 3 pièces rangées.
+
+La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 
 « J'aurais fait » est le mot important. Ouvrez Gmail : vos mails n'ont pas bougé.
 
