@@ -24,7 +24,7 @@ import workbook  # noqa: E402
 from session import Refusal  # noqa: E402
 
 BACKLOG = timedelta(days=30)
-TABS = ("boards", "index", "wanted", "passes", "closures", "flows", "months")
+TABS = ("boards", "index", "wanted", "passes", "closures", "flows", "months", "themes")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 RULE = re.compile(r"\s*\|[\s:|-]*-[\s:|-]*")
 
@@ -45,7 +45,7 @@ def book(draft, out, now, content=None):
     listed = [[key, item] for key, value in values.items() for item in (value if isinstance(value, list) else [value])]
     rows = {
         "boards": [[board.get(column, "") for column in settings.BOARD] for board in draft["boards"]],
-        "index": [], "wanted": [], "closures": [], "flows": [], "months": [],
+        "index": [], "wanted": [], "closures": [], "flows": [], "months": [], "themes": [],
         "passes": [[f"{now:%Y-%m-%dT%H:%M:%SZ}"]],
         **content,
     }

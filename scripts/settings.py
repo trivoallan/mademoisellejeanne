@@ -77,9 +77,15 @@ def _cell(value):
     return None if cell(value) else "is not a cell. Write it like Charges!F5"
 
 
+def _state(value):
+    return None if value in THEME_STATES else "must be " + ", ".join(THEME_STATES)
+
+
 def _web(value):
     return None if value.startswith("https://") else "is not a link"
 
+
+THEME_STATES = ("open", "closed", "refused")
 
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
 
@@ -110,6 +116,8 @@ SETTINGS = {
     # Both are missing from a file made before the monthly step.
     "tabs.flows": (OPTIONAL, _text),
     "tabs.months": (OPTIONAL, _text),
+    # Missing from a file made before the themes.
+    "tabs.themes": (OPTIONAL, _text),
     "budget.plans": (LIST, _text),
     "budget.file": (OPTIONAL, _sheet),
 }
@@ -132,6 +140,15 @@ MONTH = {
     "closed": (REQUIRED, _text),
     "found": (OPTIONAL, _text),
     "missing": (OPTIONAL, _text),
+}
+
+# The columns of the themes tab, in order. A line with a subject belongs to the theme of the same name.
+THEME = {
+    "theme": (REQUIRED, _text),
+    "subject": (OPTIONAL, _text),
+    "state": (REQUIRED, _state),
+    "label": (OPTIONAL, _text),
+    "folder": (OPTIONAL, _folder),
 }
 
 # The columns of the boards tab, in order.
@@ -228,6 +245,19 @@ def read_months(rows):
     if not _month(_header(rows, 0)):
         errors.append("the header line of the months is gone: put a first line back above them")
     return months, errors
+
+
+def read_themes(rows):
+    """Returns the themes and their subjects, one line each, and the errors."""
+    themes, errors = _table(rows, THEME, "theme")
+    names = [(line["theme"].casefold(), line["subject"].casefold()) for line in themes]
+    errors += [f"the theme {' > '.join(filter(None, name))!r} is there twice"
+               for name in sorted({name for name in names if names.count(name) > 1})]
+    errors += [f"the subject {line['subject']!r} names a theme that has no line of its own: {line['theme']!r}"
+               for line, (theme, subject) in zip(themes, names) if subject and (theme, "") not in names]
+    if _header(rows, 2) in THEME_STATES:
+        errors.append("the header line of the themes is gone: put a first line back above them")
+    return themes, errors
 
 
 def read_boards(rows):

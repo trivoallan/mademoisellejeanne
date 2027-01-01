@@ -9,9 +9,16 @@ Ask four questions, create everything, run one pass that changes nothing, and st
 
 Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
-## 1. Check the ground
+## 1. Say what you read, then check the ground
 
-Make one read with each of Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
+Before you read anything, say this in a few sentences, and wait for the user's "ok":
+
+- **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, the board, and the assistant's two folders;
+- **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
+- what you read passes through Claude, so through Anthropic's servers. What you keep goes into their own Drive;
+- if they refuse the wider look, the rest works without it. Add their refusal to the journal you create in step 4, under "Known and settled", so that no pass asks again.
+
+Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets and Trello. If one is missing or signed out, name it, say where to connect it, and wait.
 
 Then look for the spreadsheet, as the first step of `pass` does:
 
@@ -92,7 +99,7 @@ Read everything back, and compare with the spreadsheet. Then write `dry-run` bes
 
 Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the guard refuses to create a board or a label.
 
-It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. Show the user the briefing, and link the report.
+It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
 
 ## 6. Hand over
 

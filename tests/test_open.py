@@ -151,6 +151,38 @@ class Monthly(unittest.TestCase):
         self.assertIn("budget needs", self.errors(settings=settings(budget__plans="Home")))
 
 
+class Themes(unittest.TestCase):
+    HEAD = ["Theme", "Subject", "State", "Label", "Folder"]
+    IDS = {"https://trello.com/b/EXAMPLE2": "ari:board/1"}
+
+    def open(self, *rows, **changes):
+        data = {"settings": settings(tabs__themes="Themes"), "themes": [self.HEAD, *rows], "board_ids": self.IDS}
+        return report(opening(**{**data, **changes}), NOW)
+
+    def test_says_what_to_do_without_a_theme(self):
+        self.assertIn("themes      not set up", report(opening(), NOW)[0])
+        self.assertIn("none yet: propose a list", self.open()[0])
+
+    def test_prints_the_themes_and_tells_the_guard_the_boards(self):
+        text, state = self.open(["Home", "", "open", "House"], ["Home", "Works", "open"], ["Pets", "", "refused"])
+        for part in ("Home: open, label House", "Home > Works: open", "Pets: refused"):
+            self.assertIn(part, text)
+        self.assertNotIn("WARNING", text)
+        self.assertEqual(state["boards"], ["ari:board/1"])
+
+    def test_a_board_without_an_identifier_gets_no_label(self):
+        text, state = self.open(board_ids=None)
+        self.assertIn("'Garden club' was not read", text)
+        self.assertEqual(state["boards"], [])
+
+    def test_refuses_a_tab_it_cannot_trust(self):
+        for changes, reason in (({"themes": None}, "'Themes' was not read"),
+                                ({"themes": [self.HEAD, ["Home", "", "x"]]}, "state must be")):
+            with self.assertRaises(Refusal) as caught:
+                self.open(**changes)
+            self.assertIn(reason, str(caught.exception))
+
+
 class Script(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

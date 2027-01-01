@@ -9,6 +9,10 @@ En option, il suit aussi votre budget :
 - Il lit les plans YNAB que vous nommez dans les réglages, sans jamais les modifier.
 - Il remplit un budget Google Sheets, seulement dans les cases que vous avez inscrites.
 
+**Les thèmes**
+
+Au premier passage, l'assistant vous propose les thèmes de votre vie, comme la maison ou l'école. Ceux que vous acceptez rangent les cartes, les pièces et le briefing. Pour les trouver, il regarde 12 mois de mails et d'agenda et les noms des fichiers de votre Drive, sans rien ouvrir. Il l'annonce avant, et attend votre accord.
+
 **Votre dossier de documents**
 
 Si vous gardez déjà vos documents dans un dossier Google Drive, l'assistant peut l'adopter tel quel. Donnez son lien pendant l'installation. Si l'assistant est déjà installé, glissez ce dossier dans celui des pièces. Il ne renomme et ne déplace rien.

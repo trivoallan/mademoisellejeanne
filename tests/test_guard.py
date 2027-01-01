@@ -124,6 +124,18 @@ class Guard(unittest.TestCase):
             refused += tool in REFUSED
         self.assertEqual((reads, refused), (len(READS), len([r for r in REFUSED if " " not in r])))
 
+    def test_creates_a_theme_label_on_a_board_of_the_settings_only(self):
+        tool, live = "mcp__Trello__trelloWriteBoard", {**LIVE, "boards": ["B1"]}
+        label = {"action": "create_label", "boardId": "B1", "name": "Home", "color": "green"}
+        self.allowed(tool, label, state=live)
+        for state in (LIVE, {**live, "mode": "dry-run"}, {**live, "mode": "setup"}):
+            self.refused(tool, label, state=state)
+        for change in ({"boardId": "B2"}, {"boardId": None}, {"name": " "}, {"name": ""}, {"visibility": "PUBLIC"}):
+            self.refused(tool, {**label, **change}, state=live)
+        for action in ("update_label", "update", "archive", "create"):
+            self.refused(tool, {**label, "action": action}, state=live)
+        self.refused("mcp__Gmail__create_label", {"displayName": "Home"}, state=live)
+
     def test_guests(self):
         create, update = ("mcp__Google_Calendar__create_event", "mcp__Google_Calendar__update_event")
         self.allowed(create, {"summary": "Dentist"})

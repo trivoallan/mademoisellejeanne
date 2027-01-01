@@ -2,7 +2,7 @@ import unittest
 
 from helpers import boards, settings
 from session import cell
-from settings import due, read_boards, read_flows, read_months, read_settings
+from settings import due, read_boards, read_flows, read_months, read_settings, read_themes
 
 
 class Settings(unittest.TestCase):
@@ -96,6 +96,18 @@ class Settings(unittest.TestCase):
         for text in ("there twice", "is not a month", "closed is empty"):
             self.assertIn(text, errors)
         self.assertIn("header line", read_months([["2030-01", "x"]])[1][0])
+
+    def test_themes(self):
+        head = ["Theme", "Subject", "State", "Label", "Folder"]
+        home = ["Home", "", "open", "Home", "https://drive.google.com/drive/folders/HOME"]
+        themes, errors = read_themes([head, home, ["Home", "Works", "open"], ["Pets", "", "refused"]])
+        self.assertEqual(([t["subject"] for t in themes], errors), (["", "Works", ""], []))
+        self.assertEqual(read_themes([head]), ([], []))
+        errors = "\n".join(read_themes([head, home, ["home", "", "ouvert"], ["Car", "Repairs", "open", "", "car"]])[1])
+        for text in ("'home' is there twice", "state must be open, closed, refused", "no line of its own: 'Car'",
+                     "folder is not the link"):
+            self.assertIn(text, errors)
+        self.assertIn("header line", read_themes([home])[1][0])
 
     def test_boards(self):
         found, errors = read_boards(boards())

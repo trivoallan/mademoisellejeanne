@@ -9,5 +9,6 @@ Checked on 1 January 2027, unless stated otherwise. Connectors change: when a ca
 - **Dates are in UTC.** Convert them to the user's time zone before you show them.
 - **The Trello inbox** is not a board. Read it with the inbox tool.
 - **`mark_done` is not the done column.** It ticks the card where it stands. Use `move`.
-- **The hook allows few changes:** create, update, move, archive and label a card, and create a checklist. It refuses a move that names a `boardId`, so leave it out.
+- **The hook allows few changes:** create, update, move, archive and label a card, create a checklist, and create a label. It refuses a move that names a `boardId`, so leave it out.
+- **Labels.** Read them with `list_labels`, which wants the board's `id`, not its link. `get` takes the link and returns the `id`. Create one with `create_label`, a name and a color. The hook accepts it only in `live`, on a board of the settings. It refuses to change a label. From the tools' descriptions, not yet tried.
 - **Comments reach other members of the board**, so the hook refuses them.
