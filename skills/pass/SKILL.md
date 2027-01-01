@@ -113,23 +113,39 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 
 ## 7. Brief
 
-The briefing says, in full sentences:
+The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
-- **What was archived**, by category. Nothing disappears silently.
-- **What you doubt.** For each thread sent to Review, why you hesitate.
-- **Overdue wake dates**, card by card.
-- **Documents**: who else can open the folder, files you found there with the name and folder you propose, and threads left in the inbox.
-- **Questions**: closures, appointments, silences, documents gone from Drive.
-- **Proposed closures**: see `board`. Leave the section out when there are none, without comment.
-- **Rewritten cards**: the user's words next to yours, one line per card. It is the only place where a misreading shows.
+1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
+   1. access to an account, as `mail` describes;
+   2. a deadline this week, or someone who waits;
+   3. closing questions, for cards and appointments;
+   4. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
+3. **What to know**: overdue wake dates, card by card; people who can open the documents' folder; threads left in the inbox, with the reason.
+4. **What was done**, in short:
+   - cards and events created or moved, one line each;
+   - cards rewritten, one line each, with the user's words next to yours. It is the only place where a misreading shows:
 
-  > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
-- **Cards and events created or moved.**
-- **Proposed local rules**, when the user corrected you: see `guardrails`.
+     > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
+   - machine noise, one line per problem;
+   - mail archived, as a count for each category. Nothing disappears silently.
+5. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
+
+Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one line per card. Say why you hesitate about a thread in Review in the question itself.
 
 A proposed closure asks "is it done?" before the card moves. A closing question asks "what did it establish?" afterwards. The user may answer both at once: then move the card, write the fact, and do not ask again.
 
-Do not wait for answers during a scheduled pass. Finish it, and apply the answers when they come.
+### Ask the questions
+
+**When the user is there**, because they started the pass or came back to it, ask with the `AskUserQuestion` tool, after the close of step 8. Part 2 of the briefing then only says how many questions follow.
+
+- A call takes four questions, each with two to four options. Make a second call for the rest.
+- The user can always type another answer. For an open question, such as what a closure established, offer "Nothing to record" and "Later". Add an answer of your own only if a trace supports it, and quote the trace.
+- Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 5. A card left unselected is not agreed to. For a single card, offer yes and no.
+- Recommend no option for a closure or an access to an account.
+- If the user closes the questions, write those left as a numbered list, and do not ask again.
+
+**In a scheduled pass, or without that tool**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool in a scheduled pass: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
 
 ## 8. Close
 
@@ -146,11 +162,14 @@ In this order:
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds:
+In a dry run the hook refuses every change made through a connector, except one: a new file in the private folder. Write a report there, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. It holds, in this order:
 
-- one line per thread: its subject, its date, the pile you would choose, and why if it was close;
-- one line per card or event you would create, change or move, with its full text;
-- the journal entries and document changes you would write;
-- the briefing you would send.
+1. the briefing you would send;
+2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;
+3. one line per card or event you would create, change or move, with its full text;
+4. the journal entries and document changes you would write;
+5. the other threads, grouped by pile, then by sender, with the number of threads and the subject of one of them. Give the number of threads read: parts 2 and 5 must add up to it.
+
+Some threads are never only counted: those from a person, and those that bring a document or a deadline. Give each its own line in its pile.
 
 Do not touch the journal, the documents or the spreadsheet: a dry run does not close the window.
