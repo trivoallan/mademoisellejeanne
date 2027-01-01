@@ -18,7 +18,7 @@ Pendant l'installation, Jeanne pose la question pour chaque compte. Dans le dout
 
 1. Ouvrez la feuille des comptes dans le classeur.
 2. Changez le mot dans la colonne de l'usage.
-3. Pour `read` ou `sort`, donnez la date du plus ancien mail à traiter, comme `2030-01-07`.
+3. Pour `read` ou `sort`, donnez la date du plus ancien courriel à traiter, comme `2030-01-07`.
 
 Le choix vaut dès le prochain point.
 
@@ -32,7 +32,7 @@ Si vous renommez ce compte dans Claude, corrigez aussi son nom dans la feuille.
 
 ## Donner son propre dossier à un compte
 
-Par défaut, toutes les pièces vont dans le dossier principal. Pour un compte réglé sur `sort`, collez le lien d'un dossier de ce compte dans la dernière colonne.
+Par défaut, tous les papiers vont dans le dossier principal. Pour un compte réglé sur `sort`, collez le lien d'un dossier de ce compte dans la dernière colonne.
 
 ## Vérifier
 

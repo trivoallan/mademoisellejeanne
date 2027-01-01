@@ -61,8 +61,8 @@ Il ferme un outil entier, sans regarder ce qu'on en fait. Seules les consignes i
 - de vider une case ou de supprimer une feuille du classeur ;
 - d'écrire dans la colonne « Notes » des actions ;
 - de modifier un compte réglé sur `read`, ou YNAB ;
-- de mettre un mail à la corbeille au moyen de son label ;
-- de mal classer un mail.
+- de mettre un courriel à la corbeille au moyen de son label ;
+- de mal classer un courriel.
 
 Une règle locale ne lève aucun interdit.
 

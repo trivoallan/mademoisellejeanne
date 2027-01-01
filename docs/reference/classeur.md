@@ -28,14 +28,14 @@ Vous pouvez corriger chaque case.
 
 Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son lien, son périmètre, puis le nom de ses colonnes.
 
-## Pièces
+## Papiers
 
 | Feuille | Colonnes |
 | --- | --- |
-| Index | Pièce, date, ce qu'elle a établi, état, note |
-| Pièces manquantes | Pièce, raison, qui l'a |
+| Index | Papier, date, ce qu'il a établi, état, note |
+| Papiers manquants, ou Pièces manquantes dans un classeur plus ancien | Papier, raison, qui l'a |
 
-L'état d'une pièce est « rangé », « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
+L'état d'un papier est « classé », « rangé » dans un classeur plus ancien, « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
 
 ## Points, clôtures et revues
 
@@ -52,11 +52,11 @@ La première ligne des revues n'a qu'une date : elle dit quand le compte commenc
 | Colonne | Contenu |
 | --- | --- |
 | Flux | Nom de ce qui revient |
-| Pièce | Document attendu |
-| Mois de la pièce | `monthly`, `never`, `unknown`, ou des numéros comme `1 4 7 10` |
+| Papier | Document attendu |
+| Mois du papier | `monthly`, `never`, `unknown`, ou des numéros comme `1 4 7 10` |
 | Mois du paiement | Les mêmes valeurs |
 | Montant | Dernier montant connu, négatif s'il est payé |
-| Source | Pièce d'où vient la ligne |
+| Source | Papier d'où vient la ligne |
 | Case de budget | Une case, comme `Charges!F5`. Vous seul la remplissez |
 | Libellé du budget | Texte en tête de cette ligne du budget |
 
@@ -69,7 +69,7 @@ Colonnes : mois bouclé, date du bouclage, nombre de trouvailles, ce qui manque 
 | Colonne | Contenu |
 | --- | --- |
 | Thème | Son nom |
-| Sujet | Vide pour le thème lui-même |
+| Affaire, ou Sujet dans un classeur plus ancien | Vide pour le thème lui-même |
 | État | `open`, `closed` ou `refused` |
 | Étiquette | Celle du board, avec Trello |
 | Dossier | Lien du dossier, s'il existe |
@@ -80,8 +80,8 @@ Colonnes : mois bouclé, date du bouclage, nombre de trouvailles, ce qui manque 
 | --- | --- |
 | Compte | Nom affiché par Claude |
 | Usage | `sort`, `read` ou `ignore` |
-| Depuis | Date du plus ancien mail à traiter. Vide pour `ignore` |
-| Dossier | Dossier des pièces de ce compte, seulement avec `sort` |
+| Depuis | Date du plus ancien courriel à traiter. Vide pour `ignore` |
+| Dossier | Dossier des papiers de ce compte, seulement avec `sort` |
 
 Les mots anglais de cette page ne se traduisent pas.
 

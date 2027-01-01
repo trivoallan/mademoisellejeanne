@@ -1,8 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
-
-Tous les exemples sont inventés.
+À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
 
 ## Avant de commencer
 
@@ -16,7 +14,7 @@ Ouvrez une conversation neuve dans Claude et écrivez :
 Bonjour Jeanne
 ```
 
-Elle se présente et demande si elle peut jeter un coup d'œil. Répondez « ok ». Elle propose alors une seule chose à alléger, souvent les mails d'un gros expéditeur. Acceptez, ou dites ce qui vous pèse.
+Elle se présente et demande si elle peut jeter un coup d'œil. Répondez « ok ». Elle propose alors une seule chose à alléger, souvent les courriels d'un gros expéditeur. Acceptez, ou dites ce qui vous pèse.
 
 Ce tri se fait dans Gmail, depuis un ordinateur. Si vous êtes sur un téléphone, dites-le à Jeanne : elle cherche autre chose à alléger.
 
@@ -24,7 +22,7 @@ Ce tri se fait dans Gmail, depuis un ordinateur. Si vous êtes sur un téléphon
 
 ## 2. Vérifiez les quatre réglages
 
-Ce sont votre langue, votre fuseau, votre agenda et le dossier où ranger vos papiers. S'ils vous conviennent, répondez « ok ». Sinon, corrigez-les d'une phrase. Tout pourra se changer plus tard.
+Ce sont votre langue, votre fuseau, votre agenda et le dossier où classer vos papiers. S'ils vous conviennent, répondez « ok ». Sinon, corrigez-les d'une phrase. Tout pourra se changer plus tard.
 
 Claude peut aussi vous demander d'autoriser la création d'un dossier ou d'un fichier. Acceptez.
 
@@ -33,7 +31,7 @@ Claude peut aussi vous demander d'autoriser la création d'un dossier ou d'un fi
 Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
 
 - **« Mademoiselle Jeanne »** est son dossier privé. Ne le partagez pas. Il contient son classeur, où sont ses réglages et vos actions.
-- **Le dossier des pièces** attend vos documents.
+- **Le dossier des papiers** attend vos documents.
 
 Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observer` quand l'installation est finie. Jeanne regarde, mais n'agit pas.
 
@@ -42,14 +40,14 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observe
 Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
-> - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre mail). Je ne vois pas de réponse écrite. Où en est cette affaire ?
+> - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre courriel). Je ne vois pas de réponse écrite. Où en est cette affaire ?
 > - Maison : le syndic attend votre vote avant vendredi.
 > - École : l'école réclame une attestation d'assurance. Je ne l'ai pas trouvée. L'avez-vous ?
 >
 > **Ce que j'aurais fait**
-> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+> 41 courriels archivés, 6 actions notées, 3 papiers classés.
 
-La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
+La première question vient d'une recherche dans 12 mois de courriels envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 
 « J'aurais fait » est le mot important. Ouvrez Gmail : ce point n'a rien déplacé.
 
