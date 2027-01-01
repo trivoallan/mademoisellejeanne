@@ -14,12 +14,8 @@
 [data-has-hero] .content-panel {
   padding-block: 0.5rem;
 }
-[data-has-hero] .card {
-  padding: 1.25rem 1.5rem;
-  gap: 0.5rem;
-}
-[data-has-hero] .card .title {
-  font-size: var(--sl-text-lg);
+[data-has-hero] .card-grid {
+  gap: 1rem;
 }
 /* It would only hold links to other pages, which the text already gives. */
 [data-has-hero] main footer {
