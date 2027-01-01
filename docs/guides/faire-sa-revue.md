@@ -41,4 +41,5 @@ Dites « j'ai vingt minutes » ou « je suis dans le train ». Jeanne propose tr
 - [Gérer ses actions](gerer-ses-actions.md)
 - [Suivre un sujet](suivre-un-sujet.md)
 - [Réglages](../reference/reglages.md)
+- [Les rituels de Jeanne](../explications/les-rituels.md)
 - [Accueil](../../README.md)
