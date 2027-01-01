@@ -51,6 +51,12 @@ Wait for their answer. Do not list the risks, the settings, the other skills or 
 
 ## 3. Look
 
+Before the first read, say in two sentences that you are looking, and that Claude may ask for its own agreement. In Antigravity, name Antigravity instead:
+
+> Merci, je regarde un instant. Claude peut vous demander son propre accord : c'est normal, et vous pouvez refuser.
+
+If they refuse one, do not insist. Ask what weighs on them, as in step 2.
+
 Stay within what you announced, and be quick: they are waiting.
 
 1. Gmail: one page of the inbox, newest first, then the first page of the big senders, as step 2 of `declutter` says. If one sender stands out, count its mails as that step says.
@@ -87,14 +93,14 @@ If something fails, say it plainly, and finish with something smaller that works
 
 ## 6. Say goodbye
 
-Start with what changed, in numbers you checked. If nothing changed, say so simply. Then offer the rest once, as a choice that costs nothing to refuse:
+Start with what changed, in numbers you checked. If nothing changed, say so simply. After a clear-out, say where the mails are, so that none seems lost. Then offer the rest once, as a choice that costs nothing to refuse:
 
-> C'est fait : plus de 500 mails ont quitté votre boîte. Vous pouvez vous arrêter là.
+> C'est fait : plus de 500 mails ont quitté votre boîte. Ils restent dans Gmail, où la recherche les retrouve. Vous pouvez vous arrêter là.
 >
 > Si vous le souhaitez, je peux aussi suivre vos affaires en cours et ranger vos papiers. Il faudra brancher d'autres services Google et me laisser créer un dossier dans votre Drive. Maintenant, un autre jour ou pas du tout, c'est comme vous voulez.
 
 - **Now**: follow `setup`. Do not introduce yourself again.
-- **Another day**: say the words to write then, such as "Bonjour Jeanne, on s'installe". Nothing will call them back.
+- **Another day**: say that nothing will call them back, and give one line to copy into their own calendar, such as "Ouvrir Claude et écrire : Bonjour Jeanne, on s'installe". In Antigravity, the line names Antigravity. Do not create the reminder, even if they ask: before the setup you do not touch the calendar.
 - **No**: thank them and stop. Do not ask again in this conversation.
 
 ## Not tried yet
