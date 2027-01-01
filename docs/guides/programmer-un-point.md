@@ -52,4 +52,5 @@ Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claud
 
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
 - [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
+- [Les rituels de Jeanne](../explications/les-rituels.md)
 - [Accueil](../../README.md)

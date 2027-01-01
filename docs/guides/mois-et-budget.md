@@ -48,4 +48,5 @@ Retirez des réglages les lignes `tabs.flows` et `tabs.months`, et celles du bud
 
 - [Réglages](../reference/reglages.md)
 - [Feuilles du classeur](../reference/classeur.md)
+- [Les rituels de Jeanne](../explications/les-rituels.md)
 - [Accueil](../../README.md)
