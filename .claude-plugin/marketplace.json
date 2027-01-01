@@ -1,6 +1,6 @@
 {
   "name": "trivoallan",
-  "description": "Claude plugins by Tristan Rivoallan",
+  "description": "Les plugins de Tristan Rivoallan pour Claude",
   "owner": {
     "name": "Tristan Rivoallan"
   },
@@ -8,7 +8,7 @@
     {
       "name": "mademoisellejeanne",
       "displayName": "Mademoiselle Jeanne",
-      "description": "Experimental personal assistant: a GTD loop and a personal file.",
+      "description": "Assistante personnelle expérimentale : elle trie vos mails, suit vos affaires en cours et range vos papiers.",
       "source": {
         "source": "url",
         "url": "https://github.com/trivoallan/mademoisellejeanne.git",
