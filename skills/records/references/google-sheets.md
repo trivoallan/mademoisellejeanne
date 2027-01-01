@@ -12,7 +12,7 @@ Tried on 1 January 2027, unless stated otherwise. Connectors change: when a call
     {"userEnteredValue": {"stringValue": "2030-01-07"}}]}]}}
   ```
 
-- **Change a cell** with `updateCells`. Its `start` counts from zero, header included: `B2` is `"rowIndex": 1, "columnIndex": 1`. Set `fields` to `userEnteredValue`, or the link of the cell goes too. Read the line again just before, because the user may have sorted the tab.
+- **Change a cell** with `updateCells`. Its `start` counts from zero, header included: `B2` is `"rowIndex": 1, "columnIndex": 1`. Set `fields` to `userEnteredValue`, or the link of the cell goes too. Give a `stringValue` to every cell in `rows`, and leave out the cells that do not change. Read the line again just before, because the user may have sorted the tab.
 - **Add a tab** with `addSheet` and its `title`, then its header with `appendCells`. The answer gives the `sheetId`.
 - **The user's budget is another file**, with its own rules: see the skill `month`.
 - **Empty a cell** with an empty `stringValue`.
