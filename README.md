@@ -4,7 +4,8 @@ Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient
 
 > **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run`.
 >
-> **Version : 0.5.0.** Tant qu'elle n'est pas la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest), suivez le [README de la 0.4.0](https://github.com/trivoallan/mademoisellejeanne/blob/v0.4.0/README.md). Celle-ci demande encore un compte GitHub.
+> **Version décrite : la 0.5.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> Sinon, suivez le [README de la 0.4.0](https://github.com/trivoallan/mademoisellejeanne/blob/v0.4.0/README.md), qui demande encore un compte GitHub.
 
 ## Fonctionnement
 
