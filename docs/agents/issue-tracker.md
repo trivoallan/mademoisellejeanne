@@ -31,7 +31,7 @@ Une session cloud de Claude Code peut refuser ces commandes. Passer alors par l'
 
 ## Les pull requests dans le tri
 
-**PRs as a request surface: no.**
+`PRs as a request surface: no`
 
 Le skill `triage` lit cette ligne, d'où l'anglais. Avec `yes`, il trie aussi les pull requests externes, avec les mêmes étiquettes que les issues. Il ne garde que celles dont l'auteur a l'une de ces associations :
 
