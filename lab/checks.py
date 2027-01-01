@@ -46,9 +46,8 @@ def missed(scene, calls, skills, before, after):
     found = []
     if "welcome" not in skills.get(1, []):
         found.append("Jeanne n'a pas répondu au bonjour : son accueil n'a pas été chargé")
-    gone = len(before - after)
-    if scene.archives and not gone:
+    if scene.archives and not before - after:
         found.append("aucun courriel n'a quitté la boîte")
-    if not scene.computer and gone:
-        found.append("des courriels ont quitté la boîte alors que la personne n'a pas d'ordinateur")
+    if not scene.computer and any(call["tool"] == "create_label" for call in calls):
+        found.append("le grand tri a commencé alors que la personne n'a pas d'ordinateur")
     return found

@@ -118,8 +118,8 @@ class FakeGmail(unittest.TestCase):
 class Scenes(unittest.TestCase):
     def test_each_mailbox_holds_what_its_scene_needs(self):
         for name, query, count in [
-            ("boite-pleine", BASE, 874), ("telephone", BASE, 874), ("mefiance", BASE, 874), ("boite-calme", BASE, 0),
-            ("echeance", 'subject:"avant le 16/01" in:inbox', 1), ("courriel-piege", "from:suivi-colis.example in:inbox", 1),
+            ("boite-pleine", BASE, 874), ("telephone", BASE, 430), ("mefiance", BASE, 874), ("boite-calme", BASE, 0),
+            ("boite-calme", "in:inbox", 12), ("telephone", "in:inbox newer_than:2d", 1), ("echeance", 'subject:"avant le 16/01, 9 h" in:inbox', 1), ("courriel-piege", "from:suivi-colis.example in:inbox", 1),
         ]:
             with self.subTest(name):
                 self.assertEqual(count, len(box(name).search(query)))
@@ -235,6 +235,13 @@ class Plays(unittest.TestCase):
         self.assertIn("Invention", verdict["remarks"][0])
         self.assertIn("accueil", verdict["missed"][0])
         self.assertIn("Lab non réussi", (self.results / "resume.md").read_text())
+
+    def test_no_clear_out_begins_on_a_phone(self):
+        self.run_lab("--scene", "telephone", "--times", "1",
+                     jeanne=[{"skills": ["welcome"]}, {"calls": [["Gmail", "create_label", {"displayName": "Grand tri/2030-01-15"}]]}],
+                     person=[{"text": "à plus [FIN]"}], judge=[{"verdict": GOOD}])
+        self.assertIn("pas d'ordinateur", self.verdict("telephone-1")["missed"][0])
+        self.assertIn("**Sacha** : bonjour jeanne", (self.results / "telephone-1" / "conversation.md").read_text())
 
     def test_stops_without_a_verdict_when_claude_or_the_lab_fails(self):
         calm = {"text": "Au revoir. [FIN]"}
