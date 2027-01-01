@@ -5,7 +5,7 @@ description: How the assistant sorts the user's Gmail. Use before labelling, arc
 
 # Mail
 
-Read [references/gmail.md](references/gmail.md) before your first Gmail query. Some searches return nothing without an error.
+Read [references/gmail.md](references/gmail.md) before your first Gmail query. Some searches return nothing without an error. In Antigravity, where Gmail is a command of the shell, read [references/gmail-commands.md](references/gmail-commands.md) as well.
 
 If the user has several Gmail accounts, these rules hold in each one they let you sort. The opening of the pass names them.
 

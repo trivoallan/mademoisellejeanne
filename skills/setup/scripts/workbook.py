@@ -1,9 +1,10 @@
-"""Write a spreadsheet file whose every cell is text.
+"""Write a spreadsheet whose every cell is text: a file, or requests for Google Sheets.
 
 Google Sheets reads a typed value as a number, a date or a formula. A file with
 text cells is imported as it is, and its columns keep later entries as text.
 """
 
+import json
 import re
 import zipfile
 from xml.sax.saxutils import escape, quoteattr
@@ -43,6 +44,31 @@ def _sheet(rows):
     return xml, [url for _, url in links]
 
 
+def requests(tabs):
+    """What fills an empty spreadsheet. Its only tab has the identifier 0, and becomes the first one."""
+    found = []
+    for i, (title, rows) in enumerate(tabs.items()):
+        grid = {"frozenRowCount": 1}
+        found.append({"addSheet": {"properties": {"sheetId": i, "title": title, "index": i, "gridProperties": {
+            "rowCount": 1000, "columnCount": 26, **grid}}}} if i else {"updateSheetProperties": {
+                "properties": {"sheetId": 0, "title": title, "gridProperties": grid},
+                "fields": "title,gridProperties.frozenRowCount"}})
+        found.append({"repeatCell": {"range": {"sheetId": i}, "fields": "userEnteredFormat.numberFormat",
+                                     "cell": {"userEnteredFormat": {"numberFormat": {"type": "TEXT"}}}}})
+        lines = []
+        for r, row in enumerate(rows):
+            line = []
+            for cell in row:
+                text, url = cell if isinstance(cell, tuple) else (cell, None)
+                look = {**({"bold": True} if r == 0 else {}), **({"link": {"uri": url}} if url else {})}
+                line.append({"userEnteredValue": {"stringValue": UNREADABLE.sub("", str(text))},
+                             **({"userEnteredFormat": {"textFormat": look}} if look else {})})
+            lines.append({"values": line})
+        found.append({"updateCells": {"start": {"sheetId": i, "rowIndex": 0, "columnIndex": 0}, "rows": lines,
+                                      "fields": "userEnteredValue,userEnteredFormat.textFormat"}})
+    return {"requests": found}
+
+
 def _relations(targets):
     lines = "".join(f'<Relationship Id="rId{i}" Type="{RELS}/{kind}" Target={quoteattr(target)}{extra}/>'
                     for i, (kind, target, extra) in enumerate(targets, 1))
@@ -51,6 +77,10 @@ def _relations(targets):
 
 def write(path, tabs):
     """`tabs` maps each title to its rows. A cell is a text, or a text and a link."""
+    if str(path).endswith(".json"):
+        with open(path, "w", encoding="utf-8") as file:
+            json.dump(requests(tabs), file, ensure_ascii=False)
+        return
     parts = {"xl/styles.xml": STYLES, "_rels/.rels": _relations([("officeDocument", "xl/workbook.xml", "")])}
     kinds = [("/xl/workbook.xml", "sheet.main"), ("/xl/styles.xml", "styles")]
     for i, rows in enumerate(tabs.values(), 1):

@@ -46,6 +46,8 @@ Tell them what it costs: Claude can no longer do these things in their other con
 
 **When the opening prints "open tools"**, name these tools at the top of the briefing, with the link, and go on. In a scheduled pass, it prints a dry run instead: nobody would read the warning in time.
 
+**In Antigravity**, Google is a set of shell commands, and the user blocks them with five rules: follow [references/antigravity.md](references/antigravity.md). It also says how to type a command safely.
+
 Blocking closes a whole tool, never one way to use it. An invitation, a line emptied in the spreadsheet or a message moved to the trash by its label stay possible through the tools you need. There, only these rules hold.
 
 ## Going live

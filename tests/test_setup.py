@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 from helpers import SKILLS
 from settings import ACCOUNT, ACTION, BOARD, FLOW, MONTH, SETTINGS, STATES, THEME, read_actions, read_boards, read_settings
 from setup import Refusal, book, move
+import workbook
 from workbook import MAIN, RELS
 
 SETUP = SKILLS / "setup"
@@ -72,6 +73,25 @@ class Book(Case):
         self.assertFalse([row for row in tabs["Settings"] if row[0].startswith("actions.") or row[0] == "tabs.actions"])
         self.assertIn("Boards!B2", text)
         self.assertEqual(len(read_boards(tabs["Boards"])[1]), 1)
+
+    def test_writes_the_same_spreadsheet_as_requests(self):
+        self.draft["accounts"] = [{"account": "Club", "use": "sort"}]
+        text = book(self.draft, self.out, NOW)
+        out = self.root / "book.json"
+        self.assertEqual(book(self.draft, out, NOW).replace("book.json", "book.xlsx"), text)
+        requests = json.loads(out.read_text(encoding="utf-8"))["requests"]
+        titles = {p["sheetId"]: p["title"] for r in requests for kind in ("addSheet", "updateSheetProperties")
+                  if kind in r for p in [r[kind]["properties"]]}
+        tabs = {titles[r["updateCells"]["start"]["sheetId"]]: [
+            [c["userEnteredValue"]["stringValue"] for c in row["values"]] for row in r["updateCells"]["rows"]]
+            for r in requests if "updateCells" in r}
+        self.assertEqual(tabs, load(self.out)[0])
+        # A link goes on the cell, and nothing is deleted.
+        linked = workbook.requests({"Index": [["Document"], [("Quote", "https://example.com/1")]]})["requests"][-1]
+        self.assertEqual(linked["updateCells"]["rows"][1]["values"][0]["userEnteredFormat"]["textFormat"],
+                         {"link": {"uri": "https://example.com/1"}})
+        self.assertEqual({kind for r in requests for kind in r},
+                         {"addSheet", "updateSheetProperties", "repeatCell", "updateCells"})
 
     def test_keeps_the_link_of_an_adopted_folder(self):
         link = "https://drive.google.com/drive/folders/THEIRS"

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "trello": {
+      "serverUrl": "https://mcp.trello.com/v1"
+    },
+    "ynab": {
+      "serverUrl": "https://api.ynab.com/mcp"
+    }
+  }
+}

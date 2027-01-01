@@ -25,6 +25,20 @@ Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choi
 
 Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude. Il n'a pas encore été essayé, sur aucun forfait.
 
+### Dans Antigravity
+
+Ouvrez Paramètres > Autorisations > Commandes de terminal. Ajoutez ces cinq règles une par une, chacune sur « refuser ». Elles ont été essayées le 1er janvier 2027.
+
+```text
+regex:gmail mutate (send|send-draft|send-with-attachment|reply|forward|react|trash|delete-draft|delete-label|batch-modify|thread-modify|filter-apply)
+regex:gcalendar mutate (delete|rsvp)
+regex:gdrive mutate (share|remove-permission|trash|empty-trash|batch)
+regex:gdocs mutate (share|delete-doc)
+regex:gsheets mutate (share|delete|clear)
+```
+
+Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun passage complet.
+
 ## Si un outil reste ouvert
 
 | Passage | Ce que fait Jeanne |

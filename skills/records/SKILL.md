@@ -24,6 +24,8 @@ Read these sheets before your first call to each connector:
 - [references/google-docs.md](references/google-docs.md), for the journal, the rules and the reports
 - [references/google-sheets.md](references/google-sheets.md), for the settings and the lists
 
+In Antigravity, Google is a set of shell commands. Read these instead: [google-drive-commands.md](references/google-drive-commands.md), [google-docs-commands.md](references/google-docs-commands.md) and [google-sheets-commands.md](references/google-sheets-commands.md).
+
 ## The private folder stays private
 
 The journal holds income, debts and other people's data, and the local rules command the assistant. **Check who can open the private folder when a pass opens, and again just before you write in it**, dry-run reports and late answers included. Its only entry must be the user, as owner. Check the file you are about to change in the same way.

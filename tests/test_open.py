@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 
 from helpers import OWNER, ROOT, SKILLS, STATES, boards, monthly, opening, settings, tracked
-from open import UNSAFE, Refusal, closure_advice, report, window
+from open import RULES, UNSAFE, Refusal, closure_advice, report, window
 
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
 
@@ -423,6 +423,22 @@ class Tools(unittest.TestCase):
                                 ({"scheduled": None}, "scheduled is missing")):
             with self.assertRaisesRegex(Refusal, reason):
                 report(opening(**changes), NOW)
+
+    def test_antigravity_gives_commands_instead_of_tools(self):
+        def pass_(scheduled=False, **commands):
+            return report(opening(settings=settings(mode="live"), tools=None, scheduled=scheduled,
+                                  commands={**dict.fromkeys(RULES, "refused"), **commands}), NOW)
+        self.assertNotIn("open tools", pass_())
+        self.assertIn("open tools  gdocs: this rule is missing: regex:gdocs mutate (share|delete-doc)\n", pass_(gdocs="open"))
+        self.assertIn("mode        live\n", pass_(gdocs="open"))
+        self.assertIn("DRY RUN for this pass", pass_(scheduled=True, gdocs="open"))
+        for commands in ({"gmail": "not found"}, {"gmial": "refused"}):
+            with self.assertRaisesRegex(Refusal, "commands must say"):
+                pass_(**commands)
+
+    def test_the_rules_the_user_pastes_are_the_ones_it_checks(self):
+        for page in (SKILLS / "guardrails" / "references" / "antigravity.md", ROOT / "docs" / "reference" / "modes-et-garde-fou.md"):
+            self.assertEqual(re.findall(r"^regex:.*$", page.read_text(encoding="utf-8"), re.M), list(RULES.values()), page)
 
 
 class Script(unittest.TestCase):

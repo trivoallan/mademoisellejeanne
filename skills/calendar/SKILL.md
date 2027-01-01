@@ -5,7 +5,7 @@ description: How the assistant reads and writes the user's calendar. Use before 
 
 # Calendar
 
-Read [references/google-calendar.md](references/google-calendar.md) before your first calendar call.
+Read [references/google-calendar.md](references/google-calendar.md) before your first calendar call. In Antigravity, where the calendar is a command of the shell, read [references/google-calendar-commands.md](references/google-calendar-commands.md) instead.
 
 ## One home per appointment
 
