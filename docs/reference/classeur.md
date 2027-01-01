@@ -35,7 +35,7 @@ Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son li
 | Index | Papier, date, ce qu'il a établi, état, note |
 | Papiers manquants, ou Pièces manquantes dans un classeur plus ancien | Papier, raison, qui l'a |
 
-L'état d'un papier est « rangé », « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
+L'état d'un papier est « classé », « rangé » dans un classeur plus ancien, « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
 
 ## Points, clôtures et revues
 
@@ -80,7 +80,7 @@ Colonnes : mois bouclé, date du bouclage, nombre de trouvailles, ce qui manque 
 | --- | --- |
 | Compte | Nom affiché par Claude |
 | Usage | `sort`, `read` ou `ignore` |
-| Depuis | Date du plus ancien mail à traiter. Vide pour `ignore` |
+| Depuis | Date du plus ancien courriel à traiter. Vide pour `ignore` |
 | Dossier | Dossier des papiers de ce compte, seulement avec `sort` |
 
 Les mots anglais de cette page ne se traduisent pas.

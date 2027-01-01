@@ -20,7 +20,7 @@ const DAILY = guides(
   'arreter-jeanne',
 );
 const ADAPT = guides(
-  'ranger-par-theme',
+  'classer-par-theme',
   'dossier-existant',
   'mois-et-budget',
   'comptes-google',
@@ -48,6 +48,7 @@ export default defineConfig({
   redirects: {
     '/guides/programmer-un-passage': `${base}guides/programmer-un-point/`,
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
+    '/guides/ranger-par-theme': `${base}guides/classer-par-theme/`,
     '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,
   },
   markdown: { processor: unified({ remarkPlugins: [[remarkPages, { base, ref }]] }) },

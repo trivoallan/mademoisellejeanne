@@ -16,7 +16,7 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 | `timezone` | Un fuseau, comme `Europe/Paris` | Oui |
 | `calendar` | L'agenda à lire et à remplir | Oui |
 
-## Mail
+## Courriel
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
@@ -26,9 +26,9 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 | `mail.labels.ideas` | Label des lectures | Oui |
 | `mail.labels.review` | Label des doutes | Oui |
 | `mail.draft_label` | Label des brouillons | Oui |
-| `mail.since` | Date, comme `2030-01-07`. Les mails plus anciens ne sont pas triés | Non |
+| `mail.since` | Date, comme `2030-01-07`. Les courriels plus anciens ne sont pas triés | Non |
 | `mail.sent_query` | Recherche Gmail qui cible vos envois | Non |
-| `mail.ideas_sources` | Expéditeur à ranger dans les lectures. Une ligne chacun | Non |
+| `mail.ideas_sources` | Expéditeur à classer dans les lectures. Une ligne chacun | Non |
 
 L'installation fixe `mail.since` à 30 jours avant elle.
 

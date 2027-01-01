@@ -16,7 +16,7 @@ Cette séparation explique la question de clôture. Quand une action se termine,
 
 ## Affaires et thèmes
 
-Une affaire a un début et une fin, comme le devis du plombier. Jeanne ne tient aucune fiche pour elle : elle la reconstitue à partir des mails, des actions et des papiers. Un thème est plus large et dure, comme la maison. Il sert à ranger.
+Une affaire a un début et une fin, comme le devis du plombier. Jeanne ne tient aucune fiche pour elle : elle la reconstitue à partir des courriels, des actions et des papiers. Un thème est plus large et dure, comme la maison. Il sert à classer.
 
 ## Elle demande au lieu d'affirmer
 
@@ -26,7 +26,7 @@ Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et un
 
 ## Elle commence par observer
 
-Chaque boîte mail a ses habitudes. Tant que Jeanne observe, une erreur coûte une ligne dans un compte rendu. Quand elle agit, un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
+Chaque boîte de réception a ses habitudes. Tant que Jeanne observe, une erreur coûte une ligne dans un compte rendu. Quand elle agit, un courriel mal classé. Vous décidez seul quand passer de l'un à l'autre.
 
 ## Tout vit chez vous
 

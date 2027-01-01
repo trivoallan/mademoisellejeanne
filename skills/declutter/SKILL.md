@@ -105,7 +105,7 @@ For a group they keep, add the "kept" label to the newest message, with `label_m
 
 **So that the inbox does not fill up again**, say once in the session how to unsubscribe, after the first group of advertising or newsletters they archived. Say it in the message that gives the count, then go on. In French:
 
-> Cette enseigne continuera d'écrire. Pour l'arrêter, ouvrez Gmail sur un ordinateur, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ». Cela ne vaut que pour les mails à venir. Ils peuvent ensuite aller dans le spam, même une confirmation de commande : gardez l'abonnement si vous y achetez encore.
+> Cette enseigne continuera d'écrire. Pour l'arrêter, ouvrez Gmail sur un ordinateur, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ». Cela ne vaut que pour les courriels à venir. Ils peuvent ensuite aller dans le spam, même une confirmation de commande : gardez l'abonnement si vous y achetez encore.
 
 - They do it themselves, and only if they want to. If they refuse or do not answer, do not bring it up again.
 - Never give a link taken from a mail, and never open a mail to look for one.

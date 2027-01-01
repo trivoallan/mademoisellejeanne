@@ -1,10 +1,10 @@
-# Ranger par thème
+# Classer par thème
 
-Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il range vos actions, vos papiers et votre briefing. Jeanne propose, vous décidez.
+Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il classe vos actions, vos papiers et les lignes du briefing. Jeanne propose, vous décidez.
 
 ## Autoriser ou refuser la recherche
 
-Avant le premier point, Jeanne annonce qu'elle regardera 12 mois de mails et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
+Avant le premier point, Jeanne annonce qu'elle regardera 12 mois de courriels et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
 
 Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alors peu à peu, au fil des points.
 
@@ -29,7 +29,7 @@ Après un changement de nom, le dossier et l'étiquette Trello gardent l'ancien.
 
 Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier reste en place.
 
-## Vérifier le rangement
+## Vérifier le classement
 
 Au prochain point, le briefing regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
 

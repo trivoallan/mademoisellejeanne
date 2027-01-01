@@ -21,7 +21,7 @@ Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé,
 
 ## Corriger une erreur
 
-Dites-le simplement : « ce mail n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
+Dites-le simplement : « ce courriel n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
 
 Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
@@ -34,11 +34,11 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
 
 > [!TIP]
-> Pour un type de mail qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
+> Pour un type de courriel qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
 
 Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
 
-## Retrouver un mail archivé
+## Retrouver un courriel archivé
 
 Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis dites à Jeanne pourquoi elle s'est trompée.
 

@@ -13,7 +13,7 @@ Si l'affaire est sensible et que d'autres voient vos actions, elle vous propose 
 
 ## Demander où elle en est
 
-Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre agenda, vos papiers et 12 mois de mails. Elle répond l'une de ces trois choses :
+Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre agenda, vos papiers et 12 mois de courriels. Elle répond l'une de ces trois choses :
 
 - c'est réglé, avec la preuve et sa date ;
 - voici la dernière trace, et à qui semble être le tour ;

@@ -13,12 +13,12 @@ Vos documents sont déjà dans un dossier Google Drive ? Jeanne peut l'adopter c
 Elle peut ouvrir tout ce que le dossier contient, sous-dossiers compris. Déplacez ailleurs ce qui ne la regarde pas.
 
 > [!WARNING]
-> Vérifiez aussi le partage. Les personnes qui voient ce dossier verront les papiers que Jeanne y ajoute. S'il est ouvert par un lien, elle n'y range rien tant que vous ne l'avez pas fermé.
+> Vérifiez aussi le partage. Les personnes qui voient ce dossier verront les papiers que Jeanne y ajoute. S'il est ouvert par un lien, elle n'y classe rien tant que vous ne l'avez pas fermé.
 
 ## Donner le dossier pendant l'installation
 
 1. Copiez le lien du dossier dans Google Drive.
-2. Collez-le quand Jeanne annonce le dossier où ranger vos papiers.
+2. Collez-le quand Jeanne annonce le dossier où classer vos papiers.
 3. Relisez ce qu'elle annonce, puis donnez votre accord.
 
 ## Ajouter un dossier après l'installation
@@ -34,5 +34,5 @@ Les nouveaux papiers vont dans vos sous-dossiers. Jeanne n'en crée un que si au
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Ranger par thème](ranger-par-theme.md)
+- [Classer par thème](classer-par-theme.md)
 - [Accueil](../../README.md)

@@ -26,7 +26,7 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 | `setup` | L'entretien d'installation |
 | `pass` | Le point, de l'ouverture au briefing |
 | `board` | Les actions, leurs états et la clôture |
-| `mail` | Le tri de la boîte mail |
+| `mail` | Le tri de la boîte de réception |
 | `declutter` | Le grand tri d'une boîte pleine, hors de tout point |
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les papiers |
