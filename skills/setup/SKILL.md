@@ -5,7 +5,7 @@ description: Set up the personal assistant for a new user, by interview. Creates
 
 # Setup
 
-Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. When a step names a file of another skill, load that skill to reach it. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for.
+Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for. When a step names a file of another skill, load that skill to reach it.
 
 Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
