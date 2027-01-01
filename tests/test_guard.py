@@ -234,6 +234,28 @@ class Guard(unittest.TestCase):
             self.refused("mcp__Google_Sheets__" + other, {"spreadsheetId": "BOOK"})
         self.allowed("mcp__Google_Sheets__get_values", state=DRY)
 
+    def test_a_dry_run_writes_in_the_themes_tab_only(self):
+        tool, dry = "mcp__Google_Sheets__update_spreadsheet", {**DRY, "themes_tab": 7}
+        rows = [{"values": [{"userEnteredValue": {"stringValue": "Home"}}]}]
+        append = {"appendCells": {"sheetId": 7, "rows": rows, "fields": "userEnteredValue"}}
+        update = {"updateCells": {"start": {"sheetId": 7, "rowIndex": 1}, "rows": rows, "fields": "userEnteredValue"}}
+
+        def call(*requests, **more):
+            return {"spreadsheetId": "BOOK", "requests": list(requests), **more}
+        self.allowed(tool, call(append, update), state=dry)
+        for state in (DRY, {**dry, "themes_tab": None}, {**dry, "themes_tab": True}):
+            self.refused(tool, call(append), state=state)
+        self.refused(tool, call(append, spreadsheetId="OTHER"), state=dry)
+        self.refused(tool, call(), state=dry)
+        for wrong in ({"appendCells": {"sheetId": 0, "rows": rows}}, {"appendCells": {"rows": rows}},
+                      {"appendCells": {"sheetId": 7, "tableId": "1", "rows": rows}}, {"appendCells": {}},
+                      {"updateCells": {"start": {"rowIndex": 1}, "rows": rows}},
+                      {"updateCells": {"range": {"sheetId": 7}, "rows": rows}},
+                      {"updateCells": {"start": {"sheetId": 7}, "range": {"sheetId": 0}}},
+                      {"updateCells": {"start": "7"}}, {"addSheet": {}}, {**append, **update},
+                      {"appendCells": {"sheetId": 7, "rows": [{"values": [{"userEnteredValue": {"formulaValue": "=1"}}]}]}}):
+            self.refused(tool, call(append, wrong), state=dry)
+
     def test_ynab_is_only_read_and_only_the_named_plans(self):
         state = {**DRY, "plans": ["HOME"]}
         self.allowed("mcp__YNAB__list_plans", state=DRY)

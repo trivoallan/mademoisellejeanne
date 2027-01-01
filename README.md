@@ -16,7 +16,7 @@ Le plugin porte la méthode, la même pour tout le monde. Vos données, vos rég
 
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
-| `dry-run` | Lire, et écrire son compte rendu dans le dossier privé. C'est le mode de départ |
+| `dry-run` | Lire, écrire son compte rendu dans le dossier privé, et noter dans le classeur les thèmes que vous avez décidés. C'est le mode de départ |
 | `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal, créer l'étiquette d'un thème accepté, remplir les cases de budget que vous avez listées |
 
 Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.

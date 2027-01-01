@@ -156,7 +156,8 @@ class Themes(unittest.TestCase):
     IDS = {"https://trello.com/b/EXAMPLE2": "ari:board/1"}
 
     def open(self, *rows, **changes):
-        data = {"settings": settings(tabs__themes="Themes"), "themes": [self.HEAD, *rows], "board_ids": self.IDS}
+        data = {"settings": settings(tabs__themes="Themes"), "themes": [self.HEAD, *rows], "board_ids": self.IDS,
+                "book_tabs": [{"title": "Settings"}, {"title": "Themes", "sheetId": 7}]}
         return report(opening(**{**data, **changes}), NOW)
 
     def test_says_what_to_do_without_a_theme(self):
@@ -168,7 +169,14 @@ class Themes(unittest.TestCase):
         for part in ("Home: open, label House", "Home > Works: open", "Pets: refused"):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
-        self.assertEqual(state["boards"], ["ari:board/1"])
+        self.assertEqual((state["boards"], state["themes_tab"]), (["ari:board/1"], 7))
+
+    def test_a_tab_without_its_identifier_is_not_written_in_a_dry_run(self):
+        text, state = self.open(book_tabs=None)
+        self.assertIn("a dry run cannot write in it", text)
+        self.assertNotIn("themes_tab", state)
+        live = settings(tabs__themes="Themes", mode="live")
+        self.assertNotIn("dry run cannot write", self.open(book_tabs=None, settings=live)[0])
 
     def test_a_board_without_an_identifier_gets_no_label(self):
         text, state = self.open(board_ids=None)
