@@ -1,3 +1,10 @@
+**Une feuille pour les très grosses boîtes**
+
+Il reste plus de 1 000 conversations après un premier paquet ? Jeanne vous propose une feuille de calcul à copier. Elle compte vos gros expéditeurs. Vous cochez, puis elle archive des milliers de mails en quelques clics. Suivez le guide [Vider une très grosse boîte](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-une-tres-grosse-boite.md).
+
+- **L'accès que Google demande est large** : il permet aussi d'envoyer des mails. Le script n'en envoie aucun, et son code est public.
+- **Ce qui a été essayé** sur une vraie boîte : compter, mettre à la corbeille et en ressortir. Archiver depuis la boîte de réception ne l'a pas encore été.
+
 **Des mots plus clairs**
 
 Jeanne ne parle plus de « passage », de « `dry-run` » ni de « `live` ».
@@ -24,4 +31,4 @@ Jeanne ne parle plus de « passage », de « `dry-run` » ni de « `live` ».
 
 Votre classeur n'a pas besoin de changer : `dry-run` et `live` marchent toujours. Si vous préférez les mots français, mettez d'abord le plugin à jour, car la 0.12.0 les refuse.
 
-Rien de tout cela n'a encore servi dans une vraie conversation.
+À part la feuille, rien de tout cela n'a encore servi pour de vrai.
