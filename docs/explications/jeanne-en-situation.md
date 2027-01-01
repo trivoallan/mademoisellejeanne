@@ -43,9 +43,9 @@ C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-insta
 
 ## La guitare, pour un jour
 
-« Appeler le luthier » traîne depuis sept mois. C'est la guitare de votre père. Vous n'y arrivez pas, mais vous ne voulez pas l'effacer.
+« Faire réparer la guitare » traîne dans vos actions depuis sept mois. Vous n'avez pas le temps, mais vous ne voulez pas y renoncer.
 
-> « Je la garde pour un jour. Elle ne comptera plus parmi ce qui attend. »
+> « Je la garde pour un jour. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. »
 
 ## Voir aussi
 
