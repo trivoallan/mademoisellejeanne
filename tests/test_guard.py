@@ -327,6 +327,12 @@ class Guard(unittest.TestCase):
         done = subprocess.run([sys.executable, str(GUARD)], input="not json", text=True, capture_output=True)
         self.assertEqual(done.returncode, 2)
 
+    def test_every_hook_blocks_on_failure(self):
+        events = json.loads((GUARD.parent.parent / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        for event, groups in events.items():
+            for handler in (handler for group in groups for handler in group["hooks"]):
+                self.assertEqual(handler.get("onFailure"), "block", event)
+
 
 if __name__ == "__main__":
     unittest.main()
