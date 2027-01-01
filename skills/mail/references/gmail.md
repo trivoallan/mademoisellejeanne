@@ -19,4 +19,5 @@ Checked on 1 January 2027, unless stated otherwise. Connectors change: when a ca
 - **Search results are previews.** They show at most five messages of a thread, and the newest may be missing. `get_thread` returned all 16 messages of a 16-message thread. In the past it stopped at five without saying so, hence the count to compare.
 - **Addresses in previews can be altered.** Copy an address from `get_thread` only.
 - **Archiving** is removing the `INBOX` label from the thread.
-- **Results are paginated**, 50 threads at most per page.
+- **Results are paginated**, 50 threads at most per page. A full page in the default view can be too large to read: one reached 196,000 characters. Use `THREAD_VIEW_SUMMARY`, which returns one message per thread.
+- **A noisy sender hides the rest.** When one machine fills the inbox, query it alone, then query the inbox without it: `in:inbox -from:notifications@example.com`.

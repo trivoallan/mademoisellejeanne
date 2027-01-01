@@ -11,7 +11,7 @@ import json
 import os
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -46,6 +46,11 @@ def check(config):
     missing += [f"files.{k}" for k in sorted(FILES - set(config.get("files") or {}))]
     if missing:
         raise Refusal("jeanne.json lacks: " + ", ".join(missing))
+    if "since" in mail:
+        try:
+            date.fromisoformat(mail["since"])
+        except (TypeError, ValueError):
+            raise Refusal(f"mail.since is not a date: {mail['since']!r}. Write it like 2030-01-07.") from None
 
 
 def rows(path):
@@ -59,15 +64,15 @@ def window(passes, now):
         raise Refusal("no pass is recorded. Add a first line with the date to start from.")
     raw = (passes[-1].get("date") or "").strip()
     try:
-        date = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        closed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
     except ValueError:
         raise Refusal(f"the last pass has an unreadable date: {raw!r}") from None
-    if date.tzinfo is None:
+    if closed.tzinfo is None:
         raise Refusal(f"the last pass has no time zone: {raw!r}. Comparing it would lose changes "
                       "without an error. Write it in UTC, ending with Z.")
-    if date > now:
+    if closed > now:
         raise Refusal(f"the last pass is in the future: {raw!r}")
-    return date.astimezone(timezone.utc)
+    return closed.astimezone(timezone.utc)
 
 
 def always_accepted(closures):
@@ -122,6 +127,8 @@ def report(path, now):
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
     lines += [f"board       {b['name']}: {b['scope']}\n            {b['url']}" for b in config["boards"]]
+    if since_mail := config["mail"].get("since"):
+        lines.append(f"mail        only `after:{since_mail.replace('-', '/')}`: leave older mail where it is")
     rules = sorted(files["rules"].glob("*.md")) if files["rules"].is_dir() else []
     lines += [f"local rule  {rule}" for rule in rules] or ["local rule  none"]
     if files["closures"].exists() and always_accepted(rows(files["closures"])):

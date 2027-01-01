@@ -21,6 +21,8 @@ If it stops, stop too, and tell the user why. Stale files read normally and say 
 
 The script prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 
+If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail. Older mail is never sorted, labelled or archived, at any pass.
+
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
 ## 2. Read the board, then the calendar
@@ -53,13 +55,13 @@ Read the inbox thread by thread, with the full body when the subject is not enou
 
 Report machine noise as one line per problem. Twenty alerts about two outages are two lines.
 
-At the end, count the inbox again. It must be empty, except for mail that arrived during the pass.
+At the end, count the inbox again. It must be empty, except for mail that arrived during the pass, and mail older than `mail.since`.
 
 ## 5. Look for what is missing
 
 The inbox only shows what arrives. This step is the one that is easily forgotten, and the one that brings the most.
 
-- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one.
+- **Sent mail without an answer.** Look through recent sent mail for threads whose last message is the user's. Use the `mail.sent_query` setting if there is one. Skip what machines send from the user's address, such as a server's alerts: nobody owes them an answer.
 - **Expected answers and documents.** Reread the board, the journal and the list of wanted documents, and search the mailbox for what they expect. Did the receipt arrive? Did that person answer?
 - **The follow-up section.** Compare it with what you found. If a thread no longer waits for anything, remove your label. Leave the user's star alone.
 - **Deadlines that approach with no mail about them.** Suggest a reminder.

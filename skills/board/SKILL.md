@@ -43,7 +43,7 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 | Title | One action, in the imperative. "Ask the landlord for the signing date", not "Landlord follow-up" |
 | Due date | A real date or nothing. Never "this week" |
 | Description | Three lines at most: what is at stake, `Done when: …`, `Context: …` |
-| Label | One of the board's labels |
+| Label | One of the board's named labels, or none if it has none yet |
 | `Notes` checklist | Empty. It belongs to the user |
 
 Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards.
