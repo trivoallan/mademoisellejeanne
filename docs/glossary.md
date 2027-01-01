@@ -4,8 +4,8 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 
 | english | french | avoid english | avoid french | definition |
 | --- | --- | --- | --- | --- |
-| actions tab | onglet des actions |  |  | L'onglet du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
-| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à l'onglet des actions. Son périmètre est fixé dans les réglages. |
+| actions tab | feuille des actions |  |  | La feuille du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
+| board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à la feuille des actions. Son périmètre est fixé dans les réglages. |
 | briefing | briefing | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un passage dit à l'utilisateur quand il se termine. |
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
@@ -15,7 +15,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |
 | guard | garde-fou | guardrail hook |  | Le hook qui refuse d'envoyer, de partager, d'inviter ou de supprimer. |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
-| index | index |  |  | L'onglet du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
+| index | index |  |  | La feuille du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
 | local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
 | main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
@@ -25,6 +25,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des pièces manquantes. |
 | subject | sujet |  | sous-thème | Une affaire précise, suivie du début à la fin, comme le devis du plombier. Il a un sous-dossier quand ses pièces s'accumulent, jamais d'étiquette. |
+| tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des pièces. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une action en attente d'une date revient dans les choses à faire. |
 | window | fenêtre |  |  | Le temps écoulé depuis le passage précédent. Ce qui y a bougé revient à ce passage. |

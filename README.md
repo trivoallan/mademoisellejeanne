@@ -46,14 +46,14 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
-Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md). La date se change dans le classeur, à la ligne `mail.since`.
 
 ### Laisser Jeanne agir
 
 Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne touche ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
 
 1. Lisez quelques comptes rendus, et corrigez-la si elle se trompe.
-2. Ouvrez le classeur du dossier privé. Au premier onglet, à la ligne `mode`, remplacez `dry-run` par `live`. Le garde-fou refuse qu'elle le fasse à votre place.
+2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Le garde-fou refuse qu'elle le fasse à votre place.
 3. Ouvrez une conversation neuve et demandez un passage.
 
 Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il reprend aussi les réponses que vous avez données à blanc. Il les vérifie d'abord, et vous repose la question si la situation a changé.
@@ -82,7 +82,7 @@ Claude peut être relié à plusieurs comptes Google. Jeanne travaille dans le c
 | `sort` | Elle le trie comme le principal |
 | `ignore` | Elle n'y lit rien |
 
-L'installation pose la question si plusieurs comptes sont branchés. Le choix se change ensuite dans l'onglet des comptes, et vaut dès le passage suivant. Un compte branché plus tard reste fermé tant que vous ne l'avez pas choisi : un briefing vous le signale.
+L'installation pose la question si plusieurs comptes sont branchés. Le choix se change ensuite dans la feuille des comptes, et vaut dès le passage suivant. Un compte branché plus tard reste fermé tant que vous ne l'avez pas choisi : un briefing vous le signale.
 
 Il n'y a qu'un briefing, un journal et un index. Les pièces vont dans le dossier principal, sauf si vous donnez à un compte trié son propre dossier.
 
@@ -102,27 +102,15 @@ Si vous utilisez Trello ou YNAB, ils restent communs, et seule la première conf
 
 Cette fonction n'a pas encore été essayée avec deux configurations réelles.
 
-### Retrouver vos actions
+### Vivre avec Jeanne
 
-Ce que vous avez à faire, et ce que vous attendez, tient dans l'onglet « Actions » du classeur, une ligne par action. Vous n'avez pas besoin de l'ouvrir : vous répondez aux questions du briefing. Vous pouvez quand même corriger chaque case, et la colonne « Notes » est à vous.
-
-Pour noter une idée entre deux passages, dites-la à Jeanne, envoyez-vous un mail ou ajoutez une ligne. Pour écarter une action, passez-la à l'état « classé » au lieu de supprimer sa ligne.
-
-Rien ne vous prévient d'une échéance entre deux passages.
-
-**Vous préférez Trello ?** Dites-le pendant l'installation. Il faut alors un compte Trello et son connecteur. C'est le seul moyen de suivre des actions à plusieurs, car le classeur est privé.
-
-**Vous utilisiez déjà Trello ?** Rien ne change. Pour passer à l'onglet, ouvrez une conversation neuve et demandez « déménage mes actions de Trello vers le classeur ». L'assistant recopie les cartes ouvertes, compare les deux et laisse vos boards tels quels.
-
-L'onglet n'a pas encore servi dans un passage réel.
-
-### Suivre vos sujets
-
-L'assistant cherche ce qui vous a échappé, sans rien vous demander. À chaque passage, il regarde vos mails récents restés sans réponse écrite. À la fin de l'installation, il remonte une fois à 12 mois de mails envoyés. Il en ouvre quelques-uns et signale une seule affaire, sous forme de question.
-
-Chaque briefing dit où en sont les sujets qui ont bougé, ou qu'il est temps de revoir. Vous n'avez aucune fiche à remplir. Pour en ajouter un, dites « surveille le remboursement du dentiste ». Pour faire le point, demandez « où en est le devis ? » : il cherche alors sur 12 mois, et n'ouvre que les mails qui s'y rapportent.
-
-L'assistant prépare les relances, et c'est vous qui les envoyez.
+- [Demander et programmer un passage](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/programmer-un-passage.md)
+- [Répondre à Jeanne et la corriger](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/repondre-et-corriger.md)
+- [Gérer ses actions](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/gerer-ses-actions.md), dans le classeur ou dans Trello
+- [Suivre un sujet](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md), et demander « où en est le devis ? »
+- [Débloquer un passage qui s'arrête](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/debloquer-un-passage.md)
+- [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
+- [Tous les réglages](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/reglages.md)
 
 ### Ranger par thème
 
@@ -134,16 +122,16 @@ Au premier passage, l'assistant cherche les thèmes de votre vie, comme la maiso
 
 Il propose huit thèmes au plus, avec les indices qui l'y ont conduit. Rien n'est créé sans votre accord. Un thème accepté range vos actions. Il devient un dossier des pièces et un groupe de lignes dans le briefing. Si un nom est sensible, l'assistant vous prévient que d'autres peuvent le voir et en propose un plus neutre.
 
-La liste vit dans l'onglet « Thèmes » du classeur, que vous pouvez corriger.
+La liste vit dans la feuille « Thèmes » du classeur, que vous pouvez corriger.
 
 ### Suivre les mois, et un budget
 
-Au premier passage d'un nouveau mois, l'assistant boucle le précédent. Il réclame les pièces qui devaient arriver et signale les écarts de montant. Il liste ensuite les échéances à venir. Il s'appuie sur l'onglet des flux, où figure ce qui revient : loyer, salaire, prêts, abonnements. Il vous propose les lignes, et vous les acceptez.
+Au premier passage d'un nouveau mois, l'assistant boucle le précédent. Il réclame les pièces qui devaient arriver et signale les écarts de montant. Il liste ensuite les échéances à venir. Il s'appuie sur la feuille des flux, où figure ce qui revient : loyer, salaire, prêts, abonnements. Il vous propose les lignes, et vous les acceptez.
 
 Deux réglages, facultatifs, ajoutent votre budget :
 
 - **`budget.plans`** nomme un plan YNAB, une ligne par plan. L'assistant le lit sans jamais le modifier. Vos comptes et vos paiements passent alors par Claude, et parfois ceux d'un proche. En ajoutant la ligne, vous donnez votre accord.
-- **`budget.file`** porte le lien de votre budget Google Sheets. L'assistant n'y écrit que des montants, dans les cases que vous avez inscrites vous-même dans l'onglet des flux.
+- **`budget.file`** porte le lien de votre budget Google Sheets. L'assistant n'y écrit que des montants, dans les cases que vous avez inscrites vous-même dans la feuille des flux.
 
 Quand vous avez rempli YNAB, dites-lui « c'est saisi » : il compare vos enveloppes aux échéances.
 
