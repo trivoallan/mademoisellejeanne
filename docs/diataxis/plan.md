@@ -1086,13 +1086,13 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 **Lot 4 : adapter Jeanne**
 
-- [ ] Écrire la fiche 15, Feuilles du classeur.
-- [ ] Écrire les fiches 6, 7, 8 et 9, un commit chacune.
-- [ ] Écrire la fiche 10, facultative.
+- [x] Écrire la fiche 15, Feuilles du classeur.
+- [x] Écrire les fiches 6, 7, 8 et 9, un commit chacune.
+- [x] Écrire la fiche 10, facultative.
 
 **Lot 5 : l'accueil**
 
-- [ ] Écrire la fiche 2, Votre première journée avec Jeanne.
-- [ ] Récrire le README selon la fiche 1, et retirer la section sur le dépôt GitHub.
-- [ ] Vérifier que toute page est au sommaire, et que toute section retirée a sa nouvelle place.
+- [x] Écrire la fiche 2, Votre première journée avec Jeanne.
+- [x] Récrire le README selon la fiche 1, et retirer la section sur le dépôt GitHub.
+- [x] Vérifier que toute page est au sommaire, et que toute section retirée a sa nouvelle place.
 - [ ] Supprimer ce plan.
