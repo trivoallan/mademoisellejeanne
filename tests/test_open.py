@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "skills" / "pass" / "scripts"))
 from open import Refusal, always_accepted, check, window  # noqa: E402
 
 EXAMPLE = json.loads((ROOT / "examples" / "jeanne.json").read_text())
@@ -80,7 +80,7 @@ class Opening(unittest.TestCase):
         self.git(where, "push", "-q", "origin", "HEAD:main")
 
     def open(self):
-        return subprocess.run([sys.executable, str(ROOT / "scripts" / "open.py")],
+        return subprocess.run([sys.executable, str(ROOT / "skills" / "pass" / "scripts" / "open.py")],
                               cwd=self.home, env=ENV, capture_output=True, text=True)
 
     def test_opens(self):

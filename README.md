@@ -27,7 +27,7 @@ In both modes, a hook refuses to send, share, invite or delete. It acts only in 
 | `facts` | How a fact is checked before it is written |
 | `guardrails` | What never happens, and how your own rules are added |
 
-What is specific to a connector lives in a sheet next to its skill, such as `skills/mail/gmail.md`, with the date it was last checked.
+What is specific to a connector lives in a sheet of its skill, such as `skills/mail/references/gmail.md`, with the date it was last checked.
 
 ## Setting up by hand
 
@@ -39,7 +39,7 @@ There is no installer yet. In a private GitHub repository:
 4. Create the journal, the two lists of documents and the folders it names.
 5. Turn the plugin on for your Claude account, open a session on the repository, and ask for a pass.
 
-`scripts/open.py` starts every pass. It refuses to go on when the repository is out of date, a setting is missing, or the last pass has no usable date.
+`skills/pass/scripts/open.py` starts every pass. It refuses to go on when the repository is out of date, a setting is missing, or the last pass has no usable date.
 
 ## Limits of the guard
 
@@ -60,7 +60,7 @@ git config core.hooksPath .githooks   # refuses a commit holding a secret, needs
 npx --no-install ontrack check
 ```
 
-Scripts stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
+Skills follow the [Agent Skills format](https://agentskills.io/specification), and `python3 scripts/check_skills.py` checks them. A script that one skill runs lives in that skill. The others stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
 
 ## License
 

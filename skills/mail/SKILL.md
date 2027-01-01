@@ -1,10 +1,11 @@
 ---
+name: mail
 description: How the assistant sorts the user's Gmail. Use before labelling, archiving or searching mail, or concluding anything from a thread.
 ---
 
 # Mail
 
-Read [gmail.md](gmail.md) before your first Gmail query. Some searches return nothing without an error.
+Read [references/gmail.md](references/gmail.md) before your first Gmail query. Some searches return nothing without an error.
 
 ## Two channels
 

@@ -3,6 +3,16 @@
 
 When asked to review, rule on or supersede an ADR, run `npx -p @trivoallan/ontrack ontrack review [adr]` and follow its output. When asked to record a new decision, run `npx -p @trivoallan/ontrack ontrack decide` and follow its output. Before pushing, run `npx -p @trivoallan/ontrack ontrack check` and fix what it reports.
 
+### Skills follow the Agent Skills format (local/ADR-0001-skills-follow-the-agent-skills-format)
+
+```yaml
+skills:
+  format: agentskills.io
+```
+
+- Write every skill to the Agent Skills specification, https://agentskills.io/specification. In the frontmatter of a `SKILL.md`, use only the fields it defines, and give `name` the name of the folder.
+- Keep only `SKILL.md` at the root of a skill. What an agent reads on demand goes in `references/`, what it runs in `scripts/`, and templates or data in `assets/`, each linked from `SKILL.md` by a relative path.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

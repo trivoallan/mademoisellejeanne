@@ -1,10 +1,11 @@
 ---
+name: board
 description: How the assistant reads and writes the user's Trello board. Use before creating, rewriting, moving, archiving or closing a card.
 ---
 
 # Board
 
-Read [trello.md](trello.md) before your first Trello call. Column and label names come from `jeanne.json`. This skill calls the columns by their role.
+Read [references/trello.md](references/trello.md) before your first Trello call. Column and label names come from `jeanne.json`. This skill calls the columns by their role.
 
 ## What belongs here
 
