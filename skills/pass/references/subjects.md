@@ -6,7 +6,7 @@ A **subject** is one matter followed from its start to its end, such as the plum
 
 Ask this once in the life of the assistant, when the user is there. Ask it after the opening is accepted and the answers of the dry runs are read, and before you read the rest:
 
-> What do you fear you have forgotten? One vague sentence is enough, about health, taxes, insurance, school or works, for example. To find it, I look back 12 months, and I open only the mail about it.
+> What do you fear you have forgotten? One vague sentence is enough, about health, taxes, insurance, school or works, for example. To find it, I look back 12 months, and I open the mail about it. I also open a few mails you sent, to look for one matter you may have left without an answer. You can refuse the 12 months.
 
 It is an open question: ask it in plain text, without the `AskUserQuestion` tool, and wait.
 
