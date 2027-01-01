@@ -17,7 +17,8 @@ ENV = {"PATH": "/usr/bin:/bin",
 
 
 SESSION = "a-session"
-LIVE = {"mode": "live", "book": "BOOK", "docs": ["JOURNAL", "RULE"], "folders": ["PRIVATE", "REPORTS"]}
+LIVE = {"mode": "live", "book": "BOOK", "docs": ["JOURNAL", "RULE"], "folders": ["PRIVATE", "REPORTS"],
+        "trello": True}
 DRY = {**LIVE, "mode": "dry-run"}
 SETUP = {"mode": "setup", "book": "BOOK"}
 
@@ -136,6 +137,34 @@ class Guard(unittest.TestCase):
         for action in ("update_label", "update", "archive", "create"):
             self.refused(tool, {**label, "action": action}, state=live)
         self.refused("mcp__Gmail__create_label", {"displayName": "Home"}, state=live)
+
+    def test_trello_is_read_only_when_the_actions_are_in_the_spreadsheet(self):
+        for state in ({**LIVE, "trello": False}, {k: v for k, v in LIVE.items() if k != "trello"}):
+            for action in ("create", "update", "move", "archive", "attach_label", "detach_label"):
+                self.refused("mcp__Trello__trelloWriteCard", {"action": action}, state=state)
+            self.refused("mcp__Trello__trelloWriteChecklist", {"action": "create", "cardId": "1"}, state=state)
+            self.refused("mcp__Trello__trelloWriteBoard", {"action": "create_label", "boardId": "B1", "name": "Home"},
+                         state={**state, "boards": ["B1"]})
+            self.allowed("mcp__Trello__trelloReadCard", {"action": "get"}, state=state)
+
+    def test_never_writes_in_the_notes_of_an_action(self):
+        tool, live = "mcp__Google_Sheets__update_spreadsheet", {**LIVE, "notes": [5, 6]}
+
+        def edit(column, width=1, tab=5, **start):
+            cells = [{"userEnteredValue": {"stringValue": "x"}}] * width
+            return {"spreadsheetId": "BOOK", "requests": [{"updateCells": {
+                "start": {"sheetId": tab, "rowIndex": 3, "columnIndex": column, **start},
+                "fields": "userEnteredValue", "rows": [{"values": cells}]}}]}
+
+        for args in (edit(0, 6), edit(7, 2), edit(6, tab=4)):
+            self.allowed(tool, args, state=live)
+        for args in (edit(6), edit(0, 7), edit(0, 9), edit(6, tab="5"), edit(0, sheet_id=5)):
+            self.refused(tool, args, state=live)
+        self.allowed(tool, edit(6))
+        # A new line may carry them: the move from Trello copies the user's notes.
+        line = [{"userEnteredValue": {"stringValue": "x"}}] * 9
+        self.allowed(tool, {"spreadsheetId": "BOOK", "requests": [{"appendCells": {
+            "sheetId": 5, "fields": "userEnteredValue", "rows": [{"values": line}]}}]}, state=live)
 
     def test_guests(self):
         create, update = ("mcp__Google_Calendar__create_event", "mcp__Google_Calendar__update_event")

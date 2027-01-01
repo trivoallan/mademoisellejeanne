@@ -5,14 +5,15 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
 
     {"book": "<id of the spreadsheet>", "folder": "<id of its folder>",
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
-     "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
+     "settings": [[...]], "actions": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
      "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}], "configured": ["<label>"],
      "board_ids": {"<link of a board>": "<its id>"}, "book_tabs": [{"title": "...", "sheetId": 0}],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
-From `flows` on, each one is only there when the settings name it. `board_ids`
-and `book_tabs` go with `themes`. `configured` names the accounts that hold another
+The settings name either `actions` or `boards`. From `flows` on, each one is only
+there when the settings name it. `board_ids` goes with `themes` and `boards`, and
+`book_tabs` with `themes` or `actions`. `configured` names the accounts that hold another
 configuration.
 
 Refuses, with exit code 1, whenever the answer could be wrong. Until it has
@@ -31,7 +32,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import session  # noqa: E402
 from session import Refusal, drive_id  # noqa: E402
 from settings import (  # noqa: E402
-    COLUMNS, cells, due, read_accounts, read_boards, read_flows, read_months, read_settings, read_themes)
+    ACTION, COLUMNS, STATES, cells, day, due, read_accounts, read_actions, read_boards, read_flows, read_months,
+    read_settings, read_themes)
 
 STREAK = 5
 QUIET = 3
@@ -191,6 +193,58 @@ def read_subjects(data, values, boards):
     return lines, state, errors, warnings
 
 
+def signals(action, today):
+    """What one line of the actions tab asks for."""
+    found, role, when = [], action["role"], action["date"]
+    if not action["seen"]:
+        found.append("the user wrote it")
+    elif role and action["seen_role"] != role:
+        found.append(f"the user moved it from {action['seen_role'] or repr(action['seen'])}")
+    elif role == "done":
+        found.append("not closed yet")
+    if not role:
+        found.append(f"its state {action['state']!r} is none of the six: ask" if action["state"] else "no state yet")
+    if when and role != "closed":
+        if day(when):
+            found.append(f"its date {when!r} cannot be read")
+        elif role in ("scheduled", "waiting") and when <= today:
+            found.append(f"wake date {when}")
+        elif role == "todo" and when < today:
+            found.append(f"deadline {when} has passed")
+    return found
+
+
+def read_tracker(data, values, today):
+    """The lines about the actions, the boards, what the guard allows for them, and the errors."""
+    chosen = [key for key in ("tabs.actions", "tabs.boards") if key in values]
+    if len(chosen) != 1:
+        return [], [], {}, ["tabs.actions and tabs.boards are both there: the actions live in one place only" if chosen
+                            else "tabs.actions is missing, and so is tabs.boards: nothing says where the actions live"]
+    if chosen == ["tabs.boards"]:
+        boards, errors = read_boards(data.get("boards") or [])
+        lines = []
+        for b in boards:
+            roles = ", ".join(f"{column} = {b[column]}" for column in COLUMNS if b[column])
+            lines.append(f"board       {b['name']}: {b['scope']}\n            {b['url']}\n            {roles}")
+        return lines, boards, {"trello": True}, errors
+    title = values["tabs.actions"]
+    if not data.get("actions"):
+        return [], [], {}, [f"the tab {title!r} was not read, header included"]
+    names = {state: values[f"actions.{state}"] for state in STATES if f"actions.{state}" in values}
+    actions, errors = read_actions(data["actions"], names)
+    tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
+    if title not in tabs:
+        errors.append(f"the sheetId of the tab {title!r} was not read: the guard could not protect the user's notes")
+    if errors or not today:  # without a date, a setting is wrong: the opening stops anyway
+        return [], [], {}, errors
+    closed = sum(action["role"] == "closed" for action in actions)
+    lines = [f"actions     tab {title!r}, sheetId {tabs[title]}: {len(actions) - closed} to follow, {closed} closed",
+             "            " + ", ".join(f"{state} = {name}" for state, name in names.items())]
+    lines += [f"  line {action['line']}   {action['role'] or '?'}: {action['action']!r}: {'; '.join(found)}"
+              for action in actions if (found := signals(action, today))]
+    return lines, [], {"notes": [tabs[title], ACTION.index("notes")]}, errors
+
+
 def read_google(data, values, now, own):
     """The lines about the other Google accounts, what the guard allows in them, the errors and the warnings."""
     accounts, errors, warnings = [], [], []
@@ -244,10 +298,11 @@ def read_google(data, values, now, own):
 def report(data, now, own=()):
     """The text for the agent, and the state for the guard."""
     values, errors, warnings = read_settings(data["settings"])
-    boards, more = read_boards(data["boards"])
+    today = None if errors else f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}"
+    places, boards, tracker, more = read_tracker(data, values, today)
     if values.get("mode") == "setup":
         errors.append("mode is still setup: the setup is not finished")
-    if not errors and values.get("mail.since", "") > f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}":
+    if today and values.get("mail.since", "") > today:
         errors.append(f"mail.since is in the future: {values['mail.since']!r}")
     steps, allowed = [], {}
     if not errors:
@@ -278,9 +333,7 @@ def report(data, now, own=()):
         f"window      since {since:%Y-%m-%dT%H:%M:%SZ} ({since.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
-    for b in boards:
-        roles = ", ".join(f"{column} = {b[column]}" for column in COLUMNS if b[column])
-        lines.append(f"board       {b['name']}: {b['scope']}\n            {b['url']}\n            {roles}")
+    lines += places
     lines += [f"drive       {values['drive.name']}\n            {values['drive.url']}",
               f"journal     {values['files.journal']}", f"dry runs    {values['files.dry_runs']}"]
     if "mail.since" in values:
@@ -292,7 +345,7 @@ def report(data, now, own=()):
     if advice := closure_advice(cells(data["closures"])):
         lines.append(advice)
     state = {"mode": values["mode"], "book": data["book"], "docs": [journal, *(r["id"] for r in rules)],
-             "folders": [data["folder"], *folders.values()], **allowed}
+             "folders": [data["folder"], *folders.values()], **tracker, **allowed}
     return "\n".join(lines), state
 
 

@@ -1,6 +1,6 @@
 # Mademoiselle Jeanne
 
-Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit vos affaires en cours à votre place : ce que vous attendez, ce qui traîne, ce qu'il faut relancer. Pour cela, il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
+Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit vos affaires en cours à votre place : ce que vous attendez, ce qui traîne, ce qu'il faut relancer. Pour cela, il tient une boucle GTD (boîte mail, actions, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs et Sheets. Trello est possible, sans être nécessaire. Il ne demande pas de compte GitHub.
 
 > **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a servi que ce jour-là, chez une seule personne : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
 >
@@ -11,13 +11,13 @@ Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit 
 
 Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans votre Google Drive, à deux endroits :
 
-- **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
+- **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, vos actions, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
 - **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient. Ce dossier peut être neuf, ou [celui que vous avez déjà](#partir-dun-dossier-déjà-rempli).
 
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
 | `dry-run` | Lire, écrire son compte rendu dans le dossier privé, et noter dans le classeur les thèmes que vous avez décidés. C'est le mode de départ |
-| `live` | Lire, écrire des brouillons, étiqueter, archiver, créer et déplacer des cartes, déposer des pièces, tenir le journal, créer l'étiquette d'un thème accepté, remplir les cases de budget que vous avez listées |
+| `live` | Lire, écrire des brouillons, étiqueter, archiver, tenir la liste des actions, déposer des pièces, tenir le journal, créer l'étiquette d'un thème accepté, remplir les cases de budget que vous avez listées |
 
 Dans les deux modes, un hook n'accepte que ce que les skills décrivent. Il refuse d'envoyer, de partager, d'inviter ou de supprimer, et il refuse tout outil qu'il ne connaît pas. Il s'active dès qu'un skill du plugin se charge : vos autres conversations ne changent pas.
 
@@ -29,12 +29,12 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 | --- | --- |
 | `setup` | L'entretien d'installation |
 | `pass` | Le passage quotidien, de l'ouverture au briefing |
-| `board` | Les cartes, les colonnes et la clôture |
+| `board` | Les actions, leurs états et la clôture |
 | `mail` | Le tri de la boîte mail |
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les pièces |
 | `month` | Le bouclage du mois écoulé et les échéances du suivant |
-| `themes` | Les thèmes de votre vie, qui rangent les cartes, les pièces et le briefing |
+| `themes` | Les thèmes de votre vie, qui rangent les actions, les pièces et le briefing |
 | `facts` | Comment un fait se vérifie avant d'être écrit |
 | `guardrails` | Ce qui n'arrive jamais, et comment vos propres règles s'ajoutent |
 
@@ -46,20 +46,20 @@ Il vous faut :
 
 - avoir 18 ans, l'âge que demande Claude ;
 - un forfait Claude payant, à partir de Pro ;
-- un compte Google et un compte Trello ;
-- les connecteurs Gmail, Google Agenda, Google Drive, Google Docs, Google Sheets et Trello, branchés sur Claude.
+- un compte Google ;
+- les connecteurs Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets, branchés sur Claude.
 
 Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou ne se charge pas, et l'assistant refuse de travailler.
 
 [Ajoutez le plugin](#obtenir-le-plugin) sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
 
-L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
+L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
 Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre que pour [suivre vos sujets](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
 
 ### Laisser Jeanne agir
 
-Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne touche ni à vos mails, ni à vos cartes, ni à votre agenda. Pour en sortir :
+Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne touche ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
 
 1. Lisez quelques comptes rendus, et corrigez-la si elle se trompe.
 2. Ouvrez le classeur du dossier privé. Au premier onglet, à la ligne `mode`, remplacez `dry-run` par `live`. Le garde-fou refuse qu'elle le fasse à votre place.
@@ -107,9 +107,23 @@ Jeanne peut s'occuper de plusieurs dossiers séparés depuis le même compte Cla
 
 Quand vous demandez un passage sans dire lequel, Jeanne vous pose la question. Une conversation ne sert qu'une configuration. Une fois celle-ci choisie, le garde-fou ferme les comptes Google des autres.
 
-Trello et YNAB restent communs, et seule la première configuration lit la boîte de réception de Trello. Jeanne ne travaille que sur les boards de la configuration ouverte, mais le garde-fou ne peut pas le garantir.
+Si vous utilisez Trello ou YNAB, ils restent communs, et seule la première configuration lit la boîte de réception de Trello. Jeanne ne travaille que sur les boards de la configuration ouverte, mais le garde-fou ne peut pas le garantir.
 
 Cette fonction n'a pas encore été essayée avec deux configurations réelles.
+
+### Retrouver vos actions
+
+Ce que vous avez à faire, et ce que vous attendez, tient dans l'onglet « Actions » du classeur, une ligne par action. Vous n'avez pas besoin de l'ouvrir : vous répondez aux questions du briefing. Vous pouvez quand même corriger chaque case, et la colonne « Notes » est à vous.
+
+Pour noter une idée entre deux passages, dites-la à Jeanne, envoyez-vous un mail ou ajoutez une ligne. Pour écarter une action, passez-la à l'état « classé » au lieu de supprimer sa ligne.
+
+Rien ne vous prévient d'une échéance entre deux passages.
+
+**Vous préférez Trello ?** Dites-le pendant l'installation. Il faut alors un compte Trello et son connecteur. C'est le seul moyen de suivre des actions à plusieurs, car le classeur est privé.
+
+**Vous utilisiez déjà Trello ?** Rien ne change. Pour passer à l'onglet, ouvrez une conversation neuve et demandez « déménage mes actions de Trello vers le classeur ». L'assistant recopie les cartes ouvertes, compare les deux et laisse vos boards tels quels.
+
+L'onglet n'a pas encore servi dans un passage réel.
 
 ### Suivre vos sujets
 
@@ -127,7 +141,7 @@ Au premier passage, l'assistant cherche les thèmes de votre vie, comme la maiso
 - les titres de 12 mois de rendez-vous ;
 - les noms des dossiers et des fichiers de tout votre Drive.
 
-Il propose huit thèmes au plus, avec les indices qui l'y ont conduit. Rien n'est créé sans votre accord. Un thème accepté devient une étiquette du board, un dossier des pièces et un groupe de lignes dans le briefing. Si un nom est sensible, l'assistant vous prévient que d'autres peuvent le voir et en propose un plus neutre.
+Il propose huit thèmes au plus, avec les indices qui l'y ont conduit. Rien n'est créé sans votre accord. Un thème accepté range vos actions. Il devient un dossier des pièces et un groupe de lignes dans le briefing. Si un nom est sensible, l'assistant vous prévient que d'autres peuvent le voir et en propose un plus neutre.
 
 La liste vit dans l'onglet « Thèmes » du classeur, que vous pouvez corriger.
 
@@ -166,7 +180,7 @@ Le garde-fou a répondu dans une conversation de claude.ai et dans une session c
 
 Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
-Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets, Trello et YNAB. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets, Trello et YNAB. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills. Il refuse d'écrire dans Trello quand vos actions sont dans le classeur.
 
 Il reconnaît un autre compte Google au nom de ses outils, tel que Claude le donne. Si Claude change cette façon de nommer, il faudra l'adapter.
 

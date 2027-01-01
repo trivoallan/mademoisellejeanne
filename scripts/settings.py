@@ -27,7 +27,8 @@ def _zone(value):
     return None
 
 
-def _day(value):
+def day(value):
+    """Why a text is not a date, or None."""
     try:
         if date.fromisoformat(value).isoformat() == value:
             return None
@@ -92,6 +93,10 @@ def _web(value):
 THEME_STATES = ("open", "closed", "refused")
 USES = ("sort", "read", "ignore")
 
+# The states of an action in the actions tab. The first five are also the columns of a board.
+COLUMNS = ("triage", "scheduled", "todo", "waiting", "done")
+STATES = (*COLUMNS, "closed")
+
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
 
 SETTINGS = {
@@ -105,7 +110,7 @@ SETTINGS = {
     "mail.labels.ideas": (REQUIRED, _text),
     "mail.labels.review": (REQUIRED, _text),
     "mail.draft_label": (REQUIRED, _text),
-    "mail.since": (OPTIONAL, _day),
+    "mail.since": (OPTIONAL, day),
     "mail.sent_query": (OPTIONAL, _text),
     "mail.ideas_sources": (LIST, _text),
     "drive.name": (REQUIRED, _text),
@@ -113,7 +118,11 @@ SETTINGS = {
     "files.journal": (REQUIRED, _doc),
     "files.rules": (REQUIRED, _folder),
     "files.dry_runs": (REQUIRED, _folder),
-    "tabs.boards": (REQUIRED, _text),
+    # Where the actions live: one of these two, never both.
+    "tabs.actions": (OPTIONAL, _text),
+    "tabs.boards": (OPTIONAL, _text),
+    # What the user calls each state of the actions tab.
+    **{f"actions.{state}": (OPTIONAL, _text) for state in STATES},
     "tabs.index": (REQUIRED, _text),
     "tabs.wanted": (REQUIRED, _text),
     "tabs.passes": (REQUIRED, _text),
@@ -162,7 +171,7 @@ THEME = {
 ACCOUNT = {
     "account": (REQUIRED, _text),
     "use": (REQUIRED, _use),
-    "since": (OPTIONAL, _day),
+    "since": (OPTIONAL, day),
     "folder": (OPTIONAL, _folder),
 }
 
@@ -177,7 +186,10 @@ BOARD = {
     "waiting": (REQUIRED, _text),
     "done": (REQUIRED, _text),
 }
-COLUMNS = ("triage", "scheduled", "todo", "waiting", "done")
+
+# The columns of the actions tab, in order. The user edits it by hand, so nothing
+# is refused here: the opening reports what it cannot read.
+ACTION = ("action", "state", "date", "theme", "done_when", "context", "notes", "created", "seen")
 
 
 def cells(rows):
@@ -301,3 +313,26 @@ def read_boards(rows):
     if _header(rows, 1).startswith("https://"):
         errors.append("the header line of the boards is gone: put a first line back above them")
     return boards, errors or ([] if boards else ["no board is listed"])
+
+
+def read_actions(rows, names):
+    """Returns the actions with their line number in the tab, and the errors.
+
+    `names` gives the word the user chose for each state. `role` and `seen_role`
+    hold the state behind the word, or None when it is none of them.
+    """
+    roles = {name.casefold(): state for state, name in names.items()}
+    errors = [f"actions.{state} is missing" for state in STATES if state not in names]
+    if len(roles) != len(names):
+        errors.append("two states of the actions have the same name")
+    cells(rows)  # refuses what is not a list of rows
+    actions = []
+    for number, row in enumerate(rows[1:], 2):
+        clean = ["" if cell is None else str(cell).strip() for cell in row]
+        if any(clean):
+            line = dict(zip(ACTION, clean + [""] * len(ACTION)))
+            actions.append({**line, "line": number, "role": roles.get(line["state"].casefold()),
+                            "seen_role": roles.get(line["seen"].casefold())})
+    if _header(rows, 1).casefold() in roles:
+        errors.append("the header line of the actions is gone: put a first line back above them")
+    return actions, errors

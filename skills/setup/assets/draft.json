@@ -15,6 +15,13 @@
     "files.journal": "",
     "files.rules": "",
     "files.dry_runs": "",
+    "tabs.actions": "Actions",
+    "actions.triage": "To sort",
+    "actions.scheduled": "Waiting for a date",
+    "actions.todo": "To do",
+    "actions.waiting": "Waiting for someone",
+    "actions.done": "Done",
+    "actions.closed": "Closed",
     "tabs.boards": "Boards",
     "tabs.index": "Index",
     "tabs.wanted": "Wanted",
@@ -25,6 +32,7 @@
     "tabs.themes": "Themes",
     "tabs.accounts": "Accounts"
   },
+  "trello": false,
   "boards": [
     {
       "name": "",
@@ -43,6 +51,7 @@
   },
   "headers": {
     "settings": ["Setting", "Value"],
+    "actions": ["Action", "State", "Date", "Theme", "Done when", "Context", "Notes", "Created on", "Last seen"],
     "boards": ["Name", "Link", "Scope", "Triage", "Scheduled", "To do", "Waiting", "Done"],
     "index": ["Document", "Date", "What it established", "State", "Note"],
     "wanted": ["Document", "Why it is needed", "Who has it"],
