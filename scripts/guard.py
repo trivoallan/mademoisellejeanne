@@ -171,6 +171,24 @@ def refused_budget(requests, cells):
     return None
 
 
+# What a change of cell may touch: its text, and the link on it.
+CELL = {"userEnteredValue", "userEnteredFormat.textFormat.link"}
+
+
+def writes_texts(edit):
+    """Whether an updateCells gives a text to every cell it touches. A cell without one would be emptied."""
+    if not isinstance(edit, dict) or set(edit) != {"start", "rows", "fields"} or not isinstance(edit["start"], dict):
+        return False
+    fields = {field.strip() for field in str(edit["fields"]).split(",")}
+    if "userEnteredValue" not in fields or fields - CELL or not isinstance(edit["rows"], list):
+        return False
+    rows = [row.get("values") if isinstance(row, dict) else None for row in edit["rows"]]
+    if not rows or not all(isinstance(row, list) and row for row in rows):
+        return False
+    values = [cell.get("userEnteredValue") if isinstance(cell, dict) else None for row in rows for cell in row]
+    return all(isinstance(value, dict) and isinstance(value.get("stringValue"), str) for value in values)
+
+
 def refused_edit(name, args, state):
     """Why an edit inside a Google file is refused, or None."""
     sheet = name == "update_spreadsheet"
@@ -189,6 +207,11 @@ def refused_edit(name, args, state):
         return f"the assistant never makes the edit {kind!r}. Nothing is removed from the file."
     if found(requests, "formulaValue"):
         return "it writes a formula. Write the text with stringValue."
+    if sheet and not all(writes_texts(request["updateCells"]) for request in requests if "updateCells" in request):
+        return ("updateCells needs start, rows and fields set to userEnteredValue, with a stringValue in every cell. "
+                "Leave out the cells that do not change.")
+    if sheet and any(str(text).strip() == "live" for text in found(requests, "stringValue")):
+        return "only the user writes live. Tell them where, and let them do it."
     if sheet and any(session.cell(text) for text in found(requests, "stringValue")):
         return "it names a cell of the budget. The user lists those cells themselves: show them the text to copy."
     if not sheet and not (args.get("writeControl") or {}).get("requiredRevisionId"):
