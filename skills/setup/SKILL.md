@@ -5,7 +5,7 @@ description: Set up the personal assistant for a new user, by interview. Creates
 
 # Setup
 
-Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for.
+Ask four questions, create everything, run one pass that changes nothing, and stop there. Load `guardrails` first. It applies here too, except that creating the labels, the board if they want one, and the Drive folders is what the user asked for. When a step names a file of another skill, load that skill to reach it.
 
 Write to the user in their own language, in plain words. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
@@ -13,7 +13,7 @@ Write to the user in their own language, in plain words. They know Claude and Go
 
 Before you read anything, say this in a few sentences, and wait for the user's "ok":
 
-- **if several Google accounts are connected**, you read only the main one, and those they will choose. Name them as Claude labels them: see [accounts.md](../pass/references/accounts.md);
+- **if several Google accounts are connected**, you read only the main one, and those they will choose. Name them as Claude labels them: see `references/accounts.md` in the skill `pass`;
 - **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, and the assistant's two folders. Add their board if they asked for Trello;
 - **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
 - **once, during that same pass**, you open a few mails they sent in the last 12 months, to look for one matter they may have left without an answer;
@@ -96,7 +96,7 @@ From then on, anything with a name from this spreadsheet is yours. That is what 
 
 Write each link in its cell as soon as you have it, with `updateCells`: see the Sheets sheet of `records`.
 
-- **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template of `records`, [journal.md](../records/assets/journal.md), translated, with today's date on its first entry.
+- **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template `assets/journal.md` of the skill `records`, translated, with today's date on its first entry.
 - **The documents' folder**, at the root of Drive, only if `drive.url` is empty. Look for it by name once more, because Drive accepts two of the same name.
 - **The board**, only with Trello. Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 6, in the order of the boards tab. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
 - **The labels**: the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
@@ -127,7 +127,7 @@ Do not suggest going live yourself on the first day.
 
 ## Add a configuration
 
-A second configuration lives in its own Google account, and shares nothing with the first: see [configurations.md](../pass/references/configurations.md). If a pass was opened in this conversation, ask for a new one.
+A second configuration lives in its own Google account, and shares nothing with the first: see `references/configurations.md` in the skill `pass`. If a pass was opened in this conversation, ask for a new one.
 
 1. List the configurations. If one is unfinished, offer to resume it.
 2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there.

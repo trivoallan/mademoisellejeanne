@@ -26,14 +26,12 @@ Refuses, with exit code 1, whenever the answer could be wrong.
 import json
 import sys
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 from zoneinfo import ZoneInfo
 
-# Shared with the setup, at the root of the plugin: this script does not run without it.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-import shared  # noqa: E402
-from shared import Refusal, drive_id  # noqa: E402
-from settings import (  # noqa: E402
+# Beside this script: claude.ai loads each skill without the root of the plugin.
+import shared
+from shared import Refusal, drive_id
+from settings import (
     COLUMNS, STATES, WEEKDAYS, cells, day, due, read_accounts, read_actions, read_boards, read_flows,
     read_months, read_reviews, read_settings, read_themes)
 

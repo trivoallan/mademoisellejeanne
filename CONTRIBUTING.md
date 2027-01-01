@@ -18,6 +18,7 @@ Cette commande active aussi le hook qui refuse un commit contenant un secret.
 2. Lisez les règles en vigueur dans [AGENTS.md](AGENTS.md). Leurs raisons sont dans `docs/adr/`.
 3. Suivez le [format Agent Skills](https://agentskills.io/specification) pour un skill.
 4. Ajoutez un test pour tout changement de script.
+5. Après un changement de `scripts/settings.py` ou de `scripts/shared.py`, lancez `mise run build:skills`.
 
 ## Employer un nouvel outil de connecteur
 

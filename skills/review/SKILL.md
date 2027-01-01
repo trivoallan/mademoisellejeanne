@@ -42,7 +42,7 @@ Keep this order. Start with a few lines, and put the rest on the cards.
 
 1. **The count**, in two sentences: how many matters are open, how many sleep, and that the others move or have a date. Say how many far dates are to check, if there are any.
 2. **What to prepare**: the appointments and deadlines of the next two weeks that need something first, such as a paper to find. Leave out those that need nothing.
-3. **The cards**, one per matter, the longest asleep first. Show seven at most, as [Ask the questions](../pass/SKILL.md#ask-the-questions) says. Do not list them before.
+3. **The cards**, one per matter, the longest asleep first. Show seven at most, as "Ask the questions" says in the skill `pass`. Do not list them before.
 4. **"Shall we go on?"** if some are left, with their number. Yes brings seven more.
 5. **What they keep for someday**, at the first review of the month.
 6. **The result**, in one line each: how many go on, wait, are kept for someday, or are closed. Give the day of the next review.
@@ -79,7 +79,7 @@ Write it when the user has answered, or stops on the way. If they close the firs
 
 ## Set it up
 
-The spreadsheet is older than the review. In `live`, do this during step 6 of the pass, and say so in the briefing. In a dry run, only announce it. The review starts at the next opening. Use the headers and the words of the setup's [draft.json](../setup/assets/draft.json), in the user's language.
+The spreadsheet is older than the review. In `live`, do this during step 6 of the pass, and say so in the briefing. In a dry run, only announce it. The review starts at the next opening. Use the headers and the words of `assets/draft.json` in the skill `setup`, put in the user's language.
 
 1. **With the actions tab**, check that its column J is empty. If it holds something of the user's, stop and ask them to move it. Write "Moved on" as its header. Leave the lines as they are: until one moves, its creation date stands in.
 2. **Still with the actions tab**, add the setting `actions.someday`, with a word no other state has.

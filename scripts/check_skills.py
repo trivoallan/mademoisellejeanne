@@ -63,6 +63,11 @@ def problems(skill):
     for link in LINK.findall(text):
         if not (skill / link).is_file():
             found.append(f"broken link: {link}")
+    for sheet in sorted(skill.rglob("*.md")):
+        for link in LINK.findall(sheet.read_text(encoding="utf-8")):
+            # claude.ai copies each skill alone: the path to another one leads nowhere.
+            if not (sheet.parent / link).resolve().is_relative_to(skill.resolve()):
+                found.append(f"{sheet.name} links out of the skill: {link}. Name the other skill, and the file in it")
     return found
 
 
