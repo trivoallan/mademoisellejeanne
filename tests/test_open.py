@@ -151,6 +151,58 @@ class Monthly(unittest.TestCase):
         self.assertIn("budget needs", self.errors(settings=settings(budget__plans="Home")))
 
 
+class Accounts(unittest.TestCase):
+    HEAD = ["Account", "Use", "Since", "Folder"]
+    FOLDER = "https://drive.google.com/drive/folders/"
+    CLUB = ["Club", "sort", "2030-01-01"]
+    GMAIL = {"server": "Gmail_0a1b2c3d", "account": "Club"}
+
+    def open(self, *rows, **changes):
+        return report(opening(**{"settings": settings(tabs__accounts="Accounts"), "accounts": [self.HEAD, *rows],
+                                 **changes}), NOW)
+
+    def test_one_account_changes_nothing(self):
+        self.assertEqual(self.open(), report(opening(), NOW))
+
+    def test_tells_the_guard_the_tools_of_each_account(self):
+        drive = {"server": "Google_Drive_0a1b2c3e", "account": "club"}
+        work, old = ({"server": f"Gmail_0000000{i}", "account": name} for i, name in enumerate(("Work", "Old")))
+        text, state = self.open([*self.CLUB, self.FOLDER + "CLUB"], ["Work", "read", "2030-01-02"], ["Old", "ignore"],
+                                connections=[self.GMAIL, drive, work, old])
+        for part in ("account     Club: sort, only `after:2030/01/01`, folder " + self.FOLDER + "CLUB",
+                     "Gmail_0a1b2c3d: Club, sort", "account     Old: ignore"):
+            self.assertIn(part, text)
+        self.assertNotIn("WARNING", text)
+        self.assertEqual(state["accounts"], {"Gmail_0a1b2c3d": "sort", "Google_Drive_0a1b2c3e": "sort", "Gmail_00000000": "read"})
+        self.assertEqual(sorted(state["labels"]), ["Sort/Follow up", "Sort/Ideas", "Sort/Review", "Sort/To do", "Sort/Today",
+                                                   "paperwork"])
+
+    def test_an_account_nobody_chose_stays_closed(self):
+        for changes in ({}, {"settings": settings()}):
+            text, state = self.open(connections=[self.GMAIL, {**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}], **changes)
+            self.assertEqual(text.count("connected, not chosen"), 1)
+            self.assertNotIn("accounts", state)
+
+    def test_an_account_that_does_not_answer_does_not_stop_the_pass(self):
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, ["Old", "ignore"])[0])
+        drive = [{**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}]
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, connections=drive)[0])
+        self.assertNotIn("'Old'", self.open(self.CLUB, ["Old", "ignore"])[0])
+
+    def test_refuses_a_tab_it_cannot_trust(self):
+        for rows, changes, reason in (((), {"accounts": None}, "'Accounts' was not read"),
+                                      ((["Club", "sort"],), {}, "since is empty"),
+                                      ((["Club", "read", "2030-01-08"],), {}, "in the future"),
+                                      ((self.CLUB,), {"connections": [{**self.GMAIL, "server": "Gmail_2"}]}, "tell it apart"),
+                                      ((self.CLUB,), {"connections": [self.GMAIL, {**self.GMAIL, "server": "Gmail_ffffffff"}]},
+                                       "both called"),
+                                      (([*self.CLUB, self.FOLDER + "RULES"],), {}, "private folder"),
+                                      (([*self.CLUB, self.FOLDER + "DOCUMENTS"],), {}, "already")):
+            with self.assertRaises(Refusal) as caught:
+                self.open(*rows, **changes)
+            self.assertIn(reason, str(caught.exception))
+
+
 class Themes(unittest.TestCase):
     HEAD = ["Theme", "Subject", "State", "Label", "Folder"]
     IDS = {"https://trello.com/b/EXAMPLE2": "ari:board/1"}
@@ -224,6 +276,11 @@ class Script(unittest.TestCase):
         self.wake({"mode": "live"})
         self.assertEqual(self.open(opening(passes=[])).returncode, 1)
         self.assertEqual(json.loads(self.file.read_text()), {})
+
+    def test_a_refused_opening_closes_the_other_accounts(self):
+        self.wake({"mode": "dry-run", "accounts": {"Gmail_0a1b2c3d": "read"}, "labels": []})
+        self.assertEqual(self.open(opening(passes=[])).returncode, 1)
+        self.assertEqual(json.loads(self.file.read_text()), {"mode": "dry-run"})
 
     def test_a_refused_opening_lets_a_setup_go_on(self):
         self.wake({"mode": "setup", "book": "BOOK"})

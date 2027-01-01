@@ -103,6 +103,8 @@ To file one:
 3. Upload the file as it is, without turning it into a Google Doc.
 4. Write its line in `index`, with the link Drive returns. The link survives a new name or a new folder.
 
+If an account has a folder of its own in the tab `tabs.accounts`, its documents go there. All the others go in the documents' folder.
+
 Never put a document in the private folder. An index line without a link is a document that stayed in an old repository: leave its line as it is, and do not call it missing.
 
 ## Who can open the documents' folder

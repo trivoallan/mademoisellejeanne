@@ -2,7 +2,7 @@ import unittest
 
 from helpers import boards, settings
 from session import cell
-from settings import due, read_boards, read_flows, read_months, read_settings, read_themes
+from settings import due, read_accounts, read_boards, read_flows, read_months, read_settings, read_themes
 
 
 class Settings(unittest.TestCase):
@@ -96,6 +96,19 @@ class Settings(unittest.TestCase):
         for text in ("there twice", "is not a month", "closed is empty"):
             self.assertIn(text, errors)
         self.assertIn("header line", read_months([["2030-01", "x"]])[1][0])
+
+    def test_accounts(self):
+        head, day, folder = ["Account", "Use", "Since", "Folder"], "2030-01-01", "https://drive.google.com/drive/folders/CLUB"
+        club = ["Club", "sort", day, folder]
+        accounts, errors = read_accounts([head, club, ["Work", "read", day], ["Old", "ignore"]])
+        self.assertEqual(([a["use"] for a in accounts], errors), (["sort", "read", "ignore"], []))
+        self.assertEqual(read_accounts([head]), ([], []))
+        for rows, reason in (([club, ["club", "ignore"]], "there twice"), ([["Club", "trier"]], "must be sort, read, ignore"),
+                             ([["Club", ""]], "use is empty"), ([["Club", "read"]], "since is empty"),
+                             ([["Club", "sort", "x"]], "is not a date"),
+                             ([["Club", "read", day, folder]], "only a sorted account")):
+            self.assertIn(reason, "\n".join(read_accounts([head, *rows])[1]), rows)
+        self.assertIn("header line", read_accounts([club])[1][0])
 
     def test_themes(self):
         head = ["Theme", "Subject", "State", "Label", "Folder"]

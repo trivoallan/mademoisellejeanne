@@ -77,9 +77,25 @@ Vos documents sont déjà dans un dossier Google Drive ? Donnez son lien pendant
 - il inscrit chaque fichier dans l'index par son nom, et ne l'ouvre que si un sujet le demande ;
 - il range les nouvelles pièces dans vos sous-dossiers, et n'en crée un que si aucun ne convient.
 
-Le dossier doit vous appartenir, et il n'y en a qu'un. L'assistant peut ouvrir tout ce qu'il contient : sortez-en d'abord ce qu'il ne doit pas voir. Les personnes avec qui vous le partagez verront aussi les pièces qu'il ajoute.
+Le dossier doit vous appartenir, et il n'y en a qu'un par compte Google. L'assistant peut ouvrir tout ce qu'il contient : sortez-en d'abord ce qu'il ne doit pas voir. Les personnes avec qui vous le partagez verront aussi les pièces qu'il ajoute.
 
 Après l'installation, glissez votre ancien dossier dans celui des pièces. Le passage suivant l'inscrit de la même façon.
+
+### Choisir vos comptes Google
+
+Claude peut être relié à plusieurs comptes Google. Jeanne travaille dans le compte principal, celui du classeur. Pour chaque autre compte, vous choisissez :
+
+| Choix | Ce que fait Jeanne |
+| --- | --- |
+| `read` | Elle lit le compte, sans rien y changer |
+| `sort` | Elle le trie comme le principal |
+| `ignore` | Elle n'y lit rien |
+
+L'installation pose la question si plusieurs comptes sont branchés. Le choix se change ensuite dans l'onglet des comptes, et vaut dès le passage suivant. Un compte branché plus tard reste fermé tant que vous ne l'avez pas choisi : un briefing vous le signale.
+
+Il n'y a qu'un briefing, un journal et un index. Les pièces vont dans le dossier principal, sauf si vous donnez à un compte trié son propre dossier.
+
+Plusieurs comptes Gmail ont été observés le 1er janvier 2027. Les passages programmés, et les comptes multiples de l'agenda et de Drive, n'ont pas encore été essayés.
 
 ### Suivre vos sujets
 
@@ -137,6 +153,8 @@ Le garde-fou a répondu dans une conversation de claude.ai et dans une session c
 Prenez une conversation neuve à chaque passage. Une conversation reprise après une longue pause peut changer de machine, et le garde-fou ne s'y active qu'au chargement d'un skill.
 
 Il connaît un par un les outils de Gmail, Google Agenda, Google Drive, Docs, Sheets, Trello et YNAB. Dans une session où il agit, il refuse tout autre outil de connecteur, même en lecture. En `live`, il n'autorise que les changements décrits par les skills.
+
+Il reconnaît un autre compte Google au nom de ses outils, tel que Claude le donne. Si Claude change cette façon de nommer, il faudra l'adapter.
 
 Il ne voit ni les commandes shell ni les actions menées dans un navigateur sans passer par un connecteur. Il ne sait pas non plus si un board ou un dossier est déjà partagé : l'ouverture le vérifie pour le dossier privé. Il a besoin de `python3`.
 

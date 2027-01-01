@@ -268,6 +268,16 @@ def writes_a_theme(name, args, state):
     return bool(args["requests"])
 
 
+def refused_account(server, name, state):
+    """Why a call is refused for the account it reaches, or None."""
+    use = (state.get("accounts") or {}).get(server)
+    if (use is None and not session.OTHER_ACCOUNT.fullmatch(server)) or use == "sort" or (use == "read" and name in READS):
+        return None
+    if use == "read":
+        return "the user only lets you read this account. Put the text in the briefing, or use the main account."
+    return "the user did not choose this account, or no pass is open. Do not read it."
+
+
 def refusal(tool, args, state):
     """Why this call is refused, or None."""
     mode = state.get("mode")
@@ -275,6 +285,8 @@ def refusal(tool, args, state):
     if parts[0] != "mcp" or parts[1] in INTERNAL:
         return None
     name = parts[-1]
+    if reason := refused_account(parts[1], name, state):
+        return reason
     if name in READS:
         return None
 
@@ -288,6 +300,10 @@ def refusal(tool, args, state):
         name = f"{name} {args.get('action')}"
         args = {key: value for key, value in args.items() if key != "action"}
     allowed = SETUP if mode == "setup" and name in SETUP else CHANGES
+    if name == "create_label" and mode == "live" and parts[1] in (state.get("accounts") or {}):
+        allowed = SETUP  # a sorted account needs the labels of the main one
+        if args.get("displayName") not in state["labels"]:
+            return "this label is not one of the settings. Create only those."
     if allowed is CHANGES and (tool_name in REFUSED or name in REFUSED):
         return REFUSED.get(name) or REFUSED[tool_name]
     if name not in allowed:

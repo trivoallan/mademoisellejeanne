@@ -81,11 +81,16 @@ def _state(value):
     return None if value in THEME_STATES else "must be " + ", ".join(THEME_STATES)
 
 
+def _use(value):
+    return None if value in USES else "must be " + ", ".join(USES)
+
+
 def _web(value):
     return None if value.startswith("https://") else "is not a link"
 
 
 THEME_STATES = ("open", "closed", "refused")
+USES = ("sort", "read", "ignore")
 
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
 
@@ -118,6 +123,8 @@ SETTINGS = {
     "tabs.months": (OPTIONAL, _text),
     # Missing from a file made before the themes.
     "tabs.themes": (OPTIONAL, _text),
+    # Missing from a file made before several accounts.
+    "tabs.accounts": (OPTIONAL, _text),
     "budget.plans": (LIST, _text),
     "budget.file": (OPTIONAL, _sheet),
 }
@@ -148,6 +155,14 @@ THEME = {
     "subject": (OPTIONAL, _text),
     "state": (REQUIRED, _state),
     "label": (OPTIONAL, _text),
+    "folder": (OPTIONAL, _folder),
+}
+
+# The columns of the accounts tab, in order: the other Google accounts, and what the user allows in each.
+ACCOUNT = {
+    "account": (REQUIRED, _text),
+    "use": (REQUIRED, _use),
+    "since": (OPTIONAL, _day),
     "folder": (OPTIONAL, _folder),
 }
 
@@ -258,6 +273,22 @@ def read_themes(rows):
     if _header(rows, 2) in THEME_STATES:
         errors.append("the header line of the themes is gone: put a first line back above them")
     return themes, errors
+
+
+def read_accounts(rows):
+    """Returns the Google accounts other than the main one, and the errors."""
+    accounts, errors = _table(rows, ACCOUNT, "account")
+    names = [account["account"].casefold() for account in accounts]
+    errors += [f"the account {name!r} is there twice" for name in sorted({n for n in names if names.count(n) > 1})]
+    for account in accounts:
+        if account["use"] in ("sort", "read") and not account["since"]:
+            errors.append(f"account {account['account']}: since is empty. Older mail stays where it is, so give a date")
+        if account["folder"] and account["use"] != "sort":
+            errors.append(f"account {account['account']}: only a sorted account can have a folder, "
+                          "since documents are filed there")
+    if _header(rows, 1) in USES:
+        errors.append("the header line of the accounts is gone: put a first line back above them")
+    return accounts, errors
 
 
 def read_boards(rows):

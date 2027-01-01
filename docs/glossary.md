@@ -16,6 +16,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | index | index |  |  | L'onglet du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
 | local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
+| main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
 | month close | bouclage |  | clôture du mois | La vérification, au premier passage d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
 | pass | passage | triage run | tournée | Une exécution de l'assistant sur le board, l'agenda, les pièces et la boîte mail. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |

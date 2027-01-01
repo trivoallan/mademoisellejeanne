@@ -234,6 +234,30 @@ class Guard(unittest.TestCase):
             self.refused("mcp__Google_Sheets__" + other, {"spreadsheetId": "BOOK"})
         self.allowed("mcp__Google_Sheets__get_values", state=DRY)
 
+    def test_another_account_follows_the_choice_of_the_user(self):
+        label, thread = {"threadId": "1", "labelIds": ["Label_1"]}, {"threadId": "1"}
+        sort, read, other = "mcp__Gmail_0a1b2c3d__", "mcp__Gmail_0a1b2c3e__", "mcp__Gmail_0a1b2c3f__"
+        known = {"accounts": {"Gmail_0a1b2c3d": "sort", "Gmail_0a1b2c3e": "read"}, "labels": ["Sort/Today"]}
+        live, dry = {**LIVE, **known}, {**DRY, **known}
+        for state in (live, dry):
+            for account in (sort, read):
+                self.allowed(account + "get_thread", thread, state=state)
+            self.refused(other + "get_thread", thread, state=state)
+        self.allowed(sort + "label_thread", label, state=live)
+        self.refused(sort + "label_thread", label, state=dry)
+        self.refused(sort + "send_message", state=live)
+        for tool in ("label_thread", "create_draft", "create_label"):
+            self.refused(read + tool, label if tool == "label_thread" else {}, state=live)
+        self.refused("mcp__Gmail_2__label_thread", label, state={**LIVE, "accounts": {"Gmail_2": "read"}})
+        # Without an open pass, no other account is read.
+        for state in ({}, SETUP, LIVE, DRY):
+            self.refused(sort + "get_thread", thread, state=state)
+        self.allowed("mcp__Gmail__get_thread", thread, state={})
+        self.allowed(sort + "create_label", {"displayName": "Sort/Today"}, state=live)
+        self.refused(sort + "create_label", {"displayName": "Home"}, state=live)
+        self.refused(sort + "create_label", {"displayName": "Sort/Today"}, state=dry)
+        self.refused("mcp__Gmail__create_label", {"displayName": "Sort/Today"}, state=live)
+
     def test_a_cell_changes_only_for_a_text(self):
         tool, dry = "mcp__Google_Sheets__update_spreadsheet", {**DRY, "themes_tab": 7}
         link = "userEnteredValue,userEnteredFormat.textFormat.link"

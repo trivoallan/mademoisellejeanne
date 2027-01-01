@@ -13,6 +13,7 @@ Write to the user in their own language, in plain words. They know Claude and Go
 
 Before you read anything, say this in a few sentences, and wait for the user's "ok":
 
+- **if several Google accounts are connected**, you read only the main one, and those they will choose. Name them as Claude labels them: see [accounts.md](../pass/references/accounts.md);
 - **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, the board, and the assistant's two folders;
 - **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
 - **once, during that same pass**, you open a few mails they sent in the last 12 months, to look for one matter they may have left without an answer;
@@ -43,6 +44,8 @@ Ask them together, each with the answer you propose first. Use the `AskUserQuest
 2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
 4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork", which the board takes too. For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
+
+**Only if several Google accounts are connected**, ask one more question for each account other than the main one: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. The guard keeps these accounts closed until the first pass opens, so read nothing in them during the setup.
 
 Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 

@@ -22,7 +22,8 @@
     "tabs.closures": "Closures",
     "tabs.flows": "Flows",
     "tabs.months": "Months",
-    "tabs.themes": "Themes"
+    "tabs.themes": "Themes",
+    "tabs.accounts": "Accounts"
   },
   "boards": [
     {
@@ -36,6 +37,7 @@
       "done": "Done"
     }
   ],
+  "accounts": [],
   "titles": {
     "settings": "Settings"
   },
@@ -48,6 +50,7 @@
     "closures": ["Date", "Proposed", "Accepted"],
     "flows": ["Flow", "Document", "Document due", "Payment due", "Amount", "Source", "Budget cell", "Budget label"],
     "months": ["Month", "Closed on", "Found", "Still missing"],
-    "themes": ["Theme", "Subject", "State", "Label", "Folder"]
+    "themes": ["Theme", "Subject", "State", "Label", "Folder"],
+    "accounts": ["Account", "Use", "Since", "Folder"]
   }
 }

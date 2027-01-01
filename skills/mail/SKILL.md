@@ -7,6 +7,8 @@ description: How the assistant sorts the user's Gmail. Use before labelling, arc
 
 Read [references/gmail.md](references/gmail.md) before your first Gmail query. Some searches return nothing without an error.
 
+If the user has several Gmail accounts, these rules hold in each one they let you sort. The opening of the pass names them.
+
 ## Two channels
 
 Stars are the user's judgement. Labels are your proposal. A section is the union of its star and its label.
