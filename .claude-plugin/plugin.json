@@ -1,6 +1,6 @@
 {
   "name": "mademoisellejeanne",
-  "description": "Experimental personal assistant: a GTD loop and a personal file, on Gmail, Google Calendar and Trello.",
+  "description": "Experimental personal assistant: a GTD loop and a personal file, on Gmail, Google Calendar, Google Drive and Trello.",
   "version": "0.2.0",
   "author": { "name": "Tristan Rivoallan" },
   "license": "AGPL-3.0-or-later"

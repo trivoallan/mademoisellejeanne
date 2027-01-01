@@ -58,6 +58,18 @@ class Guard(unittest.TestCase):
         self.allowed(update, {"eventId": "1", "notificationLevel": "NONE"})
         self.refused(update, {"addedAttendees": [{"email": "a@example.com"}], "notificationLevel": "NONE"})
 
+    def test_drive(self):
+        create, update = "mcp__Google_Drive__create_file", "mcp__Google_Drive__update_file"
+        self.allowed(create, {"title": "2030-01-07_quote.pdf", "parentId": "1"})
+        self.allowed(update, {"fileId": "1", "title": "2030-01-07_quote.pdf"})
+        self.refused(create, {"title": "2030-01-07_quote.pdf"})
+        self.refused("mcp__Google_Drive__copy_file", {"fileId": "1"})
+        self.refused(update, {"fileId": "1", "inheritedPermissionsDisabled": False})
+        self.refused(update, {"fileId": "1", "writersCanShare": True})
+        self.refused("mcp__Google_Drive__request_access", {"fileId": "1", "role": "reader"})
+        self.allowed("mcp__Google_Drive__get_file_permissions", {"fileId": "1"}, config='{"mode": "dry-run"}')
+        self.refused(create, {"title": "x", "parentId": "1"}, config='{"mode": "dry-run"}')
+
     def test_allows_daily_work(self):
         for tool in ("Gmail__create_draft", "Gmail__update_draft", "Gmail__search_threads",
                      "Gmail__unlabel_thread", "Gmail__label_thread", "Gmail__untrash_thread"):

@@ -22,7 +22,7 @@ from guard import find_config, is_dry_run  # noqa: E402
 
 COLUMNS = {"triage", "todo", "waiting", "done"}  # "scheduled" is optional
 SECTIONS = {"today", "todo", "follow_up", "ideas", "review"}
-FILES = {"journal", "documents", "index", "wanted", "passes", "closures", "rules", "dry_runs"}
+FILES = {"journal", "index", "wanted", "passes", "closures", "rules", "dry_runs"}
 STREAK = 5
 
 
@@ -39,6 +39,7 @@ def check(config):
     for i, board in enumerate(boards):
         missing += [f"boards[{i}].{k}" for k in ("name", "url", "scope") if not board.get(k)]
         missing += [f"boards[{i}].columns.{k}" for k in sorted(COLUMNS - set(board.get("columns") or {}))]
+    missing += [f"drive.{k}" for k in ("name", "url") if not (config.get("drive") or {}).get(k)]
     mail = config.get("mail") or {}
     missing += [f"mail.labels.{k}" for k in sorted(SECTIONS - set(mail.get("labels") or {}))]
     if not mail.get("draft_label"):
@@ -127,6 +128,7 @@ def report(path, now):
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
     lines += [f"board       {b['name']}: {b['scope']}\n            {b['url']}" for b in config["boards"]]
+    lines.append(f"drive       {config['drive']['name']}\n            {config['drive']['url']}")
     if since_mail := config["mail"].get("since"):
         lines.append(f"mail        only `after:{since_mail.replace('-', '/')}`: leave older mail where it is")
     rules = sorted(files["rules"].glob("*.md")) if files["rules"].is_dir() else []

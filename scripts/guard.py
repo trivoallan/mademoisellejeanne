@@ -24,6 +24,8 @@ REACHES_SOMEONE = {"send", "reply", "forward", "respond", "share", "invite", "co
 DESTROYS = {"delete", "trash", "spam", "purge", "remove", "clear"}
 # Runs something whose effects cannot be seen from the call.
 OPAQUE = {"execute"}
+# These arguments change who can read a file, even on a harmless-looking update.
+ACCESS = {"inheritedPermissionsDisabled", "writersCanShare", "downloadRestriction"}
 READS = {"get", "list", "search", "read", "find", "download", "fetch", "query", "suggest"}
 
 
@@ -82,10 +84,16 @@ def refusal(tool, args, dry_run):
     if not reading:
         if words & REACHES_SOMEONE:
             return "it reaches someone else. Prepare a draft and let the user send it."
+        if parts[-1] == "request_access" and "fileId" in args:
+            return "it mails the owner of the file. Let the user ask."
         if words & DESTROYS:
             return "it destroys data. Archive, or remove a label, instead."
         if words & OPAQUE:
             return "its effects cannot be checked before it runs."
+        if ACCESS & args.keys():
+            return "it changes who can read a file. Let the user do it in Drive."
+        if parts[-1] in {"create_file", "copy_file"} and not args.get("parentId"):
+            return "it names no folder. Give the parentId of the folder it belongs in."
         for key, value in args.items():
             if value and "attendee" in key.lower():
                 return "it changes an event's guests, which sends them mail. Show it to the user instead."

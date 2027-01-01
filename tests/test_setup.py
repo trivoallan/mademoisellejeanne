@@ -24,8 +24,8 @@ class Finish(unittest.TestCase):
         self.config = json.loads(json.dumps(TEMPLATE))
         self.config.update(mode="live", language="fr", timezone="Europe/Paris", calendar="alex@example.com")
         self.config["boards"][0].update(name="Éphémère", url="https://trello.com/b/EXAMPLE1")
-        (self.root / "documents").mkdir()
-        for name in ("JOURNAL.md", "documents/README.md", "WANTED.md"):
+        self.config["drive"].update(name="Éphémère", url="https://drive.google.com/drive/folders/EXAMPLE1")
+        for name in ("JOURNAL.md", "INDEX.md", "WANTED.md"):
             (self.root / name).write_text("# x\n")
         self.draft()
 
@@ -64,6 +64,10 @@ class Finish(unittest.TestCase):
         self.draft()
         (self.root / "WANTED.md").unlink()
         self.refused("boards[0].url")
+        self.config["drive"]["url"] = ""
+        self.draft()
+        self.refused("drive.url")
+        self.config["drive"]["url"] = "https://drive.google.com/drive/folders/EXAMPLE1"
         self.config["boards"][0]["url"] = "https://trello.com/b/EXAMPLE1"
         self.draft()
         self.refused("WANTED.md")
