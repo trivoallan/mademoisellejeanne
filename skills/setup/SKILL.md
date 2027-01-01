@@ -15,6 +15,7 @@ Before you read anything, say this in a few sentences, and wait for the user's "
 
 - **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, the board, and the assistant's two folders;
 - **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
+- **once, during that same pass**, you ask what they fear they have forgotten. If they name something, you look for it in 12 months of mail, and you open the threads about it. You also open a few mails they sent in that time, to look for one matter left without an answer;
 - what you read passes through Claude, so through Anthropic's servers. What you keep goes into their own Drive;
 - if they refuse the wider look, the rest works without it. Add their refusal to the journal you create in step 4, under "Known and settled", so that no pass asks again.
 
@@ -99,7 +100,7 @@ Read everything back, and compare with the spreadsheet. Then write `dry-run` bes
 
 Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the guard refuses to create a board or a label.
 
-It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
+It is a dry run: it reads the board, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It asks what they fear they have forgotten, and looks for it. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
 
 ## 6. Hand over
 
@@ -108,6 +109,7 @@ Say in a few sentences:
 - what was created, with a link to each: board, labels, folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
 - that they can add documents to the documents' folder themselves, and share it. If they have an older folder of documents, they can move it inside in Drive: the next pass lists it, and changes nothing in it. The private folder must stay private, or the assistant stops;
 - that nothing in their mail or calendar has changed;
+- that they can ask you to watch a matter, or where it stands, in one sentence;
 - **to correct the assistant**, they say so, and it proposes a local rule;
 - **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". Offer to create it if you have a tool for that, and do it only if they accept;
 - **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;

@@ -1,6 +1,6 @@
 # Mademoiselle Jeanne
 
-Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
+Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit vos affaires en cours à votre place : ce que vous attendez, ce qui traîne, ce qu'il faut relancer. Pour cela, il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive, Docs, Sheets et Trello. Il ne demande pas de compte GitHub.
 
 > **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a encore jamais servi : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
 >
@@ -55,7 +55,7 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
-Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont : il n'en ouvre qu'une fois, pour chercher [ce que vous avez pu oublier](#suivre-vos-sujets). La date se change dans le classeur, à la ligne `mail.since`.
 
 ### Laisser Jeanne agir
 
@@ -80,6 +80,16 @@ Vos documents sont déjà dans un dossier Google Drive ? Donnez son lien pendant
 Le dossier doit vous appartenir, et il n'y en a qu'un. L'assistant peut ouvrir tout ce qu'il contient : sortez-en d'abord ce qu'il ne doit pas voir. Les personnes avec qui vous le partagez verront aussi les pièces qu'il ajoute.
 
 Après l'installation, glissez votre ancien dossier dans celui des pièces. Le passage suivant l'inscrit de la même façon.
+
+### Suivre vos sujets
+
+Au premier passage que vous lancez vous-même, l'assistant demande ce que vous craignez d'avoir oublié. Une phrase floue suffit, et vous pouvez passer la question. Il cherche dans vos cartes, votre agenda, vos pièces et 12 mois de mails. Il n'ouvre que les mails qui s'y rapportent. Il vous dit ensuite si c'est réglé, où l'affaire en est, ou qu'il n'a rien trouvé.
+
+Il peut ajouter une seule affaire que vous n'avez pas nommée, sous forme de question. Il la cherche parmi les mails que vous avez envoyés depuis 12 mois, et en ouvre quelques-uns.
+
+Chaque briefing dit ensuite où en sont les sujets qui ont bougé, ou qu'il est temps de revoir. Vous n'avez aucune fiche à remplir. Pour en ajouter un, dites « surveille le remboursement du dentiste ». Pour faire le point, demandez « où en est le devis ? ».
+
+L'assistant prépare les relances, et c'est vous qui les envoyez.
 
 ### Ranger par thème
 

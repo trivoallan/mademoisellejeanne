@@ -21,7 +21,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des pièces manquantes. |
-| subject | sujet |  | sous-thème | Une affaire précise à l'intérieur d'un thème, comme Maison > Travaux. Il a son sous-dossier, pas d'étiquette. |
+| subject | sujet |  | sous-thème | Une affaire précise, suivie du début à la fin, comme le devis du plombier. Il a un sous-dossier quand ses pièces s'accumulent, jamais d'étiquette. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des pièces. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une carte en attente d'une date revient dans les choses à faire. |
 | window | fenêtre |  |  | Le temps écoulé depuis le passage précédent. Ce qui y a bougé revient à ce passage. |
