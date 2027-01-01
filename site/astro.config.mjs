@@ -28,6 +28,7 @@ const ADAPT = guides(
 const START = [
   { slug: 'index', label: 'Accueil' },
   { slug: 'explications/qui-fait-quoi' },
+  { slug: 'explications/jeanne-en-situation' },
   { slug: 'explications/avant-d-installer' },
   ...guides('installer-jeanne'),
   ...menuOf('tutoriel'),
