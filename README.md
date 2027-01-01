@@ -52,6 +52,14 @@ python3 -m unittest discover tests
 claude plugin validate .
 ```
 
+The repository follows conventions imported with [ontrack](https://trivoallan.github.io/ontrack/). The decided ones are in `AGENTS.md`, their reasons in `docs/adr/`. This needs Node 22.18 or later, for development only:
+
+```bash
+npm ci --ignore-scripts
+git config core.hooksPath .githooks   # refuses a commit holding a secret, needs gitleaks
+npx --no-install ontrack check
+```
+
 Scripts stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
 
 ## License
