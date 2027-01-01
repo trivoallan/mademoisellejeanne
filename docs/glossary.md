@@ -13,8 +13,9 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | connector | connecteur |  |  | Ce qui ouvre à Claude un compte de l'utilisateur, comme Gmail ou Trello. L'utilisateur le branche et le débranche dans Claude. |
 | declutter | grand tri |  | grand ménage | Une séance, hors de tout point, où l'utilisateur vide sa boîte mail par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
 | documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
-| dry run | point d'essai | dryrun, trial run, test run | passage d'essai, essai à blanc | Un point qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. Les anciennes notes de version disent « passage à blanc ». |
+| dry run | point d'observation | dryrun, trial run, test run | point d'essai, passage d'essai, essai à blanc | Un point qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « passage à blanc ». |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |
+| go live | laisser Jeanne agir |  |  | Lui permettre de faire les changements qu'elle annonçait. L'utilisateur seul l'écrit, dans le classeur : `agir`, ou `live` hors du français. Les anciennes notes de version disent « passer en `live` ». |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
 | index | index |  |  | La feuille du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |

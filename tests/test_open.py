@@ -399,6 +399,8 @@ class Tools(unittest.TestCase):
         return report(opening(settings=settings(mode=mode), scheduled=scheduled, tools=tools), NOW)
 
     def test_names_what_is_left_open_and_goes_on(self):
+        self.assertEqual(self.mode("agir", True, self.OPEN), self.mode("live", True, self.OPEN))
+        self.assertEqual(self.mode("observer", False, self.OPEN), self.mode("dry-run", False, self.OPEN))
         text = self.mode("live", False, self.OPEN)
         self.assertIn("mode        live\n", text)
         self.assertIn("open tools  Gmail: send_message (sends)\n", text)

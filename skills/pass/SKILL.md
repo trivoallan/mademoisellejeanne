@@ -67,7 +67,7 @@ It prints the **themes** too, or says that there are none. Load the skill `theme
 
 If it prints **account** lines, the user has several Google accounts. Follow [references/accounts.md](references/accounts.md): it says what you may do in each.
 
-It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run). What it prints wins over the settings: a scheduled pass can be a dry run although they say `live`.
+It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run). What it prints wins over the settings: a scheduled pass can be a dry run although they say `live`. It prints `live` or `DRY RUN` even when the cell holds the French word, `agir` or `observer`.
 
 If it prints a **first live** line, change nothing yet, whatever the next steps say. Follow [references/first-live.md](references/first-live.md): it says when the changes may begin.
 

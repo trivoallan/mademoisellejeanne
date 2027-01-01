@@ -25,7 +25,7 @@ Tout est lu, et les failles passent en premier. Il n'y a ni délai promis ni gar
 
 Les échanges restent dans le signalement. Attendez la publication de l'avis de sécurité avant d'en parler ailleurs.
 
-En attendant, vous pouvez écrire `dry-run` à la ligne `mode` du classeur, ou désinstaller le plugin.
+En attendant, vous pouvez écrire `observer` à la ligne `mode` du classeur, ou désinstaller le plugin.
 
 ## Voir aussi
 

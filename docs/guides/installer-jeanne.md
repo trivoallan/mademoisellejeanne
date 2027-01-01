@@ -1,6 +1,6 @@
 # Installer Jeanne
 
-Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence par des essais.
+Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence par observer.
 
 Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 
@@ -43,7 +43,7 @@ Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présent
 
 ## 4. Installer la suite
 
-À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit quand elle fait le point, attend votre « ok », et fait un premier essai.
+À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit quand elle fait le point, attend votre « ok », et fait un premier point, sans rien changer.
 
 Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous la laisserez agir.
 

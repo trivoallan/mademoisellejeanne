@@ -5,7 +5,7 @@ Vous pouvez la mettre en pause ou la retirer tout à fait. Rien ne s'efface tout
 ## La mettre en pause
 
 1. Supprimez vos tâches programmées dans Claude.
-2. Pour qu'elle ne change plus rien, écrivez `dry-run` à la ligne `mode` du classeur.
+2. Pour qu'elle ne change plus rien, écrivez `observer` à la ligne `mode` du classeur.
 
 Sans point demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un point : il rattrape ce qui a bougé depuis le dernier.
 

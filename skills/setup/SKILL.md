@@ -103,7 +103,7 @@ Write each link in its cell as soon as you have it, with `updateCells`: see the 
 
 **Do not create the Gmail labels.** A dry run uses none. The skill `mail` creates them in `live`, under the names of the spreadsheet.
 
-Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`. It comes last on purpose: it says that the setup is complete.
+Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`, or `observer` if the user's language is French. It comes last on purpose: it says that the setup is complete.
 
 ## 5. Run the first pass
 
@@ -133,7 +133,7 @@ Say in a few sentences:
 - **to run it regularly**, they first block the tools, as "Block the tools" in `guardrails` says: with one left open, a scheduled pass changes nothing. Then they schedule a task that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
 - **to remember to come back**, whether or not they schedule a task, they can put a repeating reminder in their own calendar, on the days that suit them. Nothing else calls them back without a scheduled task, which a free account does not have. Give them the text to copy into it, in their language, such as "New conversation with Claude: run a pass". With several configurations, it names theirs. Do not create the reminder, even if they ask: in a dry run you do not touch the calendar;
 - **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
-- **to let it act**, they write `live` in the spreadsheet themselves, when they choose. Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the five points of "Going live" in `guardrails`, the way back included.
+- **to let it act**, they write the word for `live` in the spreadsheet themselves, when they choose. Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the five points of "Going live" in `guardrails`, the way back included.
 
 Do not suggest going live yourself on the first day, and do not repeat this sign in the briefings: give it again only if they ask.
 
@@ -174,6 +174,6 @@ Before version 0.5.0, the journal, the index, the settings and the rules lived i
 4. Upload the journal and each local rule as a Google Doc, from the files themselves, with the type `text/markdown`.
 5. Create the folder of the dry-run reports. If the settings have no `drive.url`, create the documents' folder too. Fill in the remaining cells.
 6. **Compare before you finish.** Read back each tab, the journal and the rules. The number of lines, of dated titles and of rules must match what the script printed. Otherwise say what is missing, and leave `mode` on `setup`.
-7. Write `dry-run` beside `mode`, whatever the old settings said, and run a pass.
+7. Write `dry-run` beside `mode`, or `observer` in French, whatever the old settings said, and run a pass.
 
 Change nothing in the repository, and delete nothing: the user decides what becomes of it. Say that the old dry-run reports and the documents filed in it stay there, and that a pass scheduled on it must be replaced.

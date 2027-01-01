@@ -15,8 +15,12 @@ def _text(value):
     return None
 
 
+# What a user may write for a mode, and its name in the code. Case does not matter: it is typed by hand.
+MODES = {"dry-run": "dry-run", "observer": "dry-run", "live": "live", "agir": "live", "setup": "setup"}
+
+
 def _mode(value):
-    return None if value in ("dry-run", "live", "setup") else "must be dry-run or live"
+    return None if value.casefold() in MODES else "must be observer or agir, or else dry-run or live"
 
 
 def _zone(value):
@@ -242,7 +246,7 @@ def read_settings(rows):
         elif key in values:
             errors.append(f"{key} is there twice")
         else:
-            values[key] = value
+            values[key] = MODES.get(value.casefold(), value) if key == "mode" else value
     if _header(rows, 0) in SETTINGS:
         errors.append("the header line of the settings is gone: put a first line back above them")
     errors += [f"{key} is missing" for key, (need, _) in SETTINGS.items() if need == REQUIRED and key not in values]

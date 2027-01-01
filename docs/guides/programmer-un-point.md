@@ -15,7 +15,7 @@ Prenez une conversation neuve à chaque point : une vieille garde en tête des r
 > [!WARNING]
 > Un point programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
-Lancez aussi vous-même le premier point en `live` : c'est le plus gros. Jeanne vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce point agit sans attendre, et donne les nombres dans le briefing.
+Lancez aussi vous-même le premier point où Jeanne agit : c'est le plus gros. Elle vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce point agit sans attendre, et donne les nombres dans le briefing.
 
 Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le point programmé lit sans rien changer.
 

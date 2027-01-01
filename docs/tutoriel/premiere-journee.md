@@ -1,6 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par un point d'essai, une sorte de répétition.
+À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
 
 Tous les exemples sont inventés.
 
@@ -35,11 +35,11 @@ Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
 - **« Mademoiselle Jeanne »** est son dossier privé. Ne le partagez pas. Il contient son classeur, où sont ses réglages et vos actions.
 - **Le dossier des pièces** attend vos documents.
 
-Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run` quand l'installation est finie. C'est le nom du point d'essai.
+Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observer` quand l'installation est finie. Jeanne regarde, mais n'agit pas.
 
 ## 4. Lisez votre premier briefing
 
-Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier essai. Le briefing arrive dans la conversation et ressemble à ceci :
+Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
 > - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre mail). Je ne vois pas de réponse écrite. Où en est cette affaire ?

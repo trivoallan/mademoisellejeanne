@@ -34,7 +34,7 @@ Elle compare vos catégories aux échéances. Elle ne modifie jamais YNAB.
 2. Dans la feuille des flux, écrivez vous-même la case à remplir, comme `Charges!F5`.
 3. Dans la colonne suivante, recopiez le texte qui ouvre cette ligne du budget.
 
-En `live`, Jeanne n'écrit que des montants, et seulement dans ces cases. Elle s'abstient si la case contient une formule, ou si la ligne a bougé.
+Quand elle agit, Jeanne n'écrit que des montants, et seulement dans ces cases. Elle s'abstient si la case contient une formule, ou si la ligne a bougé.
 
 ## Vérifier
 

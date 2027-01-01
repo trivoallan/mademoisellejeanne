@@ -7,16 +7,18 @@ Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle pe
 | Mode | Ce que Jeanne peut changer |
 | --- | --- |
 | `setup` | Créer ce que demande l'installation, et rien d'autre. Ce mode prend fin avec elle |
-| `dry-run` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
-| `live` | Faire les changements que décrivent les skills |
+| `observer` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
+| `agir` | Faire les changements que décrivent les skills |
 
-Seul l'utilisateur écrit `live`. Le mode est relu à chaque ouverture. Ces limites sont des consignes : aucun programme ne les impose.
+Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Ces limites sont des consignes : aucun programme ne les impose.
+
+`dry-run` et `live` sont les anciens noms d'`observer` et d'`agir`. Ils marchent toujours, et servent aux classeurs qui ne sont pas en français.
 
 ## Outils à bloquer
 
-Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un point d'essai. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un point d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
 
-Le blocage est conseillé avant de passer en `live`, et nécessaire pour qu'un point programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
+Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un point programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 
 | Connecteur | Envoi et partage | Suppression |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ regex:gsheets mutate (share|delete|clear)
 
 Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun point complet.
 
-## Si un outil reste ouvert en live
+## Si un outil reste ouvert quand Jeanne agit
 
 | Point | Ce que fait Jeanne |
 | --- | --- |

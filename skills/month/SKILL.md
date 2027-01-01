@@ -24,7 +24,7 @@ This step is part of a pass, and follows its rules, its mode and its close. If t
 | Budget cell | The cell of the budget that takes the amount. Only the user fills it in |
 | Budget label | The text in the first column of that line of the budget |
 
-The two due columns hold `monthly`, `never`, `unknown`, or the numbers of the months, such as `1 4 7 10`. These words stay in English, like `live`. The two often differ: a yearly tax notice may be paid in ten instalments. Taking one for the other would claim documents that do not exist, or miss payments.
+The two due columns hold `monthly`, `never`, `unknown`, or the numbers of the months, such as `1 4 7 10`. These words stay in English. The two often differ: a yearly tax notice may be paid in ten instalments. Taking one for the other would claim documents that do not exist, or miss payments.
 
 **The months**, in the tab `tabs.months`: one line per closed month.
 

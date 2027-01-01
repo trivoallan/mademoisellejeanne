@@ -31,8 +31,8 @@ Send the numbers, then ask on a card, with the tool that "Ask the questions" in 
 
 - **They agree**: make the changes, then go on with step 6 and the end of the pass. Ask nothing more before the briefing. If they answered long after, open again first, and check each change against what you see now. Leave aside what no longer holds, and do not ask for a second "ok".
 - **They agree except for some changes**: leave those out, and make the others. Name in part 4 of the briefing what you left out.
-- **They refuse**: change nothing, and stop the pass there. Add no line to the tab `tabs.passes`, so the window stays open and the answers of the dry runs are kept. Say that nothing moved. Explain how to go back: in the first tab of the spreadsheet, with its link, write `dry-run` beside `mode`. Offer to write it for them, and do it only if they say yes. Say that if they leave `live`, the next pass will give its numbers and ask again.
+- **They refuse**: change nothing, and stop the pass there. Add no line to the tab `tabs.passes`, so the window stays open and the answers of the dry runs are kept. Say that nothing moved. Explain how to go back: in the first tab of the spreadsheet, with its link, write the word for `dry-run` beside `mode`, as "Going live" in `guardrails` gives it. Offer to write it for them, and do it only if they say yes. Say that if they leave `live`, the next pass will give its numbers and ask again.
 
 ## In a scheduled pass
 
-Nobody can answer, so do not wait and call no question tool. Count before the first change all the same, then make the changes. Give the numbers at the top of the briefing, right after part 1: what you planned, and what was done if it differs. Say there too how to go back to `dry-run`, and that what is done stays done.
+Nobody can answer, so do not wait and call no question tool. Count before the first change all the same, then make the changes. Give the numbers at the top of the briefing, right after part 1: what you planned, and what was done if it differs. Say there too how to go back to a dry run, and that what is done stays done.

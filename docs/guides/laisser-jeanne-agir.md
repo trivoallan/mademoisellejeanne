@@ -1,12 +1,12 @@
 # Laisser Jeanne agir
 
-Après l'installation, chaque point est un essai : Jeanne dit ce qu'elle ferait. Elle ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Ce guide la fait passer en `live`, où elle agit pour de bon.
+Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle ferait. Elle ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Ce guide explique comment la laisser agir pour de bon.
 
-## Passer en live
+## La laisser agir
 
 1. Lisez ses comptes rendus, et corrigez-la si elle se trompe. Un bon repère : trois comptes rendus de suite, à des jours différents, sans rien à corriger. C'est un conseil, pas une condition.
 2. Bloquez [les outils qui envoient, partagent ou suppriment](../reference/modes-et-garde-fou.md#outils-à-bloquer). C'est un conseil aussi : sans cela, seuls ses consignes et l'accord demandé par Claude la retiennent.
-3. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
+3. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `observer` par `agir`. Si votre classeur dit `dry-run`, écrivez `agir` aussi. Elle a pour règle de ne jamais le faire à votre place.
 4. Ouvrez une conversation neuve et demandez un point.
 
 ## Le premier point
@@ -14,13 +14,13 @@ Après l'installation, chaque point est un essai : Jeanne dit ce qu'elle ferait.
 > [!WARNING]
 > Lancez ce premier point vous-même, plutôt que de le laisser à une tâche programmée.
 
-C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données pendant les essais, puis les applique.
+C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données pendant qu'elle observait, puis les applique.
 
 Avant le premier changement, elle annonce combien de mails, d'actions, de rendez-vous et de pièces vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce point. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
 
 ## Revenir en arrière
 
-Écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
+Écrivez `observer` au même endroit. Ce qui a déjà été fait le reste.
 
 ## Voir aussi
 

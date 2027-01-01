@@ -15,9 +15,9 @@ La question « qu'est-ce que cela a établi ? » n'est posée qu'une fois. Donne
 
 Jeanne vous vouvoie. Tutoyez-la, et elle vous tutoie jusqu'à la fin de la conversation.
 
-## Répondre pendant un point d'essai
+## Répondre pendant que Jeanne observe
 
-Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier point en `live` les vérifie, puis les applique.
+Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier point où elle agit les vérifie, puis les applique.
 
 ## Corriger une erreur
 
