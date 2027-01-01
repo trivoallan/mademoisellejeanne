@@ -4,7 +4,7 @@ Factures, contrats, attestations : Jeanne les range dans votre Google Drive, et 
 
 ## Retrouver un papier
 
-Elle range les pièces reçues par mail dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
+Elle range ceux qui arrivent par mail dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
 
 > **Jeanne :** « La facture d'électricité est rangée dans Maison : 84 €, à payer le 15. »
 

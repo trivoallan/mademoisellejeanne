@@ -12,7 +12,7 @@ Gmail suffit pour faire connaissance. Elle demande votre accord, jette un premie
 
 ## Garder votre dossier
 
-Vos documents sont déjà dans Google Drive ? Elle [adopte ce dossier](../guides/dossier-existant.md), sans rien y déplacer sans votre accord.
+Vos papiers sont déjà dans Google Drive ? Elle [adopte ce dossier](../guides/dossier-existant.md), sans rien y déplacer sans votre accord.
 
 ## Suivre plusieurs comptes Google
 
