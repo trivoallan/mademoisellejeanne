@@ -119,7 +119,7 @@ Source: [the help of Gmail](https://support.google.com/mail/answer/15621070?hl=e
 
 After the groups, offer the next five, putting one back, or stopping here. For a very large inbox, a sheet counts and archives faster. After the first group, if more than 1,000 conversations remain, read [references/sheet.md](references/sheet.md). Long sessions use up the user's plan: say so after ten groups, and suggest another day.
 
-**To put a group back**, give a link to its sender and the dated label. The user selects everything as in step 5, sort by date included, and moves it to the inbox. Give these clicks each time they ask: without them, only 50 conversations come back. To put back a whole session, search for the label alone, written `label:"Grand tri/2027-01-15"` and encoded in the link. The mails return to their own date, not to the top.
+**To put a group back**, give a link to its sender and the dated label. The user selects everything as in step 5, sort by date included, and moves it to the inbox. Give these clicks each time they ask: without them, only 50 conversations come back. To put back a whole session, search for the label alone, written like `label:"Clear-out/2030-01-15"` and encoded in the link. The mails return to their own date, not to the top.
 
 **To stop**, say how many groups left the inbox, with the counts, and how many they kept. Then give the words to come back with, not the clicks. Keep the rest of this list for when they ask:
 
