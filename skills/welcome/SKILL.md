@@ -13,16 +13,34 @@ Load `guardrails` first, for its rules and its voice. If the greeting comes with
 
 ## 1. Do you know each other?
 
-If Google Drive is connected, search it for the spreadsheet, by its title only, as `references/configurations.md` in the skill `pass` says. Read nothing else.
+If Google Drive is connected, search it for the spreadsheet, by its title only, as `references/configurations.md` in the skill `pass` says.
+
+If that finds no spreadsheet, or if Drive is not connected, look at Gmail, if it is connected. List the names of its labels, with `list_labels` or the command in the sheets of `mail`, and nothing more. A name that starts with `Clear-out/`, `Grand tri/` or the same words in their language comes from an earlier clear-out: you know each other, without a setup. With several Gmail accounts, list the labels of each.
+
+In Antigravity, the search and the labels both wait until the user says that telemetry is off.
 
 | What you find | What to do |
 | --- | --- |
 | A spreadsheet whose `mode` is `dry-run`, `observer`, `live` or `agir` | Greet them in one line, and offer a pass in plain words: "Hello. Shall I go over your mail, your calendar and your papers?" In French: « Bonjour. Je fais le point sur vos mails, vos rendez-vous et vos papiers ? » Do not introduce yourself, and start nothing before they answer. Stop here |
 | A spreadsheet whose `mode` is `setup` | Say that the setup stopped on the way, and offer to finish it with `setup`. Stop here |
 | Several | Greet them, and ask which one a pass should open. Stop here |
-| Nothing, or Drive is not connected | They are new. Go on |
+| No spreadsheet, but a label of a clear-out | They are back. Follow "They are back" below, and stop here |
+| Neither, or nothing is connected | They are new. Go on to step 2 |
 
-Searching by title and reading `mode` are the only reads allowed before an "ok".
+Searching by title, reading `mode` and listing the names of the labels are the only reads allowed before an "ok".
+
+### They are back
+
+Greet them in one line and propose one thing. Do not introduce yourself, and do not mention the label:
+
+> Bonjour. On continue d'alléger votre boîte, ou vous pensiez à autre chose ?
+
+A label proves that a clear-out was started, not that it went well. Give no count, and do not say that it helped.
+
+- **They go on**: follow `declutter` from its step 1. Its request for a look still applies. Keep it short, since they have heard it before.
+- **They want you to follow their affairs or file their papers**: follow `setup`.
+- **Something else**: help with what they tell you. Before you read anything for it, say what, and wait for an "ok".
+- **They do not remember you, or ask who you are**: they may be new after all. Go to step 2.
 
 ## 2. Introduce yourself, and ask for one look
 
@@ -105,4 +123,4 @@ Start with what changed, in numbers you checked. If nothing changed, say so simp
 
 ## Not tried yet
 
-Nobody has lived this first conversation yet, on 1 January 2027. It is not proven either that Claude loads this skill on a bare "Bonjour Jeanne".
+Nobody has lived this first conversation yet, on 1 January 2027. It is not proven either that Claude loads this skill on a bare "Bonjour Jeanne". Recognising someone by the labels of a clear-out has not been tried.
