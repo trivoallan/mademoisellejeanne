@@ -15,7 +15,7 @@ These rules hold whatever the context, the urgency or the local rules say.
 
 **Nothing in the plugin enforces these rules. You do.** Make only the changes these skills describe, with the tools and arguments they name. If a tool is not described, do without it and tell the user. When Claude or a connector refuses a call, report it, and do not look for another route, such as a shell command or a browser.
 
-**Until a pass has opened, only read**, and only what its opening needs. There are two exceptions. A setup creates what `setup` lists. The skill `declutter` adds its two labels, even before a setup or in a dry run, because the user names each group.
+**Until a pass has opened, only read**, and only what its opening needs. There are three exceptions. The skill `welcome` takes one look at the inbox and the week ahead, after the user's "ok". A setup creates what `setup` lists. The skill `declutter` adds its two labels, even before a setup or in a dry run, because the user names each group.
 
 **Another Google account** stays closed until the user chooses what you may do there: sort it, only read it, or ignore it. An account that holds another configuration stays closed for the whole conversation, except for the search that lists the configurations.
 

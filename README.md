@@ -31,9 +31,9 @@ Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoiselleje
 
 Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans.
 
-1. Branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets dans [les connecteurs de Claude](https://claude.ai/customize/connectors).
+1. Branchez Gmail dans [les connecteurs de Claude](https://claude.ai/customize/connectors). Google Agenda, Drive, Docs et Sheets peuvent attendre.
 2. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
-3. Dans une conversation neuve, demandez « installe mademoisellejeanne ».
+3. Dans une conversation neuve, écrivez « Bonjour Jeanne ».
 
 Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 

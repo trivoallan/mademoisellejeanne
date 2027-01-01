@@ -2,6 +2,10 @@
 
 Version 0.11.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
 
+## Ce qu'elle lit quand vous lui dites bonjour
+
+Elle cherche d'abord son classeur dans votre Drive, par son titre, pour savoir si vous vous connaissez. Si c'est la première fois, elle demande votre accord. Elle regarde alors l'expéditeur, l'objet et les premiers mots des mails de votre boîte, et vos rendez-vous des sept prochains jours. Elle n'ouvre aucun mail.
+
 ## Ce qu'elle lit à chaque passage
 
 | Service | Lecture |

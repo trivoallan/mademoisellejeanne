@@ -1,6 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez lu votre premier briefing et répondu à une question. Rien n'aura changé dans vos mails ni dans votre agenda : Jeanne commence par un passage à blanc, une sorte de répétition.
+À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos mails sans votre main : Jeanne commence par un passage à blanc, une sorte de répétition.
 
 Tous les exemples sont inventés.
 
@@ -8,15 +8,17 @@ Tous les exemples sont inventés.
 
 Suivez [Installer Jeanne](../guides/installer-jeanne.md) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).
 
-## 1. Lancez l'installation
+## 1. Dites bonjour
 
 Ouvrez une conversation neuve dans Claude et écrivez :
 
 ```text
-installe mademoisellejeanne
+Bonjour Jeanne
 ```
 
-Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ». Elle annonce ensuite quatre réglages.
+Elle se présente et demande si elle peut jeter un coup d'œil. Répondez « ok ». Elle propose alors une seule chose à alléger, souvent les mails d'un gros expéditeur. Acceptez, ou dites ce qui vous pèse.
+
+À la fin, elle propose de s'installer. Dites oui. Elle annonce quatre réglages.
 
 ## 2. Vérifiez les quatre réglages
 
@@ -35,7 +37,7 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `dry-run
 
 ## 4. Lisez votre premier briefing
 
-Jeanne fait ensuite son premier passage. Le briefing arrive dans la conversation et ressemble à ceci :
+Jeanne dit ce que lit un passage. Répondez « ok » : elle fait le premier. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
 > - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre mail). Je ne vois pas de réponse écrite. Où en est cette affaire ?
@@ -47,7 +49,7 @@ Jeanne fait ensuite son premier passage. Le briefing arrive dans la conversation
 
 La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 
-« J'aurais fait » est le mot important. Ouvrez Gmail : vos mails n'ont pas bougé.
+« J'aurais fait » est le mot important. Ouvrez Gmail : ce passage n'a rien déplacé.
 
 ## 5. Répondez à une question
 

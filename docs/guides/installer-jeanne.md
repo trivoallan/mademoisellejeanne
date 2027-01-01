@@ -12,7 +12,9 @@ Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
 
 ## 1. Brancher les connecteurs
 
-Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
+Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail. Il suffit pour faire connaissance.
+
+L'installation complète demande aussi Google Agenda, Google Drive, Google Docs et Google Sheets. Branchez-les maintenant, ou quand Jeanne vous le proposera.
 
 ## 2. Ajouter le plugin
 
@@ -28,12 +30,16 @@ https://github.com/trivoallan/mademoisellejeanne
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-## 3. Lancer l'installation
+## 3. Dire bonjour
 
 > [!WARNING]
 > Restez hors du mode Auto. Claude vous demande alors votre accord avant chaque action. Lisez-le avant de dire oui.
 
-Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers, puis fait un premier passage à blanc.
+Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présente, demande votre accord pour un premier coup d'œil, puis propose une chose à alléger tout de suite.
+
+## 4. Installer la suite
+
+À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce que lit un passage, attend votre « ok », et en fait un premier à blanc.
 
 Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous la laisserez agir.
 

@@ -16,12 +16,10 @@ Write to the user in their own language, in plain words, and as "Your voice" in 
 Before you read anything, say this in a few sentences, and wait for the user's "ok":
 
 - **if several Google accounts are connected**, you read only the main one, and those they will choose. Name them as Claude labels them: see `references/accounts.md` in the skill `pass`;
-- **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, and the assistant's two folders. Add their board if they asked for Trello;
-- **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
-- **once, during that same pass**, you open a few mails they sent in the last 12 months, to look for one matter they may have left without an answer;
+- for the setup itself, you look at the list of their calendars, the folders at the root of their Drive, and the names of their Gmail labels. You open no mail;
+- before the first pass, you will say what a pass reads, and ask again;
 - what you read passes through Claude, so through Anthropic's servers. What you keep goes into their own Drive;
-- you send, share and delete nothing. Claude asks for their agreement before each action, except in Auto mode or for a tool they set to "Always allow". Advise them to stay out of Auto mode, and to read what Claude asks. Do not ask them to block anything yet: see "Going live" in `guardrails`;
-- if they refuse the wider look, the rest works without it. Add their refusal to the journal you create in step 4, under "Known and settled", so that no pass asks again.
+- you send, share and delete nothing. Claude asks for their agreement before each action, except in Auto mode or for a tool they set to "Always allow". Advise them to stay out of Auto mode, and to read what Claude asks. Do not ask them to block anything yet: see "Going live" in `guardrails`.
 
 **If the user asks for another configuration**, follow [Add a configuration](#add-a-configuration) before you read anything.
 
@@ -108,6 +106,15 @@ Write each link in its cell as soon as you have it, with `updateCells`: see the 
 Read everything back, and compare with the spreadsheet. Then write `dry-run` beside `mode`. It comes last on purpose: it says that the setup is complete.
 
 ## 5. Run the first pass
+
+The user agreed to the setup, not yet to this. Say what a pass reads, and wait for a new "ok":
+
+- **at each pass**, you read their mail since 30 days before the setup, the calendar they choose, and the assistant's two folders. Add their board if they asked for Trello;
+- **once, during the first pass**, you look more widely to find the themes of their life. You look at 12 months of mail (senders, subjects, previews) and of events (titles). You also look at the names of the files in their whole Drive. You open none of them;
+- **once, during that same pass**, you open a few mails they sent in the last 12 months, to look for one matter they may have left without an answer;
+- if they refuse the wider look, the rest works without it. Add their refusal to the journal, under "Known and settled", so that no pass asks again.
+
+If they refuse the pass, go to step 6, and say that they can ask for it another day.
 
 Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the setup is over: create no other board or label.
 
