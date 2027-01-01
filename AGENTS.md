@@ -46,10 +46,6 @@ writing:
 - Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request.
 - Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose.
 
-### Un garde-fou à liste fermée (local/ADR-0005-garde-fou-a-liste-fermee)
-
-- Give every connector tool a ruling in `scripts/guard.py`: read, change or refused. The guard refuses any tool or argument it does not list, reads included. When a skill needs a new one, add it there with a test, in the same pull request, and never guess from a tool's name what it does.
-
 ### Tout le dossier sur Google Drive (local/ADR-0006-dossier-sur-google-drive)
 
 - Keep everything the user owns in their Google Drive, and never require a GitHub account. The documents go in one folder, which the user may share. The settings, the index, the wanted list, the passes and the closures go in one spreadsheet, and the journal, the local rules and the dry-run reports in Google Docs, all in a private folder.
@@ -78,6 +74,10 @@ docs:
 ```
 
 - Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, relative links. The site's menu follows the folders, and its home page is the README.
+
+### Sans hook, les outils se bloquent dans Claude (local/ADR-0011-sans-hook-les-outils-se-bloquent-dans-claude)
+
+- Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`. An open one is a warning, and turns a scheduled pass into a dry run.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 

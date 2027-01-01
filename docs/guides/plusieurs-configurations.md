@@ -37,7 +37,7 @@ Dites « fais un passage pour Club ». Si vous ne nommez rien, Jeanne demande la
 
 ## Savoir ce qui reste commun
 
-Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux boards de la configuration ouverte, mais le garde-fou ne peut pas le garantir. Seule la première lit la boîte de réception de Trello.
+Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux boards de la configuration ouverte, mais rien ne peut le garantir. Seule la première lit la boîte de réception de Trello.
 
 ## Vérifier
 

@@ -17,7 +17,7 @@ no-build = true
 
 [tool.coverage.run]
 source = ["scripts", "skills"]
-# The tests start the guard and the opening script as Claude Code does.
+# The tests start the scripts as an agent does.
 patch = ["subprocess"]
 parallel = true
 

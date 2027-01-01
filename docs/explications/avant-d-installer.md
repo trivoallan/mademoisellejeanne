@@ -7,20 +7,25 @@ Jeanne vous demande beaucoup de confiance. Cette page vous aide à décider si e
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc, et vous seul la faites passer en `live`.
-- Un garde-fou lui refuse d'envoyer, de partager et de supprimer. Il réduit le risque sans l'annuler.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Seul le blocage de ces outils, que vous réglez dans Claude, l'en empêche vraiment.
 - Elle se trompe parfois. C'est un logiciel expérimental.
 
 ## Elle lit beaucoup et change peu
 
-Pour repérer ce qui traîne, il faut tout regarder. C'est pourquoi le garde-fou contrôle surtout ce que Jeanne change. Les limites de ce qu'elle lit dans votre compte principal sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout ce compte.
+Pour repérer ce qui traîne, il faut tout regarder. Les limites de ce que Jeanne lit sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout votre compte.
 
 Le vrai pari porte donc sur la lecture. Si vous ne voulez pas que Claude lise vos mails, Jeanne n'est pas pour vous.
 
-## Le garde-fou bloque des actions, pas des erreurs
+## Ses limites sont des consignes
 
-Il empêche un envoi. Il n'empêche pas de mal lire une date ou de manquer une échéance. C'est la raison du départ à blanc : vous jugez son travail avant qu'il ait des effets.
+Jeanne suit des règles écrites. Aucun programme ne vérifie qu'elle les respecte, même à blanc. Deux choses réduisent le risque :
 
-Un mail peut aussi contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Aucune protection connue n'est parfaite.
+- **Bloquer les outils** qui envoient, partagent ou suppriment. Claude les refuse alors, quoi que Jeanne décide. [La liste et ses limites](../reference/modes-et-garde-fou.md) tiennent en une page.
+- **Garder l'accord demandé par Claude** avant une action sensible. En mode Auto, Claude peut s'en passer.
+
+Un mail peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, seuls les outils bloqués l'arrêtent.
+
+Rien n'empêche non plus de mal lire une date. C'est la raison du départ à blanc : vous jugez son travail avant qu'il ait des effets.
 
 ## Vos mails parlent aussi d'autres gens
 
@@ -28,7 +33,7 @@ Vos correspondants n'ont rien demandé. N'installez pas Jeanne sur une boîte pr
 
 ## Un passage programmé travaille sans vous
 
-C'est commode, mais personne n'est là pour l'arrêter. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque passage.
+C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque passage.
 
 ## Sans garantie
 
@@ -37,5 +42,5 @@ Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Ne co
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md), en détail
-- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
+- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Sommaire et installation](../../README.md)

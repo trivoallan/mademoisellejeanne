@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -157,23 +156,8 @@ class Move(Case):
 
 class Script(Case):
     def run_script(self, *args):
-        env = {**os.environ, "HOME": str(self.root), "CLAUDE_CODE_SESSION_ID": "s1"}
-        return subprocess.run([sys.executable, str(SETUP / "scripts" / "setup.py"), *map(str, args)], env=env,
+        return subprocess.run([sys.executable, str(SETUP / "scripts" / "setup.py"), *map(str, args)],
                               capture_output=True, text=True)
-
-    def test_starts_only_under_the_guard(self):
-        file = self.root / ".claude" / "mademoisellejeanne" / "s1.json"
-        self.assertEqual(self.run_script("start").returncode, 1)
-        file.parent.mkdir(parents=True)
-        file.write_text("{}")
-        self.assertEqual(self.run_script("start", "BOOK").returncode, 0)
-        self.assertEqual(json.loads(file.read_text()), {"mode": "setup", "book": "BOOK"})
-        file.write_text('{"own": ["Gmail_0a1b2c3d"]}')
-        self.assertEqual(self.run_script("start").returncode, 0)
-        self.assertEqual(json.loads(file.read_text()), {"own": ["Gmail_0a1b2c3d"], "mode": "setup", "book": None})
-        file.write_text('{"opened": "BOOK"}')
-        self.assertIn("a new one", self.run_script("start").stderr)
-        self.assertEqual(json.loads(file.read_text()), {"opened": "BOOK"})
 
     def test_reads_its_arguments(self):
         draft = self.root / "draft.json"

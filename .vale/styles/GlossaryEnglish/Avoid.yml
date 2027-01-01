@@ -10,7 +10,6 @@ swap:
   "dryrun": "dry run"
   "trial run": "dry run"
   "test run": "dry run"
-  "guardrail hook": "guard"
   "guard rails": "guardrails"
   "logbook": "journal"
   "custom rule": "local rule"

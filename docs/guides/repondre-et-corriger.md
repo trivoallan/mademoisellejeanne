@@ -45,5 +45,5 @@ Au passage suivant, le même cas ne doit plus donner la même erreur. S'il revie
 
 - [Gérer ses actions](gerer-ses-actions.md)
 - [Suivre un sujet](suivre-un-sujet.md)
-- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
+- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Sommaire](../../README.md)

@@ -2,7 +2,7 @@
 
 Tried on 1 January 2027 on a small invented file. When a call contradicts this sheet, trust the call and report the difference.
 
-This Google Sheets file belongs to the user. Two things decide what you may write in it: the setting `budget.file`, and the column "Budget cell" of the flows. The user writes both. Show them the text to copy, such as `Charges!F5`: the hook refuses that you write it yourself.
+This Google Sheets file belongs to the user. Two things decide what you may write in it: the setting `budget.file`, and the column "Budget cell" of the flows. The user writes both. Show them the text to copy, such as `Charges!F5`: never write it yourself.
 
 For each flow with a budget cell:
 
@@ -19,4 +19,4 @@ For each flow with a budget cell:
 
 6. Read the cell again, and keep both values for the briefing.
 
-Formulas that use the cell follow by themselves. The hook refuses a text, a formula, a format, or any cell the user did not list. A flow without a line in the budget is proposed in the briefing, and the user adds the line.
+Formulas that use the cell follow by themselves. Never write a text, a formula or a format, nor any cell the user did not list. A flow without a line in the budget is proposed in the briefing, and the user adds the line.

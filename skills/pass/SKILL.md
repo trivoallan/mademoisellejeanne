@@ -23,8 +23,10 @@ Its folder is the **private folder**. Then read:
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
-6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`. With `tabs.boards`, the `id` that `trelloReadBoard` returns for the link of each board;
+6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`;
 7. only if the settings name it: the whole tab `tabs.accounts`. In every case, the other Google accounts connected to Claude, as `connections`: see [references/accounts.md](references/accounts.md).
+
+Two more things go with it. `tools` holds the full name of every tool you have for Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets, in every account. Search for those that load on demand first: one you forget is one the user is not warned about. `scheduled` is `true` when a scheduled task asked for this pass, and `false` when the user did. If you cannot tell, write `true`.
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -32,6 +34,7 @@ Give all of it to [scripts/open.py](scripts/open.py), copied as the tools return
 python3 "<folder of this skill>/scripts/open.py" <<'JSON'
 {"book": "<spreadsheet id>", "folder": "<private folder id>",
  "permissions": {"<id>": [<what the tool returned>]},
+ "tools": ["mcp__Gmail__search_threads", "<every other one>"], "scheduled": false,
  "rules": [{"id": "<document id>", "title": "<title>"}],
  "settings": [["Setting", "Value"], ["mode", "dry-run"]],
  "actions": [["Action", "State"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
@@ -44,9 +47,9 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
 JSON
 ```
 
-If the settings name `tabs.boards`, leave `actions` out, and give `"boards": [["Name", "Link"]]` and `"board_ids": {"<link of the board>": "<its id>"}` instead.
+If the settings name `tabs.boards`, leave `actions` out, and give `"boards": [["Name", "Link"]]` instead.
 
-If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, the guard keeps the session in dry run.
+If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, change nothing.
 
 Write to the user in the **language** it prints. Read every **local rule** it lists, in full. A local rule wins over a skill, except over a prohibition in `guardrails`.
 
@@ -62,7 +65,9 @@ It prints the **themes** too, or says that there are none. Load the skill `theme
 
 If it prints **account** lines, the user has several Google accounts. Follow [references/accounts.md](references/accounts.md): it says what you may do in each.
 
-It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
+It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run). What it prints wins over the settings: a scheduled pass can be a dry run although they say `live`.
+
+If it prints **open tools** lines, begin the briefing with them: see "Block the tools" in `guardrails`.
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
 
@@ -192,11 +197,11 @@ Only if the opening printed a review line, and in `live`. If the user is there, 
 
 ## After the close
 
-**Answers that come after the close** go straight to the journal and to the tab `tabs.closures`, after the check of step 1. They add no line to the tab of the passes. If the conversation has been idle, load `guardrails` again first: the session may have restarted without its guard.
+**Answers that come after the close** go straight to the journal and to the tab `tabs.closures`, after the check of step 1. They add no line to the tab of the passes. If the conversation has been idle for long, open the pass again first: the settings may have changed.
 
 ## Dry run
 
-In a dry run the hook refuses every change made through a connector, except two: a new file in the private folder, and the lines of the tab `tabs.themes`. Write a report in that folder, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. Write the themes the user accepts or refuses in their tab: see `themes`. The report holds, in this order:
+In a dry run, change nothing through a connector, except two things: a new file in the private folder, and the lines of the tab `tabs.themes`. Nothing will stop you, so check the mode the opening printed before each write. Write a report in that folder, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. Write the themes the user accepts or refuses in their tab: see `themes`. The report holds, in this order:
 
 1. the briefing you would send, with the list of themes you propose;
 2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;

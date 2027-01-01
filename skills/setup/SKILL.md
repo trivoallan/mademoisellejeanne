@@ -33,11 +33,9 @@ Then look for the spreadsheet of this configuration, as the first step of `pass`
 | `mode` is anything else, and they ask to leave Trello | Follow [Move the actions out of Trello](#move-the-actions-out-of-trello) |
 | `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
 
-Then tell the guard that a setup begins. If the script refuses, stop, as `guardrails` says under "Where it works":
+Then ask the user to **block the tools that send, share and delete**, as `guardrails` says under "Block the tools". Give them the link and the list, in plain words, connector by connector, and say what it costs. Wait for their answer. If they refuse or cannot find the setting, say that only your instructions will hold you back, and go on.
 
-```bash
-python3 "<folder of this skill>/scripts/setup.py" start
-```
+Until the first pass opens, create only what this skill lists. Send nothing, delete nothing, and do not touch the mail.
 
 ## 2. Ask four things
 
@@ -48,7 +46,7 @@ Ask them together, each with the answer you propose first. Use the `AskUserQuest
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
 4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork". For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
-**Only if several Google accounts are connected**, ask one more question for each account other than the main one, except those that hold another configuration: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. The guard keeps these accounts closed until the first pass opens, so read nothing in them during the setup.
+**Only if several Google accounts are connected**, ask one more question for each account other than the main one, except those that hold another configuration: what may you do there? Propose "only read it" first, then "sort it like the main one" and "ignore it". Write each answer in the list `accounts` of the draft of step 3, as `{"account": "<its label>", "use": "read"}`, with `sort`, `read` or `ignore`. Read nothing in these accounts before the first pass opens.
 
 **The actions go in a tab of the spreadsheet.** Do not ask about it. If the user says that they want Trello, set `trello` to `true` in the draft of step 3, and give the board the name of the documents' folder. It needs a Trello account and its connector. Say that the setup keeps the actions in one place, and that only Trello lets them follow actions with others.
 
@@ -89,11 +87,10 @@ It sets the oldest mail to handle to 30 days ago, starts the window now, and pri
 
 1. Create the private folder "Mademoiselle Jeanne" at the root of Drive, with `parentId` set to `root`. Share it with nobody.
 2. Upload `book.xlsx` into it under the title `Mademoiselle Jeanne`, which a pass looks for. Let Google turn it into a spreadsheet: see below.
-3. Let the guard accept this one spreadsheet: `setup.py start <its id>`.
 
 **Uploading a file.** Give `create_file` a reference to the file, as its description explains. Only if the reference is refused, give its content in base64. The type is `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`.
 
-From then on, anything with a name from this spreadsheet is yours. That is what lets an interrupted setup resume: **create what the spreadsheet names and you cannot find, and nothing else.** When you resume, run `setup.py start <its id>` again.
+From then on, anything with a name from this spreadsheet is yours. That is what lets an interrupted setup resume: **create what the spreadsheet names and you cannot find, and nothing else.**
 
 ## 4. Create the rest
 
@@ -108,7 +105,7 @@ Read everything back, and compare with the spreadsheet. Then write `dry-run` bes
 
 ## 5. Run the first pass
 
-Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the guard refuses to create a board or a label.
+Follow the `pass` skill. Its opening checks every setting. If it stops, fix what it names and open again. Once it accepts, the setup is over: create no other board or label.
 
 It is a dry run: it reads the actions, the calendar, the documents' folder and the last 30 days of mail, and writes a report. It looks for one matter they may have forgotten: see `pass`. It also proposes a first list of themes, if the user agreed to the wider look: see `themes`. Show the user the briefing, and link the report.
 
@@ -135,7 +132,7 @@ A second configuration lives in its own Google account, and shares nothing with 
 1. List the configurations. If one is unfinished, offer to resume it.
 2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there.
 3. That account needs its own connection to Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. If one is missing, say where to add it: https://claude.ai/customize/connectors, the connector, then "Add another account". Wait.
-4. If it is not the account with plain names, choose it with `choose.py`, as `configurations.md` describes. Use only its tools from now on.
+4. If it is not the account with plain names, note its five servers, as `configurations.md` describes. Use only its tools from now on.
 5. Follow this setup from the reads of step 1. Call the spreadsheet `Mademoiselle Jeanne - <name>`, and the private folder too. Propose a documents' folder that carries the name.
 6. At the end, give the text of its scheduled task, which names it: "Run the `pass` skill of mademoisellejeanne for the configuration Club". **The tasks that already exist must name theirs too**, or they will stop: show the user which text to change. The first configuration is called "Mademoiselle Jeanne".
 
@@ -147,7 +144,7 @@ An existing setup keeps Trello until the user asks for this. Work in a new conve
 
 1. Read the settings, the boards tab, and who can open the private folder. If it is not private, stop.
 2. Read every open card of every board in the settings, with its comments and checklists, page by page. Show the number of cards per column. Say that the boards will stay as they are, and that their scopes disappear, because one tab holds everything. If others can open a board, say that they will no longer see what follows. Wait for the user's agreement.
-3. Run `setup.py start <id of the spreadsheet>`, and add the tab with `addSheet` and its header: the `actions` header of [assets/draft.json](assets/draft.json), translated. If an earlier attempt left the tab there, compare it with the boards and add only what is missing.
+3. Add the tab with `addSheet` and its header: the `actions` header of [assets/draft.json](assets/draft.json), translated. If an earlier attempt left the tab there, compare it with the boards and add only what is missing.
 4. Write one line per card, in the order of the header. A card of the someday column takes that state. The label gives the theme, today is the creation date, and "Last seen" repeats the state. "Moved on" takes the day of the card's last change. The notes take the comments and every checklist, word for word. It is the only time you write in them. Keep the rest of a description in the context. Leave "Last seen" empty for a card without a `Context` line or a `Notes` checklist, because the user wrote it.
 5. Read the tab back. Compare the number of lines with the number of cards, in each state, and every date. If something is missing, name it, add it, and do not go on before the two agree.
 6. Add one setting per state, from `actions.triage` to `actions.closed`, with the words you used. Change the line `tabs.boards` last, in one call: `tabs.actions`, and the name of the new tab. Until then the next pass still uses Trello.
@@ -159,7 +156,7 @@ To use Trello later, the user creates a board with its columns. They fill in a b
 
 Before version 0.5.0, the journal, the index, the settings and the rules lived in a GitHub repository, with a `jeanne.json` at its root. The user opens a session on that repository, up to date, and asks for the move. The Trello board, the labels and the documents' folder stay as they are.
 
-1. Check the ground as in step 1, and run `setup.py start`.
+1. Check the ground as in step 1.
 2. Copy `assets/draft.json` outside the repository, and translate its tabs and headers. Then run `setup.py move <repository> draft.json book.xlsx`. It prints the number of lines it took from each file, and the lines it could not place. Show the latter to the user.
 3. Create the private folder and upload `book.xlsx`, as in step 3.
 4. Upload the journal and each local rule as a Google Doc, from the files themselves, with the type `text/markdown`.

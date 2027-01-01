@@ -10,13 +10,13 @@ Suivez l'[installation du README](../../README.md#installation) jusqu'à l'ajout
 
 ## 1. Lancez l'installation
 
-Ouvrez une conversation neuve dans Cowork et écrivez :
+Ouvrez une conversation neuve dans Claude et écrivez :
 
 ```text
 installe mademoisellejeanne
 ```
 
-Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ».
+Jeanne annonce ce qu'elle va lire, sans avoir rien lu encore. Répondez « ok ». Elle vous demande ensuite de bloquer les outils qui envoient, partagent ou suppriment, si ce n'est pas déjà fait.
 
 ## 2. Répondez à quatre questions
 
