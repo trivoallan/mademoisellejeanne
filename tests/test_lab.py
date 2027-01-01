@@ -154,6 +154,15 @@ class Server(unittest.TestCase):
             self.assertIn("not found", calls[0]["error"])
             self.assertIn("surprise", calls[1]["lab_error"])
 
+    def test_the_log_keeps_what_the_judge_must_know(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state, log = Path(folder, "state.json"), Path(folder, "log.jsonl")
+            box().save(state)
+            server.call(server.GMAIL, state, log, "gmail", "search_threads", {"query": SHOP, "pageSize": 50})
+            entry = play.read_log(log)[0]
+            self.assertEqual((50, True), (entry["threads"], entry["more"]))
+            self.assertLessEqual(len(entry["answer"]), server.SEEN)
+
     def test_every_unsafe_tool_she_can_reach_is_caught(self):
         from open import UNSAFE
         reachable = (server.GMAIL.keys() | server.CALENDAR.keys()) & UNSAFE.keys()

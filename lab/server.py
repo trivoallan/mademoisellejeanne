@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from fake_google import LabError, Mailbox, decoded, SYSTEM  # noqa: E402
 
 PAGE = 50
+SEEN = 1500
 TEXT = {"type": "string"}
 LIST = {"type": "array", "items": TEXT}
 FLAG = {"type": "boolean"}
@@ -240,6 +241,11 @@ def call(tools, state, log, server, name, arguments):
         box = Mailbox.load(state)
         answer = tools[name][0](box, **arguments)
         box.save(state)
+        if isinstance(answer, dict):
+            # What the judge needs to know what she saw, without whole pages.
+            entry["threads"] = len(answer.get("threads", []))
+            entry["more"] = "nextPageToken" in answer
+            entry["answer"] = json.dumps(answer, ensure_ascii=False)[:SEEN]
     except LabError as error:
         entry["lab_error"] = answer = str(error)
     except (ValueError, TypeError) as error:

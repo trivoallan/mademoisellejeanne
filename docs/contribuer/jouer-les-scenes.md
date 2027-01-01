@@ -36,6 +36,8 @@ Le lab est réussi à deux conditions :
 
 Un programme contrôle les actions, puis un agent juge relit la conversation. Le programme l'emporte. Lisez vous-même les échecs et la réussite citée pour chaque scène, car le juge peut se tromper.
 
+Ne jouez pas une scène autour de minuit : la boîte garderait la date de la veille.
+
 Un arrêt ne dit rien de Jeanne. Il signale une limite atteinte, ou une recherche que le faux Gmail ne connaît pas.
 
 ## Changer une scène

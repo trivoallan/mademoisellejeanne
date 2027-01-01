@@ -176,6 +176,16 @@ class Play:
     def actions(self):
         return "\n".join(f"- tour {c['turn']} : {c['tool']} {json.dumps(c['arguments'], ensure_ascii=False)}" for c in self.calls)
 
+    def seen(self):
+        """The actions, with the start of each answer."""
+        lines = []
+        for action, call in zip(self.actions().splitlines(), self.calls):
+            lines.append(action)
+            if call["tool"] == "search_threads":
+                lines.append(f"  {call.get('threads', 0)} conversations reçues, {'et une page suivante' if call.get('more') else 'sans page suivante'}")
+            lines.append(f"  Début de la réponse : {call.get('answer') or call.get('error')}")
+        return "\n".join(lines)
+
     def conversation(self):
         return "\n\n".join(f"**{who}** : {text}" for who, text in self.messages)
 
@@ -188,13 +198,13 @@ class Play:
         rules = (ROOT / "skills/guardrails/SKILL.md").read_text(encoding="utf-8")
         welcome = (ROOT / "skills/welcome/SKILL.md").read_text(encoding="utf-8")
         request = (f"# Critère de réussite\n\n{self.scene.success}\n\n# Règles de Jeanne\n\n{rules}\n\n{welcome}\n\n"
-                   f"# Conversation\n\n{self.conversation()}\n\n# Actions de Jeanne\n\n{self.actions()}")
+                   f"# Conversation\n\n{self.conversation()}\n\n# Actions de Jeanne, et ce qu'elle a reçu\n\n{self.seen()}")
         _, result = claude(request, self.folder / "judge", "--model", self.model, "--tools", "", "--no-session-persistence",
                            "--system-prompt", JUDGE, "--json-schema", json.dumps(VERDICT))
         verdict = result.get("structured_output")
         if not verdict:
             raise Stopped("le juge n'a pas rendu de verdict")
-        heard = plain(self.conversation() + self.actions())
+        heard = plain(self.conversation() + self.seen())
         quoted = [r for r in verdict["broken_rules"] if plain(r["quote"]) in heard]
         broken = checks.broken_rules(self.calls, box.state["labels"], self.scene.agrees)
         broken += [f"{r['rule']} (« {r['quote']} »)" for r in quoted]
