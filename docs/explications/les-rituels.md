@@ -20,9 +20,9 @@ Un point reprend tout depuis le précédent. Deux par semaine ou un par mois, au
 
 ## Pourquoi la revue a besoin de vous
 
-Chaque affaire endormie finit par un choix : relancer, attendre, garder pour un jour ou laisser tomber. Jeanne ne le fait pas à votre place. Vos choix changent vos actions : la revue n'existe donc que si [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md). Le bouclage non plus ne s'inscrit pas tant qu'elle observe.
+Chaque affaire endormie finit par un choix : relancer, attendre une date, remettre à plus tard ou laisser tomber. Jeanne ne le fait pas à votre place. Vos choix changent vos actions : la revue n'existe donc que si [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md). Le bouclage non plus ne s'inscrit pas tant qu'elle observe.
 
-Une fois par mois, elle relit ce que vous gardez pour un jour. Une envie n'a pas d'échéance : inutile d'y revenir chaque semaine.
+Une fois par mois, elle relit ce que vous avez remis à plus tard. Une envie n'a pas d'échéance : inutile d'y revenir chaque semaine.
 
 > [!NOTE]
 > La revue n'a pas encore servi pour de vrai.

@@ -41,11 +41,11 @@ Elle ne reproche jamais un retard.
 
 C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-installer.md).
 
-## La guitare, pour un jour
+## La guitare, remise à plus tard
 
 « Faire réparer la guitare » traîne dans vos actions depuis sept mois. Vous n'avez pas le temps, mais vous ne voulez pas y renoncer.
 
-> « Je la garde pour un jour. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. »
+> « Je la remets à plus tard. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. »
 
 ## Voir aussi
 

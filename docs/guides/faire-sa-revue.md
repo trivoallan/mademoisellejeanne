@@ -13,7 +13,7 @@ Pour chacune, choisissez :
 
 - l'action proposée, comme une relance à relire ;
 - attendre jusqu'à une date ;
-- garder pour un jour ;
+- remettre à plus tard, sans date ;
 - laisser tomber.
 
 Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans réponse ne change rien, et revient la semaine suivante.
@@ -26,9 +26,9 @@ Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans rép
 
 Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, comme `monday`.
 
-## Garder une envie pour un jour
+## Remettre une envie à plus tard
 
-« Apprendre le piano » n'a ni date ni urgence. Dites « garde ça pour un jour », ou choisissez cet état dans la feuille des actions.
+« Apprendre le piano » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « un jour » dans la feuille des actions.
 
 La première revue du mois relit ces envies et demande lesquelles commencer. Après six mois, Jeanne demande une fois si vous gardez celle qui attend encore.
 
