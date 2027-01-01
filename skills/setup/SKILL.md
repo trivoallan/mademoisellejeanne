@@ -34,15 +34,32 @@ Ask them together, each with the answer you propose first. Use the `AskUserQuest
 1. **Language** the assistant speaks. Propose the one the user writes in.
 2. **Time zone.** Propose the one their calendar or Trello profile gives, as an IANA name such as `Europe/Paris`.
 3. **Calendar** to read and write. List their calendars, and propose the primary one.
-4. **Name** for the board and the documents' folder, such as "Paperwork". Say that it goes on both, and that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
+4. **Documents' folder**: a new one, or one they already keep their documents in. Propose a new one, with a name such as "Paperwork", which the board takes too. For theirs, they paste its link: see "Adopt the user's folder" below. Say that the private folder and the spreadsheet are always called "Mademoiselle Jeanne".
 
 Ask nothing else. Everything else has a default, and the user changes it later in the spreadsheet, once they have seen a pass.
 
+### Adopt the user's folder
+
+Only one folder can be adopted. If their documents are in several, they pick the main one, or group the others inside it first. Read it with `get_file_metadata`, and who can open it with `get_file_permissions`. Refuse it, say why, and ask for another one or propose a new one, if:
+
+- it is not a folder, or you cannot read it;
+- its `owner` is not the user. A folder received from someone else, or in a shared drive, can be shared or closed without them;
+- it has no `parentId`: it is the root of their Drive, which holds everything;
+- `canAddChildren` is false: nothing could be filed there.
+
+Then tell them, and wait for their agreement:
+
+- you list every file in it by name, subfolders included, and open one when a subject needs it. Nothing inside can be set apart, so they first take out what you must not see;
+- you file new documents in their subfolders, and never rename, move or delete what is already there;
+- who can open the folder will see the documents you add. Name these people. If the folder itself is open by a link or to an organisation, nothing is filed until they close that access.
+
+Write its title as `drive.name` and its link as `drive.url` in the draft of step 3, before you build the spreadsheet. Otherwise a setup that resumes would create another folder. Give the board the same name, unless they want another.
+
 ## 3. Write the spreadsheet first
 
-Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty.
+Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the answers. Translate the names of the columns, labels, tabs and headers into the user's language. Leave the keys alone, and the links empty, except the one of an adopted folder.
 
-Then compare with what exists: the open boards, the Gmail labels, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never adopt or rename one.
+Then compare with what exists: the open boards, the Gmail labels, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never take over or rename one. The only exception is the documents' folder they gave you the link of.
 
 If the user already has other open boards, the new one may cover the same ground. Show their names, and ask what the new board is for. Write the answer as the board's `scope`, instead of "everything". If something else already sorts this mailbox, such as another assistant or a scheduled task, say that the two would undo each other's work once this one is `live`, and that one of them must stop first.
 
@@ -65,7 +82,7 @@ From then on, anything with a name from this spreadsheet is yours. That is what 
 Write each link in its cell as soon as you have it, with `updateCells`: see the Sheets sheet of `records`.
 
 - **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template of `records`, [journal.md](../records/assets/journal.md), translated, with today's date on its first entry.
-- **The documents' folder**, at the root of Drive. Look for it by name once more, because Drive accepts two of the same name.
+- **The documents' folder**, at the root of Drive, only if `drive.url` is empty. Look for it by name once more, because Drive accepts two of the same name.
 - **The board.** Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 5, in the order of the spreadsheet. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
 - **The labels**: the five section labels and the draft label. Gmail creates the parent of `Sort/Today` by itself.
 
@@ -81,8 +98,8 @@ It is a dry run: it reads the board, the calendar, the documents' folder and the
 
 Say in a few sentences:
 
-- what was created, with a link to each: board, labels, the two folders, spreadsheet, journal;
-- that they can add documents to the documents' folder themselves, and share it. The private folder must stay private, or the assistant stops;
+- what was created, with a link to each: board, labels, folders, spreadsheet, journal. An adopted folder was not created: give the number of files found in it;
+- that they can add documents to the documents' folder themselves, and share it. If they have an older folder of documents, they can move it inside in Drive: the next pass lists it, and changes nothing in it. The private folder must stay private, or the assistant stops;
 - that nothing in their mail or calendar has changed;
 - **to correct the assistant**, they say so, and it proposes a local rule;
 - **to run it regularly**, they schedule a task that asks for a pass, with the six connectors. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". Offer to create it if you have a tool for that, and do it only if they accept;

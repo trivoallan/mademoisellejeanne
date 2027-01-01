@@ -181,6 +181,9 @@ def report(data, now):
     check_private(data.get("permissions"), {
         "private folder": data["folder"], "spreadsheet": data["book"], "journal": journal,
         "folder of the local rules": folders["rules"], "folder of the dry runs": folders["dry_runs"]})
+    if drive_id(values["drive.url"]) in (data["folder"], *folders.values()):
+        raise Refusal("drive.url is the private folder, or a folder in it. The documents need a folder of their own, "
+                      "which others may open")
     zone = ZoneInfo(values["timezone"])
     since = window(cells(data["passes"]), now)
 
