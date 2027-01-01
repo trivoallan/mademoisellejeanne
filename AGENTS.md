@@ -13,21 +13,6 @@ skills:
 - Write every skill to the Agent Skills specification, https://agentskills.io/specification. In the frontmatter of a `SKILL.md`, use only the fields it defines, and give `name` the name of the folder.
 - Keep only `SKILL.md` at the root of a skill. What an agent reads on demand goes in `references/`, what it runs in `scripts/`, and templates or data in `assets/`, each linked from `SKILL.md` by a relative path.
 
-### Documentation et commits en français (local/ADR-0002-documentation-et-commits-en-francais)
-
-```yaml
-localization:
-  language:
-    default: english
-    documentation: french
-    commits: french
-    code:
-    comments:
-```
-
-- Write the documentation in French: the README, `docs/`, new ADRs in `docs/adr/local/` and release highlights. So are commit messages, pull request titles and bodies. Keep the Conventional Commits types and scopes, and the section headings of an ADR, as they are.
-- Write skills, code, comments, script messages and the plugin's metadata in English.
-
 ### Longueur des phrases françaises (local/ADR-0003-longueur-des-phrases-francaises)
 
 ```yaml
@@ -78,6 +63,21 @@ docs:
 ### Sans hook, les outils se bloquent dans Claude (local/ADR-0011-sans-hook-les-outils-se-bloquent-dans-claude)
 
 - Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`. An open one is a warning, and turns a scheduled pass into a dry run.
+
+### Documentation, commits et fiche du plugin en français (local/ADR-0012-fiche-du-plugin-en-francais)
+
+```yaml
+localization:
+  language:
+    default: english
+    documentation: french
+    commits: french
+    code:
+    comments:
+```
+
+- Write in French what newcomers and contributors read: the README, `docs/`, new ADRs in `docs/adr/local/`, release highlights, and the descriptions in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. So are commit messages, pull request titles and bodies. Keep the Conventional Commits types and scopes, and the section headings of an ADR, as they are.
+- Write skills, code, comments and script messages in English.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
