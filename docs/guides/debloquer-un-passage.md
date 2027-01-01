@@ -57,4 +57,4 @@ Ouvrez une [issue](https://github.com/trivoallan/mademoisellejeanne/issues) avec
 
 - [Réglages](../reference/reglages.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

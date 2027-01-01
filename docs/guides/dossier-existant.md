@@ -35,4 +35,4 @@ Les nouvelles pièces vont dans vos sous-dossiers. Jeanne n'en crée un que si a
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Ranger par thème](ranger-par-theme.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

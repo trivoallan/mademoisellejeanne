@@ -43,4 +43,4 @@ Le sujet apparaît dans le briefing, à la partie « Où en sont vos sujets », 
 
 - [Gérer ses actions](gerer-ses-actions.md)
 - [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

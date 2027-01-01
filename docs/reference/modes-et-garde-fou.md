@@ -67,4 +67,4 @@ Une règle locale ne lève aucun interdit.
 - [Avant d'installer](../explications/avant-d-installer.md)
 - [Ce que Jeanne lit, change et garde](donnees.md)
 - [Signaler une faille](../../SECURITY.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

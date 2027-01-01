@@ -2,11 +2,11 @@ import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
 import { glob, type Loader } from 'astro/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
-import { FOLDERS, slugOf } from './pages.mjs';
+import { FOLDERS, HOME, slugOf } from './pages.mjs';
 
 const pages = glob({
   base: '..',
-  pattern: ['README.md', 'docs/glossary.md', `docs/{${FOLDERS.join(',')}}/**/*.md`],
+  pattern: [HOME, 'docs/glossary.md', `docs/{${FOLDERS.join(',')}}/**/*.md`],
   generateId: ({ entry }) => slugOf(entry) || 'index',
 });
 
@@ -16,7 +16,8 @@ const banner = released && {
   content: `Ces pages décrivent la prochaine version de Jeanne. <a href="${released}">Lire celles de la version publiée</a>.`,
 };
 
-// The title is the page's first heading, so that no page needs a frontmatter.
+// The title is the page's first heading, so that no page
+// needs a frontmatter. Only the home page has one.
 const loader: Loader = {
   name: 'repository-pages',
   load: (context) =>

@@ -48,4 +48,4 @@ Le titre du briefing porte le nom de la configuration.
 
 - [Choisir ses comptes Google](comptes-google.md)
 - [Demander et programmer un passage](programmer-un-passage.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

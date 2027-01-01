@@ -91,4 +91,4 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 - [Débloquer un passage qui s'arrête](../guides/debloquer-un-passage.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)
