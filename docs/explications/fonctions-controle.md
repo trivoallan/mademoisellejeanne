@@ -1,6 +1,6 @@
 # Vous laisser la main
 
-Jeanne propose, vous décidez. Ce sont des règles qu'elle suit, pas des verrous : [lisez leurs limites](avant-d-installer.md). Les exemples sont inventés.
+Jeanne propose, vous décidez. Ce sont des règles qu'elle suit, pas des verrous : [lisez leurs limites](avant-d-installer.md).
 
 ## Observer d'abord
 

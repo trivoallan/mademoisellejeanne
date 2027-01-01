@@ -1,6 +1,6 @@
 # Faire le point
 
-Faire le point, c'est parcourir vos courriels, vos rendez-vous, vos actions et vos papiers, puis vous dire où vous en êtes. Les exemples sont inventés.
+Faire le point, c'est parcourir vos courriels, vos rendez-vous, vos actions et vos papiers, puis vous dire où vous en êtes.
 
 ## Le demander quand vous voulez
 

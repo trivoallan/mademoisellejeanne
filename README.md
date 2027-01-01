@@ -2,7 +2,7 @@
 
 Une assistante personnelle, dans Claude. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
-Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
+Voici ce que vous recevez quand Jeanne fait le point :
 
 > **Ce qui attend une réponse**
 > - Plombier : je ne trouve pas de réponse à votre courriel du 12 mars. Vous a-t-il rappelé ?

@@ -1,6 +1,6 @@
 # Trier vos courriels
 
-Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boîte pleine. Les exemples sont inventés.
+Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boîte pleine.
 
 ## Trier ce qui arrive
 

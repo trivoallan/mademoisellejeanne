@@ -1,6 +1,6 @@
 # Suivre vos affaires
 
-Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous les yeux jusqu'à sa fin. Les exemples sont inventés.
+Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous les yeux jusqu'à sa fin.
 
 ## Savoir où en est une affaire
 

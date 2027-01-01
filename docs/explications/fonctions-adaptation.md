@@ -1,6 +1,6 @@
 # S'adapter à vous
 
-Jeanne part de ce que vous avez déjà : vos comptes, vos dossiers, vos habitudes. Les exemples sont inventés.
+Jeanne part de ce que vous avez déjà : vos comptes, vos dossiers, vos habitudes.
 
 ## Commencer par un bonjour
 

@@ -1,6 +1,6 @@
 # Classer vos papiers
 
-Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et retient ce qu'ils disent. Les exemples sont inventés.
+Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et retient ce qu'ils disent.
 
 ## Retrouver un papier
 
