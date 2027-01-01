@@ -21,6 +21,7 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 
 | Skill | Ce qu'il couvre |
 | --- | --- |
+| `setup` | L'entretien d'installation |
 | `pass` | Le passage quotidien, de l'ouverture au briefing |
 | `board` | Les cartes, les colonnes et la clôture |
 | `mail` | Le tri de la boîte mail |
@@ -31,9 +32,19 @@ Les skills sont écrits en anglais. L'assistant, lui, vous parle dans la langue 
 
 Ce qui est propre à un connecteur tient dans une fiche de son skill, comme `skills/mail/references/gmail.md`, avec la date de sa dernière vérification.
 
-## Installation à la main
+## Installation
 
-Il n'y a pas encore d'installeur. Dans un dépôt GitHub privé :
+Il faut un compte GitHub, et les connecteurs Gmail, Google Agenda et Trello branchés sur Claude. Activez le plugin sur votre compte Claude, ouvrez une session, et demandez « installe mademoisellejeanne ».
+
+L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite un dépôt privé, un board et des labels neufs, puis fait un premier passage à blanc. S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
+
+Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans `jeanne.json`, sous `mail.since`.
+
+Pour qu'il puisse agir, lisez quelques comptes rendus, puis demandez-lui de passer en `live`.
+
+### À la main
+
+Dans un dépôt GitHub privé :
 
 1. Copiez `examples/jeanne.json` à la racine et adaptez-le. Les boards, les colonnes et les labels qu'il nomme doivent exister.
 2. Créez `passes.csv` avec un en-tête `date` et une ligne : l'heure UTC de départ, comme `2030-01-07T06:00:00Z`.

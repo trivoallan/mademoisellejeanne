@@ -1,0 +1,41 @@
+{
+  "mode": "dry-run",
+  "language": "",
+  "timezone": "",
+  "calendar": "",
+  "boards": [
+    {
+      "name": "",
+      "url": "",
+      "scope": "everything",
+      "columns": {
+        "triage": "To sort",
+        "scheduled": "Waiting for a date",
+        "todo": "To do",
+        "waiting": "Waiting for someone",
+        "done": "Done"
+      }
+    }
+  ],
+  "mail": {
+    "labels": {
+      "today": "Sort/Today",
+      "todo": "Sort/To do",
+      "follow_up": "Sort/Follow up",
+      "ideas": "Sort/Ideas",
+      "review": "Sort/Review"
+    },
+    "draft_label": "assistant",
+    "ideas_sources": []
+  },
+  "files": {
+    "journal": "JOURNAL.md",
+    "documents": "documents",
+    "index": "documents/README.md",
+    "wanted": "WANTED.md",
+    "passes": "passes.csv",
+    "closures": "closures.csv",
+    "rules": "rules",
+    "dry_runs": "dry-runs"
+  }
+}

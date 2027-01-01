@@ -37,6 +37,7 @@
       "review": "Sort/Review"
     },
     "draft_label": "paperwork",
+    "since": "2030-01-01",
     "ideas_sources": ["bandcamp.com"],
     "sent_query": "in:sent newer_than:45d -subject:backup"
   },
