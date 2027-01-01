@@ -15,20 +15,27 @@ hero:
       icon: right-arrow
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+{/* Relative to the page, like the button. The build checks no link of a card. */}
 <CardGrid>
-  <Card title="Vos mails" icon="email">
-    Elle trie ce qui arrive et vous montre ce qui demande une réponse.
-  </Card>
-  <Card title="Vos affaires en cours" icon="list-format">
-    Où en est le devis du plombier ? Elle retrouve la dernière trace écrite.
-  </Card>
-  <Card title="Vos papiers" icon="document">
-    Elle les range dans votre Google Drive et vous signale ceux qui manquent.
-  </Card>
+  <LinkCard
+    title="Vos affaires en cours"
+    description="Où en est le devis du plombier ? Elle retrouve la dernière trace écrite."
+    href="explications/fonctions-suivi/"
+  />
+  <LinkCard
+    title="Vos mails"
+    description="Elle trie ce qui arrive et vous montre ce qui demande une réponse."
+    href="explications/fonctions-mails/"
+  />
+  <LinkCard
+    title="Vos papiers"
+    description="Elle les range dans votre Google Drive et vous signale ceux qui manquent."
+    href="explications/fonctions-rangement/"
+  />
 </CardGrid>
 
 Jeanne est gratuite, et encore expérimentale. Il faut un compte Claude et un compte Google. Après l'installation, écrivez-lui « Bonjour Jeanne ». Elle commence par observer : vous décidez quand la laisser agir.
 
-**Découvrir :** [six situations concrètes](../../docs/explications/jeanne-en-situation.md), [qui fait quoi autour d'elle](../../docs/explications/qui-fait-quoi.md), [comment elle travaille](../../docs/explications/comment-jeanne-travaille.md). **Essayer :** [votre première journée](../../docs/tutoriel/premiere-journee.md), [vider une boîte pleine](../../docs/guides/vider-sa-boite.md).
+**Découvrir :** [tout ce qu'elle sait faire](../../docs/explications/ce-que-jeanne-sait-faire.md), [six situations concrètes](../../docs/explications/jeanne-en-situation.md), [qui fait quoi autour d'elle](../../docs/explications/qui-fait-quoi.md), [comment elle travaille](../../docs/explications/comment-jeanne-travaille.md). **Essayer :** [votre première journée](../../docs/tutoriel/premiere-journee.md), [vider une boîte pleine](../../docs/guides/vider-sa-boite.md).

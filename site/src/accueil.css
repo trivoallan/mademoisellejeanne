@@ -26,7 +26,7 @@
   display: none;
 }
 [data-has-hero] .sl-markdown-content > * + * {
-  margin-top: 1.5rem;
+  margin-top: 1.125rem;
 }
 /* No picture beside the title: centred, as Starlight does on a phone. */
 @media (min-width: 50rem) {

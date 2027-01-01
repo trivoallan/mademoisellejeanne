@@ -8,6 +8,15 @@ const base = process.env.SITE_BASE ?? '/mademoisellejeanne/';
 const ref = process.env.SITE_REF ?? 'main';
 
 const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
+const FEATURES = [
+  'ce-que-jeanne-sait-faire',
+  'fonctions-suivi',
+  'fonctions-mails',
+  'fonctions-rangement',
+  'fonctions-point',
+  'fonctions-controle',
+  'fonctions-adaptation',
+].map((name) => ({ slug: `explications/${name}` }));
 const DAILY = guides(
   'programmer-un-point',
   'repondre-et-corriger',
@@ -35,7 +44,7 @@ const START = [
   ...menuOf('tutoriel'),
   ...guides('laisser-jeanne-agir'),
 ];
-const placed = new Set([...START, ...DAILY, ...ADAPT].map(({ slug }) => slug));
+const placed = new Set([...START, ...FEATURES, ...DAILY, ...ADAPT].map(({ slug }) => slug));
 // The pages of a folder that no list above names: a new page needs no line here.
 const others = (folder) => menuOf(folder).filter(({ slug }) => !placed.has(slug));
 
@@ -67,6 +76,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: REPOSITORY }],
       sidebar: [
         { label: 'Commencer', items: START },
+        { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
         { label: 'Adapter Jeanne', items: ADAPT },
         { label: 'Comprendre', items: others('explications') },

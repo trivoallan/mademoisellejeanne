@@ -12,6 +12,8 @@ Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 > - Électricité : facture rangée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
 
+Six pages courtes montrent [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
+
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne. Pour l'instant, laissez-la observer, comme au départ.
 >
 > **Version décrite : la 0.13.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
