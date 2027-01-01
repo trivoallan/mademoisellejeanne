@@ -6,17 +6,17 @@ summary: >-
   Rule which language each medium is written in: documentation, commits,
   code and comments. Recommended: English everywhere, one language with no
   rule to remember.
-status: proposed
+status: accepted
 revision: 1
 instructions:
   - "Write documentation, commit messages, code and comments in the language the matching `localization.language` key rules (`localization.language.default` when that key is empty) from the first draft, and never write English first to translate it."
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   localization:
     language:
-      default:
+      default: english
       documentation:
       commits:
       code:
@@ -27,7 +27,7 @@ traits:
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -65,30 +65,22 @@ is something to react to instead of a blank page: keep it, amend it or set
 it aside. A team that works in French and writes for itself has good
 reasons to rule `default: french` with `code: english`.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended. The skills, the code and the history were already in English.
 
 ## Consequences
 
 ### Positive
 
-- An agent never has to guess the language of a name, a comment, a commit
-  or a page.
-- Contributors who do not read French can read and contribute to
-  everything.
+- An agent never guesses the language of a name, a comment, a commit or a page.
+- The plugin is meant to be public: anyone can read it and contribute.
 
 ### Negative
 
-- A French-speaking maintainer writes their own notes and commit messages
-  in a second language, which is slower and loses nuance.
-- Domain terms that only exist in French (legal, administrative) need a
-  translation or stay as untranslated words in English text.
+- The maintainer works in French, so writing here is slower.
 
 ### Neutral
 
-- Changing the ruling later means rewriting documentation, not code: the
-  history keeps the old commit language either way.
+- The assistant still writes to its user in the `language` of `jeanne.json`. This ruling covers the repository only.
 
 ## Alternatives Considered
 

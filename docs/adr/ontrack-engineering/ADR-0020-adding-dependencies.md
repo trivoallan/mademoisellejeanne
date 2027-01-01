@@ -6,10 +6,10 @@ summary: >-
   An agent adds a dependency only from a named source, at least three days
   old unless built by a repository you trust, declared in the pull request.
   Recommended: a person approves it, and install scripts are ignored.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0020
 instructions:
@@ -18,16 +18,16 @@ instructions:
   - "When `admission.approver` is `person`, ask before running any install command, not after; when `admission.install_scripts` is `ignored`, never enable a package's install scripts without naming the exception for approval."
 traits:
   admission:
-    approver:
-    install_scripts:
-    first_party:
+    approver: person
+    install_scripts: ignored
+    first_party: none
 ---
 
 # Adding a dependency
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -160,42 +160,23 @@ every source distribution but one. Under `ignored`, a Python package with
 no wheel for your platform is not admitted: pick another package, or rule
 `allowed` and name that package in your Consequences.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended. With npm 11, which ships with Node 24, `ignored` holds by
+`npm ci --ignore-scripts` and not by npm's default. `uv` refuses to build any
+package (`no-build`).
 
 ## Consequences
 
 ### Positive
 
-- An agent knows whether it may install a package now, or must ask first.
-- A package installed by mistake runs nothing until something imports it.
-- Every dependency in the manifest has a written reason and a source that
-  review can follow.
-- Additions and updates wait the same three days (ADR-0018).
-- A repository that consumes its own releases gets them the day they
-  ship, and the check names any exclusion no attestation backs.
+- No package enters without the maintainer's yes, and none runs code when installed.
 
 ### Negative
 
-- `person` adds a round trip to every new package.
-- `ignored` breaks packages that compile or download a binary at install
-  time. npm and pnpm allow them by name; Python cannot, so such a package is
-  not admitted.
-- On npm, an install-script exception is decided only after a first
-  install, with its scripts blocked.
-- The name check relies on the agent reading a real source. Review checks
-  it by following the source given in the declaration.
-- A reported provenance is not a verified one, and in Python no installer
-  verifies it.
-- The check reads the attestations from the registry, so it needs the
-  network when `.npmrc` excludes a package from the cooldown.
+- A plain `npm install` still runs install scripts until the repository moves to npm 12.
 
 ### Neutral
 
-- Updates to existing dependencies remain ADR-0018's convention. What a
-  repository publishes, and with which provenance, is not this ADR's
-  convention.
+- `first_party: none` means the maintainer's own ontrack releases wait three days too.
 
 ## Alternatives Considered
 

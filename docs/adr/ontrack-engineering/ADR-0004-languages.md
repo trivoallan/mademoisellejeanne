@@ -6,22 +6,22 @@ summary: >-
   Rule the repository's main language, whose tooling is the reference.
   Recommended: TypeScript or Python, both mature and well handled by
   coding agents.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   languages:
     main:
-      name:
+      name: Python
 ---
 
 # Languages
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -57,29 +57,21 @@ written, never that it is in the list. Refusing a language mechanically
 would forbid the very case this section allows. Review reads your
 justification, not a command.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+One of the two recommended languages, and the one it advises for scripts.
 
 ## Consequences
 
 ### Positive
 
-- An agent writes new code in the right language without inferring it.
-- Validation (ADR-0005) and coverage (ADR-0007) recommendations apply
-  directly to both recommended languages.
+- The guard and the opening script run with the `python3` of the user's session, with nothing to install.
 
 ### Negative
 
-- A repository with a good reason to use Go, Rust or another language has to
-  write that reason down instead of just using it.
-- Two recommended languages still leave a choice to make, and the reasons
-  above only partly settle it.
+- The guard does not work where `python3` is missing.
 
 ### Neutral
 
-- Secondary languages (shell scripts, SQL, configuration) are not declared
-  here and do not change the ruling.
+- Node serves ontrack and commitlint, for development only.
 
 ## Alternatives Considered
 

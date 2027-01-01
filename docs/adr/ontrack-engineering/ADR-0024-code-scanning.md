@@ -5,25 +5,25 @@ title: Code scanning
 summary: >-
   Scan the code the repository writes for security flaws, on every pull
   request. Recommended: CodeQL, blocking on a high finding.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0024
 instructions:
   - "Never turn a failing code scan green by silencing it: no dismissed alert, no excluded path, no removed query or rule, no lower `code_scanning.fail_on`. Fix the code, tests included. When the finding is a false positive, propose the exclusion with its reason, in a pull request of its own, and leave it to a person to dismiss or merge, whatever `review.by` says."
 traits:
   code_scanning:
-    tool:
-    fail_on:
+    tool: none
+    fail_on: none
 ---
 
 # Code scanning
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -141,54 +141,23 @@ then `github/codeql-action/upload-sarif` (or `actions/upload-artifact`),
 and a separate `semgrep scan --error --severity ERROR` step that fails the
 job.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `code_scanning.tool`: with `codeql`, a workflow holds
-  `github/codeql-action/analyze`. With another tool, one workflow holds the
-  tool's name and either `github/codeql-action/upload-sarif` or
-  `actions/upload-artifact`, so ADR-0019's SARIF upload alone does not
-  count. `none` has nothing to check.
-- `code_scanning.fail_on` must be written. With `codeql`, **in GitHub
-  Actions only**, the check also reads the default branch's rules through
-  `gh api`, as ADR-0022's check does. It fails unless a ruleset requires
-  CodeQL's code scanning results, with a security-alerts threshold of
-  `fail_on`. That threshold is `critical`, `high_or_higher`,
-  `medium_or_higher`, or `all` for `low`. Give the step the job's token (`GH_TOKEN: ${{ github.token }}`).
-  Outside GitHub Actions, it says it did not read the ruleset. With another
-  tool, the threshold lives in the workflow's flags, which it does not
-  read. Neither does it read `tools: linked`, or default setup, which
-  needs admin rights.
-
-With ADR-0011's `forge.vendor: gitlab`, no tool is not measured: the check says
-so, and passes without reading anything.
+Departs from `codeql`, which needs GitHub Code Security on a private
+repository. The maintainer chose to rule now at the lowest values rather than
+wait for the repository to be public.
 
 ## Consequences
 
 ### Positive
 
-- An agent writing a route or a query knows a tool reads it, and what to
-  do when it objects.
-- Every alert, from this scan and from ADR-0019's, is in one place, and
-  every way to silence one goes through a person.
-- The scan's version moves only in a pull request.
+- No scan whose result nobody could see in GitHub.
 
 ### Negative
 
-- At `high`, a false positive blocks the merge until a person dismisses it.
-- The scan adds minutes to every pull request.
-- A private repository pays for GitHub Code Security, or blocks on a tool's
-  exit code and loses the common view.
+- The guard reads input it does not control, and only its tests and review look for a flaw in it.
 
 ### Neutral
 
-- The ruleset that makes CodeQL's alerts block is a GitHub setting, outside
-  the repository: the check reads it in GitHub Actions only.
+- To be superseded when the repository becomes public, where CodeQL is free.
 
 ## Alternatives Considered
 

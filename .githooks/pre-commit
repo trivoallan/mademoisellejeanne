@@ -1,9 +1,9 @@
 #!/bin/sh
-# Refuses a commit that stages a secret (ADR-0015).
-# Enable once per clone: git config core.hooksPath .githooks
-if ! command -v gitleaks >/dev/null 2>&1; then
-  echo "pre-commit: gitleaks is not installed, so the staged changes cannot be scanned." >&2
-  echo "pre-commit: install it (brew install gitleaks), then commit again." >&2
+# Refuses a commit that stages a secret (ADR-0015, secrets), with the gitleaks
+# mise.toml pins. `mise run setup` turns this hook on.
+if ! gitleaks=$(mise which gitleaks); then
+  echo "pre-commit: the pinned gitleaks is missing, so the staged changes cannot be scanned." >&2
+  echo "pre-commit: install mise (https://mise.jdx.dev), run \`mise trust && mise run setup\`, then commit again." >&2
   exit 1
 fi
-exec gitleaks git --pre-commit --staged --redact --verbose
+exec "$gitleaks" git --pre-commit --staged --redact --verbose

@@ -47,18 +47,17 @@ The guard sees connector calls and judges them by their name and arguments. It d
 
 ## Development
 
+The plugin itself needs nothing but `python3`. To work on it, install [mise](https://mise.jdx.dev), which brings the other tools at the versions of `mise.toml`:
+
 ```bash
-python3 -m unittest discover tests
+mise trust && mise run setup   # once per clone, also turns on the hook that refuses secrets
+mise run check                 # before pushing: tests, writing rules, conventions
 claude plugin validate .
 ```
 
-The repository follows conventions imported with [ontrack](https://trivoallan.github.io/ontrack/). The decided ones are in `AGENTS.md`, their reasons in `docs/adr/`. This needs Node 22.18 or later, for development only:
+`mise tasks` lists the other commands. Work is tracked in the [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
 
-```bash
-npm ci --ignore-scripts
-git config core.hooksPath .githooks   # refuses a commit holding a secret, needs gitleaks
-npx --no-install ontrack check
-```
+The repository follows conventions imported with [ontrack](https://trivoallan.github.io/ontrack/). The decided ones are in `AGENTS.md`, their reasons in `docs/adr/`, and the terms in the [glossary](docs/glossary.md).
 
 Skills follow the [Agent Skills format](https://agentskills.io/specification), and `python3 scripts/check_skills.py` checks them. A script that one skill runs lives in that skill. The others stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
 

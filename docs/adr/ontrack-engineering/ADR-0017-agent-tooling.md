@@ -5,22 +5,22 @@ title: Agent tooling
 summary: >-
   Pin every agent skill and plugin to a commit, from a marketplace in the
   repository. Recommended: Claude Code as the agent host.
-status: proposed
+status: accepted
 revision: 4
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0017
 traits:
   agent:
-    hosts:
+    hosts: [claude-code]
 ---
 
 # Agent tooling
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -222,51 +222,22 @@ the commits you reviewed). `marketplace/.claude-plugin/marketplace.json`:
 }
 ```
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads `agent.hosts` and checks
-only that each host's settings file is committed, not what it says:
-
-- `claude-code` and `copilot`: `.claude/settings.json`;
-- `opencode`: `opencode.json` or `.opencode/opencode.json`.
-
-It reads none of them: an entry with no `sha` or no exact version passes,
-and review catches it. `[]` has nothing to check. A host it does not know
-fails, and so does the revision 1 key `agent.host`, with the line to write
-in its place.
+Adopted as recommended. The repository relies on no plugin or skill to be developed, so
+`.claude/settings.json` declares none and there is no marketplace.
 
 ## Consequences
 
 ### Positive
 
-- Every contributor and every agent gets the same skills, at the same
-  commit, from a list kept in the repository. That holds even when the
-  upstream marketplace pins nothing.
-- Updating a skill is a reviewed pull request that changes a SHA, never a
-  silent change between two sessions.
-- A vendored skill is read in review before it can pre-approve a tool.
+- A plugin the repository comes to rely on has a known place, and a pinned version.
 
 ### Negative
 
-- `enabledPlugins` installs nothing: a contributor who skips
-  `claude plugin install` works without the skills and may not notice.
-- Pinned SHAs go stale; someone has to bump them, by hand or with a tool.
-- The repository maintains a marketplace file of its own, one entry per
-  plugin.
-- The policy covers Claude Code, opencode and Copilot CLI only. Another
-  host, Copilot's cloud coding agent included, is a revision of this ADR.
-- A repository with Claude Code and opencode maintains two sets of
-  settings, and the same plugin may not exist for both. Copilot CLI shares
-  Claude Code's.
+- `.claude/settings.json` is committed with nothing in it but its schema.
 
 ### Neutral
 
-- Restricting which marketplaces may be used at all
-  (`strictKnownMarketplaces`) is a managed setting, set by an administrator,
-  outside any repository and outside this ADR.
+- There is no `CLAUDE.md`, by decision of the maintainer: the instructions are in `AGENTS.md`.
 
 ## Alternatives Considered
 

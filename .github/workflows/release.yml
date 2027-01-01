@@ -45,11 +45,17 @@ jobs:
           ref: main
           fetch-depth: 0
           persist-credentials: false
+      # Only mise itself, for its `build` task. This job can write, so it never
+      # uses a cache (ADR-0030, pipeline optimization).
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.11.8
+          install: false
+          cache: false
       - name: Attach the zip to import on claude.ai
         run: |
-          file="mademoisellejeanne-${TAG#v}.zip"
-          git archive --format=zip -o "$file" "$TAG" .claude-plugin LICENSE README.md examples hooks scripts skills
-          gh release upload "$TAG" "$file" --clobber
+          mise run build
+          gh release upload "$TAG" "mademoisellejeanne-${TAG#v}.zip" --clobber
       - name: Head the release notes with the highlights
         run: |
           file="docs/releases/${TAG}/highlights.md"

@@ -5,22 +5,22 @@ title: Work tracking
 summary: >-
   Rule where work is tracked, and keep agents from writing to the tracker
   unasked. Recommended: the forge's own issues.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   tracking:
-    tool:
-    project:
+    tool: github-issues
+    project: trivoallan/mademoisellejeanne
 ---
 
 # Work tracking
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -82,30 +82,22 @@ including `proposed` and `rejected`:
    offline. An agent that cannot read the tracker never invents a
    reference.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended.
 
 ## Consequences
 
 ### Positive
 
-- Every change points to the issue it serves, or says it serves none.
-- Tracker content cannot steer an agent, and the token cannot leak into the
-  repository.
-- Work goes on when the tracker is unreachable.
+- Users and contributors will report where the code is.
 
 ### Negative
 
-- Nothing checks that the `Issue served` line is present or that the issue
-  exists: review has to.
-- Writing to the tracker always takes an explicit request, which is slower
-  than letting an agent update issues as it goes.
+- Each pull request carries a line `Issue served:`, even when the answer is `none`.
+- An issue on a public repository can expose a user's own data. Nothing checks that.
 
 ### Neutral
 
-- Pull requests may still say `Fixes #123` so that GitHub closes the issue;
-  that is a convenience, not the record this ADR asks for.
+- The cards of a user's Trello board are their data, not the work on this plugin.
 
 ## Alternatives Considered
 

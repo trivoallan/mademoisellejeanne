@@ -5,21 +5,21 @@ title: Software architecture
 summary: >-
   Rule the software architecture pattern. Recommended: hexagonal, so an
   agent changes and tests the domain without a running environment.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   architecture:
-    pattern:
+    pattern: monolithic
 ---
 
 # Software architecture
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -54,28 +54,23 @@ application service of moderate size. Under about 500 lines, or for a
 repository that is not a service, `monolithic` is often the honest value. If
 the convention has no object here, rule `rejected`.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Departs from `hexagonal`. The code is three standalone scripts, about 340 lines
+in all. It is under the 500 lines below which the recommendation itself calls
+`monolithic` the honest value.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows where new code goes and which way dependencies point.
-- Domain rules are tested without a database, a network or a framework.
+- A script is read and changed on its own, with no layer to cross.
 
 ### Negative
 
-- Ports and adapters add indirection that a small repository does not need.
-- Every external dependency needs an adapter, which is more files to write
-  up front.
+- Nothing separates the rules of the guard from its reading of the event, beyond its functions.
 
 ### Neutral
 
-- The pattern names the structure. The directory layout, package names and
-  dependency rules are still decided in this repository. This ADR's body or
-  the architecture document describes them.
+- Most of the plugin is Markdown, which this ruling does not cover. The skills follow local ADR-0001.
 
 ## Alternatives Considered
 

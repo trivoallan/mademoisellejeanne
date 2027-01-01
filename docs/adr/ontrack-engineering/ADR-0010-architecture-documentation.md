@@ -5,24 +5,24 @@ title: Architecture documentation
 summary: >-
   Rule how the architecture is documented. Recommended: arc42 in one file
   per section, a LikeC4 model, and Mermaid for the other diagrams.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0010
 traits:
   architecture:
-    document:
-    model:
-    diagrams:
+    document: none
+    model: none
+    diagrams: none
 ---
 
 # Architecture documentation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -112,48 +112,23 @@ means the diagrams, if any, are drawn by hand. For
 `architecture.diagrams`, `plantuml` is the other text format, and `none`
 means the section files hold no diagram outside the model's views.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `architecture.document`: with `arc42`, all twelve files `01-*` to
-  `12-*`, each `.md` or `.mdx`, under `docs/architecture/arc42/`, whatever
-  ADR-0008's `docs.root` says; the check names each missing section;
-- `architecture.model`: with `likec4`, at least one `.c4` or `.likec4` file.
-
-Any other value has nothing to check, and passes.
+Departs from all three recommendations. The ADR calls `none` an honest value
+for a small repository. The README says how the plugin works, and the
+decisions are in `docs/adr/`.
 
 ## Consequences
 
 ### Positive
 
-- An agent finds the system's context, building blocks and deployment in
-  one known file instead of rebuilding them from the code.
-- Fixed section files make a gap visible: an empty Deployment View is a
-  question someone has to answer.
-- With LikeC4, a change to the architecture and to its diagrams lands in the
-  same diff, and the views cannot disagree with each other.
-- Every diagram is text, so an agent can read and change all of them.
+- No twelve-section document to fill for three scripts and seven skills.
 
 ### Negative
 
-- The document has to be kept up to date by hand; nothing flags it when the
-  code moves away from it.
-- Without a shipped template, each repository creates the twelve files by
-  hand from the table above.
-- LikeC4 is one more tool and one more language to learn, and its views need
-  a build step to be seen as images.
-- Two diagram languages, LikeC4 for structure and Mermaid for behaviour, and
-  a rule to keep them from overlapping that only review enforces.
+- Nothing draws how the skills, the guard and the user's repository fit together.
 
 ### Neutral
 
-- The pattern itself is asked by ADR-0003; this ADR only says where it is
-  described.
+- To be ruled again if the optional modules make the plugin harder to grasp.
 
 ## Alternatives Considered
 

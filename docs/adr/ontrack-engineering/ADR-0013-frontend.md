@@ -6,21 +6,18 @@ summary: >-
   Rule the frontend framework, and keep styling in the design system's
   tokens. Recommended: Astro, static by default, with islands where a page
   needs them.
-status: proposed
+status: rejected
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
-traits:
-  frontend:
-    framework:
 ---
 
 # Frontend
 
 ## Status
 
-Proposed
+Rejected
 
 ## Context
 
@@ -78,32 +75,22 @@ than `astro` says why in this ADR's body.
 
 **Departing from a rule** is declared in your own ADR, with its reason.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Rejected: the plugin has no user interface. What its user sees is the
+assistant's messages and the Trello board.
 
 ## Consequences
 
 ### Positive
 
-- An agent sets up the same framework the same way every time, from a
-  pinned generator.
-- Pages ship static HTML unless they need interactivity, which keeps them
-  fast and readable without JavaScript.
-- The documentation site and the application share one toolchain.
+- An agent does not bring a frontend framework here.
 
 ### Negative
 
-- A highly interactive application (a dashboard, an editor) gains little
-  from Astro's static default and is often better served by a
-  single-page framework.
-- Islands in another framework mean two component models in one
-  repository.
+- An interface would need this ADR ruled again first.
 
 ### Neutral
 
-- The design system itself is not a trait: name it in this ADR's body if
-  the repository uses one.
+None.
 
 ## Alternatives Considered
 

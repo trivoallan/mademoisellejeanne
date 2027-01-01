@@ -6,10 +6,10 @@ summary: >-
   Scan dependencies for known vulnerabilities, and publish an SBOM with
   each release. Recommended: Grype on CycloneDX, blocking on a critical
   finding with a fix.
-status: proposed
+status: accepted
 revision: 5
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0019
 instructions:
@@ -17,16 +17,16 @@ instructions:
   - "Never describe a vulnerability that is not yet public in an issue, a change, a pull request, a commit message or a release note. It goes to the forge's private channel until its advisory is published: a draft security advisory on GitHub, a confidential issue on GitLab. Sort a finding by what you can name: the lower-trust principal, its input, the control, the boundary crossed and the result. All five make a vulnerability; neither a principal nor a boundary makes a hardening note, which may be public; anything in between, write nothing public and ask a person."
 traits:
   vulnerabilities:
-    sbom:
-    scanner:
-    fail_on:
+    sbom: none
+    scanner: none
+    fail_on: none
 ---
 
 # Vulnerabilities
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -179,48 +179,24 @@ Grype refuses to scan with a database older than five days by default
 (`db.max-allowed-built-age`). Leave it: a stale database is a green check
 that knows nothing.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. With `scanner: grype`, it reads the
-workflows. It fails unless one runs Grype (`anchore/scan-action`, or `grype`
-in a `run:`) on `pull_request`, and one on `schedule`. Each that runs Grype
-must set `SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES` to `true` (rule 2). A
-tracked `.syft.yaml` that sets `javascript.include-dev-dependencies: true`
-does too. It reads the text, not the steps: it does not follow which
-SBOM Grype scans. With another scanner, or with ADR-0011's
-`forge.vendor: gitlab`, it says so and passes.
+Departs from all three recommendations. The maintainer chose to rule now at the
+lowest values rather than wait for the repository to be public. The plugin
+ships no dependency, so an SBOM of a release would be empty.
 
 ## Consequences
 
 ### Positive
 
-- An agent facing a red scan knows its move: update the dependency, or
-  propose an ignore rule for a person to approve or merge. Never silence it.
-- Every release says what it contains, in a file a scanner reads, so a CVE
-  published later can be checked against releases already shipped.
-- The weekly scan finds vulnerabilities in code nobody touched.
+- No scan to keep running for a plugin that ships no dependency.
 
 ### Negative
 
-- The scheduled scan can turn the default branch red without any change;
-  someone has to read it.
-- `critical` lets high vulnerabilities merge with only a report; the SARIF
-  upload is where they are seen, if anyone looks.
-- `--only-fixed` hides from the gate a critical vulnerability with no fix,
-  however exploitable; reading the report is the only defence.
-- Ignore rules accumulate, and Grype gives them no expiry date: they are
-  reviewed by reading `.grype.yaml`, or not at all.
-- A fix under rule 8 skips the public change and its review until the
-  advisory is published; it is written up then.
+- Nobody is told of a vulnerability in a development dependency, which runs in CI and on the maintainer's machine.
+- Rule 8 is not fully met: there is no `SECURITY.md`, and GitHub offers private reporting to public repositories only.
 
 ### Neutral
 
-- Dependabot alerts and GitHub's own SBOM export (SPDX, from the
-  dependency graph) may run alongside; neither is the gate this ADR asks
-  for.
+- To be superseded when the repository becomes public, with the `SECURITY.md`.
 
 ## Alternatives Considered
 

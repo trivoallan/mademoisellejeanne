@@ -5,24 +5,24 @@ title: Branching
 summary: >-
   Rule how branches are named and how they merge. Recommended: GitHub
   flow, squash merges, and the prefixes feat, fix and docs.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0009
 traits:
   branching:
-    model:
-    merge:
-    prefixes:
+    model: github-flow
+    merge: squash
+    prefixes: [feat, fix, docs, ci, chore]
 ---
 
 # Branching
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -61,64 +61,22 @@ usefully name a branch. If you add one, **take it from the eleven**:
 inventing a twelfth prefix here would create a standard that competes with
 the commit one.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root, and it reads the keys you ruled:
-
-- it checks the name of the branch being worked on. It takes the first it
-  finds: `--branch <name>` appended to the line, `GITHUB_HEAD_REF`, GitLab
-  CI's `CI_MERGE_REQUEST_SOURCE_BRANCH_NAME`, `CI_COMMIT_BRANCH`, else the
-  current branch. `GITHUB_HEAD_REF` is set on a pull request in GitHub
-  Actions, whose checkout has no branch.
-  The name must be `<prefix>/<description-in-kebab-case>` with a prefix from
-  `branching.prefixes`;
-- on the default branch, or a checkout with no branch name, it has no
-  name to check;
-- it does not check the name either on a branch named by a tool. That is the
-  release tool ruled in ADR-0012 (`release-please--`, `releaser-pleaser--`),
-  or the updater ruled in ADR-0018 (`dependabot/`, `renovate/`). A branch that no ruling names
-  must follow the prefixes. Rule ADR-0012 and ADR-0018 with (or before) this
-  ADR, or your bots' pull requests fail this check;
-- in GitHub Actions, it also reads the repository's settings, which change
-  in the forge's interface with no pull request. The merge method that
-  `branching.merge` names is the only one allowed. With `github-flow`, a
-  merged branch is deleted. Give the step the job's token
-  (`GH_TOKEN: ${{ github.token }}`); read access is enough, on every plan.
-  Outside GitHub Actions, the settings are not read;
-- on GitLab (ADR-0011 `forge.vendor: gitlab`), it reads the project's
-  settings in GitLab CI, through the API with `curl`. `squash` wants
-  `squash_option: always`; `merge_method` is free, so a merge commit may
-  follow the squash. `merge-commit` wants `never` with `merge_method:
-  merge`. `rebase` wants `never` with `ff`. With `github-flow`, merged
-  branches are deleted. The job token cannot read these settings. Give the
-  job a `GITLAB_TOKEN` variable, masked and protected, holding a project
-  access token with `read_api`. If the check says the API did not return the
-  settings, raise the token's role. Without it, or outside GitLab CI, the
-  settings are not read.
+Adopted as recommended. `ci` and `chore` are added to the prefixes: both are commit types
+already used here.
 
 ## Consequences
 
 ### Positive
 
-- The default branch stays shippable, and its history is one commit per
-  change.
-- A branch name tells an agent and a reviewer what the branch carries
-  before anyone opens it.
+- The history of `main` is the list of changes, and release-please reads it as such.
 
 ### Negative
 
-- `squash` loses the detailed history of a branch on the default branch;
-  it survives only in the closed pull request.
-- The merge message has to be written with care, because it is the one that
-  counts.
+- The message that counts is the title of the pull request: commitlint checks it.
 
 ### Neutral
 
-- Protecting the default branch against direct pushes is a forge setting,
-  not something this ADR enforces.
+- The branches of Dependabot and release-please keep the names those tools give.
 
 ## Alternatives Considered
 
