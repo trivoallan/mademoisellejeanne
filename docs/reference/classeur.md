@@ -1,0 +1,86 @@
+# Feuilles du classeur
+
+Le classeur « Mademoiselle Jeanne » est dans le dossier privé. Ses colonnes sont reconnues par leur place : ne les déplacez pas, et gardez la ligne d'en-tête. Jeanne ne supprime jamais une ligne.
+
+Les noms suivent votre langue. La première feuille est décrite dans [Réglages](reglages.md).
+
+## Actions
+
+| Colonne | Contenu | Qui la remplit |
+| --- | --- | --- |
+| Action | Une chose à faire | Jeanne |
+| État | L'un des six états des réglages | Les deux |
+| Date | Échéance, ou date de réveil pour les états d'attente | Jeanne |
+| Thème | Nom du thème | Jeanne |
+| Fini quand | Ce qui montre que c'est fait | Jeanne |
+| Contexte | L'enjeu et le renvoi au journal | Jeanne |
+| Notes | Ce que vous voulez | Vous |
+| Créée le | Jour d'ajout | Jeanne |
+| Vu par Jeanne | État qu'elle a laissé | Jeanne |
+
+Vous pouvez corriger chaque case.
+
+## Boards
+
+Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son lien, son périmètre, puis le nom de ses colonnes.
+
+## Pièces
+
+| Feuille | Colonnes |
+| --- | --- |
+| Index | Pièce, date, ce qu'elle a établi, état, note |
+| Pièces manquantes | Pièce, raison, qui l'a |
+
+L'état d'une pièce est « rangé », « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
+
+## Passages et clôtures
+
+| Feuille | Colonnes |
+| --- | --- |
+| Passages | Heure de fin, en temps universel |
+| Clôtures | Date, actions proposées, actions acceptées |
+
+## Flux
+
+| Colonne | Contenu |
+| --- | --- |
+| Flux | Nom de ce qui revient |
+| Pièce | Document attendu |
+| Mois de la pièce | `monthly`, `never`, `unknown`, ou des numéros comme `1 4 7 10` |
+| Mois du paiement | Les mêmes valeurs |
+| Montant | Dernier montant connu, négatif s'il est payé |
+| Source | Pièce d'où vient la ligne |
+| Case de budget | Une case, comme `Charges!F5`. Vous seul la remplissez |
+| Libellé du budget | Texte en tête de cette ligne du budget |
+
+## Mois
+
+Colonnes : mois bouclé, date du bouclage, nombre de trouvailles, ce qui manque encore.
+
+## Thèmes
+
+| Colonne | Contenu |
+| --- | --- |
+| Thème | Son nom |
+| Sujet | Vide pour le thème lui-même |
+| État | `open`, `closed` ou `refused` |
+| Étiquette | Celle du board, avec Trello |
+| Dossier | Lien du dossier, s'il existe |
+
+## Comptes
+
+| Colonne | Contenu |
+| --- | --- |
+| Compte | Nom affiché par Claude |
+| Usage | `sort`, `read` ou `ignore` |
+| Depuis | Date du plus ancien mail à traiter. Vide pour `ignore` |
+| Dossier | Dossier des pièces de ce compte, seulement avec `sort` |
+
+Les mots anglais de cette page ne se traduisent pas.
+
+## Voir aussi
+
+- [Réglages](reglages.md)
+- [Gérer ses actions](../guides/gerer-ses-actions.md)
+- [Suivre les mois et un budget](../guides/mois-et-budget.md)
+- [Sommaire](../../README.md)
