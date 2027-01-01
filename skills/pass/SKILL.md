@@ -18,12 +18,12 @@ Find the user's spreadsheet, and read nothing else yet. Each Google account may 
 
 Its folder is the **private folder**. Then read:
 
-1. the whole first tab, which holds the settings, and the whole tab that `tabs.actions` or `tabs.boards` names. The settings hold only one of the two;
+1. the whole first tab, which holds the settings, and the whole tab that `tabs.actions` or `tabs.boards` names. The settings hold only one of the two. Read the whole tab `tabs.reviews` too, if the settings name it;
 2. the header, the first line and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
-6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`. With both `tabs.themes` and `tabs.boards`, the `id` that `trelloReadBoard` returns for the link of each board;
+6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`. With `tabs.boards`, the `id` that `trelloReadBoard` returns for the link of each board;
 7. only if the settings name it: the whole tab `tabs.accounts`. In every case, the other Google accounts connected to Claude, as `connections`: see [references/accounts.md](references/accounts.md).
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
@@ -37,6 +37,7 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "actions": [["Action", "State"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
+ "reviews": [["Date", "Shown", "Left"]],
  "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}],
  "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}],
  "configured": ["<label of an account that holds another configuration>"]}
@@ -54,6 +55,8 @@ It prints the **window**: the time of the previous pass. Everything that moved a
 If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
 
 If it prints a **month** line, load the skill `month` too. Step 5 says when to follow it.
+
+If it prints a **review** line, load the skill `review` too. Step 9 says when to follow it.
 
 It prints the **themes** too, or says that there are none. Load the skill `themes` in both cases.
 
@@ -133,9 +136,9 @@ The user may read only the first lines, so start with what needs them. Keep this
 2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
-   3. closing questions, for cards and appointments;
+   3. closing questions, for cards and appointments, with the step left if there is one: see `board`;
    4. the first list of themes, or the change to it: see `themes`;
-   5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park, proposed closures (see `board`), proposed local rules (see `guardrails`).
+   5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park or to keep for someday, proposed closures (see `board`), proposed local rules (see `guardrails`).
 3. **Where your subjects stand**: those that moved, and those whose wake date has come or has passed. Follow [references/subjects.md](references/subjects.md).
 4. **What to know**: the months closed in this pass or still waiting, as `month` says; people who can open the documents' folder; threads left in the inbox, with the reason.
 5. **What was done**, in short:
@@ -182,6 +185,12 @@ In this order:
 6. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
+
+## 9. Review
+
+Only if the opening printed a review line, and in `live`. If the user is there, follow `review` once they have answered the questions of the briefing. Otherwise the briefing ends with one line that says it is ready.
+
+## After the close
 
 **Answers that come after the close** go straight to the journal and to the tab `tabs.closures`, after the check of step 1. They add no line to the tab of the passes. If the conversation has been idle, load `guardrails` again first: the session may have restarted without its guard.
 

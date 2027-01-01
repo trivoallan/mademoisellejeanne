@@ -79,6 +79,8 @@ Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà �
 
 ## Documentation
 
+Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas besoin de la connaître.
+
 **Comprendre**
 
 - [Votre première journée avec Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/tutoriel/premiere-journee.md)
@@ -91,6 +93,7 @@ Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà �
 - [Répondre à Jeanne et la corriger](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/repondre-et-corriger.md)
 - [Gérer ses actions](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/gerer-ses-actions.md), dans le classeur ou dans Trello
 - [Suivre un sujet](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/suivre-un-sujet.md)
+- [Faire sa revue de la semaine](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/faire-sa-revue.md)
 - [Débloquer un passage qui s'arrête](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/debloquer-un-passage.md)
 - [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
 

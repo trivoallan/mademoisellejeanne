@@ -138,6 +138,17 @@ class Guard(unittest.TestCase):
             self.refused(tool, {**label, "action": action}, state=live)
         self.refused("mcp__Gmail__create_label", {"displayName": "Home"}, state=live)
 
+    def test_creates_the_someday_column_of_a_board_of_the_settings_only(self):
+        tool, live = "mcp__Trello__trelloWriteList", {**LIVE, "someday": {"B1": "Someday"}}
+        column = {"action": "create", "boardId": "B1", "name": "Someday", "pos": 6}
+        self.allowed(tool, column, state=live)
+        self.allowed(tool, {**column, "name": "To do"}, state=SETUP)
+        for state in (LIVE, {**live, "mode": "dry-run"}, {**live, "trello": False}):
+            self.refused(tool, column, state=state)
+        for change in ({"boardId": "B2"}, {"boardId": None}, {"name": "Other"}, {"name": None}, {"action": "archive"},
+                       {"action": "update"}):
+            self.refused(tool, {**column, **change}, state=live)
+
     def test_trello_is_read_only_when_the_actions_are_in_the_spreadsheet(self):
         for state in ({**LIVE, "trello": False}, {k: v for k, v in LIVE.items() if k != "trello"}):
             for action in ("create", "update", "move", "archive", "attach_label", "detach_label"):

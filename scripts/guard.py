@@ -77,6 +77,7 @@ CHANGES = {
     "trelloWriteCard detach_label": {"cardId", "labelId"},
     "trelloWriteChecklist create": {"cardId", "name", "pos"},
     "trelloWriteBoard create_label": {"boardId", "color", "name"},
+    "trelloWriteList create": {"boardId", "name", "pos"},
     "update_doc": {"documentId", "requests", "writeControl"},
     "update_spreadsheet": {"requests", "spreadsheetId", "writeControl"},
 }
@@ -127,7 +128,7 @@ REFUSED = {
     ), _UNUSED),
     **dict.fromkeys((
         "copy_file", "copy_sheet_to_another_spreadsheet", "insert_dimension", "create_label", "trelloWriteBoard archive",
-        "trelloWriteBoard create", "trelloWriteBoard update", "trelloWriteBoard update_label", "trelloWriteInbox", "trelloWriteList",
+        "trelloWriteBoard create", "trelloWriteBoard update", "trelloWriteBoard update_label", "trelloWriteInbox",
         "trelloWritePlanner", "unmark_message_spam", "unmark_thread_spam", "untrash_message", "untrash_thread",
         "update_label", "update_message_labels",
     ), _UNUSED),
@@ -245,6 +246,10 @@ def refused_value(name, args, state):
         if args.get("boardId") not in (state.get("boards") or []):
             return "this board is not in the settings. Open the pass with its identifier in board_ids."
         return None if str(args.get("name") or "").strip() else "the label has no name. Give it the name of its theme."
+    if name == "trelloWriteList create" and state.get("mode") != "setup":
+        wanted = (state.get("someday") or {}).get(args.get("boardId"))
+        if not wanted or args.get("name") != wanted:
+            return "only the someday column of a board of the settings can be created. Let the user create any other."
     if name.endswith(("label_message", "label_thread")) and re.search(
             r"\b(TRASH|SPAM)\b", str(args.get("labelIds")).upper()):
         return _DESTROYS

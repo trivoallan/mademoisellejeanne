@@ -27,6 +27,8 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les pièces |
 | `month` | Le bouclage du mois et les échéances suivantes |
+| `review` | La revue de la semaine, et ce qui est gardé pour un jour |
+| `now` | Le choix de quoi faire maintenant |
 | `themes` | Les thèmes de la vie de l'utilisateur |
 | `facts` | La vérification d'un fait avant de l'écrire |
 | `guardrails` | Les interdits et les règles locales |

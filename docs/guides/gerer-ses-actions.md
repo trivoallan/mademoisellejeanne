@@ -20,6 +20,8 @@ Au passage suivant, Jeanne la reformule et la complète. Le briefing montre vos 
 2. Pour écarter une action, choisissez l'état « classé ». Ne supprimez pas la ligne : Jeanne pourrait reproposer l'action.
 3. Corrigez les autres cases si besoin. Écrivez les dates comme `2030-01-07`.
 
+Pour une envie sans date, choisissez l'état « un jour » : voir [la revue de la semaine](faire-sa-revue.md).
+
 La colonne « Notes » est à vous : Jeanne la lit et n'y écrit jamais.
 
 Jeanne relève vos changements au passage suivant. Rien ne vous prévient d'une échéance entre deux passages.
