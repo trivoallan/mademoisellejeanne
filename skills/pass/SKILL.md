@@ -11,6 +11,8 @@ Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `m
 
 ## 1. Open
 
+**In Antigravity**, where Google is a set of shell commands, read [references/antigravity.md](references/antigravity.md) first: it says what changes below.
+
 Find the user's spreadsheet, and read nothing else yet. Each Google account may hold one, for its own configuration. Follow [references/configurations.md](references/configurations.md): it says how to search each Drive, and which spreadsheet to open.
 
 - **None**: the assistant is not set up. Say so, and offer `setup`.

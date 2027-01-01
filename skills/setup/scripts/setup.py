@@ -4,6 +4,8 @@
     setup.py book DRAFT OUT             write the spreadsheet, from a filled-in draft
     setup.py move REPOSITORY DRAFT OUT  write it from a file kept in a repository
 
+With an OUT that ends in .json, it writes the requests that fill an empty spreadsheet.
+
 The agent fills in a copy of assets/draft.json. It uploads the result, so no cell
 is typed again on the way.
 """

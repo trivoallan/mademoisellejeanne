@@ -9,6 +9,8 @@ Ask four questions, create everything, run one pass that changes nothing, and st
 
 Write to the user in their own language, in plain words, and as "Your voice" in `guardrails` says. They know Claude and Google Drive, not this plugin, and may never have seen a command line. Do not mention scripts or files they will not open.
 
+**In Antigravity**, where Google is a set of shell commands, read [references/antigravity.md](references/antigravity.md) before step 1: it says what changes.
+
 ## 1. Say what you read, then check the ground
 
 Before you read anything, say this in a few sentences, and wait for the user's "ok":

@@ -14,7 +14,8 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
 `tools` names every tool of the connectors the session has, and `scheduled` says that
-nobody asked for this pass. The settings name either `actions` or `boards`. From `flows`
+nobody asked for this pass. In Antigravity, where Google is a set of shell commands,
+`commands` replaces `tools`: {"gmail": "refused", "gdrive": "open", ...}. The settings name either `actions` or `boards`. From `flows`
 on, each one is only there when the settings name it. `book_tabs` goes with `themes` or
 `actions`. `configured` names the accounts that hold another configuration, and `own` the
 five servers of this one, when it does not live in the main account. `review` is there
@@ -51,6 +52,16 @@ UNSAFE = {
         "batch_clear_values", "delete_draft", "delete_event", "delete_label", "mark_message_spam", "mark_thread_spam",
         "trash_file", "trash_message", "trash_thread"), "deletes"),
 }
+
+# The same in Antigravity: the rules the user pastes, one per command of Google.
+RULES = {command: f"regex:{command} mutate ({unsafe})" for command, unsafe in {
+    "gmail": "send|send-draft|send-with-attachment|reply|forward|react|trash|delete-draft|delete-label|batch-modify|"
+             "thread-modify|filter-apply",
+    "gcalendar": "delete|rsvp",
+    "gdrive": "share|remove-permission|trash|empty-trash|batch",
+    "gdocs": "share|delete-doc",
+    "gsheets": "share|delete|clear",
+}.items()}
 
 
 def window(passes, now, line=-1):
@@ -105,6 +116,15 @@ def open_tools(tools):
                       "on demand included")
     return [f"open tools  {server}: {', '.join(f'{name} ({UNSAFE[name]})' for name in sorted(names))}"
             for server, names in sorted(found.items())]
+
+
+def open_commands(commands):
+    """One line per command of Google that the user has not blocked."""
+    if set(commands) != set(RULES) or not set(commands.values()) <= {"refused", "open"}:
+        raise Refusal(f"commands must say `refused` or `open` for each of {', '.join(RULES)}. If one does not exist, "
+                      "the user installs its plugin first")
+    return [f"open tools  {command}: this rule is missing: {rule}"
+            for command, rule in RULES.items() if commands[command] == "open"]
 
 
 def to_close(months, first, now):
@@ -378,7 +398,7 @@ def read_google(data, values, now, own):
 def report(data, now):
     """The text for the agent."""
     own = read_own(data.get("own") or [])
-    unsafe = open_tools(data.get("tools"))
+    unsafe = open_commands(data["commands"]) if data.get("commands") else open_tools(data.get("tools"))
     if type(data.get("scheduled")) is not bool:
         raise Refusal("scheduled is missing: true if a scheduled task asked for this pass, false if the user did")
     values, errors, warnings = read_settings(data["settings"])
