@@ -5,6 +5,7 @@
   "plugins": [
     {
       "name": "mademoisellejeanne",
+      "displayName": "Mademoiselle Jeanne",
       "description": "Experimental personal assistant: a GTD loop and a personal file.",
       "source": {
         "source": "url",

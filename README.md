@@ -1,4 +1,4 @@
-# mademoisellejeanne
+# Mademoiselle Jeanne
 
 Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient une boucle GTD (boîte mail, board, agenda, briefing) et un dossier personnel (journal et pièces), avec Gmail, Google Agenda, Google Drive et Trello.
 
