@@ -6,10 +6,7 @@
 }
 [data-has-hero] .hero h1 {
   font-size: clamp(1.75rem, 3.4vw, 3rem);
-}
-[data-has-hero] .hero .tagline {
-  font-size: var(--sl-text-lg);
-  line-height: 1.5;
+  text-wrap: balance;
 }
 [data-has-hero] .content-panel {
   padding-block: 0.5rem;
