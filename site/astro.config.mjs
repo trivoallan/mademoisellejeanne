@@ -56,6 +56,8 @@ export default defineConfig({
       locales: { root: { label: 'Français', lang: 'fr' } },
       // The pages live outside src/content/docs/, where Starlight looks for asides.
       markdown: { processedDirs: ['../docs', './src'] },
+      // Adds the released version beside the site's name.
+      components: { SiteTitle: './src/SiteTitle.astro' },
       customCss: ['./src/steps.css', './src/accueil.css'],
       // The picture a shared link shows. Its source is apercu.html.
       head: [
