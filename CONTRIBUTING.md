@@ -1,0 +1,57 @@
+# Contribuer
+
+Ce guide mène d'un clone à une pull request prête à relire. Il suppose que vous connaissez git et Python. Pour une faille, suivez plutôt [Signaler une faille](SECURITY.md).
+
+## Préparer le clone
+
+Installez [mise](https://mise.jdx.dev), qui apporte les autres outils aux bonnes versions. Puis, une fois par clone :
+
+```bash
+mise trust && mise run setup
+```
+
+Cette commande active aussi le hook qui refuse un commit contenant un secret.
+
+## Modifier un skill ou un script
+
+1. Trouvez le fichier dans la [structure du dépôt](docs/contribuer/structure-du-depot.md).
+2. Lisez les règles en vigueur dans [AGENTS.md](AGENTS.md). Leurs raisons sont dans `docs/adr/`.
+3. Suivez le [format Agent Skills](https://agentskills.io/specification) pour un skill.
+4. Ajoutez un test pour tout changement de script.
+
+## Employer un nouvel outil de connecteur
+
+Le garde-fou refuse tout outil qu'il ne connaît pas. Dans la même pull request :
+
+1. Lisez la description de l'outil. Ne devinez pas son effet d'après son nom.
+2. Classez-le dans `scripts/guard.py` : lecture, changement ou refus. Pour un changement, listez les arguments permis.
+3. Ajoutez le test dans `tests/test_guard.py`.
+
+## Écrire la documentation
+
+- Donnez à chaque page un seul type [Diátaxis](https://diataxis.fr/) : tutoriel, guide, référence ou explication.
+- Tenez en 400 mots, avec des phrases de 25 mots au plus.
+- Employez les termes du [glossaire](docs/glossary.md).
+- Inventez tous les exemples. Ne copiez jamais un vrai mail.
+
+## Contrôler avant de pousser
+
+```bash
+mise run check
+claude plugin validate .
+```
+
+La première commande lance les tests, les règles d'écriture et les conventions. Une forme à éviter du glossaire bloque. Une longueur dépassée avertit seulement.
+
+## Ouvrir la pull request
+
+- Écrivez en français la documentation, les commits et la pull request. Gardez l'anglais pour les skills et le code.
+- Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(mail): garder les mails sans date`. Il devient le message du commit.
+- Prenez le scope, facultatif, dans la liste de `commitlint.config.mjs`.
+
+Le workflow `check` doit passer. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
+
+## Voir aussi
+
+- [Structure du dépôt](docs/contribuer/structure-du-depot.md)
+- [Publier une version](docs/contribuer/publier-une-version.md)
