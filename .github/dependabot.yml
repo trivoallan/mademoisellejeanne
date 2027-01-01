@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # One pull request a week for ontrack and its track. When a convention is
+  # new or revised, `ontrack plan` turns it red: run `ontrack apply` on it.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "@trivoallan/ontrack"
+      - dependency-name: "ontrack-engineering"
+    groups:
+      ontrack:
+        patterns: ["*"]
+    # Without it, the title takes a scope ADR-0006 does not hold.
+    commit-message:
+      prefix: chore
