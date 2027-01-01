@@ -27,7 +27,7 @@ Plan établi le 1er janvier 2027, sur `main` à la version 0.8.0. C'est un docum
 - Le passage, sa fenêtre et son briefing.
 - Le passage à blanc et le mode `live`.
 - Le dossier privé, son classeur, et le dossier des pièces.
-- L'action, qui va dans l'onglet des actions, et le fait, qui va au journal.
+- L'action, qui va dans la feuille des actions, et le fait, qui va au journal.
 - Le sujet et le thème.
 - Le garde-fou, les interdits et les règles locales.
 
@@ -201,7 +201,7 @@ Contains: Un guide par but de l'utilisateur, dépannage compris.
 Excludes: Listes exhaustives, raisons.
 
 Section: Référence (docs/reference/)
-Purpose: Décrire les faits : réglages, onglets, données, droits, termes.
+Purpose: Décrire les faits : réglages, feuilles, données, droits, termes.
 Contains: Des tables fidèles au code.
 Excludes: Conseils et marches à suivre.
 
@@ -738,13 +738,13 @@ Title: Réglages
 Path: Référence
 File: docs/reference/reglages.md
 Diátaxis classification: reference
-Purpose: Décrire chaque ligne du premier onglet du classeur.
+Purpose: Décrire chaque ligne du première feuille du classeur.
 Contents:
   - Général : mode, langue, fuseau, agenda
   - Mail : labels, date de départ, sources
   - Noms des états d'une action
   - Pièces et fichiers
-  - Noms des onglets
+  - Noms des feuilles
   - Budget
 Depends on:
   - Rien
@@ -764,7 +764,7 @@ Title: Feuilles du classeur
 Path: Référence
 File: docs/reference/classeur.md
 Diátaxis classification: reference
-Purpose: Décrire les colonnes de chaque onglet, et qui les remplit.
+Purpose: Décrire les colonnes de chaque feuille, et qui les remplit.
 Contents:
   - Actions, ou boards avec Trello
   - Index et pièces manquantes
@@ -782,7 +782,7 @@ Priority: Recommended
 Status: New
 ```
 
-Les noms d'onglets changent avec la langue de l'utilisateur. Donner le nom français et la valeur de départ.
+Les noms de feuilles changent avec la langue de l'utilisateur. Donner le nom français et la valeur de départ.
 
 #### 16. Ce que Jeanne lit, change et garde
 
@@ -1068,11 +1068,11 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 **Lot 2 : décider et comprendre**
 
-- [ ] Écrire la fiche 16, Ce que Jeanne lit, change et garde.
-- [ ] Écrire la fiche 17, Modes et garde-fou.
-- [ ] Écrire la fiche 19, Avant d'installer.
-- [ ] Écrire la fiche 20, Comment Jeanne travaille.
-- [ ] Mettre le résumé des risques avant l'installation dans le README.
+- [x] Écrire la fiche 16, Ce que Jeanne lit, change et garde.
+- [x] Écrire la fiche 17, Modes et garde-fou.
+- [x] Écrire la fiche 19, Avant d'installer.
+- [x] Écrire la fiche 20, Comment Jeanne travaille.
+- [x] Mettre le résumé des risques avant l'installation dans le README.
 
 **Lot 3 : vivre avec Jeanne**
 
