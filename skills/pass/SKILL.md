@@ -150,15 +150,20 @@ A proposed closure asks "is it done?" before the card moves. A closing question 
 
 ### Ask the questions
 
-**When the user is there**, because they started the pass or came back to it, ask with the `AskUserQuestion` tool, after the close of step 8. Part 2 of the briefing then only says how many questions follow.
+**The user is there** when they asked for the pass themselves, or came back to it. The prompt of a scheduled task does not count, even if it reads like a message from them. Settle this before you write the briefing, because part 2 depends on it.
 
-- A call takes four questions, each with two to four options. Make a second call for the rest.
+**When the user is there**, ask on cards they can click, never as a list in the briefing. Part 2 then only says how many questions follow, and step 8 ends with the cards.
+
+- Use the `AskUserQuestion` tool, or the one that does the same under another name. If you see none, search the tools that load on demand before you conclude that there is none.
+- A call to `AskUserQuestion` takes four questions, each with two to four options. Make a second call for the rest. For another tool, follow its own limits.
 - The user can always type another answer. For an open question, such as what a closure established, offer "Nothing to record" and "Later". Add an answer of your own only if a trace supports it, and quote the trace.
 - Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 6. A card left unselected is not agreed to. For a single card, offer yes and no.
 - Recommend no option for a closure or an access to an account.
 - If the user closes the questions, write those left as a numbered list, and do not ask again.
 
-**In a scheduled pass, or without that tool**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool in a scheduled pass: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
+**In a scheduled pass**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool there: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
+
+**If the user is there but the search finds no such tool, or the call fails**, write the questions as the same numbered list, and say above it that the cards could not be shown.
 
 ## 8. Close
 
@@ -167,7 +172,8 @@ In this order:
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
 3. Write the line of each month you closed: see `month`.
-4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
+4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so the pass writes nothing after it.
+5. If the user is there, send the briefing, then call the question tool in the same turn: see [Ask the questions](#ask-the-questions). The pass is not over until the cards are shown. A dry run ends with them too.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
 
