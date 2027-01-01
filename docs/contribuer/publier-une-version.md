@@ -6,6 +6,8 @@ Ce guide s'adresse au mainteneur. Il suppose que la pull request de version est 
 
 ## Écrire le texte de présentation
 
+Faites-le avant de fusionner la pull request de version. Sinon, la publication échoue en route.
+
 1. Créez ce fichier, avec le numéro de la pull request de version :
 
    ```text
@@ -13,12 +15,29 @@ Ce guide s'adresse au mainteneur. Il suppose que la pull request de version est 
    ```
 
 2. Dites ce que la version apporte, puis ce que l'utilisateur doit faire. Ne mettez pas de titre : le workflow l'ajoute.
-3. Mettez à jour la version décrite en haut du README.
-4. Fusionnez ces changements dans `main`.
+3. Fusionnez ce fichier dans `main`.
 
 ## Fusionner la pull request de version
 
-Relisez le changelog, puis fusionnez. Elle change elle-même le numéro du plugin et le tag proposé par la marketplace. Ne les modifiez jamais à la main.
+GitHub ne lance pas les tests sur cette pull request.
+
+1. Lancez-les à la main, avec son numéro :
+
+   ```sh
+   gh pr checkout NUMÉRO
+   mise run check
+   ```
+
+2. Relisez le changelog.
+3. Fusionnez.
+
+Elle change elle-même ces numéros, à ne jamais modifier à la main :
+
+- celui du plugin ;
+- le tag proposé par la marketplace ;
+- la version décrite en haut du README.
+
+Le site tire le sien du tag publié. N'écrivez aucun numéro de version dans ses pages.
 
 ## Vérifier la publication
 

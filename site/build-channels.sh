@@ -19,6 +19,9 @@ tag="${1:-}"
 # A release older than the site has no pages to show: main takes the root.
 if [ -n "$tag" ] && git cat-file -e "$tag:site/package.json" 2>/dev/null; then
   git worktree add --detach "$work/release" "$tag"
+  # v0.13.0 was tagged while this page still named 0.12.0. Later releases name no
+  # version there: remove this line once one is out.
+  sed -i.bak "s/^Version 0\.12\.0\./Version ${tag#v}./" "$work/release/docs/reference/donnees.md"
   build "$work/release" "$base" "$tag" ""
   cp -R "$work/release/site/dist" "$out"
   build . "${base}next/" main "$base"
