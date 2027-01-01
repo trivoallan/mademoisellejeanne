@@ -10,6 +10,7 @@
 | `scripts/` | Les scripts partagés | Oui |
 | `tests/` | Les tests des scripts | Non |
 | `docs/` | La documentation et les décisions | Non |
+| `site/` | Le site de documentation, construit avec `mise run build:site` | Non |
 | `.vale/` | Les règles d'écriture | Non |
 | `mise.toml` | Les outils et les commandes | Non |
 
