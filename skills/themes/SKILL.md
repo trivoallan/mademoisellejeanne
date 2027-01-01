@@ -20,7 +20,7 @@ It is in the tab `tabs.themes`, one line per theme and one per subject. The open
 | --- | --- |
 | Theme | Its name, in the user's language |
 | Subject | Empty on the line of the theme itself |
-| State | `open`, `closed` or `refused`. These words stay in English, like `live` |
+| State | `open`, `closed` or `refused`. These words stay in English |
 | Label | The name of its Trello label, once it exists. Empty for a subject, and without Trello |
 | Folder | The link of its folder in Drive, once it exists |
 

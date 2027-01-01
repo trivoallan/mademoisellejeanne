@@ -6,7 +6,7 @@ Jeanne ne veille pas en continu. Elle fait le point quand vous le demandez, et f
 
 Un point couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans point n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux points.
 
-Un point d'essai ne ferme pas la fenêtre. C'est pourquoi le premier point en `live` est le plus gros : il reprend tout depuis l'installation. Jeanne l'annonce donc avant d'agir.
+Un point d'observation ne ferme pas la fenêtre. C'est pourquoi le premier point où Jeanne agit est le plus gros : il reprend tout depuis l'installation. Elle l'annonce donc avant de commencer.
 
 ## Une action ou un fait
 
@@ -24,9 +24,9 @@ Jeanne ne voit que les traces écrites. Si le plombier a téléphoné, elle n'en
 
 Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
 
-## Elle commence par des essais
+## Elle commence par observer
 
-Chaque boîte mail a ses habitudes. Pendant un essai, une erreur coûte une ligne dans un compte rendu. En `live`, elle coûte un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
+Chaque boîte mail a ses habitudes. Tant que Jeanne observe, une erreur coûte une ligne dans un compte rendu. Quand elle agit, un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
 
 ## Tout vit chez vous
 

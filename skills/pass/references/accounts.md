@@ -21,7 +21,7 @@ It is in the tab `tabs.accounts`, one line per account other than the main one.
 | Column | What it holds |
 | --- | --- |
 | Account | The label, as Claude shows it |
-| Use | `sort`, `read` or `ignore`. These words stay in English, like `live` |
+| Use | `sort`, `read` or `ignore`. These words stay in English |
 | Since | The oldest mail to handle, like `mail.since`. Empty for `ignore` |
 | Folder | The link of a documents' folder in that account, if the user wants one. Only for `sort` |
 

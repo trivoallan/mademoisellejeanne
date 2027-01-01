@@ -12,7 +12,7 @@ Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 > - Électricité : facture rangée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
 
-> **État : à peine éprouvé.** Jeanne est expérimentale. Le mode `live`, où elle agit pour de bon, n'a servi que le 1er janvier 2027, chez une seule personne. Gardez-la en `dry-run`, son mode de départ, pour l'instant.
+> **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne. Pour l'instant, laissez-la observer, comme au départ.
 >
 > **Version décrite : la 0.12.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, mettez le plugin à jour.
@@ -21,7 +21,7 @@ Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence par des essais, et vous seul la faites passer en `live`.
+- Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto : restez en dehors de ce mode.
 - Elle se trompe parfois. C'est un logiciel expérimental, sans garantie.
 
@@ -39,7 +39,7 @@ Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blo
 
 ## Laisser Jeanne agir
 
-Après l'installation, chaque point est un essai : Jeanne dit ce qu'elle ferait, sans rien changer. Vous seul la faites passer en `live`, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
+Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle ferait, sans rien changer. Vous seul décidez de la laisser agir, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
 
 ## Documentation
 

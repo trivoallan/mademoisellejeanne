@@ -22,6 +22,11 @@ class Settings(unittest.TestCase):
             self.assertIn(text, found)
         self.assertEqual(len(found.splitlines()), 6)
 
+    def test_the_mode_in_french_or_in_english(self):
+        for written, mode in (("observer", "dry-run"), ("agir", "live"), ("Agir", "live"), ("dry-run", "dry-run"), ("live", "live")):
+            values, errors, _ = read_settings(settings(mode=written))
+            self.assertEqual((values["mode"], errors), (mode, []), written)
+
     def test_an_empty_optional_setting_is_an_error(self):
         self.assertIn("mail.since is empty", self.errors(settings(mail__since="")))
         self.assertEqual(self.errors(settings(mail__since=None)), "")

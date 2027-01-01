@@ -31,7 +31,7 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 
 ## Vérifier le rangement
 
-Au prochain point, le briefing regroupe ses lignes par thème. En `live`, le dossier d'un thème apparaît avec sa première pièce.
+Au prochain point, le briefing regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec sa première pièce.
 
 ## Voir aussi
 

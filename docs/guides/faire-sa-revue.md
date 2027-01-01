@@ -1,6 +1,6 @@
 # Faire sa revue de la semaine
 
-Le briefing dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe qu'en `live`.
+Le briefing dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe que si vous laissez Jeanne agir.
 
 > [!NOTE]
 > Cette revue n'a pas encore servi pour de vrai.

@@ -11,7 +11,7 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
-| `mode` | `dry-run` ou `live` | Oui |
+| `mode` | `observer` ou `agir` | Oui |
 | `language` | La langue de Jeanne | Oui |
 | `timezone` | Un fuseau, comme `Europe/Paris` | Oui |
 | `calendar` | L'agenda à lire et à remplir | Oui |
