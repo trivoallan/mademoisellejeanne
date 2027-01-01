@@ -1,5 +1,14 @@
 L'assistant ne demande plus de compte GitHub. Le journal, l'index, les réglages et vos règles vivent dans votre Google Drive, dans un dossier que vous seul pouvez ouvrir. Vous les lisez et les corrigez depuis votre téléphone.
 
+**Le passage mensuel**
+
+Au premier passage d'un nouveau mois, l'assistant boucle le précédent. Il réclame les pièces attendues, signale les écarts de montant et liste les échéances à venir. Il s'appuie sur une liste de ce qui revient, comme un loyer ou un salaire, qu'il vous propose et que vous acceptez.
+
+En option, il suit aussi votre budget :
+
+- Il lit les plans YNAB que vous nommez dans les réglages, sans jamais les modifier.
+- Il remplit un budget Google Sheets, seulement dans les cases que vous avez inscrites.
+
 **Ce qui change pour une installation existante**
 
 - Un dossier tenu dans un dépôt GitHub doit déménager. L'assistant recopie tout et compare. Le dépôt n'est ni modifié ni supprimé.
