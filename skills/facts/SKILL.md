@@ -39,4 +39,4 @@ The known bias is to dramatise: a report becomes a crisis, a coincidence a cause
 2. Read in full the entries you kept, not only their titles.
 3. Then search by word, in the journal, in the index and inside the documents in Drive: see `records`.
 
-If you find nothing, say where you looked and with which words. Never write that the file knows nothing. Do not replace the list of titles with a tool that returns a selection, because you cannot see what it left out.
+If an **unread** line of the index may concern the subject, open its file before you conclude. If you find nothing, say where you looked and with which words. Never write that the file knows nothing. Do not replace the list of titles with a tool that returns a selection, because you cannot see what it left out.

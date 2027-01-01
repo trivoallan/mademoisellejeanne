@@ -57,12 +57,13 @@ One table, with one line per document or series:
 | Document | The name, linked to the file in Drive, or to the folder for a series. The link is on the cell |
 | Date | The document's date, or the range of a series |
 | What it established | The facts drawn from it |
-| State | One of the four states below |
+| State | One of the five states below |
 | Note | The supplier's file name if you replaced it, the count of a series, the date a file was found gone |
 
 | State | Meaning |
 | --- | --- |
 | filed | The document is in Drive, or still in an old repository |
+| unread | The file is in Drive, listed by its name only. Nobody has opened it for the index |
 | absent | The file is gone from Drive |
 | open | A series that still receives files |
 | closed | A series that has ended |
@@ -93,6 +94,8 @@ Folders follow the user's themes, such as `home/` or `car/`, never the type of d
 - a **recurring series**, whose files keep only their period: `home/rent-notices/2030-01.pdf`;
 - a **counterpart** whose documents pile up: `home/building-manager/`.
 
+**The user's own folders come first.** In a folder they arranged, file a document where they would look for it, even if they sort by year or by type. Create a folder only when none of theirs fits, and say so in the briefing. The name of the file still follows the section above.
+
 To file one:
 
 1. Check who can open the folder: see below.
@@ -104,12 +107,13 @@ Never put a document in the private folder. An index line without a link is a do
 
 ## Who can open the documents' folder
 
-Check at every pass, before you file anything:
+Check the folder at every pass, before you file anything. Check a subfolder too, just before you file in it: it can be more open than the folder.
 
-- **Anyone with the link, or a whole organisation**, can open the folder or a file in it: file nothing. Say so first in the briefing. The user closes the access in Drive.
+- **Anyone with the link, or a whole organisation**, can open the folder: file nothing. If it is only a subfolder, file nothing in that one. Say so first in the briefing. The user closes the access in Drive.
 - **Named people** can open it: go on, and name them in the briefing.
+- **A file already there is open** by a link or to an organisation, and its folder is not: go on filing. Name the file in the briefing, with its link, and write the date you did so in the note of its index line. Do not repeat it at every pass.
 
-If you cannot tell, file nothing.
+If you cannot tell for a folder, file nothing in it.
 
 ## What the user changed in Drive
 
@@ -122,6 +126,21 @@ At every pass, compare the folder and its subfolders with the index, by the iden
 | A line whose file is gone | Set its state to absent, with the date in the note, and ask once in the briefing whether it was meant |
 
 If the user did not mean to lose the file, list it in `wanted` too, and leave its index line absent. When it comes back, file it, update that line, and remove it from `wanted`.
+
+### Many files at once
+
+A folder the user already had, adopted at setup or moved inside later, brings its files all at once. When **more than 20 files** are missing from the index, do not open them:
+
+1. Add one line per file, with its name and link, and the state **unread**. Leave the date and what it established empty, even if the name suggests them. Do not group them into a series.
+2. Skip the shortcuts: they point to files outside the folder.
+3. Propose no new name or folder for them, now or later. Draw no missing document from them, and no gap in a series.
+4. Give their number in the briefing, by subfolder, and not one line each. In a dry run, give it in the report, and list them again at the next pass.
+
+If the pass cannot list them all, say how many are left. The next pass goes on.
+
+**Open an unread file when a subject needs it**: a card, a mail, a question or a flow that it may settle. Then fill in its date and what it established, and set it to filed. Until then, its name is a hint and never a source.
+
+### The user's own files
 
 Rename or move the user's file only after they agree. Drive may refuse, because you did not create it: then they do it themselves.
 
@@ -136,6 +155,7 @@ Go on with the pass. The threads whose document you could not file stay in the i
 `index` and `wanted` describe the same inventory and must agree. Before you write:
 
 - check that a document you are about to list as missing is not already filed, in the index and in Drive;
+- open an unread file whose name may be that document, before you list it as missing;
 - check that a document you draw a conclusion from is actually in Drive. If it is not, list it as wanted.
 
 When a document arrives, it enters `index` and leaves `wanted`: empty the cells of its line, because nothing removes a line. Ignore empty lines when you read. The document enters with what it established. Only an absent document the user wants back is in both.

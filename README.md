@@ -12,7 +12,7 @@ Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il tient
 Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans votre Google Drive, à deux endroits :
 
 - **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
-- **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient.
+- **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient. Ce dossier peut être neuf, ou [celui que vous avez déjà](#partir-dun-dossier-déjà-rempli).
 
 | Mode | Ce que l'assistant peut faire par les connecteurs |
 | --- | --- |
@@ -53,11 +53,23 @@ Utilisez Cowork ou Claude Code. Dans le chat classique de Claude, le garde-fou n
 
 [Ajoutez le plugin](#obtenir-le-plugin) sur votre compte Claude, ouvrez une conversation, et demandez « installe mademoisellejeanne ».
 
-L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le nom du dossier. Il crée ensuite les deux dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
+L'assistant pose quatre questions : la langue, le fuseau, l'agenda et le dossier des pièces. Il crée ensuite ce qui manque : les dossiers Drive, le classeur, le journal, un board et des labels, puis fait un premier passage à blanc. Avant de lire quoi que ce soit, il dit ce qu'il va lire et attend votre « ok ». S'il est interrompu, redemandez-lui l'installation : il reprend où il en était.
 
 Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils sont. La date se change dans le classeur, à la ligne `mail.since`.
 
 **Pour qu'il puisse agir**, lisez quelques comptes rendus, puis écrivez vous-même `live` à la ligne `mode` du classeur. Le garde-fou refuse que l'assistant le fasse à votre place.
+
+### Partir d'un dossier déjà rempli
+
+Vos documents sont déjà dans un dossier Google Drive ? Donnez son lien pendant l'installation. L'assistant l'adopte tel quel :
+
+- il ne renomme, ne déplace et ne supprime rien de ce qui s'y trouve ;
+- il inscrit chaque fichier dans l'index par son nom, et ne l'ouvre que si un sujet le demande ;
+- il range les nouvelles pièces dans vos sous-dossiers, et n'en crée un que si aucun ne convient.
+
+Le dossier doit vous appartenir, et il n'y en a qu'un. L'assistant peut ouvrir tout ce qu'il contient : sortez-en d'abord ce qu'il ne doit pas voir. Les personnes avec qui vous le partagez verront aussi les pièces qu'il ajoute.
+
+Après l'installation, glissez votre ancien dossier dans celui des pièces. Le passage suivant l'inscrit de la même façon.
 
 ### Ranger par thème
 

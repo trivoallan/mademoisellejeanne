@@ -65,6 +65,13 @@ class Book(Case):
         self.assertIn("Boards!B2", text)
         self.assertEqual(len(read_boards(tabs["Boards"])[1]), 1)
 
+    def test_keeps_the_link_of_an_adopted_folder(self):
+        link = "https://drive.google.com/drive/folders/THEIRS"
+        self.draft["settings"]["drive.url"] = link
+        text = book(self.draft, self.out, NOW)
+        self.assertEqual(read_settings(load(self.out)[0]["Settings"])[0]["drive.url"], link)
+        self.assertNotIn("drive.url", text)
+
     def test_the_draft_knows_every_required_setting(self):
         required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
         self.assertEqual(set(self.draft["settings"]), required | {"tabs.flows", "tabs.months", "tabs.themes"})

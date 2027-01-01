@@ -67,6 +67,11 @@ class Report(unittest.TestCase):
         self.refused("shared (anyone)", permissions={**private, "RULES": [OWNER, {"type": "anyone", "role": "reader"}]})
         self.refused("journal was not read", permissions={**private, "JOURNAL": []})
 
+    def test_refuses_the_private_folder_as_the_documents_folder(self):
+        for folder in ("PRIVATE", "RULES", "REPORTS"):
+            self.refused("drive.url is the private folder",
+                         settings=settings(drive__url=f"https://drive.google.com/drive/folders/{folder}"))
+
     def test_warns_about_an_unknown_setting(self):
         self.assertIn("'x'", report(opening(settings=[*settings(), ["x", "y"]]), NOW)[0])
 
