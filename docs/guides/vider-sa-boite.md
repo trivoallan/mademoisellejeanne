@@ -52,7 +52,7 @@ Rien n'est supprimé. Un courriel archivé quitte la boîte de réception, et la
 - **Un paquet** : dites « remets les courriels de cette boutique ».
 - **Toute la séance** : dites « remets le grand tri du 15 janvier ».
 
-Dans Claude, Jeanne donne le lien, et vous remettez les courriels dans la boîte. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.
+Dans Claude, Jeanne donne le lien, et vous remettez les courriels dans la boîte. Au-delà de 50 conversations, triez d'abord les résultats par « Les plus récents » : sinon, Gmail cache le lien qui sélectionne tout. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.
 
 ## Voir aussi
 

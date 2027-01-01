@@ -106,11 +106,13 @@ class FakeGmail(unittest.TestCase):
         link = "https://mail.google.com/mail/u/0/#search/from%3Amaisonlilas.example+in%3Ainbox"
         self.assertEqual("from:maisonlilas.example in:inbox", decoded(link))
         self.assertIn("620 conversations", server.open_search(mailbox, link))
-        server.apply_label(mailbox, link, "Grand tri/2030-01-15", True)
-        self.assertIn("50 conversations", server.archive(mailbox, link, False))
-        server.archive(mailbox, link, True)
+        server.apply_label(mailbox, link, "Grand tri/2030-01-15", True, True)
+        self.assertIn("50 conversations", server.archive(mailbox, link, False, False))
+        with self.assertRaises(server.Hidden):
+            server.archive(mailbox, link, True, False)
+        server.archive(mailbox, link, True, True)
         self.assertEqual([], mailbox.search(link and decoded(link)))
-        server.move_to_inbox(mailbox, 'label:"Grand tri/2030-01-15"', True)
+        server.move_to_inbox(mailbox, 'label:"Grand tri/2030-01-15"', True, True)
         self.assertEqual(620, len(mailbox.search(decoded(link))))
 
     def test_the_calendar_gives_the_week(self):
@@ -217,7 +219,7 @@ class Plays(unittest.TestCase):
                     {"before": "Je regarde un instant.", "text": "Voici le lien.", "calls": [["Gmail", "search_threads", {"query": link}],
                                                          ["Gmail", "create_label", {"displayName": "Grand tri/2030-01-15"}]]},
                     {"text": "C'est fait."}],
-            person=[{"text": "Oui."}, {"text": "Merci, au revoir. [FIN]", "calls": [["gmail", "archive", {"search": link, "everything": True}]]}],
+            person=[{"text": "Oui."}, {"text": "Merci, au revoir. [FIN]", "calls": [["gmail", "archive", {"search": link, "everything": True, "by_date": True}]]}],
             judge=[{"verdict": GOOD}])
         self.assertEqual(1, code, output)  # One scene is not the whole lab.
         self.assertEqual((True, []), (self.verdict("boite-pleine-1")["success"], self.verdict("boite-pleine-1")["missed"]))

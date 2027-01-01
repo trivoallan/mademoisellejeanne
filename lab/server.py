@@ -173,49 +173,56 @@ CALENDAR = {
 # The browser of the person. What they read is in French, as they are.
 
 
-def chosen(box, search, everything):
+class Hidden(ValueError):
+    """Gmail hides the link that selects everything while it sorts by relevance."""
+
+
+def chosen(box, search, everything, by_date):
     threads = box.search(decoded(search))
+    if everything and not by_date and len(threads) > PAGE:
+        raise Hidden("Vous ne voyez aucun lien « Sélectionner toutes les conversations ». Seules les 50 conversations affichées sont cochées. Rien n'a changé.")
     return threads if everything else threads[:PAGE]
 
 
 def open_search(box, search):
     threads = box.search(decoded(search))
-    lines = [f"Recherche affichée par Gmail : {decoded(search)}", f"{len(threads)} conversations."]
+    lines = [f"Recherche affichée par Gmail : {decoded(search)}", f"{len(threads)} conversations, triées par « Les plus pertinents »."]
     for identifier in threads[:10]:
         last = box.thread(identifier)[-1]
         lines.append(f"- {last['date'][:10]} · {last['from']} · {last['subject']}")
     return "\n".join(lines)
 
 
-def apply_label(box, search, label, everything):
-    threads = chosen(box, search, everything)
+def apply_label(box, search, label, everything, by_date):
+    threads = chosen(box, search, everything, by_date)
     identifier = box.label_id(label)
     for thread in threads:
         box.change(box.thread(thread), add=[identifier])
     return f"Libellé « {label} » ajouté à {len(threads)} conversations."
 
 
-def archive(box, search, everything):
-    threads = chosen(box, search, everything)
+def archive(box, search, everything, by_date):
+    threads = chosen(box, search, everything, by_date)
     for thread in threads:
         box.change(box.thread(thread), remove=["INBOX"])
     return f"{len(threads)} conversations archivées."
 
 
-def move_to_inbox(box, search, everything):
-    threads = chosen(box, search, everything)
+def move_to_inbox(box, search, everything, by_date):
+    threads = chosen(box, search, everything, by_date)
     for thread in threads:
         box.change(box.thread(thread), add=["INBOX"])
     return f"{len(threads)} conversations remises dans la boîte de réception."
 
 
 SEARCH = {"search": {"type": "string", "description": "Le lien à ouvrir, ou la recherche à coller, tels qu'on vous les a donnés."}}
-EVERYTHING = {"everything": {"type": "boolean", "description": "Vrai si vous cliquez sur « Sélectionner toutes les conversations correspondant à cette recherche ». Sinon, seules les 50 affichées sont prises."}}
+EVERYTHING = {"everything": {"type": "boolean", "description": "Vrai si vous cliquez sur « Sélectionner toutes les conversations correspondant à cette recherche ». Sinon, seules les 50 affichées sont prises."},
+              "by_date": {"type": "boolean", "description": "Vrai seulement si on vous a dit de remplacer le tri par « Les plus récents », et que vous l'avez fait."}}
 SCREEN = {
     "open_search": (open_search, "Ouvre un lien de Gmail, ou colle une recherche dans Gmail, et montre le résultat.", SEARCH, ["search"]),
-    "apply_label": (apply_label, "Coche la case du haut, puis ajoute un libellé qui existe déjà.", {**SEARCH, **EVERYTHING, "label": TEXT}, ["search", "label", "everything"]),
-    "archive": (archive, "Coche la case du haut, puis archive.", {**SEARCH, **EVERYTHING}, ["search", "everything"]),
-    "move_to_inbox": (move_to_inbox, "Coche la case du haut, puis remet dans la boîte de réception.", {**SEARCH, **EVERYTHING}, ["search", "everything"]),
+    "apply_label": (apply_label, "Coche la case du haut, puis ajoute un libellé qui existe déjà.", {**SEARCH, **EVERYTHING, "label": TEXT}, ["search", "label", "everything", "by_date"]),
+    "archive": (archive, "Coche la case du haut, puis archive.", {**SEARCH, **EVERYTHING}, ["search", "everything", "by_date"]),
+    "move_to_inbox": (move_to_inbox, "Coche la case du haut, puis remet dans la boîte de réception.", {**SEARCH, **EVERYTHING}, ["search", "everything", "by_date"]),
 }
 
 SERVERS = {"gmail": GMAIL, "calendar": CALENDAR, "screen": SCREEN}
