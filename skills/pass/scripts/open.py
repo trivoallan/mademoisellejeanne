@@ -7,6 +7,7 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
      "settings": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
+     "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}],
      "board_ids": {"<link of a board>": "<its id>"}, "book_tabs": [{"title": "...", "sheetId": 0}],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
@@ -190,23 +191,41 @@ def read_subjects(data, values, boards):
 
 
 def read_google(data, values):
-    """The lines about the Google accounts, what the guard must know of them, and the errors."""
-    if "tabs.accounts" not in values:
-        return [], {}, []
-    if not data.get("accounts"):
-        return [], {}, [f"the tab {values['tabs.accounts']!r} was not read, header included"]
-    accounts, errors = read_accounts(data["accounts"])
+    """The lines about the other Google accounts, what the guard allows in them, the errors and the warnings."""
+    accounts, errors, warnings = [], [], []
+    if "tabs.accounts" in values:
+        if not data.get("accounts"):
+            return [], {}, [f"the tab {values['tabs.accounts']!r} was not read, header included"], []
+        accounts, errors = read_accounts(data["accounts"])
     taken = {drive_id(values["drive.url"]): "already the folder of another account",
              **dict.fromkeys((data["folder"], *(drive_id(values[f"files.{name}"]) for name in ("rules", "dry_runs"))),
                              "the private folder, or a folder in it")}
+    lines, servers, kinds = [], {}, set()
+    uses = {account["account"].casefold(): account["use"] for account in accounts}
+    for connection in data.get("connections") or []:
+        server, name = connection["server"], connection["account"].strip()
+        kind = (name.casefold(), server.rpartition("_")[0])
+        if kind in kinds:
+            errors.append(f"two connections of {kind[1]} are both called {name!r}: the user renames one of them in Claude")
+        kinds.add(kind)
+        if name.casefold() not in uses:
+            uses[name.casefold()] = "ignore"
+            lines.append(f"account     {name}: connected, not chosen. Do not read it, and tell the user once: see the sheet accounts")
+        if uses[name.casefold()] != "ignore":
+            servers[server] = uses[name.casefold()]
+            lines.append(f"  tools     {server}: {name}, {servers[server]}")
     for account in accounts:
+        name = account["account"]
         if folder := drive_id(account["folder"]):
             if folder in taken:
-                errors.append(f"account {account['address']}: its folder is {taken[folder]}")
+                errors.append(f"account {name}: its folder is {taken[folder]}")
             taken.setdefault(folder, "already the folder of another account")
-    lines = [f"account     {a['address']}: {a['use']}" + (f", folder {a['folder']}" if a["folder"] else "")
-             for a in accounts]
-    return lines, {"accounts": {a["address"].casefold(): a["use"] for a in accounts}} if accounts else {}, errors
+        since = f", only `after:{account['since'].replace('-', '/')}`" if account["since"] else ""
+        lines.append(f"account     {name}: {account['use']}{since}" + (f", folder {account['folder']}" if folder else ""))
+        if account["use"] != "ignore" and name.casefold() not in {found for found, _ in kinds}:
+            warnings.append(f"the account {name!r} has no tools here: begin the briefing with it, and go on without it")
+    labels = [value for key, value in values.items() if key.startswith("mail.labels.") or key == "mail.draft_label"]
+    return lines, {"accounts": servers, "labels": labels} if servers else {}, errors, warnings
 
 
 def report(data, now):
@@ -224,8 +243,9 @@ def report(data, now):
         subjects, labels, wrong, doubts = read_subjects(data, values, boards)
         steps, allowed = steps + subjects, {**allowed, **labels}
         errors, warnings = errors + wrong, warnings + doubts
-        accounts, known, wrong = read_google(data, values)
-        steps, allowed, errors = accounts + steps, {**allowed, **known}, errors + wrong
+        accounts, known, wrong, doubts = read_google(data, values)
+        steps, allowed = accounts + steps, {**allowed, **known}
+        errors, warnings = errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
     journal = drive_id(values["files.journal"])

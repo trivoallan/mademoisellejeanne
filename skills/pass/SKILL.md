@@ -26,7 +26,7 @@ Its folder is the **private folder**. Then read:
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
 6. only if the settings name it: the whole tab `tabs.themes`, the title and `sheetId` of each tab of the spreadsheet, and the `id` that `trelloReadBoard` returns for the link of each board;
-7. only if the settings name it: the whole tab `tabs.accounts`.
+7. only if the settings name it: the whole tab `tabs.accounts`. In every case, the other Google accounts connected to Claude, as `connections`: see [references/accounts.md](references/accounts.md).
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -40,7 +40,7 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
  "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}], "board_ids": {"<link of the board>": "<its id>"},
- "accounts": [["Account"]]}
+ "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}]}
 JSON
 ```
 
@@ -56,14 +56,7 @@ If it prints a **month** line, load the skill `month` too. Step 5 says when to f
 
 It prints the **themes** too, or says that there are none. Load the skill `themes` in both cases.
 
-If it prints **account** lines, the user has several Google accounts. Each line says what they allow in one:
-
-| Word | What you may do there |
-| --- | --- |
-| `main` | Everything a pass does. The spreadsheet, the journal and the private folder live there |
-| `sort` | Sort its mail and write in its calendar, as in the main account. File its documents in its own folder if the line gives one, and otherwise in the main Drive |
-| `read` | Read, and change nothing. An event goes in the main calendar, and the text of a reply in the briefing |
-| `ignore` | Nothing. Do not read it |
+If it prints **account** lines, the user has several Google accounts. Follow [references/accounts.md](references/accounts.md): it says what you may do in each.
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 

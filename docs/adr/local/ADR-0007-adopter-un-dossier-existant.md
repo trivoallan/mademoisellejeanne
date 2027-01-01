@@ -25,7 +25,7 @@ Le connecteur Drive pèse sur le choix. Sur trois dossiers créés par l'utilisa
 
 L'utilisateur peut donner le lien de son dossier pendant l'installation. L'assistant l'adopte tel quel, comme dossier des pièces.
 
-- **Un seul dossier**, qui appartient à l'utilisateur. Un dossier reçu en partage est refusé, comme la racine de Drive.
+- **Un seul dossier**, qui appartient à l'utilisateur. Un dossier reçu en partage est refusé, comme la racine de Drive. Si l'utilisateur fait trier un deuxième compte Google, ce compte peut aussi avoir le sien.
 - **L'existant ne bouge pas.** Les nouvelles pièces vont dans les sous-dossiers de l'utilisateur.
 - **Au-delà de 20 fichiers inconnus**, l'index les liste par leur nom, avec l'état « non lu ». L'assistant en ouvre un quand un sujet le demande.
 - **Un vieux fichier ouvert par lien public** est signalé, sans arrêter les dépôts. Seul un dossier ou un sous-dossier public les arrête. Ce point précise l'[ADR-0006, dossier sur Google Drive](ADR-0006-dossier-sur-google-drive.md).

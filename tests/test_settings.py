@@ -98,21 +98,17 @@ class Settings(unittest.TestCase):
         self.assertIn("header line", read_months([["2030-01", "x"]])[1][0])
 
     def test_accounts(self):
-        head, main = ["Account", "Use", "Folder"], ["alex@example.com", "main"]
-        folder = "https://drive.google.com/drive/folders/CLUB"
-        club = ["club@example.com", "sort", folder]
-        accounts, errors = read_accounts([head, main, club, ["work@example.com", "read"], ["old@example.com", "ignore"]])
-        self.assertEqual(([a["use"] for a in accounts], errors), (["main", "sort", "read", "ignore"], []))
+        head, day, folder = ["Account", "Use", "Since", "Folder"], "2030-01-01", "https://drive.google.com/drive/folders/CLUB"
+        club = ["Club", "sort", day, folder]
+        accounts, errors = read_accounts([head, club, ["Work", "read", day], ["Old", "ignore"]])
+        self.assertEqual(([a["use"] for a in accounts], errors), (["sort", "read", "ignore"], []))
         self.assertEqual(read_accounts([head]), ([], []))
-        for rows, reason in (([club], "exactly one"), ([main, ["sam@example.com", "main"]], "exactly one"),
-                             ([main, ["Alex@Example.com", "read"]], "there twice"),
-                             ([main, ["club", "read"]], "is not an address"),
-                             ([main, ["club@example.com", "trier"]], "must be main, sort, read, ignore"),
-                             ([main, ["club@example.com", ""]], "use is empty"),
-                             ([main, ["club@example.com", "read", folder]], "only a sorted account"),
-                             ([[*main, folder]], "drive.url")):
+        for rows, reason in (([club, ["club", "ignore"]], "there twice"), ([["Club", "trier"]], "must be sort, read, ignore"),
+                             ([["Club", ""]], "use is empty"), ([["Club", "read"]], "since is empty"),
+                             ([["Club", "sort", "x"]], "is not a date"),
+                             ([["Club", "read", day, folder]], "only a sorted account")):
             self.assertIn(reason, "\n".join(read_accounts([head, *rows])[1]), rows)
-        self.assertIn("header line", read_accounts([main])[1][0])
+        self.assertIn("header line", read_accounts([club])[1][0])
 
     def test_themes(self):
         head = ["Theme", "Subject", "State", "Label", "Folder"]

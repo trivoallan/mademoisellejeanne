@@ -10,7 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from helpers import SKILLS
-from settings import BOARD, FLOW, MONTH, SETTINGS, THEME, read_boards, read_settings
+from settings import ACCOUNT, BOARD, FLOW, MONTH, SETTINGS, THEME, read_boards, read_settings
 from setup import Refusal, book, move
 from workbook import MAIN, RELS
 
@@ -51,7 +51,7 @@ class Book(Case):
         text = book(self.draft, self.out, NOW)
         tabs, _ = load(self.out)
         self.assertEqual(list(tabs), ["Settings", "Boards", "Index", "Wanted", "Passes", "Closures", "Flows", "Months",
-                                      "Themes"])
+                                      "Themes", "Accounts"])
         values, errors, warnings = read_settings(tabs["Settings"])
         self.assertEqual((values["mode"], values["mail.since"], warnings), ("setup", "2029-12-08", []))
         self.assertEqual(values["drive.name"], 'Éphémère & "co"')
@@ -72,12 +72,19 @@ class Book(Case):
         self.assertEqual(read_settings(load(self.out)[0]["Settings"])[0]["drive.url"], link)
         self.assertNotIn("drive.url", text)
 
+    def test_writes_the_accounts_with_their_first_day(self):
+        self.draft["accounts"] = [{"account": "Club", "use": "sort"}, {"account": "Old", "use": "ignore"}]
+        book(self.draft, self.out, NOW)
+        rows = load(self.out)[0]["Accounts"]
+        self.assertEqual([row[:3] for row in rows[1:]], [["Club", "sort", "2029-12-08"], ["Old", "ignore", ""]])
+
     def test_the_draft_knows_every_required_setting(self):
         required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
-        self.assertEqual(set(self.draft["settings"]), required | {"tabs.flows", "tabs.months", "tabs.themes"})
+        self.assertEqual(set(self.draft["settings"]), required | {"tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts"})
         self.assertEqual(len(self.draft["headers"]["flows"]), len(FLOW))
         self.assertEqual(len(self.draft["headers"]["months"]), len(MONTH))
         self.assertEqual(len(self.draft["headers"]["themes"]), len(THEME))
+        self.assertEqual(len(self.draft["headers"]["accounts"]), len(ACCOUNT))
         self.assertEqual(list(self.draft["boards"][0]), list(BOARD))
 
     def test_refuses_a_bad_draft(self):

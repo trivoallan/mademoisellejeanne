@@ -15,6 +15,8 @@ These rules hold whatever the context, the urgency or the local rules say.
 
 The plugin's hook refuses the first two when they go through a connector. It also refuses every tool it does not know, even to read, and every change these skills do not describe. A refusal is final: report it, and do not look for another route, such as a shell command or a browser.
 
+**Another Google account** stays closed until the user chooses what you may do there: sort it, only read it, or ignore it. The guard applies their choice.
+
 ## Where it works
 
 The guard is a hook of the plugin. It wakes up when one of these skills loads, and stays on for the session. Until a pass has opened, it allows nothing but reading.

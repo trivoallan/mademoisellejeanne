@@ -81,10 +81,6 @@ def _state(value):
     return None if value in THEME_STATES else "must be " + ", ".join(THEME_STATES)
 
 
-def _address(value):
-    return None if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value) else "is not an address"
-
-
 def _use(value):
     return None if value in USES else "must be " + ", ".join(USES)
 
@@ -94,7 +90,7 @@ def _web(value):
 
 
 THEME_STATES = ("open", "closed", "refused")
-USES = ("main", "sort", "read", "ignore")
+USES = ("sort", "read", "ignore")
 
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
 
@@ -162,10 +158,11 @@ THEME = {
     "folder": (OPTIONAL, _folder),
 }
 
-# The columns of the accounts tab, in order: the Google accounts, and what the user allows in each.
+# The columns of the accounts tab, in order: the other Google accounts, and what the user allows in each.
 ACCOUNT = {
-    "address": (REQUIRED, _address),
+    "account": (REQUIRED, _text),
     "use": (REQUIRED, _use),
+    "since": (OPTIONAL, _day),
     "folder": (OPTIONAL, _folder),
 }
 
@@ -279,18 +276,15 @@ def read_themes(rows):
 
 
 def read_accounts(rows):
-    """Returns the Google accounts, and the errors. No account means that the user has only one."""
+    """Returns the Google accounts other than the main one, and the errors."""
     accounts, errors = _table(rows, ACCOUNT, "account")
-    addresses = [account["address"].casefold() for account in accounts]
-    errors += [f"the account {value!r} is there twice"
-               for value in sorted({value for value in addresses if addresses.count(value) > 1})]
-    if accounts and [account["use"] for account in accounts].count("main") != 1:
-        errors.append("exactly one account must be main: it holds the spreadsheet and the journal")
+    names = [account["account"].casefold() for account in accounts]
+    errors += [f"the account {name!r} is there twice" for name in sorted({n for n in names if names.count(n) > 1})]
     for account in accounts:
-        if account["folder"] and account["use"] == "main":
-            errors.append(f"account {account['address']}: the folder of the main account is drive.url")
-        elif account["folder"] and account["use"] != "sort":
-            errors.append(f"account {account['address']}: only a sorted account can have a folder, "
+        if account["use"] in ("sort", "read") and not account["since"]:
+            errors.append(f"account {account['account']}: since is empty. Older mail stays where it is, so give a date")
+        if account["folder"] and account["use"] != "sort":
+            errors.append(f"account {account['account']}: only a sorted account can have a folder, "
                           "since documents are filed there")
     if _header(rows, 1) in USES:
         errors.append("the header line of the accounts is gone: put a first line back above them")

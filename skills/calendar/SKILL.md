@@ -19,6 +19,8 @@ An appointment is a moment when the user must be present. It lives in the calend
 
 **If a card describes an appointment**, move it to the calendar. Copy its instructions word for word into the event's description, with its `Context` pointer. List the instructions you moved in the briefing. Archive the card only once the event exists. Keep no identifier to link the two.
 
+**With several Google accounts**, look in the calendar of each account the opening lets you read. The event goes in the calendar of the account the message came from, or in the main one if that account is only read.
+
 ## What a past event says
 
 Nothing, except that it was planned. It does not prove that the user was there, what was said, or what came of it.
