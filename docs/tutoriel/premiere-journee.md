@@ -2,8 +2,6 @@
 
 À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier briefing et répondu à une question. Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
 
-Tous les exemples sont inventés.
-
 ## Avant de commencer
 
 Suivez [Installer Jeanne](../guides/installer-jeanne.md) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).

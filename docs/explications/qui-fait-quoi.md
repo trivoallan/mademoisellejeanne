@@ -17,7 +17,7 @@ L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce qu
 
 ## Le trajet d'un courriel
 
-Prenons un exemple inventé : le plombier vous envoie son devis.
+Prenons un exemple : le plombier vous envoie son devis.
 
 ![Le plombier envoie son devis dans Gmail. Vous écrivez « fais le point » dans Claude. Jeanne trouve le devis, le classe dans Drive, note son montant et archive le courriel. Dans Claude, elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après les travaux, la facture arrive dans Gmail. Vous redemandez un point. Jeanne classe la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
 
