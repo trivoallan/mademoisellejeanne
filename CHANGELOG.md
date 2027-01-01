@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.8.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.7.1...v0.8.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **board:** suivre les actions dans le classeur, Trello en option ([#78](https://github.com/trivoallan/mademoisellejeanne/issues/78)) ([d1f7c8a](https://github.com/trivoallan/mademoisellejeanne/commit/d1f7c8ab3e12fb47a23d8d2ff25b30f66befbf72)), refs [#76](https://github.com/trivoallan/mademoisellejeanne/issues/76)
+* **pass:** suivre plusieurs comptes Google, au choix de l'utilisateur ([#66](https://github.com/trivoallan/mademoisellejeanne/issues/66)) ([98cb526](https://github.com/trivoallan/mademoisellejeanne/commit/98cb526a2fe8b4edef0f3b90f432401873020007))
+* **pass:** tenir plusieurs configurations sur un même compte Claude ([#77](https://github.com/trivoallan/mademoisellejeanne/issues/77)) ([9958831](https://github.com/trivoallan/mademoisellejeanne/commit/9958831df77bdac21499b318355dc77af83b9884))
+
 ## [0.7.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.7.0...v0.7.1) (2027-01-01)
 
 
