@@ -49,7 +49,7 @@ in:inbox older_than:30d -has:attachment -is:starred
 1. List the kept senders: `label:"Clear-out/Kept"`. Leave those groups out.
 2. Read one page of 50 threads of the base, in `THREAD_VIEW_SUMMARY`. Note the senders that come back.
 3. Exclude them with `-from:`, and read one more page. Add `before:` to reach older years. Stop at six pages, or once you have ten senders. A page is large: never read the whole inbox.
-4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Count the identifiers, page after page, up to ten pages. Keep a running total after each page: 50, 100, 150, and so on. While the user waits, you may show it once. The pages you read in steps 2 and 3 do not count. Announce the last total, and nothing above it: "at least 450" at 450, "more than 500" only at 500 with a next page. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
+4. For each sender, search the base with `from:` and `THREAD_VIEW_IDS_ONLY`. Read pages of 50, five at most. If the last page you read has a next page, stop there and say "several hundred conversations", with no number. If the pages end before that, add them up and give the exact count. Never confirm a number the user gives as if you had counted it. Never quote `resultCountEstimate`: on 1 January 2027 it said 201 where there were 164.
 
 **If the base returns nothing**, confirm it with a second search, `in:inbox older_than:30d`, then say that no old mail fills this inbox. Look at the recent mail once. If one machine fills it, such as a site that sends notifications, offer to archive its mail without the 30-day limit. Do it only if the user says yes, for that sender alone. Otherwise stop there.
 
@@ -74,7 +74,7 @@ Two kinds need care:
 
 Number them, biggest first. For each, give the count, the year of the oldest mail you saw, two or three real subjects, and your advice with its reason.
 
-> **1. Example Shop, advertising** · more than 500 conversations, since 2018. "Winter sale", "Last chance". I would archive it: these offers are over.
+> **1. Example Shop, advertising** · several hundred conversations, since 2018. "Winter sale", "Last chance". I would archive it: these offers are over.
 
 If you do not know a sender, say so, show three subjects, and give no advice. The user decides.
 
