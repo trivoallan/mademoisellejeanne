@@ -9,6 +9,8 @@ Ask four questions, create everything, run one pass that changes nothing, and st
 
 Write to the user in their own language, in plain words. They know GitHub and Claude Code, not this plugin.
 
+In a Claude chat the guard does not load. Stop before the first question, as `guardrails` says under "Where it works".
+
 ## 1. Check the ground
 
 - **Connectors.** Make one read with each of Gmail, Google Calendar and Trello. If one is missing or signed out, name it, say where to connect it, and wait.

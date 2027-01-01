@@ -42,6 +42,18 @@ Il ne trie que les mails des 30 derniers jours. Les plus anciens restent où ils
 
 Pour qu'il puisse agir, lisez quelques comptes rendus, puis demandez-lui de passer en `live`.
 
+### Obtenir le plugin
+
+Dans Claude Code, la marketplace `trivoallan` propose la dernière version publiée :
+
+```
+/plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
+```
+
+Dans Cowork et les sessions cloud, importez le zip de la [dernière version](https://github.com/trivoallan/mademoisellejeanne/releases/latest) sur votre compte Claude, sous *Personnaliser > Plugins*.
+
+Le plugin refuse de travailler dans le chat de Claude, car le garde-fou ne s'y charge pas.
+
 ### À la main
 
 Dans un dépôt GitHub privé :
@@ -56,7 +68,9 @@ Dans un dépôt GitHub privé :
 
 ## Limites du garde-fou
 
-Le garde-fou voit les appels aux connecteurs et les juge à leur nom et à leurs arguments. Il ne voit ni les commandes shell ni les actions dans un navigateur, et il a besoin de `python3`.
+Le garde-fou se charge dans Claude Code et Cowork, pas dans le chat de Claude. Là, seule une consigne écrite retient l'assistant.
+
+Il voit les appels aux connecteurs et les juge à leur nom et à leurs arguments. Il ne voit ni les commandes shell ni les actions dans un navigateur, et il a besoin de `python3`.
 
 ## Développement
 
@@ -83,7 +97,7 @@ Les skills suivent le [format Agent Skills](https://agentskills.io/specification
 1. Déposez `docs/releases/vX.Y.Z/highlights.md` sur `main` : ce que la version apporte et ce que l'utilisateur doit faire. Pas de titre, le workflow l'ajoute.
 2. Fusionnez la PR de version. La version GitHub contient alors le changelog, ce texte et le zip à importer sur claude.ai.
 
-Le numéro de version de `.claude-plugin/plugin.json` ne se modifie jamais à la main.
+La PR de version met aussi à jour le tag que propose la marketplace, dans `.claude-plugin/marketplace.json`. Ce tag et le numéro de version de `.claude-plugin/plugin.json` ne se modifient jamais à la main.
 
 ## Licence
 

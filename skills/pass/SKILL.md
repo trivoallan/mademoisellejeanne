@@ -9,6 +9,8 @@ A pass reads everything, sorts what came in, looks for what is missing, and repo
 
 Write to the user in the `language` set in `jeanne.json`. Before you start, load the skills `guardrails`, `facts`, `board`, `calendar`, `mail` and `records`. Then read every local rule the opening script lists. A local rule wins over a skill, except over a prohibition in `guardrails`.
 
+In a Claude chat the guard does not load. Stop there, as `guardrails` says under "Where it works".
+
 ## 1. Open
 
 Before you read anything else, run [scripts/open.py](scripts/open.py). Stay in the user's repository, and give the full path of the script, which is in the folder of this skill:
