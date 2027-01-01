@@ -4,6 +4,7 @@
   "include-component-in-tag": false,
   "bump-minor-pre-major": true,
   "pull-request-title-pattern": "chore: version ${version}",
+  "pull-request-header": "**Avant de fusionner** : le texte de présentation (`docs/releases/vX.Y.Z/highlights.md`) est-il dans `main` ? Sinon, la publication échoue en route. [Le guide](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/contribuer/publier-une-version.md) dit quoi faire.",
   "changelog-sections": [
     { "type": "feat", "section": "Nouveautés" },
     { "type": "fix", "section": "Corrections" },
