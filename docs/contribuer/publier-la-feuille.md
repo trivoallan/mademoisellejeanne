@@ -15,13 +15,13 @@ La feuille que les gens copient est un modèle hébergé dans un compte Google. 
 Faites une copie, et essayez dans cette copie. Comptez, archivez une petite ligne, puis remettez-la.
 
 > [!WARNING]
-> Ne lancez jamais le compte dans le modèle : il contiendrait vos expéditeurs, et tout le monde les copierait.
+> Ne lancez jamais le compte dans le modèle, et ne partez jamais d'une feuille d'essai. Vider les cases visibles ne suffit pas : vos expéditeurs restent dans des colonnes et une feuille cachées.
 
 ## Partager
 
 1. Partagez le modèle en lecture à toute personne qui a le lien.
 2. Dans son adresse, remplacez `/edit` et la suite par `/copy`.
-3. Mettez cette adresse dans le skill `declutter` et dans le guide de la feuille. Ils seront écrits avec elle : sans adresse, Jeanne ne propose pas la feuille.
+3. Mettez cette adresse dans `skills/declutter/references/sheet.md` et `docs/guides/vider-une-tres-grosse-boite.md`.
 
 Après un changement du script, recopiez les deux fichiers dans le modèle. Les copies déjà faites gardent l'ancien.
 
