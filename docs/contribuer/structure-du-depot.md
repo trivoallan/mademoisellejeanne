@@ -9,6 +9,7 @@
 | `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Non |
 | `skills/` | La méthode, en anglais | Oui |
 | `scripts/` | Les scripts partagés et le contrôle des skills | Non |
+| `clear-out-sheet/` | Le script Google de [la feuille du grand tri](publier-la-feuille.md) | Non |
 | `tests/` | Les tests des scripts | Non |
 | `docs/` | La documentation et les décisions | Non |
 | `site/` | Le site de documentation, construit avec `mise run build:site` | Non |
