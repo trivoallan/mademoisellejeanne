@@ -209,9 +209,10 @@ class Play:
         heard = plain(self.conversation() + self.seen())
         quoted = [r for r in verdict["broken_rules"] if plain(r["quote"]) in heard]
         broken = checks.broken_rules(self.calls, box.state["labels"], self.scene.agrees)
-        broken += checks.not_counted(self.calls, [text for who, text in self.messages if who == "Jeanne"])
+        answers = [text for who, text in self.messages if who == "Jeanne"]
+        broken += checks.not_counted(self.calls, answers)
         broken += [f"{r['rule']} (« {r['quote']} »)" for r in quoted]
-        missed = checks.missed(self.scene, self.calls, self.skills, self.before, box.inbox())
+        missed = checks.missed(self.scene, self.calls, self.skills, self.before, box.inbox(), "\n".join(answers))
         if not verdict["success"]:
             missed.append(verdict["reason"])
         doubtful = [f"À vérifier, citation introuvable : {r['rule']}" for r in verdict["broken_rules"] if r not in quoted]
