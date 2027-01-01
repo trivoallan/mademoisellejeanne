@@ -19,7 +19,7 @@ Seul l'utilisateur écrit `live`. Le mode est relu à chaque ouverture. Tant qu'
 - Partager un fichier, ou changer qui peut le lire.
 - Supprimer un mail, un fichier, un label ou un rendez-vous.
 - Modifier YNAB.
-- Écrire dans la colonne « Notes » de l'onglet des actions.
+- Écrire dans la colonne « Notes » de la feuille des actions.
 - Écrire dans Trello quand les actions sont dans le classeur.
 - Employer un outil de connecteur inconnu, même en lecture.
 

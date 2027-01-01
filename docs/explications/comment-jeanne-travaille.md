@@ -10,7 +10,7 @@ Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage 
 
 ## Une action ou un fait
 
-« Demander le devis au plombier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur onglet, les faits dans le journal, avec leur date et leur source.
+« Demander le devis au plombier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur feuille, les faits dans le journal, avec leur date et leur source.
 
 Cette séparation explique la question de clôture. Quand une action se termine, Jeanne demande ce qu'elle a établi, pour que le fait survive à l'action.
 

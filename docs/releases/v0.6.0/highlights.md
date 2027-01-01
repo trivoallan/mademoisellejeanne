@@ -10,7 +10,7 @@ Jeanne les garde dans un document du dossier privé, et ne repose pas la questio
 
 **Vos thèmes, dès les passages à blanc**
 
-Jeanne note les thèmes que vous acceptez ou refusez dans l'onglet des thèmes de votre classeur, et non plus dans un document à part. Si vous aviez déjà accepté une liste, elle la recopie dans l'onglet au prochain passage. Vous pourrez alors mettre l'ancien document à la corbeille.
+Jeanne note les thèmes que vous acceptez ou refusez dans la feuille des thèmes de votre classeur, et non plus dans un document à part. Si vous aviez déjà accepté une liste, elle la recopie dans la feuille au prochain passage. Vous pourrez alors mettre l'ancien document à la corbeille.
 
 **Ce que vous devez faire**
 

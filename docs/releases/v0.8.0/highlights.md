@@ -2,9 +2,9 @@ Jeanne se passe maintenant de Trello. Elle peut aussi suivre plusieurs comptes G
 
 **Vos actions dans le classeur**
 
-Une nouvelle installation range vos actions dans un onglet « Actions » du classeur. Il n'y a plus de compte Trello à créer. Trello reste possible : demandez-le pendant l'installation.
+Une nouvelle installation range vos actions dans une feuille « Actions » du classeur. Il n'y a plus de compte Trello à créer. Trello reste possible : demandez-le pendant l'installation.
 
-Si vous utilisez déjà Trello, rien ne change. Pour passer à l'onglet, ouvrez une conversation neuve et demandez « déménage mes actions de Trello vers le classeur ». Vos boards restent tels quels.
+Si vous utilisez déjà Trello, rien ne change. Pour passer au classeur, ouvrez une conversation neuve et demandez « déménage mes actions de Trello vers le classeur ». Vos boards restent tels quels.
 
 **Plusieurs comptes Google**
 
