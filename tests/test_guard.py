@@ -248,6 +248,7 @@ class Guard(unittest.TestCase):
         self.refused(sort + "send_message", state=live)
         for tool in ("label_thread", "create_draft", "create_label"):
             self.refused(read + tool, label if tool == "label_thread" else {}, state=live)
+        self.refused("mcp__Gmail_2__label_thread", label, state={**LIVE, "accounts": {"Gmail_2": "read"}})
         # Without an open pass, no other account is read.
         for state in ({}, SETUP, LIVE, DRY):
             self.refused(sort + "get_thread", thread, state=state)

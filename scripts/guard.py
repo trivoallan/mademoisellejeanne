@@ -21,10 +21,6 @@ PLUGIN = "mademoisellejeanne:"
 # Claude's own plumbing. These servers reach nobody but the user.
 INTERNAL = {"hearthbot", "claude-code-remote", "memory"}
 
-# When the user connects several accounts to one connector, the server of each
-# other account ends with an identifier. The main account keeps the plain name.
-OTHER_ACCOUNT = re.compile(r".+_[0-9a-f]{8}")
-
 # What the guard knows about the connectors. A tool is recognised by its own name,
 # because the name of its server depends on the account. Any tool missing from
 # these three tables is refused, reads included.
@@ -275,7 +271,7 @@ def writes_a_theme(name, args, state):
 def refused_account(server, name, state):
     """Why a call is refused for the account it reaches, or None."""
     use = (state.get("accounts") or {}).get(server)
-    if not OTHER_ACCOUNT.fullmatch(server) or use == "sort" or (use == "read" and name in READS):
+    if (use is None and not session.OTHER_ACCOUNT.fullmatch(server)) or use == "sort" or (use == "read" and name in READS):
         return None
     if use == "read":
         return "the user only lets you read this account. Put the text in the briefing, or use the main account."

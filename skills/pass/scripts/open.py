@@ -190,7 +190,7 @@ def read_subjects(data, values, boards):
     return lines, state, errors, warnings
 
 
-def read_google(data, values):
+def read_google(data, values, now):
     """The lines about the other Google accounts, what the guard allows in them, the errors and the warnings."""
     accounts, errors, warnings = [], [], []
     if "tabs.accounts" in values:
@@ -204,6 +204,8 @@ def read_google(data, values):
     uses = {account["account"].casefold(): account["use"] for account in accounts}
     for connection in data.get("connections") or []:
         server, name = connection["server"], connection["account"].strip()
+        if not session.OTHER_ACCOUNT.fullmatch(server):
+            errors.append(f"the server {server!r} does not look like another account: the guard could not tell it apart")
         kind = (name.casefold(), server.rpartition("_")[0])
         if kind in kinds:
             errors.append(f"two connections of {kind[1]} are both called {name!r}: the user renames one of them in Claude")
@@ -220,10 +222,12 @@ def read_google(data, values):
             if folder in taken:
                 errors.append(f"account {name}: its folder is {taken[folder]}")
             taken.setdefault(folder, "already the folder of another account")
+        if account["since"] > f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}":
+            errors.append(f"account {name}: since is in the future: {account['since']!r}")
         since = f", only `after:{account['since'].replace('-', '/')}`" if account["since"] else ""
         lines.append(f"account     {name}: {account['use']}{since}" + (f", folder {account['folder']}" if folder else ""))
-        if account["use"] != "ignore" and name.casefold() not in {found for found, _ in kinds}:
-            warnings.append(f"the account {name!r} has no tools here: begin the briefing with it, and go on without it")
+        if account["use"] != "ignore" and (name.casefold(), "Gmail") not in kinds:
+            warnings.append(f"the account {name!r} has no Gmail tools here: begin the briefing with it, and go on without it")
     labels = [value for key, value in values.items() if key.startswith("mail.labels.") or key == "mail.draft_label"]
     return lines, {"accounts": servers, "labels": labels} if servers else {}, errors, warnings
 
@@ -243,7 +247,7 @@ def report(data, now):
         subjects, labels, wrong, doubts = read_subjects(data, values, boards)
         steps, allowed = steps + subjects, {**allowed, **labels}
         errors, warnings = errors + wrong, warnings + doubts
-        accounts, known, wrong, doubts = read_google(data, values)
+        accounts, known, wrong, doubts = read_google(data, values, now)
         steps, allowed = accounts + steps, {**allowed, **known}
         errors, warnings = errors + wrong, warnings + doubts
     if errors + more:
@@ -286,8 +290,10 @@ def report(data, now):
 def main():
     try:
         session_id, before = session.current()
-        if before.get("mode") == "live":  # until this opening has succeeded
-            session.write(session_id, {})
+        # Until this opening has succeeded, nothing is live and no other account is open.
+        closed = {} if before.get("mode") == "live" else {k: v for k, v in before.items() if k not in ("accounts", "labels")}
+        if closed != before:
+            session.write(session_id, closed)
         text, state = report(json.load(sys.stdin), datetime.now(timezone.utc))
         session.write(session_id, state)
         print(text)

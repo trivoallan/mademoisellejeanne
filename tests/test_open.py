@@ -184,12 +184,16 @@ class Accounts(unittest.TestCase):
             self.assertNotIn("accounts", state)
 
     def test_an_account_that_does_not_answer_does_not_stop_the_pass(self):
-        self.assertIn("'Club' has no tools here", self.open(self.CLUB, ["Old", "ignore"])[0])
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, ["Old", "ignore"])[0])
+        drive = [{**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}]
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, connections=drive)[0])
         self.assertNotIn("'Old'", self.open(self.CLUB, ["Old", "ignore"])[0])
 
     def test_refuses_a_tab_it_cannot_trust(self):
         for rows, changes, reason in (((), {"accounts": None}, "'Accounts' was not read"),
                                       ((["Club", "sort"],), {}, "since is empty"),
+                                      ((["Club", "read", "2030-01-08"],), {}, "in the future"),
+                                      ((self.CLUB,), {"connections": [{**self.GMAIL, "server": "Gmail_2"}]}, "tell it apart"),
                                       ((self.CLUB,), {"connections": [self.GMAIL, {**self.GMAIL, "server": "Gmail_ffffffff"}]},
                                        "both called"),
                                       (([*self.CLUB, self.FOLDER + "RULES"],), {}, "private folder"),
@@ -272,6 +276,11 @@ class Script(unittest.TestCase):
         self.wake({"mode": "live"})
         self.assertEqual(self.open(opening(passes=[])).returncode, 1)
         self.assertEqual(json.loads(self.file.read_text()), {})
+
+    def test_a_refused_opening_closes_the_other_accounts(self):
+        self.wake({"mode": "dry-run", "accounts": {"Gmail_0a1b2c3d": "read"}, "labels": []})
+        self.assertEqual(self.open(opening(passes=[])).returncode, 1)
+        self.assertEqual(json.loads(self.file.read_text()), {"mode": "dry-run"})
 
     def test_a_refused_opening_lets_a_setup_go_on(self):
         self.wake({"mode": "setup", "book": "BOOK"})

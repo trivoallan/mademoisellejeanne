@@ -14,6 +14,11 @@ import re
 from pathlib import Path
 
 
+# When the user connects several accounts to one connector, the server of each
+# other account ends with an identifier. The main account keeps the plain name.
+OTHER_ACCOUNT = re.compile(r".+_[0-9a-f]{8}")
+
+
 class Refusal(Exception):
     """The assistant must stop here, and say why."""
 
