@@ -32,8 +32,6 @@ Elle ouvre aussi quelques mails envoyés ces 12 derniers mois, pour trouver une 
 
 Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. Dans Claude, c'est vous qui archivez. Dans Antigravity, elle archive les paquets que vous nommez.
 
-Pour une très grosse boîte, [une feuille à copier](../guides/vider-une-tres-grosse-boite.md) compte, archive et met à la corbeille à votre demande. Elle garde les adresses des expéditeurs et quelques objets, dans votre compte Google. Jeanne lit cette feuille et y écrit ses conseils.
-
 ## Ce qu'elle change
 
 | Moment | Changements |

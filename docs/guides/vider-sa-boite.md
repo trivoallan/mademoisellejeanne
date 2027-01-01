@@ -45,7 +45,6 @@ Dans Claude, Jeanne donne le lien, et vous remettez les mails dans la boîte. Da
 
 ## Voir aussi
 
-- [Vider une très grosse boîte avec une feuille](vider-une-tres-grosse-boite.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
 - [Accueil](../../README.md)

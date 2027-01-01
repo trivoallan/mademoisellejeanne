@@ -15,7 +15,6 @@ const DAILY = guides(
   'suivre-un-sujet',
   'faire-sa-revue',
   'vider-sa-boite',
-  'vider-une-tres-grosse-boite',
   'debloquer-jeanne',
   'arreter-jeanne',
 );

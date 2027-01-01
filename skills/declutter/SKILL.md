@@ -105,7 +105,7 @@ For a group they keep, add the "kept" label to the newest message, with `label_m
 
 ## 6. Go on, go back, or stop
 
-After the groups, offer the next five, putting one back, or stopping here. For a very large inbox, a sheet counts and archives faster. After the first group, if more than 1,000 conversations remain, read [references/sheet.md](references/sheet.md). Long sessions use up the user's plan: say so after ten groups, and suggest another day.
+After the groups, offer the next five, putting one back, or stopping here. Long sessions use up the user's plan: say so after ten groups, and suggest another day.
 
 **To put a group back**, give a link to its sender and the dated label. The user selects everything and moves it to the inbox. To put back a whole session, search for the label alone. The mails return to their own date, not to the top.
 
