@@ -1,6 +1,6 @@
 # Mademoiselle Jeanne
 
-Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
+Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
 Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 
@@ -9,7 +9,7 @@ Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 > - École : attestation d'assurance demandée avant vendredi. Je l'ai trouvée dans votre dossier « École ».
 >
 > **Ce qui a été fait**
-> - Électricité : facture rangée, 84 € à payer le 15.
+> - Électricité : facture classée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
 
 Six pages courtes montrent [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).

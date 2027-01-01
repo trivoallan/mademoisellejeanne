@@ -1,12 +1,12 @@
-# Ranger vos papiers
+# Classer vos papiers
 
-Factures, contrats, attestations : Jeanne les range dans votre Google Drive, et retient ce qu'ils disent. Les exemples sont inventés.
+Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et retient ce qu'ils disent. Les exemples sont inventés.
 
 ## Retrouver un papier
 
-Elle range ceux qui arrivent par mail dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
+Elle classe ceux qui arrivent par mail dans un dossier à vous, [par thème](../guides/ranger-par-theme.md) : maison, voiture, école. Un index en garde la liste.
 
-> **Jeanne :** « La facture d'électricité est rangée dans Maison : 84 €, à payer le 15. »
+> **Jeanne :** « La facture d'électricité est classée dans Maison : 84 €, à payer le 15. »
 
 ## Savoir ce qui manque
 
@@ -24,7 +24,7 @@ Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/m
 
 > **Jeanne :** « L'abonnement de téléphone est passé de 15 à 19 €. Est-ce normal ? »
 
-Elle ne range pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 ## Voir aussi
 

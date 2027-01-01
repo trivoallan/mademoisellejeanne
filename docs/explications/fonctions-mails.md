@@ -4,7 +4,7 @@ Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boî
 
 ## Trier ce qui arrive
 
-À chaque point, elle lit les nouveaux mails, leur met un label et archive ce qui n'attend rien de vous. Elle ne range pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+À chaque point, elle lit les nouveaux mails, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 > **Jeanne :** « L'école demande une attestation avant vendredi. Les 41 publicités sont archivées. »
 
@@ -29,5 +29,5 @@ Un mail archivé n'est pas supprimé. Un paquet entier peut [retrouver sa place]
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Ranger vos papiers](fonctions-rangement.md)
+- [Classer vos papiers](fonctions-classement.md)
 - [Accueil](../../README.md)

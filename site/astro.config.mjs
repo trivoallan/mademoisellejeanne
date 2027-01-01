@@ -12,7 +12,7 @@ const FEATURES = [
   'ce-que-jeanne-sait-faire',
   'fonctions-suivi',
   'fonctions-mails',
-  'fonctions-rangement',
+  'fonctions-classement',
   'fonctions-point',
   'fonctions-controle',
   'fonctions-adaptation',

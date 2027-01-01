@@ -4,7 +4,7 @@ Jeanne aide de six façons. Chacune a sa page, courte, avec des exemples invent�
 
 - **[Suivre vos affaires](fonctions-suivi.md)** : savoir où en est un devis, relancer, choisir quoi faire maintenant.
 - **[Trier vos mails](fonctions-mails.md)** : voir ce qui demande une réponse, et vider une boîte pleine.
-- **[Ranger vos papiers](fonctions-rangement.md)** : retrouver une facture, un montant ou une date.
+- **[Classer vos papiers](fonctions-classement.md)** : retrouver une facture, un montant ou une date.
 - **[Faire le point](fonctions-point.md)** : tout passer en revue, puis répondre à quelques questions.
 - **[Vous laisser la main](fonctions-controle.md)** : observer d'abord, apprendre de vos corrections, ne rien envoyer.
 - **[S'adapter à vous](fonctions-adaptation.md)** : partir de vos comptes et de vos dossiers.
