@@ -16,7 +16,9 @@ Un passage programmé lit vos mails sans que vous soyez là. Anthropic [déconse
 
 Lancez aussi vous-même le premier passage en `live` : c'est le plus gros.
 
-Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le passage programmé lit sans rien changer. Un compte Claude gratuit n'a pas de tâches programmées.
+Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le passage programmé lit sans rien changer.
+
+Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rappel dans votre agenda, avec la phrase « fais un passage ».
 
 ## Programmer le passage
 
