@@ -58,7 +58,7 @@ It also prints the **mode**. In a dry run, follow every step but change nothing 
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
 
-If the user is there and was never asked, ask now what they fear they have forgotten. [references/subjects.md](references/subjects.md) says how, and how to follow a subject until its end. Read it at every pass.
+Read [references/subjects.md](references/subjects.md) at every pass: it says how to follow a subject until its end.
 
 ## 2. Read the board, the calendar, then the documents
 
@@ -125,7 +125,7 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
 1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
-2. **What needs an answer**, the matters the user feared they had forgotten first: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments;
