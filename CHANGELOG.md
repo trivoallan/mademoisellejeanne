@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.3.0...v0.4.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **guard:** n'accepter que les outils connus ([#19](https://github.com/trivoallan/mademoisellejeanne/issues/19)) ([fb875fa](https://github.com/trivoallan/mademoisellejeanne/commit/fb875fa0647c85c7ecbefaf6b0c350a8c30e5704))
+* **records:** rassembler la forme du journal et de l'index ([#16](https://github.com/trivoallan/mademoisellejeanne/issues/16)) ([d642b4d](https://github.com/trivoallan/mademoisellejeanne/commit/d642b4d0fb506ba9775ca290bbec5861bd2e567f))
+
+
+### Corrections
+
+* **mail:** garder un mail en boîte tant que sa pièce n'est pas rangée ([#17](https://github.com/trivoallan/mademoisellejeanne/issues/17)) ([9750948](https://github.com/trivoallan/mademoisellejeanne/commit/975094857788f99696be5cbc46b648b24591ee02))
+
 ## [0.3.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.2.0...v0.3.0) (2027-01-01)
 
 
