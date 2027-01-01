@@ -5,7 +5,7 @@ description: How the assistant finds the themes of the user's life in their mail
 
 # Themes
 
-A **theme** is a lasting area of the user's life, such as Home, Car or School. A **subject** is one matter inside a theme, such as Home > Works. One list serves everywhere:
+A **theme** is a lasting area of the user's life, such as Home, Car or School. A **subject** is one matter followed from its start to its end, such as Home > Works. `pass` follows it as soon as it exists. This list only holds the subjects that have earned a folder. One list serves everywhere:
 
 - the theme is the label of the cards, and groups the lines of the briefing;
 - themes and subjects are the folders of the documents.
@@ -80,7 +80,7 @@ In `live`, create what an accepted theme needs, when a first card or document ca
 Ask **one question about themes per pass**, at most. Choose the first that applies:
 
 1. **A new theme**, when three cards or documents fit none.
-2. **A new subject**, when three documents of a theme concern the same matter. Until then they stay in the folder of the theme.
+2. **A folder for a subject**, when three documents of a theme concern the same matter. Until then they stay in the folder of the theme.
 3. **A theme to close**, when nothing has touched it for a year. Write `closed` once the user agrees. Its label and its folder stay where they are.
 
 **A refused theme never comes back**, under this name or another. A closed one may be proposed again if new traces appear.
