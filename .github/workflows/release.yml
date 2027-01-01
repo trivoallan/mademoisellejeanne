@@ -1,0 +1,66 @@
+name: release
+
+# Keeps a release pull request open. Merging it tags vX.Y.Z and creates the
+# GitHub release, which then gets the zip of the plugin and its highlights.
+# Configuration: release-please-config.json.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      # release-please labels its pull request.
+      issues: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # With the built-in token, the release pull request starts no workflow.
+      # The repository must let GitHub Actions create pull requests
+      # (Settings > Actions > General).
+      - id: release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+
+  complete:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.release-please.outputs.tag_name }}
+    steps:
+      # main and not the tag: highlights committed late are found by a re-run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Attach the zip to import on claude.ai
+        run: |
+          file="mademoisellejeanne-${TAG#v}.zip"
+          git archive --format=zip -o "$file" "$TAG" .claude-plugin LICENSE README.md examples hooks scripts skills
+          gh release upload "$TAG" "$file" --clobber
+      - name: Head the release notes with the highlights
+        run: |
+          file="docs/releases/${TAG}/highlights.md"
+          if [ ! -f "$file" ]; then
+            echo "::error::$file is missing. Commit it to main, then re-run this job."
+            exit 1
+          fi
+          gh release view "$TAG" --json body --jq .body > changelog.md
+          if grep -q '^## Highlights$' changelog.md; then
+            echo "The highlights are already there."
+            exit 0
+          fi
+          { printf '## Highlights\n\n'; cat "$file"; printf '\n'; cat changelog.md; } > notes.md
+          gh release edit "$TAG" --notes-file notes.md

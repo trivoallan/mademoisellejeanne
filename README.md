@@ -62,6 +62,15 @@ npx --no-install ontrack check
 
 Skills follow the [Agent Skills format](https://agentskills.io/specification), and `python3 scripts/check_skills.py` checks them. A script that one skill runs lives in that skill. The others stay in `scripts/`: claude.ai refuses a plugin with a top-level `bin/` folder.
 
+### Releases
+
+[release-please](https://github.com/googleapis/release-please) keeps a pull request titled `chore: release X.Y.Z` open once `main` holds a `feat` or a `fix`. To release:
+
+1. Commit `docs/releases/vX.Y.Z/highlights.md` to `main`: what the version brings and what its user must do. No title, the workflow adds one.
+2. Merge the release pull request. The GitHub release then holds the changelog, the highlights and the zip to import on claude.ai.
+
+The version in `.claude-plugin/plugin.json` is never edited by hand.
+
 ## License
 
 [AGPL-3.0-or-later](LICENSE)
