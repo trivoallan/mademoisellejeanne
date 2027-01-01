@@ -18,6 +18,8 @@ Bonjour Jeanne
 
 Elle se présente et demande si elle peut jeter un coup d'œil. Répondez « ok ». Elle propose alors une seule chose à alléger, souvent les mails d'un gros expéditeur. Acceptez, ou dites ce qui vous pèse.
 
+Ce tri se fait dans Gmail, depuis un ordinateur. Si vous êtes sur un téléphone, dites-le à Jeanne : elle cherche autre chose à alléger.
+
 À la fin, elle propose de s'installer. Dites oui. Elle annonce quatre réglages.
 
 ## 2. Vérifiez les quatre réglages
