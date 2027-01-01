@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.9.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.8.0...v0.9.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* le plugin ne refuse plus lui-même aucun appel. Bloquez les outils dangereux dans Claude avant de mettre à jour.
+
+### Nouveautés
+
+* ouvrir Jeanne aux comptes gratuits, sans hook ([#101](https://github.com/trivoallan/mademoisellejeanne/issues/101)) ([9948523](https://github.com/trivoallan/mademoisellejeanne/commit/9948523531238ef63e83b3878a9045ee87a13264))
+* **pass:** faire une revue de la semaine et garder des envies pour un jour ([#99](https://github.com/trivoallan/mademoisellejeanne/issues/99)) ([9c6ce26](https://github.com/trivoallan/mademoisellejeanne/commit/9c6ce2604b3f5fa084ce314dd19b354cc7907c64)), refs [#98](https://github.com/trivoallan/mademoisellejeanne/issues/98)
+
 ## [0.8.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.7.1...v0.8.0) (2027-01-01)
 
 
