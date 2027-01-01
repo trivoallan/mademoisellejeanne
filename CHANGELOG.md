@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.4.0...v0.5.0) (2027-01-01)
+
+
+### Nouveautés
+
+* **pass:** boucler le mois et préparer le suivant ([#38](https://github.com/trivoallan/mademoisellejeanne/issues/38)) ([a1e58eb](https://github.com/trivoallan/mademoisellejeanne/commit/a1e58ebf249e375242b6cfeb4eddb12987e7a53a))
+* **pass:** mettre les questions en tête du briefing ([#37](https://github.com/trivoallan/mademoisellejeanne/issues/37)) ([094a2ec](https://github.com/trivoallan/mademoisellejeanne/commit/094a2ec1f6b26a2fee2916d14dc86e173d7dba19))
+* **pass:** trouver les thèmes de l'utilisateur et ranger avec ([#42](https://github.com/trivoallan/mademoisellejeanne/issues/42)) ([b6e6d24](https://github.com/trivoallan/mademoisellejeanne/commit/b6e6d24707180108c8bd9848442c8f55d818e996))
+* **records:** adopter un dossier Drive déjà rempli ([#41](https://github.com/trivoallan/mademoisellejeanne/issues/41)) ([23e0002](https://github.com/trivoallan/mademoisellejeanne/commit/23e000237c363ee0ca38af5552b409a3235526ed))
+* **records:** ranger tout le dossier sur Google Drive ([#31](https://github.com/trivoallan/mademoisellejeanne/issues/31)) ([303f985](https://github.com/trivoallan/mademoisellejeanne/commit/303f98538ec11f59a50849eed544ec9c3ab5ee65))
+
+
+### Corrections
+
+* interroger sur les accès aux comptes et sur le périmètre du board ([#35](https://github.com/trivoallan/mademoisellejeanne/issues/35)) ([acaaf3f](https://github.com/trivoallan/mademoisellejeanne/commit/acaaf3f508c4a7df6e320a2fb465cb491279f593))
+* préciser ce que nomme la quatrième question ([#40](https://github.com/trivoallan/mademoisellejeanne/issues/40)) ([510fbf7](https://github.com/trivoallan/mademoisellejeanne/commit/510fbf77b0e006d8fe736b0c51e294fdad1d90a9))
+
 ## [0.4.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.3.0...v0.4.0) (2027-01-01)
 
 
