@@ -6,22 +6,22 @@ summary: >-
   Pin every tool outside the package manager, with its checksum, in one
   committed place. Recommended: a script for one tool, mise or aqua for
   several.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0025
 traits:
   tools:
-    manager:
+    manager: mise
 ---
 
 # Tools outside the package manager
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -96,56 +96,25 @@ Two limits to know before choosing:
 - With aqua, a checksum missing from `aqua-checksums.json` is added on
   first download. Review the file's diff as you would a lockfile's.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended. There are four tools: Node, uv, gitleaks and Vale.
 
-In place of this block, also write what keeps the pins current (rule 4).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It lists the tools your rulings name
-outside the package manager. They are the value of `secrets.guard`
-([ADR-0015](ADR-0015-secrets.md)) and of `forge.audit`
-([ADR-0011](ADR-0011-forge-and-ci.md)). Each counts when its ADR is accepted
-and not superseded, unless the value is `none`.
-
-- with `mise`, it runs `mise which` for each tool and prints the binary mise
-  pins. It fails on `gitleaks` or `zizmor` when mise does not provide it. Any
-  other value is only noted when mise does not find it: its binary may have
-  another name;
-- with `script` or `aqua`, it lists the tools and says their pins are not
-  verified;
-- with `none`, it fails when a tool is listed.
-
-The checks of ADR-0015 and ADR-0011 take their tool from the same place:
-from mise when this ADR rules `mise`, from the `PATH` otherwise. Never from
-`node_modules/.bin`, where any npm package's bin may sit.
+**What keeps the pins current:** a person. They change the version in `mise.toml`,
+run `mise lock`, and commit both files in the same pull request.
 
 ## Consequences
 
 ### Positive
 
-- An agent that needs a tool an ADR names knows where its version is, and
-  how to install it. That holds in a session as on a runner.
-- The workstation, the runner and the session run the same binary.
-- A tool's version moves in a pull request, with its checksum.
+- The same versions, with their checksums, on a workstation, in CI and in an agent session.
 
 ### Negative
 
-- One more file to keep current, by a means Dependabot does not offer.
-- With a manager, one more binary to pin and to trust.
-- A new platform (a contributor on another architecture) needs its own
-  checksum before the tool installs there.
+- mise has to be installed before the first commit: the hook needs it.
+- Nothing proposes an update of these tools.
 
 ### Neutral
 
-- `ontrack-engineering-check ADR-0025` verifies, with `mise`, that the tools
-  `secrets.guard` and `forge.audit` name are pinned. Review still covers a
-  tool another trait or a local ADR names, and a tool whose binary has
-  another name than the value. It covers the pins under `script` and `aqua`,
-  and rule 4.
-- ontrack-engineering installs no tool by ruling this; each repository writes its
-  script or its manager's files.
+- mise's own version is in `mise.toml` and in the workflows, and moves in all of them at once.
 
 ## Alternatives Considered
 

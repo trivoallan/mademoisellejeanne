@@ -6,6 +6,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # ADR-0018, dependencies, rule 2. The same in the two entries below.
+    cooldown:
+      default-days: 3
     allow:
       - dependency-name: "@trivoallan/ontrack"
       - dependency-name: "ontrack-engineering"
@@ -13,5 +16,25 @@ updates:
       ontrack:
         patterns: ["*"]
     # Without it, the title takes a scope ADR-0006 does not hold.
+    commit-message:
+      prefix: chore
+  # Keeps the commit SHAs of the actions current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: chore
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
     commit-message:
       prefix: chore

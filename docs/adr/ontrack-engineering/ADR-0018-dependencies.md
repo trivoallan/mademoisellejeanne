@@ -6,23 +6,23 @@ summary: >-
   Keep dependencies pinned and updated by a bot. Recommended: Dependabot,
   with a three-day cooldown, and automerge for patches that pass the
   checks.
-status: proposed
+status: accepted
 revision: 2
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0018
 traits:
   dependencies:
-    updater:
-    automerge:
+    updater: dependabot
+    automerge: none
 ---
 
 # Dependencies
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -131,58 +131,22 @@ updates:
 **Dependabot updates a SHA pin, it does not create one.** An action
 written `@v4` stays a tag; rule 3 of ADR-0011 is still enforced by review.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-that the files they imply are committed, not what those files say:
-
-- `dependencies.updater`: with `dependabot`, `.github/dependabot.yml` (or
-  `.yaml`); with `renovate`, a `renovate.json`, `renovate.json5`,
-  `.renovaterc`, `.renovaterc.json`, or one of the first two under `.github/`;
-- `dependencies.automerge`: with `patch` or `minor` and `dependabot`, a
-  workflow uses `dependabot/fetch-metadata`. **In GitHub Actions**, it also
-  reads that "Allow auto-merge" is on in the repository settings, which
-  `gh pr merge --auto` needs and which changes with no pull request. Give the
-  step the job's token (`GH_TOKEN: ${{ github.token }}`); read access is
-  enough. Outside GitHub Actions, the setting is not read. With `renovate`,
-  automerge lives in its configuration and has nothing to check.
-
-`none` has nothing to check: a `.github/dependabot.yml` left behind after
-ruling `none` is not reported.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, `dependabot` is not measured: the check says
-so, and passes without reading anything for it.
+`dependabot` is adopted as recommended. `automerge` departs from `patch`: rule 1
+forbids it without a blocking gate, and ADR-0011 rules `informative`.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows which bot pull requests it may leave to merge on their
-  own, and which wait for a person.
-- SHA pins and lockfiles move forward without anyone remembering to do it.
-- Automerge cannot outrun the pipeline: it exists only where a red check
-  blocks the merge.
+- ontrack, its track, `coverage` and the actions get their updates by themselves.
 
 ### Negative
 
-- The automerge workflow is code with write permissions, to keep under
-  ADR-0011's rules like any other.
-- Action updates and majors remain manual merges, and they pile up if
-  nobody reads them.
-- A patch that passes the checks can still be wrong; the cooldown narrows
-  the window, it does not close it.
-- Dependabot does not pin a tag to a SHA: rule 3 of ADR-0011 stays a review
-  check.
+- Every update waits for the maintainer.
 
 ### Neutral
 
-- Security alerts and the repository's Dependabot settings live on
-  GitHub, outside the repository and outside this ADR.
+- On the npm side, only ontrack and its track are followed, by decision of the maintainer. commitlint moves by hand.
 
 ## Alternatives Considered
 

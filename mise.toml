@@ -1,0 +1,60 @@
+# Tools outside the package managers (ADR-0025, tools.manager: mise). This file
+# holds their versions and mise.lock their checksums. The pre-commit hook, the
+# workflows and an agent session all install from here.
+# To move a pin: change it here, run `mise lock`, commit both files together.
+# Nothing proposes these updates, because Dependabot does not read mise files.
+
+# Also the version the workflows install (jdx/mise-action `version:`).
+min_version = "2026.11.8"
+
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "macos-x64"]
+
+[tools]
+# ontrack and commitlint run on it.
+node = "24.22.3"
+# ADR-0007, tests: installs coverage from uv.lock.
+uv = "0.11.32"
+# ADR-0015, secrets.guard.
+gitleaks = "8.30.1"
+# ADR-0028, writing, and ADR-0029, reading load.
+vale = "3.29.0"
+
+# ADR-0031, tasks.runner: the five names are the same in every repository.
+[tasks.setup]
+description = "Install the pinned tools and dependencies, and turn on the pre-commit hook"
+run = [
+  "mise install --locked",
+  "npm ci --ignore-scripts",
+  "uv sync --locked",
+  "git config core.hooksPath .githooks",
+]
+
+[tasks.test]
+description = "Run the tests and fail under the coverage target of ADR-0007"
+run = [
+  "uv run --locked coverage erase",
+  "uv run --locked coverage run -m unittest discover tests",
+  "uv run --locked coverage combine --quiet",
+  "uv run --locked coverage report",
+]
+
+[tasks.lint]
+description = "Run Vale: the glossary blocks, the length rules warn"
+run = "vale README.md docs skills"
+
+[tasks.build]
+description = "Build the zip to import on claude.ai, from TAG or else from the last commit"
+run = '''
+name="${TAG:-HEAD}"
+git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" "$name" .claude-plugin LICENSE README.md examples hooks scripts skills
+'''
+
+[tasks."check:adrs"]
+description = "Fail on a convention to import, or on a ruling the repository does not follow"
+run = ["npx --no-install ontrack plan", "npx --no-install ontrack check"]
+
+[tasks.check]
+description = "Everything a pull request is checked on: run it before pushing"
+depends = ["test", "lint", "check:adrs"]

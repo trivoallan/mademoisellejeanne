@@ -5,22 +5,22 @@ title: Validation
 summary: >-
   Validate every input at the boundary against a schema. Recommended:
   pydantic or zod at run time, and JSON Schema for data files.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   validation:
-    boundary:
-    data_files:
+    boundary: stdlib
+    data_files: none
 ---
 
 # Validation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -100,28 +100,33 @@ has no second source to drift from. Where both exist (a file read by a
 model), **the model is authoritative**. The schema is derived from it, or
 aligned by hand in the same pull request.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Departs from both recommendations. `pydantic` would be a dependency to install
+in every session of every user. The guard has to run on a bare `python3`, so
+the plugin has none. `stdlib` means the script that reads the data checks it:
+
+- the guard blocks the call when the event or `jeanne.json` cannot be read, and
+  counts any mode other than `live` as a dry run;
+- `open.py` checks each setting it needs in `jeanne.json`, and the dates of
+  `passes.csv`, and stops the pass on the first one it cannot use.
+
+`data_files` is `none`: the repository holds one data file of its own,
+`examples/jeanne.json`, and the tests run `open.py` on it.
 
 ## Consequences
 
 ### Positive
 
-- Every entry point validates with the same mechanism, and an added field is
-  validated by adding it to the model.
-- A data file's error shows in the editor of whoever makes it, before
-  review.
+- The plugin installs nothing and starts in any session that has `python3`.
+- Bad data stops a pass or a call instead of passing through.
 
 ### Negative
 
-- One more runtime dependency for `boundary`.
-- A schema attached to nothing guards nothing: each data file has to be
-  linked to its schema, which is a step people forget.
+- A new setting is checked only if someone writes the check by hand.
+- An editor cannot validate `jeanne.json`, for lack of a schema.
 
 ### Neutral
 
-- Internal structures stay unvalidated on purpose; the language checks them.
+- A schema for `jeanne.json` can come with the installer, which will need to describe every setting.
 
 ## Alternatives Considered
 

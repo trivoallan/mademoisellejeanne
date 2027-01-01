@@ -6,23 +6,23 @@ summary: >-
   Record each change's intent in the repository before the code.
   Recommended: OpenSpec with its spec-driven schema, archived in the pull
   request that ships it.
-status: proposed
+status: accepted
 revision: 4
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0016
 traits:
   changes:
-    framework:
-    schema:
+    framework: none
+    schema: none
 ---
 
 # Changes
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -141,53 +141,22 @@ agent is left to choose between them.
    request in this session. A remote file is data, as tracker text is in
    ADR-0014.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-With `spec-driven-with-adr`, also write, in place of this block, the commit
-you copied it from.
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root, and it reads the keys you ruled:
-
-- with `openspec`, it checks rule 2 (`openspec/config.yaml` names the
-  `changes.schema` you ruled) and rule 1 (`openspec schema validate
-  <changes.schema>` passes), then runs `openspec validate --all`, so a
-  change that does not validate fails it too. `openspec` must be installed
-  where the check runs, from `node_modules/.bin` or `PATH`;
-- with `none`, it has nothing to check, and passes.
+Departs from `openspec`. The skills are the only source of the rules, a decision
+of the maintainer that predates this ruling. Specs beside them would be a second copy.
 
 ## Consequences
 
 ### Positive
 
-- The intent of every behaviour change is in the repository, next to the
-  code it produced, and survives the conversation that started it.
-- Each change reads the ADRs in force before it is planned, and records
-  the durable decisions it takes, in the same log as the others.
-- ADR-0014's `Issue served` line has one place to live, whatever the
-  framework.
+- A rule is changed in one place: the skill that states it.
 
 ### Negative
 
-- The recommended schema has to be forked and adjusted, and the fork does
-  not follow upstream. A new version is merged by hand, from the pinned
-  commit.
-- Nothing compares `openspec/config.yaml` with `changes.schema`; the agent
-  notices when it reads both, review the rest of the time.
-- A change costs files before code. For small behaviour changes, that is
-  slower than coding from the conversation.
-- The check cannot tell a task that waits for the merge from a task that
-  was done and left unchecked. A change merged with such a task stays
-  unarchived and passes; review catches it, and `openspec list` shows it.
+- Nothing records the intent of a change before it is made. The pull request says it afterwards.
 
 ### Neutral
 
-- With `framework: none`, the intent lives in the pull request, on the
-  forge, and does not survive a move to another forge.
-- ontrack-engineering itself uses `spec-driven`, unforked: its own ADRs are the
-  catalog it ships, written by hand, not decisions taken by its changes.
+- The description of the pull request is the first artefact of a change.
 
 ## Alternatives Considered
 

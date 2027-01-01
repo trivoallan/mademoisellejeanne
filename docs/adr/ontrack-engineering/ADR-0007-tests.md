@@ -5,21 +5,21 @@ title: Tests
 summary: >-
   Rule a minimum test coverage, enforced in CI. Recommended: 90 per cent,
   high enough that untested code stands out.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 traits:
   tests:
-    coverage_target:
+    coverage_target: 90
 ---
 
 # Tests
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -58,30 +58,24 @@ languages declares the others in this ADR's body, with their tool. The key
 carries only one, because an agent only needs that one to know where it
 stands.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
+Adopted as recommended. `coverage` measures it, and `mise run test` fails under the target. It also
+measures the scripts the tests start as subprocesses, which is how Claude Code
+runs them.
 
 ## Consequences
 
 ### Positive
 
-- An agent has a number to reach before it proposes a change, instead of
-  testing at random.
-- The bounds make the number mean the same thing in every repository that
-  rules on this ADR.
+- Untested code stands out, in the guard first of all.
 
 ### Negative
 
-- Reaching 90 % on hand-written code takes real test-writing time,
-  especially on code that touches I/O.
-- A coverage number says nothing about the quality of the assertions;
-  review still has to read the tests.
+- `coverage` is a development dependency, the only Python one.
+- The target holds for the three scripts together, so one of them may be under it.
 
 ### Neutral
 
-- The runner, the test command and the coverage tool are not declared here:
-  they belong to the repository.
+- The skills are text: no test covers them. Dry runs do.
 
 ## Alternatives Considered
 

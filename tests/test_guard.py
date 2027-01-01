@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -6,6 +7,9 @@ import unittest
 from pathlib import Path
 
 GUARD = Path(__file__).parent.parent / "scripts" / "guard.py"
+# A bare environment, plus what coverage needs to measure the subprocess.
+ENV = {"PATH": "/usr/bin:/bin",
+       **{k: v for k, v in os.environ.items() if k.startswith("COVERAGE_")}}
 
 
 def run(tool, args=None, config='{"mode": "live"}', below=""):
@@ -17,7 +21,7 @@ def run(tool, args=None, config='{"mode": "live"}', below=""):
             (home / "jeanne.json").write_text(config)
         event = json.dumps({"tool_name": tool, "tool_input": args or {}, "cwd": tmp})
         done = subprocess.run([sys.executable, str(GUARD)], input=event, text=True,
-                              capture_output=True, env={"PATH": "/usr/bin:/bin"})
+                              capture_output=True, env=ENV)
     return '"deny"' in done.stdout, done.returncode
 
 

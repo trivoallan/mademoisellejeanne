@@ -6,25 +6,24 @@ summary: >-
   Rule where documentation lives, which tool builds it and which version
   the site shows. Recommended: Starlight under docs/, written for the
   public.
-status: proposed
+status: accepted
 revision: 3
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0008
 traits:
   docs:
-    tool:
-    root:
-    audience:
-    channels:
+    tool: none
+    root: docs/
+    audience: public
 ---
 
 # Documentation
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -155,58 +154,23 @@ none. Asking would force an invented value or an empty key the schema
 refuses. The classification still applies, page by page, when each is
 written.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `docs.tool`: with `starlight`, a `package.json` names
-  `@astrojs/starlight`; with `docusaurus`, a `docusaurus.config.js`, `.mjs`
-  or `.ts`; with `mkdocs`, a `mkdocs.yml`. Each may sit in any folder, so a
-  site kept in its own directory (`site/`) counts;
-- `docs.root`: at least one committed file under that path;
-- `docs.channels`: that it is a list of `release` and `main` when
-  `docs.tool` is not `none`, and absent when it is. Then, among the
-  committed workflows that hold `actions/deploy-pages`, one must run on a
-  push of tags for `release` and on a push to the default branch for
-  `main`. The default branch is the one `origin/HEAD` points to, or `main`.
-  A site deployed by anything other than `actions/deploy-pages` has its
-  triggers not checked.
-
-Any other value has nothing to check, and passes.
+`docs/` and `public` are adopted as recommended. `tool` departs from
+`starlight`: the documentation is the README and a few pages, which GitHub
+shows as they are.
 
 ## Consequences
 
 ### Positive
 
-- An agent knows where a page goes and never has to edit a table of
-  contents.
-- A reader of the site's root reads the version they installed, and a
-  feature's pages ship with the feature.
-- A full build stays in seconds, and search works without an external
-  service.
-- With `public`, an agent never writes an internal URL, a customer name or
-  an infrastructure detail into a page.
+- No site to build, deploy or keep up to date.
 
 ### Negative
 
-- `starlight` is a Node.js site to install, build and keep up to date,
-  even in a repository that has no other JavaScript.
-- Reading `docs/` and rendering Mermaid both take configuration Starlight
-  does not ship by default, and Mermaid goes through a third-party
-  integration.
-- `public` forbids the raw notes and internal details that a private
-  repository's documentation could usefully hold.
-- `[release, main]` doubles the site's build, and the default branch must
-  know how to build under another base path.
+- No search and no navigation beyond the links between pages.
 
 ### Neutral
 
-- The language of the documentation is decided by
-  [ADR-0002](ADR-0002-localization.md), not here.
+- The repository is private today. Its pages are written as if it were not, because it will be published.
 
 ## Alternatives Considered
 

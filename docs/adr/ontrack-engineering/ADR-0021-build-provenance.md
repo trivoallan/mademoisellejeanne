@@ -5,22 +5,22 @@ title: Build provenance
 summary: >-
   Attest how each release was built, from which source. Recommended: SLSA
   build level 2, signed on GitHub-hosted runners.
-status: proposed
+status: accepted
 revision: 1
-date:
-authors: []
+date: 2027-01-01
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0021
 traits:
   supply_chain:
-    build_level:
+    build_level: 0
 ---
 
 # Build provenance
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -106,49 +106,23 @@ steps:
       subject-path: dist/*
 ```
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-Write the value as a bare number (`2`, not `"2"`).
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root. It reads the keys you ruled and checks
-only that the files they imply are committed, not what those files say:
-
-- `supply_chain.build_level`: with `1`, `2` or `3`, a workflow holds
-  `actions/attest-build-provenance`, `--provenance` or
-  `pypa/gh-action-pypi-publish`. It does not tell the levels apart.
-
-Any other value has nothing to check, and passes.
-
-With ADR-0011's `forge.vendor: gitlab`, no level is not measured: the check says
-so, and passes without reading anything.
+Departs from `2`. Each GitHub release carries the zip of the plugin, so an
+artifact does leave the repository, even if ADR-0012 rules `target: none`. On
+this plan, GitHub attests only what a public repository builds.
 
 ## Consequences
 
 ### Positive
 
-- A consumer can tell which commit and which workflow produced what they
-  install, and refuse what no workflow explains.
-- A token leaked from a workstation can no longer publish a package that
-  passes for a release.
-- An agent setting up a release knows what to add to the workflow.
+- The ruling does not promise a provenance that nothing produces.
 
 ### Negative
 
-- The publishing workflow gains `id-token: write`, a permission to keep
-  confined to that job.
-- Level 2 does not protect against a step that tampers with the build
-  from inside the workflow.
-- The protection exists only where someone verifies.
-- A private repository on GitHub Free, Pro or Team cannot use npm provenance
-  or GitHub artifact attestations. Level `2` there takes a public repository
-  or GitHub Enterprise Cloud.
+- Whoever imports the zip cannot verify where it was built.
 
 ### Neutral
 
-- Attestations live on GitHub or in the registry, outside the repository.
+- To be superseded when the repository becomes public: level 2 is then one step in the release workflow.
 
 ## Alternatives Considered
 
