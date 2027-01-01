@@ -243,7 +243,7 @@ Related explanation: Comment Jeanne travaille.
 Task group: Adapter Jeanne
 User goal: La faire coller à sa vie et à ses outils.
 Likely documents: Thèmes, dossier existant, mois et budget, comptes Google, configurations.
-Related reference: Réglages, onglets du classeur.
+Related reference: Réglages, feuilles du classeur.
 Related explanation: Comment Jeanne travaille.
 
 Task group: Résoudre et arrêter
@@ -269,7 +269,7 @@ L'interface publique de Jeanne est son classeur, ses droits et ses données. La 
 | Page | Source à suivre |
 | --- | --- |
 | Réglages | `SETTINGS` dans `scripts/settings.py` |
-| Onglets du classeur | Les tables de colonnes du même fichier |
+| Feuilles du classeur | Les tables de colonnes du même fichier |
 | Ce que Jeanne lit, change et garde | Étape 1 de `setup`, skills `records` et `themes` |
 | Modes et garde-fou | `scripts/guard.py`, skill `guardrails` |
 | Glossaire | Existant |
@@ -330,7 +330,7 @@ Guides
     - Arrêter Jeanne
 Référence
   - Réglages
-  - Onglets du classeur
+  - Feuilles du classeur
   - Ce que Jeanne lit, change et garde
   - Modes et garde-fou
   - Glossaire
@@ -520,7 +520,7 @@ Contents:
 Depends on:
   - Votre première journée avec Jeanne
 Related documents:
-  - Onglets du classeur
+  - Feuilles du classeur
   - Ce que Jeanne lit, change et garde
 Priority: Recommended
 Status: Split
@@ -579,7 +579,7 @@ Depends on:
   - Votre première journée avec Jeanne
 Related documents:
   - Réglages
-  - Onglets du classeur
+  - Feuilles du classeur
 Priority: Recommended
 Status: Split
 Transformation:
@@ -608,7 +608,7 @@ Depends on:
   - README
 Related documents:
   - Gérer plusieurs configurations
-  - Onglets du classeur
+  - Feuilles du classeur
 Priority: Recommended
 Status: Split
 Transformation:
@@ -668,7 +668,7 @@ Depends on:
   - Votre première journée avec Jeanne
 Related documents:
   - Suivre un sujet
-  - Onglets du classeur
+  - Feuilles du classeur
 Priority: Required
 Status: Split
 Transformation:
@@ -749,7 +749,7 @@ Contents:
 Depends on:
   - Rien
 Related documents:
-  - Onglets du classeur
+  - Feuilles du classeur
   - Débloquer un passage qui s'arrête
 Priority: Required
 Status: New
@@ -757,10 +757,10 @@ Status: New
 
 Une table par groupe : nom, valeur attendue, obligatoire ou non, valeur de départ. Les noms doivent être exactement ceux de `SETTINGS`. Regrouper les cinq labels de mail en une ligne si le budget de mots l'exige.
 
-#### 15. Onglets du classeur
+#### 15. Feuilles du classeur
 
 ```text
-Title: Onglets du classeur
+Title: Feuilles du classeur
 Path: Référence
 File: docs/reference/classeur.md
 Diátaxis classification: reference
@@ -1086,7 +1086,7 @@ Une pull request par lot, un commit par page. Pour chaque page : lire la fiche e
 
 **Lot 4 : adapter Jeanne**
 
-- [ ] Écrire la fiche 15, Onglets du classeur.
+- [ ] Écrire la fiche 15, Feuilles du classeur.
 - [ ] Écrire les fiches 6, 7, 8 et 9, un commit chacune.
 - [ ] Écrire la fiche 10, facultative.
 
