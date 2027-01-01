@@ -1,0 +1,49 @@
+# Répondre à Jeanne et la corriger
+
+Un briefing finit souvent par des questions. Vos réponses font avancer vos affaires, et vos corrections changent la suite.
+
+## Répondre aux questions
+
+- **Sur des cartes** : choisissez une réponse, ou écrivez la vôtre.
+- **Dans une liste numérotée** : répondez à la suite, comme « 1 oui, 3 non, 4 c'est réglé depuis mardi ».
+
+Vous pouvez en laisser de côté. Une action que vous n'avez pas choisie ne bouge pas.
+
+La question « qu'est-ce que cela a établi ? » n'est posée qu'une fois. Donnez le fait à retenir, comme un montant ou une date. Sinon, choisissez « rien à noter ».
+
+## Répondre pendant un passage à blanc
+
+Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier passage en `live` les vérifie, puis les applique.
+
+## Corriger une erreur
+
+Dites-le simplement : « ce mail n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
+
+Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
+
+## Changer ses habitudes
+
+1. Dites ce que vous voulez à l'avenir : « classe les actions du club sans me demander ».
+2. Jeanne propose une règle locale. Relisez-la : elle dit ce qui change, où et pourquoi.
+3. Acceptez-la. Elle vaut dès le passage suivant.
+
+Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
+
+Pour un type de mail qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
+
+Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
+
+## Retrouver un mail archivé
+
+Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis dites à Jeanne pourquoi elle s'est trompée.
+
+## Vérifier le changement
+
+Au passage suivant, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
+
+## Voir aussi
+
+- [Gérer ses actions](gerer-ses-actions.md)
+- [Suivre un sujet](suivre-un-sujet.md)
+- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
+- [Sommaire](../../README.md)
