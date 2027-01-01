@@ -17,12 +17,19 @@ class Marketplace(unittest.TestCase):
         self.assertEqual(entry["name"], plugin["name"])
         self.assertEqual(entry["source"]["ref"], "v" + plugin["version"])
 
+    def test_describes_one_plugin_to_claude_and_antigravity(self):
+        """One plugin and one version for both: the second manifest only adds fields."""
+        claude, antigravity = read(".claude-plugin/plugin.json"), read(".antigravity-plugin/plugin.json")
+        self.assertEqual(claude, {key: antigravity.get(key) for key in claude})
+
     def test_release_please_moves_the_tag(self):
         files = read("release-please-config.json")["packages"]["."]["extra-files"]
         self.assertIn(
             {"type": "json", "path": ".claude-plugin/marketplace.json", "jsonpath": "$.plugins[0].source.ref"},
             files,
         )
+        for manifest in (".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json"):
+            self.assertIn({"type": "json", "path": manifest, "jsonpath": "$.version"}, files)
 
 
 if __name__ == "__main__":

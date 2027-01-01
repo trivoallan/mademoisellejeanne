@@ -20,7 +20,7 @@ Headings and columns are in the user's language. Recognise a tab by its name in 
 
 Read these sheets before your first call to each connector:
 
-- [references/google-drive.md](references/google-drive.md)
+- [references/google-drive.md](references/google-drive.md), or in Antigravity, where Drive is a command of the shell, [references/google-drive-commands.md](references/google-drive-commands.md)
 - [references/google-docs.md](references/google-docs.md), for the journal, the rules and the reports
 - [references/google-sheets.md](references/google-sheets.md), for the settings and the lists
 
