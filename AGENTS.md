@@ -63,6 +63,10 @@ writing:
 
 - Keep configurations sealed off: one Google account each, one configuration per conversation. Never let a pass read the Google account of another configuration, beyond the search that lists the spreadsheets by title.
 
+### Les actions dans le classeur, Trello en option (local/ADR-0009-les-actions-dans-le-classeur)
+
+- Keep the user's actions in one place: the actions tab of their spreadsheet by default, or Trello if they ask for it, never both. Never require a Trello account. Write a rule about actions once, in the skill `board`, and keep what differs in its two sheets.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

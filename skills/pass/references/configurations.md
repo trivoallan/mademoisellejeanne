@@ -2,7 +2,7 @@
 
 Nobody has tried two real configurations yet, on 1 January 2027. When a call contradicts this sheet, trust the call and report the difference.
 
-A **configuration** is one Google account with its own spreadsheet, journal, documents, mail and calendar. It has its own boards, rules and mode. Configurations are sealed off: never carry a fact, a document or a question from one to another.
+A **configuration** is one Google account with its own spreadsheet, journal, documents, mail and calendar. It has its own actions, rules and mode. Configurations are sealed off: never carry a fact, a document or a question from one to another.
 
 ## List them
 
@@ -37,6 +37,6 @@ From then on, use only these tools. Wherever a skill speaks of the main account,
 ## During the pass
 
 - Give the opening script, as `configured`, the label of each account that holds another configuration. Do not mention these accounts to the user.
-- Trello and YNAB are shared by all configurations, and the guard cannot tell whose board is whose. Read and change only the boards of the settings. The Trello inbox belongs to the configuration "Mademoiselle Jeanne". In a named one, leave it alone.
+- The actions tab belongs to one configuration, like the rest of its spreadsheet. Trello and YNAB are shared by all, and the guard cannot tell whose board is whose. Read and change only the boards of the settings. The Trello inbox belongs to the configuration "Mademoiselle Jeanne". In a named one, leave it alone.
 - Name the configuration in the title of the briefing and of the dry-run report.
 - **One conversation, one configuration.** To open another, ask for a new conversation. Two passes may run at the same time.

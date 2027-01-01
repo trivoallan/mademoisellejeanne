@@ -28,6 +28,19 @@ def settings(**changes):
     return [["Setting", "Value"], *([k, v] for k, v in values.items() if v is not None)]
 
 
+STATES = {"triage": "To sort", "scheduled": "Not yet", "todo": "To do", "waiting": "Waiting", "done": "Done",
+          "closed": "Closed"}
+ACTIONS = ["Action", "State", "Date", "Theme", "Done when", "Context", "Notes", "Created on", "Last seen"]
+
+
+def tracked(*lines, **changes):
+    """An opening whose settings keep the actions in the spreadsheet."""
+    names = {f"actions__{state}": name for state, name in STATES.items()}
+    return opening(**{
+        "settings": settings(tabs__boards=None, tabs__actions="Actions", **names), "boards": None,
+        "actions": [ACTIONS, *lines], "book_tabs": [{"title": "Settings"}, {"title": "Actions", "sheetId": 5}], **changes})
+
+
 def boards(**changes):
     board = {"name": "Garden club", "url": "https://trello.com/b/EXAMPLE2", "scope": "the garden club", "triage": "Received",
              "scheduled": "", "todo": "To do", "waiting": "Waiting", "done": "Done", **changes}

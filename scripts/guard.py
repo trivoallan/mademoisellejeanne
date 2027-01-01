@@ -100,6 +100,7 @@ _SENDS = "it reaches someone else. Prepare a draft and let the user send it."
 _DESTROYS = "it destroys data. Archive, or remove a label, instead."
 _UNUSED = "the assistant never needs it. Let the user do it."
 _READ_ONLY = "the assistant only reads YNAB. Tell the user what to enter."
+_NO_BOARD = "the settings keep the actions in the spreadsheet, not in Trello. Write in the actions tab."
 _TYPES = "it reads a text as if it were typed, so one that starts with = runs. Use update_spreadsheet with stringValue."
 
 # Known tools that stay refused in every mode, with the reason to report.
@@ -189,6 +190,17 @@ def writes_texts(edit):
     return all(isinstance(value, dict) and isinstance(value.get("stringValue"), str) for value in values)
 
 
+def touches_notes(edit, notes):
+    """Whether an updateCells may reach the user's notes, in the actions tab."""
+    start = edit["start"]
+    if set(start) - {"sheetId", "rowIndex", "columnIndex"}:
+        return True  # an unknown key could name the tab another way
+    tab, column = notes
+    first = int(start.get("columnIndex") or 0)
+    return str(start.get("sheetId") or 0) == str(tab) and any(
+        first <= column < first + len(row["values"]) for row in edit["rows"])
+
+
 def refused_edit(name, args, state):
     """Why an edit inside a Google file is refused, or None."""
     sheet = name == "update_spreadsheet"
@@ -210,6 +222,9 @@ def refused_edit(name, args, state):
     if sheet and not all(writes_texts(request["updateCells"]) for request in requests if "updateCells" in request):
         return ("updateCells needs start, rows and fields set to userEnteredValue, with a stringValue in every cell. "
                 "Leave out the cells that do not change.")
+    if sheet and state.get("notes") and any(
+            touches_notes(request["updateCells"], state["notes"]) for request in requests if "updateCells" in request):
+        return "the notes of an action belong to the user. Write the cells on each side of them apart."
     if sheet and any(str(text).strip() == "live" for text in found(requests, "stringValue")):
         return "only the user writes live. Tell them where, and let them do it."
     if sheet and any(session.cell(text) for text in found(requests, "stringValue")):
@@ -325,6 +340,8 @@ def refusal(tool, args, state):
         return ARGUMENTS.get(key, f"the assistant never uses its argument {key!r}. Retry without it.")
     if mode == "setup" and allowed is CHANGES:
         return "a setup only creates. Open a pass to work."
+    if tool_name.startswith("trelloWrite") and mode == "live" and not state.get("trello"):
+        return _NO_BOARD
     reason = refused_value(name, args, state)
     allowed_dry = writes_a_report(name, args, state) or (reason is None and writes_a_theme(name, args, state))
     if reason is None and mode not in ("live", "setup") and not allowed_dry:

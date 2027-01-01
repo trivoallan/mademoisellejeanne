@@ -31,7 +31,7 @@ Watch what the user asks you to follow, until it is settled. They ask at any tim
 - **In `live`**, it is a card, with the columns and the dates of `board`. If the user must act, it goes to `todo`. If someone else must, it goes to `waiting`. Look first for a card that exists already. Its title stays one action in the imperative.
 - **In a dry run**, it is a line among the answers, with the user's words and the links found. The report says which card you would create. The first pass in `live` checks it again, then creates it.
 
-A sensitive subject, such as an illness or a debt, shows on the board. If others can open the board, or if you cannot tell, say so and offer a neutral title before you create the card. Use the title they chose.
+A sensitive subject, such as an illness or a debt, shows where the actions live. The actions tab is private. If others can open the Trello board, or if you cannot tell, say so and offer a neutral title before you create the card. Use the title they chose.
 
 ## Say where subjects stand
 

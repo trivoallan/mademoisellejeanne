@@ -7,7 +7,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from helpers import OWNER, SKILLS, monthly, opening, settings
+from helpers import OWNER, SKILLS, STATES, monthly, opening, settings, tracked
 from open import Refusal, closure_advice, report, window
 
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
@@ -52,7 +52,7 @@ class Report(unittest.TestCase):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
         self.assertEqual(state, {"mode": "dry-run", "book": "BOOK", "docs": ["JOURNAL", "RULE"],
-                                 "folders": ["PRIVATE", "RULES", "REPORTS"]})
+                                 "folders": ["PRIVATE", "RULES", "REPORTS"], "trello": True})
 
     def test_refuses_with_every_error(self):
         self.refused("language is missing", "done is empty", settings=settings(language=None),
@@ -216,6 +216,60 @@ class Accounts(unittest.TestCase):
                                       (([*self.CLUB, self.FOLDER + "DOCUMENTS"],), {}, "already")):
             with self.assertRaises(Refusal) as caught:
                 self.open(*rows, **changes)
+            self.assertIn(reason, str(caught.exception))
+
+
+class Actions(unittest.TestCase):
+    def line(self, state="To do", date="", seen=None):
+        return ["Call the plumber", state, date, "", "", "", "", "", state if seen is None else seen]
+
+    def signals(self, *lines):
+        return [text for text in report(tracked(*lines), NOW)[0].splitlines() if text.startswith("  line")]
+
+    def test_a_quiet_list_says_nothing(self):
+        text, state = report(tracked(self.line(), self.line("Waiting", "2030-01-08"), self.line("Closed", "x")), NOW)
+        self.assertIn("2 to follow, 1 closed", text)
+        self.assertIn("waiting = Waiting", text)
+        self.assertNotIn("  line", text)
+        self.assertEqual(state["notes"], [5, 6])
+        self.assertNotIn("trello", state)
+
+    def test_names_the_line_of_what_moved(self):
+        for line, words in (
+                (self.line("Done", seen="To do"), "moved it from todo"),
+                (self.line("closed", seen="To sort"), "moved it from triage"),
+                (self.line("Done"), "not closed yet"),
+                (["Buy seeds"], "the user wrote it; no state yet"),
+                (self.line("Later"), "none of the six"),
+                (self.line("Not yet", "2030-01-07"), "wake date"),
+                (self.line("Waiting", "2030-01-02"), "wake date"),
+                (self.line("To do", "2030-01-06"), "has passed"),
+                (self.line("To do", "Friday"), "cannot be read")):
+            found = self.signals(self.line(), [], line)
+            self.assertEqual(len(found), 1, words)
+            self.assertTrue(found[0].startswith("  line 4 "), found)
+            self.assertIn(words, found[0])
+        self.assertEqual(self.signals(self.line("To do", "2030-01-07"), self.line("Closed", "2029-01-01")), [])
+
+    def test_the_day_is_the_users(self):
+        late = datetime(2030, 1, 6, 23, 30, tzinfo=timezone.utc)
+        for zone, found in (("Europe/Paris", True), ("Europe/London", False)):
+            data = tracked(self.line("Not yet", "2030-01-07"))
+            data["settings"] = [[k, zone if k == "timezone" else v] for k, v in data["settings"]]
+            self.assertEqual("wake date" in report(data, late)[0], found)
+
+    def test_refuses_what_it_cannot_trust(self):
+        names = {f"actions__{state}": name for state, name in STATES.items()}
+        both = settings(tabs__actions="Actions", **names)
+        none = settings(tabs__boards=None)
+        twice = settings(tabs__boards=None, tabs__actions="Actions", **{**names, "actions__done": "To do"})
+        short = settings(tabs__boards=None, tabs__actions="Actions", **{**names, "actions__closed": None})
+        for changes, reason in (({"settings": both}, "one place only"), ({"settings": none}, "nothing says where"),
+                                ({"settings": twice}, "same name"), ({"settings": short}, "actions.closed is missing"),
+                                ({"actions": None}, "was not read"), ({"book_tabs": None}, "sheetId"),
+                                ({"actions": [self.line(), self.line()]}, "header line")):
+            with self.assertRaises(Refusal) as caught:
+                report(tracked(**changes), NOW)
             self.assertIn(reason, str(caught.exception))
 
 

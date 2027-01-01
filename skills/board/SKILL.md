@@ -1,17 +1,36 @@
 ---
 name: board
-description: How the assistant reads and writes the user's Trello board. Use before creating, rewriting, moving, archiving or closing a card.
+description: How the assistant reads and writes the user's actions, in a tab of their spreadsheet or on a Trello board. Use before creating, rewriting, moving, archiving or closing an action or a card.
 ---
 
 # Board
 
-Read [references/trello.md](references/trello.md) before your first Trello call. Column names come from the boards the opening script checked. This skill calls the columns by their role.
+The user's actions live in one place, which the opening prints:
+
+- an **actions** line: a tab of their spreadsheet. Read [references/actions.md](references/actions.md) before you write in it. Do not touch Trello;
+- a **board** line: a Trello board. Read [references/trello.md](references/trello.md) before your first Trello call.
+
+The rules below are the same for both. All the skills use the words of a board. In the tab, read them this way:
+
+| On a board | In the tab |
+| --- | --- |
+| A card | A line |
+| A column, and moving a card to it | The state, and changing it |
+| The due date | The date |
+| The label | The theme |
+| The `Done when` and `Context` lines of the description | The columns of the same name |
+| The `Notes` checklist and the comments | The notes |
+| Archiving a card | Setting its state to `closed` |
+| A card without your signature | A line whose "Last seen" is empty |
+| The Trello inbox | Nothing |
+
+Names of columns and states come from the settings the opening script checked. This skill calls them by their role.
 
 ## What belongs here
 
 The board holds actions, the file holds facts. A card is something to do, or something being waited for. What a document established, what a law says, why a bill went up: all of that goes to the journal, dated and sourced. If an action does not fit in one sentence, it is not an action. Put the paragraph in the journal and point to it.
 
-Each board has a scope. Put a card on the board whose scope covers it, and on no other.
+Each Trello board has a scope. Put a card on the board whose scope covers it, and on no other. The tab has no scope: it takes every action.
 
 ## The columns
 

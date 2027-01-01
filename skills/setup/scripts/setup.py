@@ -24,7 +24,7 @@ import workbook  # noqa: E402
 from session import Refusal  # noqa: E402
 
 BACKLOG = timedelta(days=30)
-TABS = ("boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts")
+TABS = ("actions", "boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 RULE = re.compile(r"\s*\|[\s:|-]*-[\s:|-]*")
 
@@ -41,6 +41,9 @@ def start(book=None):
 def book(draft, out, now, content=None):
     """Write the spreadsheet. Returns what is still to fill in, by cell."""
     values, content = dict(draft["settings"]), content or {}
+    trello = bool(draft.get("trello"))
+    values = {key: value for key, value in values.items()
+              if not (key == "tabs.actions" or key.startswith("actions.") if trello else key == "tabs.boards")}
     values["mode"] = "setup"  # the last thing a setup changes
     if problem := settings.SETTINGS["timezone"][1](values["timezone"]):
         raise Refusal(f"timezone {problem}: {values['timezone']!r}")
@@ -49,6 +52,7 @@ def book(draft, out, now, content=None):
                 for account in draft.get("accounts", [])]
     listed = [[key, item] for key, value in values.items() for item in (value if isinstance(value, list) else [value])]
     rows = {
+        "actions": [],
         "boards": [[board.get(column, "") for column in settings.BOARD] for board in draft["boards"]],
         "index": [], "wanted": [], "closures": [], "flows": [], "months": [], "themes": [],
         "accounts": [[account.get(column, "") for column in settings.ACCOUNT] for account in accounts],
@@ -57,15 +61,16 @@ def book(draft, out, now, content=None):
     }
     first = draft["titles"]["settings"]
     tabs = {first: [draft["headers"]["settings"], *listed]}
-    for tab in TABS:
+    kept = [tab for tab in TABS if f"tabs.{tab}" in values]
+    for tab in kept:
         tabs[values[f"tabs.{tab}"]] = [draft["headers"][tab], *rows[tab]]
-    if len(tabs) != len(TABS) + 1:
+    if len(tabs) != len(kept) + 1:
         raise Refusal("two tabs have the same name")
     workbook.write(out, tabs)
     lines = [f"{out} written. Cells still to fill in:"]
     lines += [f"  {first}!B{i}  {key}" for i, (key, value) in enumerate(listed, 2) if not value or key == "mode"]
     lines += [f"  {values['tabs.boards']}!B{i}  link of the board {row[0]!r}"
-              for i, row in enumerate(rows["boards"], 2) if not row[1]]
+              for i, row in enumerate(rows["boards"], 2) if trello and not row[1]]
     return "\n".join(lines)
 
 
@@ -101,7 +106,7 @@ def move(repository, draft, out, now):
     config = json.loads((repository / "jeanne.json").read_text(encoding="utf-8"))
     files = {role: repository / name for role, name in config["files"].items()}
     old = flat({key: value for key, value in config.items() if key not in ("boards", "files", "mode")})
-    draft = {**draft, "headers": dict(draft["headers"]), "settings": {**draft["settings"], **old}, "boards": [
+    draft = {**draft, "trello": True, "headers": dict(draft["headers"]), "settings": {**draft["settings"], **old}, "boards": [
         {"name": b["name"], "url": b["url"], "scope": b["scope"], **b["columns"]} for b in config["boards"]]}
     content, report = {}, []
     for role in ("index", "wanted"):
