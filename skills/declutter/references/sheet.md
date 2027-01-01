@@ -18,7 +18,7 @@ Tell them, then wait for a yes:
 ## Set it up
 
 1. Give the link: https://docs.google.com/spreadsheets/d/1ZR6Vmo9TRY5YTbSJSlA3CaOIx_NuVp6wbaH3Ny8TfZg/copy . They choose « Créer une copie ».
-2. In the menu « Grand tri », they choose « 1. Compter la boîte de réception », give the access, then choose it again. They repeat it until the sheet says that the count is done. The other count, « 1. Compter aussi les mails archivés », adds what already left the inbox. It is longer: offer it only if they ask about the whole mailbox.
+2. In the menu « Mademoiselle Jeanne », they choose « 1. Compter la boîte de réception », give the access, then choose it again. They repeat it until the sheet says that the count is done. The other count, « 1. Compter aussi les mails archivés », adds what already left the inbox. It is longer: offer it only if they ask about the whole mailbox.
 3. They give you the link of their copy.
 
 ## Write your advice

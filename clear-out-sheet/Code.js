@@ -32,7 +32,7 @@ const [TICK, NAME, COUNT, INBOX, SINCE, SUBJECTS, ADVICE, EXCEPT, RESULT, KEY, D
 
 // What the person reads. To translate the sheet, change these, COLUMNS and both labels.
 const SAY = {
-  menu: 'Grand tri',
+  menu: 'Mademoiselle Jeanne',
   count: { inbox: '1. Compter la boîte de réception', all: '1. Compter aussi les mails archivés' },
   archive: '2. Archiver les lignes cochées',
   trash: '3. Mettre à la corbeille les mails archivés des lignes cochées',

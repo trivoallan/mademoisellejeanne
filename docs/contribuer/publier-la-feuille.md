@@ -8,7 +8,7 @@ La feuille que les gens copient est un modèle hébergé dans un compte Google. 
 2. Ouvrez Extensions, puis Apps Script.
 3. Dans les paramètres du projet, affichez le fichier manifeste `appsscript.json`.
 4. Remplacez les deux fichiers par `Code.js` et `appsscript.json` du dépôt, et enregistrez.
-5. Rechargez la feuille : le menu « Grand tri » doit apparaître.
+5. Rechargez la feuille : le menu « Mademoiselle Jeanne » doit apparaître.
 
 ## Essayer
 

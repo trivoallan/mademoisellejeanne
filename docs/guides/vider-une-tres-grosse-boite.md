@@ -18,7 +18,7 @@ Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous
 ## Compter
 
 1. Ouvrez [la feuille](https://docs.google.com/spreadsheets/d/1ZR6Vmo9TRY5YTbSJSlA3CaOIx_NuVp6wbaH3Ny8TfZg/copy) et choisissez « Créer une copie ».
-2. Attendez que le menu « Grand tri » apparaisse, puis choisissez un des deux comptes ci-dessous.
+2. Attendez que le menu « Mademoiselle Jeanne » apparaisse, puis choisissez un des deux comptes ci-dessous.
 3. Donnez l'accès, puis choisissez à nouveau le même compte.
 4. Recommencez tant que la feuille dit qu'il reste des mails à compter.
 
