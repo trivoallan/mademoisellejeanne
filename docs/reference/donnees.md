@@ -50,5 +50,5 @@ Ces règles d'Anthropic ont été relues le 1er janvier 2027.
 ## Voir aussi
 
 - [Avant d'installer](../explications/avant-d-installer.md)
-- [Modes et garde-fou](modes-et-garde-fou.md)
+- [Modes et outils à bloquer](modes-et-garde-fou.md)
 - [Sommaire](../../README.md)

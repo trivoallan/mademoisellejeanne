@@ -1,7 +1,7 @@
 import unittest
 
 from helpers import boards, settings
-from session import cell
+from shared import cell
 from settings import due, read_accounts, read_boards, read_flows, read_months, read_settings, read_themes
 
 

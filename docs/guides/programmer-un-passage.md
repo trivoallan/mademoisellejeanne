@@ -4,17 +4,19 @@ Un passage se demande quand vous voulez. Une tâche programmée peut aussi le la
 
 ## Demander un passage
 
-1. Ouvrez une conversation neuve dans Cowork ou Claude Code.
+1. Ouvrez une conversation neuve dans Claude.
 2. Écrivez « fais un passage ».
 3. Lisez le briefing, puis répondez aux questions.
 
-Une vieille conversation peut avoir perdu le garde-fou. C'est pourquoi chaque passage a la sienne.
+Prenez une conversation neuve à chaque passage : une vieille garde en tête des réglages et des mails dépassés.
 
 ## Décider si vous le programmez
 
 Un passage programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
 Lancez aussi vous-même le premier passage en `live` : c'est le plus gros.
+
+Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le passage programmé lit sans rien changer. Un compte Claude gratuit n'a pas de tâches programmées.
 
 ## Programmer le passage
 

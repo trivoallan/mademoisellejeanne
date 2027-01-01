@@ -1,6 +1,6 @@
-# Modes et garde-fou
+# Modes et outils à bloquer
 
-Le mode se règle à la ligne `mode` du classeur. Le garde-fou est un hook du plugin : il juge chaque appel de connecteur avant qu'il parte.
+Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle peut changer. Les outils se bloquent dans Claude, et c'est le seul vrai verrou.
 
 ## Modes
 
@@ -10,44 +10,40 @@ Le mode se règle à la ligne `mode` du classeur. Le garde-fou est un hook du pl
 | `dry-run` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
 | `live` | Faire les changements que décrivent les skills |
 
-Seul l'utilisateur écrit `live`. Le mode est relu à chaque ouverture. Tant qu'aucun passage n'est ouvert, rien ne change.
+Seul l'utilisateur écrit `live`. Le mode est relu à chaque ouverture. Ces limites sont des consignes : aucun programme ne les impose.
 
-## Ce qui est refusé dans tous les modes
+## Outils à bloquer
 
-- Envoyer ou transférer un mail, et répondre à une invitation.
-- Inviter quelqu'un à un rendez-vous.
-- Partager un fichier, ou changer qui peut le lire.
-- Supprimer un mail, un fichier, un label ou un rendez-vous.
-- Modifier YNAB.
-- Écrire dans la colonne « Notes » de la feuille des actions.
-- Écrire dans Trello quand les actions sont dans le classeur.
-- Employer un outil de connecteur inconnu, même en lecture.
+Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 
-Une règle locale ne lève aucun de ces refus.
+| Connecteur | Envoi et partage | Suppression |
+| --- | --- | --- |
+| Gmail | `send_message`, `reply`, `forward` | `trash_message`, `trash_thread`, `mark_message_spam`, `mark_thread_spam`, `delete_draft`, `delete_label` |
+| Google Agenda | `respond_to_event` | `delete_event` |
+| Google Drive | `share_file`, `request_access` | `trash_file` |
+| Google Sheets | – | `batch_clear_values` |
 
-## Quand il s'active
+Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude. Il n'a pas encore été essayé, sur aucun forfait.
 
-Il s'active dès qu'un skill du plugin se charge, et reste actif pour la session. Les autres conversations ne changent pas. Il a besoin de `python3`.
+## Si un outil reste ouvert
 
-| Où | État |
+| Passage | Ce que fait Jeanne |
 | --- | --- |
-| Cowork, Claude Code | Il se charge |
-| Chat classique de Claude | Il ne se charge pas : l'installation et le passage s'arrêtent |
-| Conversation reprise après une longue pause | Il revient au chargement d'un skill, à blanc |
+| Demandé par vous | Elle le signale en tête du briefing, et continue |
+| Programmé | Elle lit et le signale, mais ne change rien ce jour-là |
 
-## Services connus
+## Ce que le blocage n'empêche pas
 
-- Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
-- Trello et YNAB.
+Il ferme un outil entier, sans regarder ce qu'on en fait. Seules les consignes interdisent encore à Jeanne :
 
-Il reconnaît un autre compte Google au nom que Claude donne à ses outils. Si Claude change cette façon de nommer, il faudra l'adapter.
+- d'inviter quelqu'un en créant un rendez-vous ;
+- de vider une case ou de supprimer une feuille du classeur ;
+- d'écrire dans la colonne « Notes » des actions ;
+- de modifier un compte réglé sur `read`, ou YNAB ;
+- de mettre un mail à la corbeille au moyen de son label ;
+- de mal classer un mail.
 
-## Ce qu'il ne voit pas
-
-- Les commandes shell.
-- Les actions menées dans un navigateur, sans connecteur.
-- Le partage d'un board ou d'un dossier. L'ouverture vérifie celui du dossier privé.
-- Les erreurs de jugement, comme un mail mal classé.
+Une règle locale ne lève aucun interdit.
 
 ## Voir aussi
 

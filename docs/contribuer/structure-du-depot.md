@@ -6,7 +6,6 @@
 | --- | --- | --- |
 | `.claude-plugin/` | Fiche du plugin et marketplace | Oui |
 | `skills/` | La méthode, en anglais | Oui |
-| `hooks/` | Le branchement du garde-fou | Oui |
 | `scripts/` | Les scripts partagés | Oui |
 | `tests/` | Les tests des scripts | Non |
 | `docs/` | La documentation et les décisions | Non |
@@ -43,8 +42,7 @@ Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
 
 | Fichier de `scripts/` | Rôle |
 | --- | --- |
-| `guard.py` | Le garde-fou : il juge chaque appel de connecteur |
-| `session.py` | Ce que les scripts partagent pendant une session |
+| `shared.py` | Ce que les scripts partagent : le refus, et la lecture des liens Google |
 | `settings.py` | La description et le contrôle des réglages |
 | `check_skills.py` | Le contrôle du format des skills |
 

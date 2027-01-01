@@ -21,7 +21,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc, et vous seul la faites passer en `live`.
-- Un garde-fou lui refuse d'envoyer, de partager et de supprimer. Il réduit le risque sans l'annuler.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
 - Elle se trompe parfois. C'est un logiciel expérimental, sans garantie.
 
 Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/donnees.md).
@@ -31,17 +31,20 @@ Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoiselleje
 Il vous faut :
 
 - avoir 18 ans, l'âge que demande Claude ;
-- un forfait Claude payant, à partir de Pro ;
-- un compte Google ;
-- Cowork ou Claude Code. Dans le chat classique, le garde-fou ne se charge pas, et Jeanne refuse de travailler.
+- un compte Claude. Un compte gratuit devrait suffire, mais personne ne l'a encore essayé ;
+- un compte Google.
 
 ### 1. Brancher les connecteurs
 
 Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
 
-### 2. Ajouter le plugin
+### 2. Bloquer les outils dangereux
 
-**Dans Cowork**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
+Dans la même page, ouvrez chaque connecteur et bloquez les outils qui envoient, partagent ou suppriment. [La liste est ici](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md#outils-à-bloquer). Claude ne pourra plus s'en servir, même dans vos autres conversations.
+
+### 3. Ajouter le plugin
+
+**Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
 
 ```text
 https://github.com/trivoallan/mademoisellejeanne
@@ -53,7 +56,7 @@ https://github.com/trivoallan/mademoisellejeanne
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-### 3. Installer Jeanne
+### 4. Installer Jeanne
 
 Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle pose quatre questions, crée ses dossiers, puis fait un premier passage à blanc.
 
@@ -63,14 +66,14 @@ La page [Votre première journée avec Jeanne](https://github.com/trivoallan/mad
 
 ### Mettre à jour
 
-Dans Cowork, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez une seule copie du plugin. Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) existe aussi, mais il faut l'importer de nouveau à chaque version.
+Dans Claude, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez une seule copie du plugin. Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) existe aussi, mais il faut l'importer de nouveau à chaque version.
 
 ## Laisser Jeanne agir
 
-Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne touche ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
+Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferait, et ne doit toucher ni à vos mails, ni à vos actions, ni à votre agenda. Pour en sortir :
 
 1. Lisez quelques comptes rendus, et corrigez-la si elle se trompe.
-2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Le garde-fou refuse qu'elle le fasse à votre place.
+2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
 3. Ouvrez une conversation neuve et demandez un passage.
 
 Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données à blanc, puis les applique.
@@ -107,7 +110,7 @@ Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà �
 - [Réglages](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/reglages.md)
 - [Feuilles du classeur](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/classeur.md)
 - [Ce que Jeanne lit, change et garde](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/donnees.md)
-- [Modes et garde-fou](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md)
+- [Modes et outils à bloquer](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md)
 - [Glossaire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/glossary.md)
 
 ## Aide et contributions

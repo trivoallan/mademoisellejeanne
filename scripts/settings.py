@@ -8,7 +8,7 @@ import re
 from datetime import date
 from zoneinfo import ZoneInfo
 
-from session import cell, drive_id
+from shared import cell, drive_id
 
 
 def _text(value):

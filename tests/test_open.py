@@ -1,14 +1,12 @@
 import json
-import os
+import re
 import subprocess
 import sys
-import tempfile
 import unittest
 from datetime import datetime, timezone
-from pathlib import Path
 
-from helpers import OWNER, SKILLS, STATES, monthly, opening, settings, tracked
-from open import Refusal, closure_advice, report, window
+from helpers import OWNER, ROOT, SKILLS, STATES, monthly, opening, settings, tracked
+from open import UNSAFE, Refusal, closure_advice, report, window
 
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
 
@@ -46,13 +44,12 @@ class Report(unittest.TestCase):
             self.assertIn(word, str(caught.exception))
 
     def test_says_what_a_pass_needs(self):
-        text, state = report(opening(), NOW)
+        text = report(opening(), NOW)
         for part in ("DRY RUN", "since 2026-01-02T06:00:00Z", "Close garden cards", "Garden club", "after:2026/01/01",
                      "folders/DOCUMENTS", "todo = To do"):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
-        self.assertEqual(state, {"mode": "dry-run", "book": "BOOK", "docs": ["JOURNAL", "RULE"],
-                                 "folders": ["PRIVATE", "RULES", "REPORTS"], "trello": True})
+        self.assertNotIn("open tools", text)
 
     def test_refuses_with_every_error(self):
         self.refused("language is missing", "done is empty", settings=settings(language=None),
@@ -73,7 +70,7 @@ class Report(unittest.TestCase):
                          settings=settings(drive__url=f"https://drive.google.com/drive/folders/{folder}"))
 
     def test_warns_about_an_unknown_setting(self):
-        self.assertIn("'x'", report(opening(settings=[*settings(), ["x", "y"]]), NOW)[0])
+        self.assertIn("'x'", report(opening(settings=[*settings(), ["x", "y"]]), NOW))
 
 
 class Monthly(unittest.TestCase):
@@ -82,7 +79,7 @@ class Monthly(unittest.TestCase):
     FILE = "https://docs.google.com/spreadsheets/d/BUDGET/edit"
 
     def text(self, *flows, now=NOW, **changes):
-        return report(monthly(*flows, **changes), now)[0]
+        return report(monthly(*flows, **changes), now)
 
     def errors(self, **changes):
         with self.assertRaises(Refusal) as caught:
@@ -93,7 +90,7 @@ class Monthly(unittest.TestCase):
         text = self.text(self.TAX, months=[["2029-12", "2030-01-02"]])
         self.assertNotIn("month  ", text)
         self.assertNotIn("Tax", text)
-        self.assertIn("not set up", report(opening(), NOW)[0])
+        self.assertIn("not set up", report(opening(), NOW))
 
     def test_closes_every_month_that_ended_one_by_one(self):
         # The first pass took place in November, whatever the later ones wrote.
@@ -128,13 +125,12 @@ class Monthly(unittest.TestCase):
         return monthly(self.RENT, **{"settings": rows, "budget_tabs": [{"title": "Charges"}],
                                      "plans": [{"id": "P1", "name": "Home"}, {"id": "P2", "name": "Old"}], **changes})
 
-    def test_tells_the_guard_the_cells_and_the_plans(self):
-        text, state = report(self.budget(), NOW)
-        self.assertEqual((state["budget"], state["plans"]), ({"file": "BUDGET", "cells": [[0, 4, 5]]}, ["P1"]))
+    def test_names_the_budget_and_the_plans(self):
+        text = report(self.budget(), NOW)
         self.assertIn(self.FILE, text)
-        text, state = report(self.budget(plans=None), NOW)
-        self.assertIn("YNAB was not read", text)
-        self.assertEqual(state["plans"], [])
+        self.assertIn("ynab        Home", text)
+        self.assertNotIn("WARNING", text)
+        self.assertIn("YNAB was not read", report(self.budget(plans=None), NOW))
 
     def test_refuses_a_budget_it_cannot_place(self):
         with self.assertRaises(Refusal) as caught:
@@ -156,6 +152,8 @@ class Accounts(unittest.TestCase):
     FOLDER = "https://drive.google.com/drive/folders/"
     CLUB = ["Club", "sort", "2030-01-01"]
     GMAIL = {"server": "Gmail_0a1b2c3d", "account": "Club"}
+    OWN = [f"{name}_0a1b2c4{i}" for i, name in enumerate(
+        ("Gmail", "Google_Calendar", "Google_Docs", "Google_Drive", "Google_Sheets"))]
 
     def open(self, *rows, **changes):
         return report(opening(**{"settings": settings(tabs__accounts="Accounts"), "accounts": [self.HEAD, *rows],
@@ -164,52 +162,54 @@ class Accounts(unittest.TestCase):
     def test_one_account_changes_nothing(self):
         self.assertEqual(self.open(), report(opening(), NOW))
 
-    def test_tells_the_guard_the_tools_of_each_account(self):
+    def test_names_the_tools_of_each_account(self):
         drive = {"server": "Google_Drive_0a1b2c3e", "account": "club"}
         work, old = ({"server": f"Gmail_0000000{i}", "account": name} for i, name in enumerate(("Work", "Old")))
-        text, state = self.open([*self.CLUB, self.FOLDER + "CLUB"], ["Work", "read", "2030-01-02"], ["Old", "ignore"],
-                                connections=[self.GMAIL, drive, work, old])
+        text = self.open([*self.CLUB, self.FOLDER + "CLUB"], ["Work", "read", "2030-01-02"], ["Old", "ignore"],
+                         connections=[self.GMAIL, drive, work, old])
         for part in ("account     Club: sort, only `after:2030/01/01`, folder " + self.FOLDER + "CLUB",
-                     "Gmail_0a1b2c3d: Club, sort", "account     Old: ignore"):
+                     "Gmail_0a1b2c3d: Club, sort", "Google_Drive_0a1b2c3e: club, sort", "Gmail_00000000: Work, read",
+                     "account     Old: ignore"):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
-        self.assertEqual(state["accounts"], {"Gmail_0a1b2c3d": "sort", "Google_Drive_0a1b2c3e": "sort", "Gmail_00000000": "read"})
-        self.assertEqual(sorted(state["labels"]), ["Sort/Follow up", "Sort/Ideas", "Sort/Review", "Sort/To do", "Sort/Today",
-                                                   "paperwork"])
+        self.assertNotIn("Gmail_00000001", text)
 
     def test_an_account_nobody_chose_stays_closed(self):
         for changes in ({}, {"settings": settings()}):
-            text, state = self.open(connections=[self.GMAIL, {**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}], **changes)
+            text = self.open(connections=[self.GMAIL, {**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}], **changes)
             self.assertEqual(text.count("connected, not chosen"), 1)
-            self.assertNotIn("accounts", state)
+            self.assertNotIn("  tools", text)
 
     def test_an_account_that_does_not_answer_does_not_stop_the_pass(self):
-        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, ["Old", "ignore"])[0])
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, ["Old", "ignore"]))
         drive = [{**self.GMAIL, "server": "Google_Drive_0a1b2c3e"}]
-        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, connections=drive)[0])
-        self.assertNotIn("'Old'", self.open(self.CLUB, ["Old", "ignore"])[0])
+        self.assertIn("'Club' has no Gmail tools here", self.open(self.CLUB, connections=drive))
+        self.assertNotIn("'Old'", self.open(self.CLUB, ["Old", "ignore"]))
 
     def test_an_account_belongs_to_one_configuration(self):
-        text, state = self.open(connections=[self.GMAIL], configured=["club"])
-        self.assertNotIn("Club", text)
-        self.assertNotIn("accounts", state)
+        self.assertNotIn("Club", self.open(connections=[self.GMAIL], configured=["club"]))
         with self.assertRaisesRegex(Refusal, "holds another configuration"):
             self.open(self.CLUB, connections=[self.GMAIL], configured=["Club"])
 
     def test_a_chosen_configuration_can_follow_the_main_account(self):
-        plain = opening(settings=settings(tabs__accounts="Accounts"), accounts=[self.HEAD, self.CLUB],
+        plain = opening(settings=settings(tabs__accounts="Accounts"), accounts=[self.HEAD, self.CLUB], own=self.OWN,
                         connections=[{"server": "Gmail", "account": "Club"}])
-        text, state = report(plain, NOW, ["Gmail_0a1b2c3e"])
-        self.assertEqual(state["accounts"], {"Gmail": "sort"})
+        text = report(plain, NOW)
+        self.assertIn("tools     Gmail: Club, sort", text)
         self.assertNotIn("no Gmail tools", text)
         with self.assertRaisesRegex(Refusal, "belongs to this configuration"):
-            report({**plain, "connections": [self.GMAIL]}, NOW, ["Gmail_0a1b2c3d"])
+            report({**plain, "connections": [{**self.GMAIL, "server": self.OWN[0]}]}, NOW)
+
+    def test_refuses_an_incomplete_account_for_the_configuration(self):
+        for own in (self.OWN[:4], [*self.OWN[:4], self.OWN[0]], [*self.OWN[:4], "Google_Sheets"]):
+            with self.assertRaisesRegex(Refusal, "own: "):
+                report(opening(own=own), NOW)
 
     def test_refuses_a_tab_it_cannot_trust(self):
         for rows, changes, reason in (((), {"accounts": None}, "'Accounts' was not read"),
                                       ((["Club", "sort"],), {}, "since is empty"),
                                       ((["Club", "read", "2030-01-08"],), {}, "in the future"),
-                                      ((self.CLUB,), {"connections": [{**self.GMAIL, "server": "Gmail_2"}]}, "tell it apart"),
+                                      ((self.CLUB,), {"connections": [{**self.GMAIL, "server": "Gmail_2"}]}, "leave the main one out"),
                                       ((self.CLUB,), {"connections": [self.GMAIL, {**self.GMAIL, "server": "Gmail_ffffffff"}]},
                                        "both called"),
                                       (([*self.CLUB, self.FOLDER + "RULES"],), {}, "private folder"),
@@ -224,15 +224,14 @@ class Actions(unittest.TestCase):
         return ["Call the plumber", state, date, "", "", "", "", "", state if seen is None else seen]
 
     def signals(self, *lines):
-        return [text for text in report(tracked(*lines), NOW)[0].splitlines() if text.startswith("  line")]
+        return [text for text in report(tracked(*lines), NOW).splitlines() if text.startswith("  line")]
 
     def test_a_quiet_list_says_nothing(self):
-        text, state = report(tracked(self.line(), self.line("Waiting", "2030-01-08"), self.line("Closed", "x")), NOW)
+        text = report(tracked(self.line(), self.line("Waiting", "2030-01-08"), self.line("Closed", "x")), NOW)
         self.assertIn("2 to follow, 1 closed", text)
         self.assertIn("waiting = Waiting", text)
         self.assertNotIn("  line", text)
-        self.assertEqual(state["notes"], [5, 6])
-        self.assertNotIn("trello", state)
+        self.assertIn("sheetId 5", text)
 
     def test_names_the_line_of_what_moved(self):
         for line, words in (
@@ -256,7 +255,7 @@ class Actions(unittest.TestCase):
         for zone, found in (("Europe/Paris", True), ("Europe/London", False)):
             data = tracked(self.line("Not yet", "2030-01-07"))
             data["settings"] = [[k, zone if k == "timezone" else v] for k, v in data["settings"]]
-            self.assertEqual("wake date" in report(data, late)[0], found)
+            self.assertEqual("wake date" in report(data, late), found)
 
     def test_refuses_what_it_cannot_trust(self):
         names = {f"actions__{state}": name for state, name in STATES.items()}
@@ -275,35 +274,24 @@ class Actions(unittest.TestCase):
 
 class Themes(unittest.TestCase):
     HEAD = ["Theme", "Subject", "State", "Label", "Folder"]
-    IDS = {"https://trello.com/b/EXAMPLE2": "ari:board/1"}
 
     def open(self, *rows, **changes):
-        data = {"settings": settings(tabs__themes="Themes"), "themes": [self.HEAD, *rows], "board_ids": self.IDS,
+        data = {"settings": settings(tabs__themes="Themes"), "themes": [self.HEAD, *rows],
                 "book_tabs": [{"title": "Settings"}, {"title": "Themes", "sheetId": 7}]}
         return report(opening(**{**data, **changes}), NOW)
 
     def test_says_what_to_do_without_a_theme(self):
-        self.assertIn("themes      not set up", report(opening(), NOW)[0])
-        self.assertIn("none yet: propose a list", self.open()[0])
+        self.assertIn("themes      not set up", report(opening(), NOW))
+        self.assertIn("none yet: propose a list", self.open())
 
-    def test_prints_the_themes_and_tells_the_guard_the_boards(self):
-        text, state = self.open(["Home", "", "open", "House"], ["Home", "Works", "open"], ["Pets", "", "refused"])
-        for part in ("Home: open, label House", "Home > Works: open", "Pets: refused"):
+    def test_prints_the_themes(self):
+        text = self.open(["Home", "", "open", "House"], ["Home", "Works", "open"], ["Pets", "", "refused"])
+        for part in ("Home: open, label House", "Home > Works: open", "Pets: refused", "sheetId 7"):
             self.assertIn(part, text)
         self.assertNotIn("WARNING", text)
-        self.assertEqual((state["boards"], state["themes_tab"]), (["ari:board/1"], 7))
 
-    def test_a_tab_without_its_identifier_is_not_written_in_a_dry_run(self):
-        text, state = self.open(book_tabs=None)
-        self.assertIn("a dry run cannot write in it", text)
-        self.assertNotIn("themes_tab", state)
-        live = settings(tabs__themes="Themes", mode="live")
-        self.assertNotIn("dry run cannot write", self.open(book_tabs=None, settings=live)[0])
-
-    def test_a_board_without_an_identifier_gets_no_label(self):
-        text, state = self.open(board_ids=None)
-        self.assertIn("'Garden club' was not read", text)
-        self.assertEqual(state["boards"], [])
+    def test_a_tab_without_its_identifier_is_not_written(self):
+        self.assertIn("do not write in it", self.open(book_tabs=None))
 
     def test_refuses_a_tab_it_cannot_trust(self):
         for changes, reason in (({"themes": None}, "'Themes' was not read"),
@@ -313,78 +301,48 @@ class Themes(unittest.TestCase):
             self.assertIn(reason, str(caught.exception))
 
 
-class Script(unittest.TestCase):
-    def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.file = Path(tmp.name) / ".claude" / "mademoisellejeanne" / "s1.json"
-        self.env = {**os.environ, "HOME": tmp.name, "CLAUDE_CODE_SESSION_ID": "s1"}
+class Tools(unittest.TestCase):
+    OPEN = ["mcp__Gmail__search_threads", "mcp__Gmail__send_message", "mcp__Gmail__label_thread", "mcp__Drive__share_file"]
 
+    def mode(self, mode, scheduled, tools):
+        return report(opening(settings=settings(mode=mode), scheduled=scheduled, tools=tools), NOW)
+
+    def test_names_what_is_left_open_and_goes_on(self):
+        text = self.mode("live", False, self.OPEN)
+        self.assertIn("mode        live\n", text)
+        self.assertIn("open tools  Gmail: send_message (sends)\n", text)
+        self.assertIn("open tools  Drive: share_file (shares)\n", text)
+        self.assertNotIn("label_thread", text)
+
+    def test_a_scheduled_pass_only_reads_when_a_tool_is_open(self):
+        self.assertIn("DRY RUN for this pass", self.mode("live", True, self.OPEN))
+        self.assertIn("mode        live\n", self.mode("live", True, self.OPEN[:1]))
+        self.assertIn("DRY RUN: change", self.mode("dry-run", True, self.OPEN))
+
+    def test_the_lists_the_user_reads_name_the_same_tools(self):
+        for page in (SKILLS / "guardrails" / "SKILL.md", ROOT / "docs" / "reference" / "modes-et-garde-fou.md"):
+            rows = [line for line in page.read_text(encoding="utf-8").splitlines() if re.match(r"\| (Gmail|Google)", line)]
+            self.assertEqual(set(re.findall(r"`(\w+)`", "\n".join(rows))), set(UNSAFE), page)
+
+    def test_refuses_to_guess(self):
+        for changes, reason in (({"tools": None}, "were not listed"), ({"tools": self.OPEN[3:]}, "were not listed"),
+                                ({"scheduled": None}, "scheduled is missing")):
+            with self.assertRaisesRegex(Refusal, reason):
+                report(opening(**changes), NOW)
+
+
+class Script(unittest.TestCase):
     def open(self, data):
         return subprocess.run([sys.executable, str(SKILLS / "pass" / "scripts" / "open.py")], input=json.dumps(data),
-                              env=self.env, capture_output=True, text=True)
-
-    def wake(self, state):
-        self.file.parent.mkdir(parents=True, exist_ok=True)
-        self.file.write_text(json.dumps(state))
-
-    def test_refuses_without_the_guard(self):
-        done = self.open(opening())
-        self.assertEqual(done.returncode, 1)
-        self.assertIn("the guard did not see", done.stderr)
-        self.assertFalse(self.file.exists())
-        del self.env["CLAUDE_CODE_SESSION_ID"]
-        self.assertIn("no identifier", self.open(opening()).stderr)
-
-    def test_tells_the_guard_the_mode(self):
-        self.wake({})
-        done = self.open(opening(settings=settings(mode="live")))
-        self.assertEqual(done.returncode, 0, done.stderr)
-        self.assertEqual(json.loads(self.file.read_text())["mode"], "live")
-
-    def test_a_refused_opening_ends_the_live_mode(self):
-        self.wake({"mode": "live"})
-        self.assertEqual(self.open(opening(passes=[])).returncode, 1)
-        self.assertEqual(json.loads(self.file.read_text()), {})
-
-    def test_a_refused_opening_closes_the_other_accounts(self):
-        self.wake({"mode": "dry-run", "accounts": {"Gmail_0a1b2c3d": "read"}, "labels": []})
-        self.assertEqual(self.open(opening(passes=[])).returncode, 1)
-        self.assertEqual(json.loads(self.file.read_text()), {"mode": "dry-run"})
-
-    def choose(self, *servers):
-        return subprocess.run([sys.executable, str(SKILLS / "pass" / "scripts" / "choose.py"), *servers], env=self.env,
                               capture_output=True, text=True)
 
-    def test_a_conversation_keeps_its_configuration(self):
-        own = [f"{name}_0a1b2c3{i}" for i, name in enumerate(
-            ("Gmail", "Google_Calendar", "Google_Docs", "Google_Drive", "Google_Sheets"))]
-        other = [name[:-1] + "f" for name in own]
-        self.assertIn("the guard did not see", self.choose(*own).stderr)
-        self.wake({})
-        for wrong in (own[:4], [*own[:4], own[0]], [*own[:4], "Google_Sheets"]):
-            self.assertEqual(self.choose(*wrong).returncode, 1)
-        for _ in range(2):
-            self.assertEqual(self.choose(*own).returncode, 0)
-        self.assertEqual(json.loads(self.file.read_text()), {"own": own})
-        self.assertIn("already has a configuration", self.choose(*other).stderr)
-        for mode in ("dry-run", "live"):
-            self.assertEqual(self.open(opening(settings=settings(mode=mode))).returncode, 0)
-        self.assertEqual(json.loads(self.file.read_text())["own"], own)
-        # A refused opening forgets neither the account nor the spreadsheet.
-        self.assertIn("another configuration", self.open(opening(book="OTHER")).stderr)
-        self.assertEqual(json.loads(self.file.read_text()), {"own": own, "opened": opening()["book"]})
-        self.assertEqual(self.choose(*other).returncode, 1)
-
-    def test_the_first_configuration_cannot_be_left_either(self):
-        self.wake({})
-        self.assertEqual(self.open(opening()).returncode, 0)
-        self.assertEqual(self.choose(*(f"{name}_0a1b2c3d" for name in "ABCDE")).returncode, 1)
-
-    def test_a_refused_opening_lets_a_setup_go_on(self):
-        self.wake({"mode": "setup", "book": "BOOK"})
-        self.assertEqual(self.open(opening(boards=[])).returncode, 1)
-        self.assertEqual(json.loads(self.file.read_text())["mode"], "setup")
+    def test_prints_the_opening_or_says_why_not(self):
+        done = self.open(opening(settings=settings(mode="live")))
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertIn("mode        live", done.stdout)
+        done = self.open(opening(passes=[]))
+        self.assertEqual((done.returncode, done.stdout), (1, ""))
+        self.assertIn("STOP: ", done.stderr)
 
 
 if __name__ == "__main__":

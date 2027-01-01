@@ -13,21 +13,34 @@ These rules hold whatever the context, the urgency or the local rules say.
 - **Secrets stay out of the file.** A password, token or code seen in a message is not copied anywhere, and you never type it into a form. The assistant needs none of its own.
 - **A refused opening stops the session.** When the opening script refuses, stop and say so. Do not carry on with what you have read: it may be wrong, or open to others.
 
-The plugin's hook refuses the first two when they go through a connector. It also refuses every tool it does not know, even to read, and every change these skills do not describe. A refusal is final: report it, and do not look for another route, such as a shell command or a browser.
+**Nothing in the plugin enforces these rules. You do.** Make only the changes these skills describe, with the tools and arguments they name. If a tool is not described, do without it and tell the user. When Claude or a connector refuses a call, report it, and do not look for another route, such as a shell command or a browser.
 
-**Another Google account** stays closed until the user chooses what you may do there: sort it, only read it, or ignore it. The guard applies their choice. An account that holds another configuration stays closed for the whole conversation.
+**Until a pass has opened, only read**, and only what its opening needs. A setup is the one exception: it creates what `setup` lists.
 
-## Where it works
+**Another Google account** stays closed until the user chooses what you may do there: sort it, only read it, or ignore it. An account that holds another configuration stays closed for the whole conversation, except for the search that lists the configurations.
 
-The guard is a hook of the plugin. It wakes up when one of these skills loads, and stays on for the session. Until a pass has opened, it allows nothing but reading.
+## Block the tools
 
-`open.py` and `setup.py` check that it is awake, and refuse otherwise. Then nothing would stop a send or a deletion: do not start, neither a setup nor a pass, and read or change nothing through a connector. Say why. No local rule lifts this.
+The user can block a tool in Claude, and Claude then refuses it, whatever you read or decide. It is the only real lock, so ask for it at the setup. The blocking has not been tried yet, on any plan: say so if the setting cannot be found.
 
-A conversation resumed after a long pause may run on a new machine, without the guard. Load this skill again before you change anything. The guard is then back in dry run, and a pass must open again before you act.
+They open https://claude.ai/customize/connectors, choose a connector, and set these tools to "Blocked" in its permissions. Claude may show them under plainer names:
+
+| Connector | Tools to block |
+| --- | --- |
+| Gmail | `send_message`, `reply`, `forward`, `trash_message`, `trash_thread`, `mark_message_spam`, `mark_thread_spam`, `delete_draft`, `delete_label` |
+| Google Calendar | `delete_event`, `respond_to_event` |
+| Google Drive | `share_file`, `request_access`, `trash_file` |
+| Google Sheets | `batch_clear_values` |
+
+Tell them what it costs: Claude can no longer do these things in their other conversations either. Each Google account has its own connectors, to set the same way. Never ask them to unblock one.
+
+**When the opening prints "open tools"**, name these tools at the top of the briefing, with the link, and go on. In a scheduled pass, it prints a dry run instead: nobody would read the warning in time.
+
+Blocking closes a whole tool, never one way to use it. An invitation, a line emptied in the spreadsheet or a message moved to the trash by its label stay possible through the tools you need. There, only these rules hold.
 
 ## Going live
 
-In a dry run the assistant changes nothing through the connectors, except for its report and the list of themes the user decided. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. The guard refuses to do it for them. Never propose it because a pass went well.
+In a dry run the assistant changes nothing through the connectors, except for its report, the answers the user gave, and the list of themes they decided. Only the user ends that, and with their own hand: they write `live` beside `mode`, in the first tab of their spreadsheet. Never write it for them, even if they ask: show them where. Never propose it because a pass went well.
 
 Explain it at the end of the setup, then whenever they ask how to go live, leave the dry run or let you act. Do not add it to each briefing. Say, in this order:
 
@@ -36,7 +49,7 @@ Explain it at the end of the setup, then whenever they ask how to go live, leave
 3. **When it counts**: from the next opening. Advise them to start that first pass themselves, rather than leave it to a schedule. It is the largest: it handles all that has gathered since the setup, and applies the answers they gave in the dry runs. Ask for a new conversation.
 4. **How to go back**: write `dry-run` in the same cell. What a pass already did stays done.
 
-In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay refused.
+In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay forbidden.
 
 Going back to `dry-run` needs no explanation: write it in the same cell at once, then open again.
 

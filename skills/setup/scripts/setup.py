@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Prepare the user's file, for the agent to upload to Google Drive.
 
-    setup.py start [SPREADSHEET_ID]     let the guard accept what a setup creates
     setup.py book DRAFT OUT             write the spreadsheet, from a filled-in draft
     setup.py move REPOSITORY DRAFT OUT  write it from a file kept in a repository
 
@@ -18,24 +17,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[3] / "scripts"), str(Path(__file__).resolve().parent)]
-import session  # noqa: E402
 import settings  # noqa: E402
 import workbook  # noqa: E402
-from session import Refusal  # noqa: E402
+from shared import Refusal  # noqa: E402
 
 BACKLOG = timedelta(days=30)
 TABS = ("actions", "boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 RULE = re.compile(r"\s*\|[\s:|-]*-[\s:|-]*")
-
-
-def start(book=None):
-    session_id, before = session.current()
-    if "opened" in before:
-        raise Refusal("a pass was opened in this conversation. Ask for a new one to set up another configuration")
-    own = {"own": before["own"]} if "own" in before else {}  # the account choose.py was given
-    session.write(session_id, {**own, "mode": "setup", "book": book})
-    return "The guard now accepts what a setup creates. It still refuses to send, to delete and to touch the mail."
 
 
 def book(draft, out, now, content=None):
@@ -132,8 +121,6 @@ def main(args):
     now = datetime.now(timezone.utc)
     try:
         match args:
-            case ["start"] | ["start", _]:
-                print(start(*args[1:]))
             case ["book", draft, out]:
                 print(book(json.loads(Path(draft).read_text(encoding="utf-8")), out, now))
             case ["move", repository, draft, out]:

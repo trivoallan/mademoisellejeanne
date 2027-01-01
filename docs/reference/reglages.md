@@ -79,5 +79,5 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 ## Voir aussi
 
 - [Débloquer un passage qui s'arrête](../guides/debloquer-un-passage.md)
-- [Modes et garde-fou](modes-et-garde-fou.md)
+- [Modes et outils à bloquer](modes-et-garde-fou.md)
 - [Sommaire](../../README.md)

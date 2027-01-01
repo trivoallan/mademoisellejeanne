@@ -21,11 +21,11 @@ Cette commande active aussi le hook qui refuse un commit contenant un secret.
 
 ## Employer un nouvel outil de connecteur
 
-Le garde-fou refuse tout outil qu'il ne connaît pas. Dans la même pull request :
+Aucun programme ne retient Jeanne : elle ne fait que ce que les skills décrivent. Dans la même pull request :
 
 1. Lisez la description de l'outil. Ne devinez pas son effet d'après son nom.
-2. Classez-le dans `scripts/guard.py` : lecture, changement ou refus. Pour un changement, listez les arguments permis.
-3. Ajoutez le test dans `tests/test_guard.py`.
+2. Décrivez-le dans la fiche du connecteur, avec les arguments permis et ceux à laisser de côté.
+3. S'il envoie, partage ou supprime, ajoutez-le à la liste `UNSAFE` de `skills/pass/scripts/open.py`, au skill `guardrails` et à [la page des outils à bloquer](docs/reference/modes-et-garde-fou.md). Un test compare les trois.
 
 ## Écrire la documentation
 

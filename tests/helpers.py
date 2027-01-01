@@ -58,7 +58,7 @@ def monthly(*flows, months=(), **changes):
 def opening(**changes):
     """What the agent gives the opening script."""
     return {
-        "book": "BOOK", "folder": "PRIVATE",
+        "book": "BOOK", "folder": "PRIVATE", "tools": ["mcp__Gmail__search_threads"], "scheduled": False,
         "permissions": {i: [OWNER] for i in ("PRIVATE", "BOOK", "JOURNAL", "RULES", "REPORTS")},
         "rules": [{"id": "RULE", "title": "Close garden cards"}],
         "settings": settings(), "boards": boards(), "passes": [["Date"], ["2026-01-02T06:00:00Z"]],

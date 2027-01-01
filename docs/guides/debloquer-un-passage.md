@@ -2,13 +2,11 @@
 
 Jeanne s'arrête quand continuer serait risqué. Elle dit pourquoi, et n'a alors rien changé. Cherchez votre cas, corrigez, puis demandez un passage dans une conversation neuve.
 
-## Le garde-fou ne répond pas
+## Jeanne signale des outils ouverts
 
-1. Vérifiez que vous êtes dans Cowork ou Claude Code, pas dans le chat classique.
-2. Ouvrez une conversation neuve.
-3. Si cela recommence, mettez le plugin à jour et vérifiez qu'il n'est installé qu'une fois.
+Le passage ne s'arrête pas, mais un passage programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer). Puis demandez un passage dans une conversation neuve.
 
-Ne demandez jamais à Jeanne de s'en passer : rien n'empêcherait plus un envoi.
+Si un outil bloqué est encore signalé, dites-le dans une [issue](https://github.com/trivoallan/mademoisellejeanne/issues).
 
 ## Un réglage est faux
 
@@ -55,5 +53,5 @@ Ouvrez une [issue](https://github.com/trivoallan/mademoisellejeanne/issues) avec
 ## Voir aussi
 
 - [Réglages](../reference/reglages.md)
-- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
+- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Sommaire](../../README.md)

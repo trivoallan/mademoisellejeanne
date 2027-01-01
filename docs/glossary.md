@@ -11,15 +11,15 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
 | documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
-| dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui ne change rien par les connecteurs et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. |
+| dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |
-| guard | garde-fou | guardrail hook |  | Le hook qui refuse d'envoyer, de partager, d'inviter ou de supprimer. |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
 | index | index |  |  | La feuille du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
 | local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
 | main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
 | month close | bouclage |  | clôture du mois | La vérification, au premier passage d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
+| open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
 | pass | passage | triage run | tournée | Une exécution de l'assistant sur le board, l'agenda, les pièces et la boîte mail. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |

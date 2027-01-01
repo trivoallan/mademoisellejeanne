@@ -26,7 +26,7 @@ The user may correct any cell. Their correction stands.
 
 - **A new action** is a new line at the end, with `appendCells`. Leave the notes empty. Write the same word in State and in Last seen.
 - **Find the line again just before each change.** Read the tab, and look for the action by its text. The user may have sorted it, so a line number from the opening may be wrong by now. If two lines have the same text, compare the other cells. If you still cannot tell, change neither, and ask.
-- **When you change a state**, write Last seen with the same word, in the same call. These cells stand on each side of the notes, so they take two `updateCells`. The hook refuses a change that covers the notes.
+- **When you change a state**, write Last seen with the same word, in the same call. These cells stand on each side of the notes, so they take two `updateCells`. Never send a change that covers the notes: it would erase them.
 
 ## What the user changed
 

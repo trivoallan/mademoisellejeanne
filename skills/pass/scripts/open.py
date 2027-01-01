@@ -5,19 +5,20 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
 
     {"book": "<id of the spreadsheet>", "folder": "<id of its folder>",
      "permissions": {"<id>": [...]}, "rules": [{"id": "...", "title": "..."}],
+     "tools": ["mcp__Gmail__search_threads"], "scheduled": false,
      "settings": [[...]], "actions": [[...]], "boards": [[...]], "passes": [[...]], "closures": [[...]],
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
      "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}], "configured": ["<label>"],
-     "board_ids": {"<link of a board>": "<its id>"}, "book_tabs": [{"title": "...", "sheetId": 0}],
+     "own": ["Gmail_0a1b2c3e"], "book_tabs": [{"title": "...", "sheetId": 0}],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
-The settings name either `actions` or `boards`. From `flows` on, each one is only
-there when the settings name it. `board_ids` goes with `themes` and `boards`, and
-`book_tabs` with `themes` or `actions`. `configured` names the accounts that hold another
-configuration.
+`tools` names every tool of the connectors the session has, and `scheduled` says that
+nobody asked for this pass. The settings name either `actions` or `boards`. From `flows`
+on, each one is only there when the settings name it. `book_tabs` goes with `themes` or
+`actions`. `configured` names the accounts that hold another configuration, and `own` the
+five servers of this one, when it does not live in the main account.
 
-Refuses, with exit code 1, whenever the answer could be wrong. Until it has
-accepted, the guard keeps the session in dry run.
+Refuses, with exit code 1, whenever the answer could be wrong.
 """
 
 import json
@@ -26,17 +27,27 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-# The hook and this script must agree on the session, so they share its reader.
-# It lives at the root of the plugin: this script does not run without it.
+# Shared with the setup, at the root of the plugin: this script does not run without it.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-import session  # noqa: E402
-from session import Refusal, drive_id  # noqa: E402
+import shared  # noqa: E402
+from shared import Refusal, drive_id  # noqa: E402
 from settings import (  # noqa: E402
-    ACTION, COLUMNS, STATES, cells, day, due, read_accounts, read_actions, read_boards, read_flows, read_months,
+    COLUMNS, STATES, cells, day, due, read_accounts, read_actions, read_boards, read_flows, read_months,
     read_settings, read_themes)
 
 STREAK = 5
 QUIET = 3
+OWN = 5  # Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets
+
+# The tools the assistant never uses, and that the user can block in Claude. A tool
+# left out of this list is still forbidden by the skill `guardrails`.
+UNSAFE = {
+    **dict.fromkeys(("forward", "reply", "respond_to_event", "send_message"), "sends"),
+    **dict.fromkeys(("request_access", "share_file"), "shares"),
+    **dict.fromkeys((
+        "batch_clear_values", "delete_draft", "delete_event", "delete_label", "mark_message_spam", "mark_thread_spam",
+        "trash_file", "trash_message", "trash_thread"), "deletes"),
+}
 
 
 def window(passes, now, line=-1):
@@ -78,6 +89,21 @@ def check_private(permissions, wanted):
             raise Refusal(f"the {what} is shared ({names}). Only the user may open it: they close the access in Drive")
 
 
+def open_tools(tools):
+    """One line per connector that still has a tool the user should block."""
+    found, read = {}, False
+    for tool in tools or []:
+        *before, name = str(tool).split("__")
+        read = read or name == "search_threads"
+        if name in UNSAFE:
+            found.setdefault(before[-1] if before else "?", set()).add(name)
+    if not read:
+        raise Refusal("the tools of the connectors were not listed. Give in `tools` the name of each one, those that load "
+                      "on demand included")
+    return [f"open tools  {server}: {', '.join(f'{name} ({UNSAFE[name]})' for name in sorted(names))}"
+            for server, names in sorted(found.items())]
+
+
 def to_close(months, first, now):
     """The months that ended without a line in the tab, oldest first. Both dates are local."""
     done = {m["month"] for m in months}
@@ -113,84 +139,73 @@ def month_lines(flows, months, left, now):
 
 
 def read_budget(data, values, flows):
-    """What the guard allows around the budget, the errors and the warnings."""
-    state, errors, warnings = {}, [], []
+    """The errors and the warnings about the budget."""
+    errors, warnings = [], []
     listed = [flow for flow in flows if flow["cell"]]
     if "budget.file" in values:
-        identifier = drive_id(values["budget.file"])
-        if identifier == data["book"]:
+        if drive_id(values["budget.file"]) == data["book"]:
             errors.append("budget.file is the assistant's own spreadsheet")
-        tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("budget_tabs") or []}
-        allowed = []
+        tabs = {tab["title"] for tab in data.get("budget_tabs") or []}
         for flow in listed:
-            tab, row, column = session.cell(flow["cell"])
-            if tab in tabs:
-                allowed.append([tabs[tab], row, column])
-            else:
+            tab = shared.cell(flow["cell"])[0]
+            if tab not in tabs:
                 errors.append(f"flow {flow['name']!r}: the budget file has no tab {tab!r}")
-        state["budget"] = {"file": identifier, "cells": allowed}
     elif listed:
         errors.append("some flows name a cell of the budget, but budget.file is missing")
     if names := values.get("budget.plans"):
         plans = data.get("plans")
         if plans is None:
             warnings.append("YNAB was not read: say so, and leave the months waiting for it")
-        ids = {plan["name"]: plan["id"] for plan in plans or []}
-        errors += [f"budget.plans: YNAB has no plan {name!r}" for name in names if plans is not None and name not in ids]
-        state["plans"] = [ids[name] for name in names if name in ids]
-    return state, errors, warnings
+        known = {plan["name"] for plan in plans or []}
+        errors += [f"budget.plans: YNAB has no plan {name!r}" for name in names if plans is not None and name not in known]
+    return errors, warnings
 
 
 def read_monthly(data, values, now):
-    """The lines of the monthly step, what the guard allows for it, the errors and the warnings."""
+    """The lines of the monthly step, the errors and the warnings."""
     named = [f"tabs.{tab}" in values for tab in ("flows", "months")]
     if not all(named):
         errors = ["tabs.flows and tabs.months go together: one of them is missing"] if any(named) else []
         if not any(named) and ("budget.file" in values or "budget.plans" in values):
             errors.append("the budget needs tabs.flows and tabs.months")
-        return ["month       not set up: see the skill month"], {}, errors, []
+        return ["month       not set up: see the skill month"], errors, []
     missing = [tab for tab in ("flows", "months") if not data.get(tab)]
     if missing:
-        return [], {}, [f"the tab {values[f'tabs.{tab}']!r} was not read, header included" for tab in missing], []
+        return [], [f"the tab {values[f'tabs.{tab}']!r} was not read, header included" for tab in missing], []
     flows, errors = read_flows(data["flows"])
     months, more = read_months(data["months"])
     errors += more
     if errors:
-        return [], {}, errors, []
+        return [], errors, []
     zone = ZoneInfo(values["timezone"])
     here = now.astimezone(zone)
     errors += [f"the month {m['month']} has not ended, so it cannot be closed"
                for m in months if m["month"] >= f"{here:%Y-%m}"]
-    state, more, warnings = read_budget(data, values, flows)
+    more, warnings = read_budget(data, values, flows)
     left = to_close(months, window(cells(data["passes"]), now, 0).astimezone(zone), here)
     lines = month_lines(flows, months, left, here)
     lines += [f"budget      {values['budget.file']}"] if lines and "budget.file" in values else []
     lines += [f"ynab        {name}" for name in values.get("budget.plans", []) if lines]
-    return lines, state, errors + more, warnings
+    return lines, errors + more, warnings
 
 
-def read_subjects(data, values, boards):
-    """The lines about the themes, what the guard allows for them, the errors and the warnings."""
+def read_subjects(data, values):
+    """The lines about the themes, the errors and the warnings."""
     if "tabs.themes" not in values:
-        return ["themes      not set up: see the skill themes"], {}, [], []
+        return ["themes      not set up: see the skill themes"], [], []
+    title = values["tabs.themes"]
     if not data.get("themes"):
-        return [], {}, [f"the tab {values['tabs.themes']!r} was not read, header included"], []
+        return [], [f"the tab {title!r} was not read, header included"], []
     themes, errors = read_themes(data["themes"])
     if not themes:
         lines = ["themes      none yet: propose a list, see the skill themes"]
     else:
         lines = [f"theme       {' > '.join(filter(None, (t['theme'], t['subject'])))}: {t['state']}"
                  + "".join(f", {column} {t[column]}" for column in ("label", "folder") if t[column]) for t in themes]
-    known = data.get("board_ids") or {}
-    warnings = [f"the identifier of the board {b['name']!r} was not read: its labels cannot be created"
-                for b in boards if not known.get(b["url"])]
-    state = {"boards": [known[b["url"]] for b in boards if known.get(b["url"])]}
     tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
-    if values["tabs.themes"] in tabs:
-        state["themes_tab"] = tabs[values["tabs.themes"]]
-    elif values["mode"] != "live":
-        warnings.append(f"the sheetId of the tab {values['tabs.themes']!r} was not read: a dry run cannot write in it")
-    return lines, state, errors, warnings
+    if title in tabs:
+        return [f"themes      tab {title!r}, sheetId {tabs[title]}", *lines], errors, []
+    return lines, errors, [f"the sheetId of the tab {title!r} was not read: do not write in it"]
 
 
 def signals(action, today):
@@ -215,10 +230,10 @@ def signals(action, today):
 
 
 def read_tracker(data, values, today):
-    """The lines about the actions, the boards, what the guard allows for them, and the errors."""
+    """The lines about the actions, and the errors."""
     chosen = [key for key in ("tabs.actions", "tabs.boards") if key in values]
     if len(chosen) != 1:
-        return [], [], {}, ["tabs.actions and tabs.boards are both there: the actions live in one place only" if chosen
+        return [], ["tabs.actions and tabs.boards are both there: the actions live in one place only" if chosen
                             else "tabs.actions is missing, and so is tabs.boards: nothing says where the actions live"]
     if chosen == ["tabs.boards"]:
         boards, errors = read_boards(data.get("boards") or [])
@@ -226,36 +241,47 @@ def read_tracker(data, values, today):
         for b in boards:
             roles = ", ".join(f"{column} = {b[column]}" for column in COLUMNS if b[column])
             lines.append(f"board       {b['name']}: {b['scope']}\n            {b['url']}\n            {roles}")
-        return lines, boards, {"trello": True}, errors
+        return lines, errors
     title = values["tabs.actions"]
     if not data.get("actions"):
-        return [], [], {}, [f"the tab {title!r} was not read, header included"]
+        return [], [f"the tab {title!r} was not read, header included"]
     names = {state: values[f"actions.{state}"] for state in STATES if f"actions.{state}" in values}
     actions, errors = read_actions(data["actions"], names)
     tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
     if title not in tabs:
-        errors.append(f"the sheetId of the tab {title!r} was not read: the guard could not protect the user's notes")
+        errors.append(f"the sheetId of the tab {title!r} was not read: the notes of the user could be overwritten")
     if errors or not today:  # without a date, a setting is wrong: the opening stops anyway
-        return [], [], {}, errors
+        return [], errors
     closed = sum(action["role"] == "closed" for action in actions)
     lines = [f"actions     tab {title!r}, sheetId {tabs[title]}: {len(actions) - closed} to follow, {closed} closed",
              "            " + ", ".join(f"{state} = {name}" for state, name in names.items())]
     lines += [f"  line {action['line']}   {action['role'] or '?'}: {action['action']!r}: {'; '.join(found)}"
               for action in actions if (found := signals(action, today))]
-    return lines, [], {"notes": [tabs[title], ACTION.index("notes")]}, errors
+    return lines, errors
+
+
+def read_own(servers):
+    """The servers of a configuration that does not live in the main account."""
+    if odd := [server for server in servers if not shared.OTHER_ACCOUNT.fullmatch(server)]:
+        raise Refusal(f"own: these servers are not those of another account: {', '.join(odd)}. "
+                      "The configuration of the main account needs no `own`")
+    if servers and (len(servers) != OWN or len({shared.connector(server) for server in servers}) != OWN):
+        raise Refusal("own: give one server for each of Gmail, Google Calendar, Google Drive, Google Docs and Google "
+                      "Sheets. If one is missing, the user connects it for this account")
+    return servers
 
 
 def read_google(data, values, now, own):
-    """The lines about the other Google accounts, what the guard allows in them, the errors and the warnings."""
+    """The lines about the other Google accounts, the errors and the warnings."""
     accounts, errors, warnings = [], [], []
     if "tabs.accounts" in values:
         if not data.get("accounts"):
-            return [], {}, [f"the tab {values['tabs.accounts']!r} was not read, header included"], []
+            return [], [f"the tab {values['tabs.accounts']!r} was not read, header included"], []
         accounts, errors = read_accounts(data["accounts"])
     taken = {drive_id(values["drive.url"]): "already the folder of another account",
              **dict.fromkeys((data["folder"], *(drive_id(values[f"files.{name}"]) for name in ("rules", "dry_runs"))),
                              "the private folder, or a folder in it")}
-    lines, servers, kinds = [], {}, set()
+    lines, kinds = [], set()
     uses = {account["account"].casefold(): account["use"] for account in accounts}
     configured = {name.strip().casefold() for name in data.get("configured") or []}
     errors += [f"account {account['account']}: it holds another configuration, so this one cannot {account['use']} it"
@@ -266,10 +292,10 @@ def read_google(data, values, now, own):
             continue
         if server in own:
             errors.append(f"the server {server!r} belongs to this configuration: leave it out of connections")
-        # With a chosen configuration, a plain name is another account too, and the guard closes it.
-        if not own and not session.OTHER_ACCOUNT.fullmatch(server):
-            errors.append(f"the server {server!r} does not look like another account: the guard could not tell it apart")
-        kind = (name.casefold(), session.connector(server))
+        # With a chosen configuration, a plain name is another account too.
+        if not own and not shared.OTHER_ACCOUNT.fullmatch(server):
+            errors.append(f"the server {server!r} does not look like another account: leave the main one out of connections")
+        kind = (name.casefold(), shared.connector(server))
         if kind in kinds:
             errors.append(f"two connections of {kind[1]} are both called {name!r}: the user renames one of them in Claude")
         kinds.add(kind)
@@ -277,8 +303,7 @@ def read_google(data, values, now, own):
             uses[name.casefold()] = "ignore"
             lines.append(f"account     {name}: connected, not chosen. Do not read it, and tell the user once: see the sheet accounts")
         if uses[name.casefold()] != "ignore":
-            servers[server] = uses[name.casefold()]
-            lines.append(f"  tools     {server}: {name}, {servers[server]}")
+            lines.append(f"  tools     {server}: {name}, {uses[name.casefold()]}")
     for account in accounts:
         name = account["account"]
         if folder := drive_id(account["folder"]):
@@ -291,29 +316,27 @@ def read_google(data, values, now, own):
         lines.append(f"account     {name}: {account['use']}{since}" + (f", folder {account['folder']}" if folder else ""))
         if account["use"] != "ignore" and (name.casefold(), "Gmail") not in kinds:
             warnings.append(f"the account {name!r} has no Gmail tools here: begin the briefing with it, and go on without it")
-    labels = [value for key, value in values.items() if key.startswith("mail.labels.") or key == "mail.draft_label"]
-    return lines, {"accounts": servers, "labels": labels} if servers else {}, errors, warnings
+    return lines, errors, warnings
 
 
-def report(data, now, own=()):
-    """The text for the agent, and the state for the guard."""
+def report(data, now):
+    """The text for the agent."""
+    own = read_own(data.get("own") or [])
+    unsafe = open_tools(data.get("tools"))
+    if type(data.get("scheduled")) is not bool:
+        raise Refusal("scheduled is missing: true if a scheduled task asked for this pass, false if the user did")
     values, errors, warnings = read_settings(data["settings"])
     today = None if errors else f"{now.astimezone(ZoneInfo(values['timezone'])):%Y-%m-%d}"
-    places, boards, tracker, more = read_tracker(data, values, today)
+    places, more = read_tracker(data, values, today)
     if values.get("mode") == "setup":
         errors.append("mode is still setup: the setup is not finished")
     if today and values.get("mail.since", "") > today:
         errors.append(f"mail.since is in the future: {values['mail.since']!r}")
-    steps, allowed = [], {}
+    steps = []
     if not errors:
-        steps, allowed, wrong, doubts = read_monthly(data, values, now)
-        errors, warnings = errors + wrong, warnings + doubts
-        subjects, labels, wrong, doubts = read_subjects(data, values, boards)
-        steps, allowed = steps + subjects, {**allowed, **labels}
-        errors, warnings = errors + wrong, warnings + doubts
-        accounts, known, wrong, doubts = read_google(data, values, now, own)
-        steps, allowed = accounts + steps, {**allowed, **known}
-        errors, warnings = errors + wrong, warnings + doubts
+        for lines, wrong, doubts in (read_google(data, values, now, own), read_monthly(data, values, now),
+                                     read_subjects(data, values)):
+            steps, errors, warnings = steps + lines, errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
     journal = drive_id(values["files.journal"])
@@ -327,12 +350,16 @@ def report(data, now, own=()):
     zone = ZoneInfo(values["timezone"])
     since = window(cells(data["passes"]), now)
 
+    mode = "live" if values["mode"] == "live" else "DRY RUN: change nothing, write a report"
+    if values["mode"] == "live" and data["scheduled"] and unsafe:
+        mode = "DRY RUN for this pass: nobody is here, and some tools are open. Change nothing, write a report"
     lines = [
-        "mode        " + ("live" if values["mode"] == "live" else "DRY RUN: change nothing, write a report"),
+        f"mode        {mode}",
         f"language    {values['language']}",
         f"window      since {since:%Y-%m-%dT%H:%M:%SZ} ({since.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
+    lines += unsafe
     lines += places
     lines += [f"drive       {values['drive.name']}\n            {values['drive.url']}",
               f"journal     {values['files.journal']}", f"dry runs    {values['files.dry_runs']}"]
@@ -344,28 +371,14 @@ def report(data, now, own=()):
     lines += [f"WARNING     {warning}" for warning in warnings]
     if advice := closure_advice(cells(data["closures"])):
         lines.append(advice)
-    state = {"mode": values["mode"], "book": data["book"], "docs": [journal, *(r["id"] for r in rules)],
-             "folders": [data["folder"], *folders.values()], **tracker, **allowed}
-    return "\n".join(lines), state
+    return "\n".join(lines)
 
 
 def main():
     try:
-        session_id, before = session.current()
-        # Until this opening has succeeded, nothing is live and no other account is open.
-        kept = {k: before[k] for k in ("own", "opened") if k in before}
-        closed = kept if before.get("mode") == "live" else {k: v for k, v in before.items() if k not in ("accounts", "labels")}
-        if closed != before:
-            session.write(session_id, closed)
-        data = json.load(sys.stdin)
-        if before.get("opened", data["book"]) != data["book"]:
-            raise Refusal("this conversation already opened another configuration. Ask for a new conversation")
-        text, state = report(data, datetime.now(timezone.utc), before.get("own") or [])
-        session.write(session_id, {**kept, **state, "opened": data["book"]})
-        print(text)
-    except Exception as error:  # whatever went wrong, the state is not known
-        reason = error if isinstance(error, Refusal) else repr(error)
-        print(f"STOP: {reason}", file=sys.stderr)
+        print(report(json.load(sys.stdin), datetime.now(timezone.utc)))
+    except Exception as error:  # whatever went wrong, nothing that was read can be trusted
+        print(f"STOP: {error if isinstance(error, Refusal) else repr(error)}", file=sys.stderr)
         return 1
     return 0
 
