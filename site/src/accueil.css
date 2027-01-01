@@ -2,7 +2,7 @@
    It fits one laptop screen, 1280 by 720, without scrolling: check it after a
    change to the text. */
 [data-has-hero] .hero {
-  padding-block: 1rem;
+  padding-block: clamp(1.5rem, 5vmin, 5rem);
 }
 [data-has-hero] .hero h1 {
   font-size: clamp(1.75rem, 3.4vw, 3rem);
@@ -28,54 +28,20 @@
 [data-has-hero] .sl-markdown-content > * + * {
   margin-top: 1.5rem;
 }
-/* The briefing is the picture of the product: after the title on a phone,
-   beside it on a wide screen. */
-[data-has-hero] .hero > .hero-html {
-  order: 2;
-  width: 100%;
-  margin-block-start: 1rem;
-}
-.briefing {
-  width: 100%;
-  margin: 0;
-  padding: 0.875rem 1.25rem;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.75rem;
-  background-color: var(--sl-color-bg-nav);
-  box-shadow: var(--sl-shadow-md);
-  color: var(--sl-color-gray-2);
-  line-height: 1.5;
-}
-.briefing figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding-block-end: 0.5rem;
-  border-block-end: 1px solid var(--sl-color-gray-5);
-  color: var(--sl-color-white);
-  font-weight: 600;
-}
-.briefing small {
-  color: var(--sl-color-gray-2);
-  font-size: var(--sl-text-xs);
-  font-weight: 400;
-  line-height: 2;
-}
-.briefing p {
-  margin-block: 0.5rem 0;
-}
-.briefing ul {
-  margin-block: 0.25rem 0;
-  padding-inline-start: 1.25rem;
-}
+/* No picture beside the title: centred, as Starlight does on a phone. */
 @media (min-width: 50rem) {
   [data-has-hero] .hero {
-    grid-template-columns: 6fr 5fr;
+    grid-template-columns: 1fr;
   }
-  [data-has-hero] .hero > .hero-html {
-    width: 100%;
-    margin-block-start: 0;
+  [data-has-hero] .hero .stack {
+    align-items: center;
+    text-align: center;
+  }
+  [data-has-hero] .hero .copy {
+    align-items: center;
+  }
+  [data-has-hero] .hero .actions {
+    justify-content: center;
   }
   [data-has-hero] .card-grid {
     grid-template-columns: repeat(3, 1fr);
