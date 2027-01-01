@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.7.0...v0.7.1) (2027-01-01)
+
+
+### Corrections
+
+* **pass:** chercher les oublis sans poser la question ([#69](https://github.com/trivoallan/mademoisellejeanne/issues/69)) ([c7a15f0](https://github.com/trivoallan/mademoisellejeanne/commit/c7a15f0f3e3f35a861a29581cf7af5a04a0f1c1d)), refs [#63](https://github.com/trivoallan/mademoisellejeanne/issues/63)
+* **pass:** dire dans le briefing que le mois est bouclé ([#70](https://github.com/trivoallan/mademoisellejeanne/issues/70)) ([2e4f799](https://github.com/trivoallan/mademoisellejeanne/commit/2e4f799e911ea4abd58e437ce869a23e56119ffe))
+* **pass:** poser les questions sur des cartes en fin de passage ([#71](https://github.com/trivoallan/mademoisellejeanne/issues/71)) ([ef69a7e](https://github.com/trivoallan/mademoisellejeanne/commit/ef69a7eab4a26d41e318d11eea628db24fda5d7c))
+
 ## [0.7.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.6.1...v0.7.0) (2027-01-01)
 
 
