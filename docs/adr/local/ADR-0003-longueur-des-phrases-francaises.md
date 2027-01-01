@@ -6,10 +6,7 @@ status: accepted
 date: 2027-01-01
 authors: [Tristan Rivoallan]
 supersedes: [ontrack-engineering/ADR-0028]
-check: >-
-  npx --no-install ontrack-engineering-check ADR-0028
-  && grep -qx 'max. 25' .vale/styles/SentenceLength/French.yml
-  && grep -qx 'SentenceLength.French = YES' .vale.ini
+check: npx --no-install ontrack-engineering-check ADR-0028 && grep -qx 'max. 25' .vale/styles/SentenceLength/French.yml && grep -qx 'SentenceLength.French = YES' .vale.ini
 instructions:
   - "Write the glossary's term at `writing.glossary`, never a form from the `avoid <language>` column of the language you write. For a term it lacks, follow `writing.loanwords`, and propose an entry in a pull request."
   - "Put one idea in each sentence, within `writing.sentence_length` words for its language. List three or more parallel items or steps. Keep the reasoning in prose."
