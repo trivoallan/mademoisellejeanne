@@ -65,13 +65,7 @@ Read all three back, and compare with the draft. Then commit and push.
 
 ## 6. Write the files
 
-Write these three in the user's language, at the paths in the draft. See `records` for what each one holds.
-
-| Role | Start with |
-| --- | --- |
-| `journal` | A title, the empty section "Known and settled", and a first entry: the setup, with its date |
-| `index` | A title, one line on what the Drive folder holds, and an empty table: document with its link, date, what it established |
-| `wanted` | A title, and an empty table: document, why it is needed, who has it |
+Copy the templates of `journal`, `index` and `wanted`, which `records` links, to the paths in the draft. Translate them into the user's language, and keep the order of the columns. In the journal, give the first entry today's date.
 
 Then, from the repository:
 
