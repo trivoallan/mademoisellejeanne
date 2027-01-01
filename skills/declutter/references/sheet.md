@@ -2,7 +2,7 @@
 
 A spreadsheet that the user copies into their own Google account. The script inside counts the mails of every big sender, and archives the lines the user ticks. If the user asks for it in the menu, it also puts archived mail in the trash. Its code is in `clear-out-sheet/` of https://github.com/trivoallan/mademoisellejeanne .
 
-**Tried in part, on 1 January 2027**: the count and the trash worked on a very large mailbox. Archiving and putting back were not tried. Say so before you offer it. Use it in Claude and in Antigravity alike.
+**Tried in part, on 1 January 2027**: the count, the trash and taking mails out of it worked on a very large mailbox. Archiving from the inbox, and putting back there, were not tried. Say so before you offer it. Use it in Claude and in Antigravity alike.
 
 ## When to offer it
 
