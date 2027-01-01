@@ -297,3 +297,17 @@ tasks:
 - Review and merge (ontrack-engineering/ADR-0022-review-and-merge)
 
 <!-- ontrack:end -->
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are GitHub issues in `trivoallan/mademoisellejeanne`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels, each named after its role. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `docs/glossary.md` stands in for `CONTEXT.md`, and decisions live in `docs/adr/`. See `docs/agents/domain.md`.
