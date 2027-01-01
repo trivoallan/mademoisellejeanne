@@ -31,6 +31,14 @@ class Marketplace(unittest.TestCase):
         for manifest in (".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json"):
             self.assertIn({"type": "json", "path": manifest, "jsonpath": "$.version"}, files)
 
+    def test_release_please_moves_the_version_of_the_readme(self):
+        """It rewrites the version on the line that carries its marker, and only there."""
+        files = read("release-please-config.json")["packages"]["."]["extra-files"]
+        self.assertIn({"type": "generic", "path": "README.md"}, files)
+        lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+        [line] = [line for line in lines if "x-release-please-version" in line]
+        self.assertIn(f"la {read('.claude-plugin/plugin.json')['version']}.", line)
+
 
 if __name__ == "__main__":
     unittest.main()

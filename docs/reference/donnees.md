@@ -1,6 +1,6 @@
 # Ce que Jeanne lit, change et garde
 
-Version 0.13.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
+Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
 
 ## Ce qu'elle lit quand vous lui dites bonjour
 
