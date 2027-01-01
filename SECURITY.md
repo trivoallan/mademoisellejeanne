@@ -29,5 +29,5 @@ En attendant, vous pouvez écrire `dry-run` à la ligne `mode` du classeur, ou d
 
 ## Voir aussi
 
-- [Limites connues du garde-fou](README.md#limites-du-garde-fou)
+- [Modes et garde-fou](docs/reference/modes-et-garde-fou.md)
 - [Contribuer](CONTRIBUTING.md)
