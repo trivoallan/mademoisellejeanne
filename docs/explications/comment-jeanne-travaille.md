@@ -37,4 +37,4 @@ Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en
 - [Glossaire](../glossary.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

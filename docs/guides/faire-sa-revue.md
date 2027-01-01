@@ -2,7 +2,8 @@
 
 Le briefing dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe qu'en `live`.
 
-Cette revue n'a pas encore servi dans un passage réel.
+> [!NOTE]
+> Cette revue n'a pas encore servi dans un passage réel.
 
 ## Répondre à la revue
 
@@ -40,4 +41,4 @@ Dites « j'ai vingt minutes » ou « je suis dans le train ». Jeanne propose tr
 - [Gérer ses actions](gerer-ses-actions.md)
 - [Suivre un sujet](suivre-un-sujet.md)
 - [Réglages](../reference/reglages.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

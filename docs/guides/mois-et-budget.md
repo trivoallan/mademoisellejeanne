@@ -14,7 +14,8 @@ Le briefing dit ce qui a été comparé, et ce que le mois attend encore. Pour f
 
 ## Ajouter un budget YNAB
 
-Vos comptes et vos paiements passeront par Claude, et parfois ceux d'un proche. Ajouter la ligne vaut accord.
+> [!WARNING]
+> Vos comptes et vos paiements passeront par Claude, et parfois ceux d'un proche. Ajouter la ligne vaut accord.
 
 1. Branchez le connecteur YNAB sur Claude.
 2. Dans les réglages, ajoutez une ligne par plan :
@@ -47,4 +48,4 @@ Retirez des réglages les lignes `tabs.flows` et `tabs.months`, et celles du bud
 
 - [Réglages](../reference/reglages.md)
 - [Feuilles du classeur](../reference/classeur.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

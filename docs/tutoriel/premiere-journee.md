@@ -6,7 +6,7 @@ Tous les exemples sont inventés.
 
 ## Avant de commencer
 
-Suivez l'[installation du README](../../README.md#installation) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).
+Suivez [Installer Jeanne](../guides/installer-jeanne.md) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).
 
 ## 1. Lancez l'installation
 
@@ -71,11 +71,14 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 ## Ce que vous savez faire
 
-Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ». Pour y penser, mettez cette phrase en rappel dans votre agenda.
+Vous savez lancer Jeanne, lire un briefing et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais un passage ».
+
+> [!TIP]
+> Pour y penser, mettez cette phrase en rappel dans votre agenda.
 
 ## La suite
 
 - [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
 - [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
 - [Demander et programmer un passage](../guides/programmer-un-passage.md)
-- [Laisser Jeanne agir](../../README.md#laisser-jeanne-agir), et à quoi reconnaître que c'est le moment
+- [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md), et à quoi reconnaître que c'est le moment

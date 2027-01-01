@@ -3,7 +3,7 @@
   "name": "mademoisellejeanne",
   "displayName": "Mademoiselle Jeanne",
   "description": "Assistante personnelle expérimentale : elle trie vos mails, suit vos affaires en cours et range vos papiers dans votre Google Drive.",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Tristan Rivoallan"

@@ -2,7 +2,8 @@
 
 Jeanne peut s'occuper de dossiers séparés depuis le même compte Claude : le vôtre et celui d'une association, par exemple. Chaque configuration a son classeur, son journal, ses mails et ses règles. Rien ne passe de l'une à l'autre.
 
-Cette fonction n'a pas encore été essayée avec deux configurations réelles.
+> [!NOTE]
+> Cette fonction n'a pas encore été essayée avec deux configurations réelles.
 
 ## Préparer le compte Google
 
@@ -47,4 +48,4 @@ Le titre du briefing porte le nom de la configuration.
 
 - [Choisir ses comptes Google](comptes-google.md)
 - [Demander et programmer un passage](programmer-un-passage.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

@@ -31,7 +31,8 @@ Gardez ou supprimez vous-même :
 
 Les mails archivés restent dans « Tous les messages ». Jeanne ne les remet pas dans la boîte de réception.
 
-Supprimez en dernier le dossier privé : sans lui, une nouvelle installation repart de zéro.
+> [!WARNING]
+> Supprimez en dernier le dossier privé : sans lui, une nouvelle installation repart de zéro.
 
 ## Vérifier que tout est arrêté
 
@@ -43,4 +44,4 @@ Supprimez en dernier le dossier privé : sans lui, une nouvelle installation rep
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Demander et programmer un passage](programmer-un-passage.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

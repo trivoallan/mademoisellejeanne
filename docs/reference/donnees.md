@@ -1,6 +1,6 @@
 # Ce que Jeanne lit, change et garde
 
-Version 0.10.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
+Version 0.11.0. Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
 
 ## Ce qu'elle lit à chaque passage
 
@@ -23,6 +23,10 @@ Au premier passage, pour trouver vos thèmes, elle voit sans rien ouvrir :
 - les noms des dossiers et des fichiers de tout votre Drive.
 
 Elle ouvre aussi quelques mails envoyés ces 12 derniers mois, pour trouver une affaire restée sans réponse. Vous pouvez refuser ces deux recherches.
+
+## Pendant un grand tri
+
+Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. Dans Claude, c'est vous qui archivez. Dans Antigravity, elle archive les paquets que vous nommez.
 
 ## Ce qu'elle change
 
@@ -51,4 +55,4 @@ Ces règles d'Anthropic ont été relues le 1er janvier 2027.
 
 - [Avant d'installer](../explications/avant-d-installer.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

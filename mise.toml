@@ -42,7 +42,7 @@ run = [
 
 [tasks.lint]
 description = "Run Vale: the glossary blocks, the length rules warn"
-run = "vale README.md CONTRIBUTING.md SECURITY.md docs skills"
+run = "vale README.md CONTRIBUTING.md SECURITY.md docs skills site/src/accueil.mdx"
 
 # claude.ai loads each skill without the root of the plugin. A test compares the copies.
 [tasks."build:skills"]

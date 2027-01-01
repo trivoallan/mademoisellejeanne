@@ -12,7 +12,8 @@ Prenez une conversation neuve à chaque passage : une vieille garde en tête des
 
 ## Décider si vous le programmez
 
-Un passage programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
+> [!WARNING]
+> Un passage programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
 Lancez aussi vous-même le premier passage en `live` : c'est le plus gros. Jeanne vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce passage agit sans attendre, et donne les nombres dans le briefing.
 
@@ -40,7 +41,8 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 
 Ouvrez la conversation du premier passage programmé. Elle doit finir par un briefing, avec les questions en liste numérotée. Répondez-y à la suite, par exemple « 1 oui, 3 non ».
 
-Le passage programmé n'a pas encore été essayé jusqu'au bout. Surveillez les premiers, et ne comptez pas dessus ordinateur éteint.
+> [!NOTE]
+> Le passage programmé n'a pas encore été essayé jusqu'au bout. Surveillez les premiers, et ne comptez pas dessus ordinateur éteint.
 
 ## Arrêter la tâche
 
@@ -50,4 +52,4 @@ Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claud
 
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
 - [Débloquer un passage qui s'arrête](debloquer-un-passage.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

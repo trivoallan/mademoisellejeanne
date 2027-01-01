@@ -23,7 +23,10 @@ Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choi
 | Google Drive | `share_file`, `request_access` | `trash_file` |
 | Google Sheets | – | `batch_clear_values` |
 
-Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude. Il n'a pas encore été essayé, sur aucun forfait.
+Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude.
+
+> [!NOTE]
+> Ce blocage n'a pas encore été essayé, sur aucun forfait.
 
 ### Dans Antigravity
 
@@ -64,4 +67,4 @@ Une règle locale ne lève aucun interdit.
 - [Avant d'installer](../explications/avant-d-installer.md)
 - [Ce que Jeanne lit, change et garde](donnees.md)
 - [Signaler une faille](../../SECURITY.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

@@ -33,7 +33,8 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
 
-Pour un type de mail qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
+> [!TIP]
+> Pour un type de mail qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
 
 Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
 
@@ -50,4 +51,4 @@ Au passage suivant, le même cas ne doit plus donner la même erreur. S'il revie
 - [Gérer ses actions](gerer-ses-actions.md)
 - [Suivre un sujet](suivre-un-sujet.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)

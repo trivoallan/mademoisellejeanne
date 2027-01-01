@@ -29,7 +29,10 @@ Rien n'empêche non plus de mal lire une date. C'est la raison du départ à bla
 
 ## Vos mails parlent aussi d'autres gens
 
-Vos correspondants n'ont rien demandé. N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur. Si vous partagez le dossier des pièces, les autres voient ce qu'elle y dépose.
+Vos correspondants n'ont rien demandé. Si vous partagez le dossier des pièces, les autres voient ce qu'elle y dépose.
+
+> [!WARNING]
+> N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.
 
 ## Un passage programmé travaille sans vous
 
@@ -37,10 +40,14 @@ C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux es
 
 ## Sans garantie
 
-Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Ne comptez pas sur elle seule pour une échéance lourde de conséquences : impôts, justice, santé, loyer. Elle ne remplace ni un avocat ni un comptable.
+Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Elle ne remplace ni un avocat ni un comptable.
+
+> [!WARNING]
+> Ne comptez pas sur elle seule pour une échéance lourde de conséquences : impôts, justice, santé, loyer.
 
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md), en détail
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Sommaire et installation](../../README.md)
+- [Installer Jeanne](../guides/installer-jeanne.md)
+- [Accueil](../../README.md)

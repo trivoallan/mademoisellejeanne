@@ -1,6 +1,9 @@
 # Réglages
 
-Les réglages tiennent dans la première feuille du classeur, une ligne par réglage : son nom, puis sa valeur. Ils sont relus à chaque ouverture. Ne traduisez pas les noms, et gardez la ligne d'en-tête.
+Les réglages tiennent dans la première feuille du classeur, une ligne par réglage : son nom, puis sa valeur. Ils sont relus à chaque ouverture.
+
+> [!WARNING]
+> Ne traduisez pas les noms, et gardez la ligne d'en-tête.
 
 « Oui » signale un réglage obligatoire.
 
@@ -88,4 +91,4 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 - [Débloquer un passage qui s'arrête](../guides/debloquer-un-passage.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Sommaire](../../README.md)
+- [Accueil](../../README.md)
