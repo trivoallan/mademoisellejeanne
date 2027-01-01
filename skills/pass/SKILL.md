@@ -21,9 +21,10 @@ Find the user's spreadsheet, and read nothing else yet. Search Drive with:
 Its folder is the **private folder**. Then read:
 
 1. the whole first tab, which holds the settings, and the tab that `tabs.boards` names;
-2. the header and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
+2. the header, the first line and the last line of the tab `tabs.passes`, and the header and the last five lines of `tabs.closures`;
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
-4. the files in the folder `files.rules`.
+4. the files in the folder `files.rules`;
+5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out.
 
 Give all of it to [scripts/open.py](scripts/open.py), copied as the tools returned it, empty cells included:
 
@@ -33,7 +34,9 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "permissions": {"<id>": [<what the tool returned>]},
  "rules": [{"id": "<document id>", "title": "<title>"}],
  "settings": [["Setting", "Value"], ["mode", "dry-run"]],
- "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]]}
+ "boards": [["Name", "Link"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
+ "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
+ "plans": [{"id": "<plan id>", "name": "Home"}]}
 JSON
 ```
 
@@ -44,6 +47,8 @@ Write to the user in the **language** it prints. Read every **local rule** it li
 It prints the **window**: the time of the previous pass. Everything that moved after it is yours to handle. Compare it in UTC with the timestamps the tools return. Refuse a timestamp without a time zone instead of guessing: whatever falls in the gap is lost without an error.
 
 If it prints a **mail** line, the user had mail before the assistant. Add that `after:` term to every search of the inbox and of sent mail.
+
+If it prints a **month** line, load the skill `month` too. Step 5 says when to follow it.
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run).
 
@@ -85,6 +90,8 @@ The inbox only shows what arrives. This step is the one that is easily forgotten
 - **Expected answers and documents.** Reread the board, the journal and the list of wanted documents, and search the mailbox for what they expect. Did the receipt arrive? Did that person answer?
 - **The follow-up section.** Compare it with what you found. If a thread no longer waits for anything, remove your label. Leave the user's star alone.
 - **Deadlines that approach with no mail about them.** Suggest a reminder.
+
+- **The month**, if the opening printed a month line. Follow `month`.
 
 What you find here is a question, never a finding: the answer may have come by phone. See `facts`.
 
@@ -130,7 +137,8 @@ In this order:
 
 1. Check once more that the private folder is private: see `records`. If it is not, or if you cannot tell, write nothing and say so first in the briefing.
 2. Check that what you wrote is there: read back the lines and the entries of this pass.
-3. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
+3. Write the line of each month you closed: see `month`.
+4. Add the closing time at the end of the tab `tabs.passes`, in UTC with a `Z`: `2030-01-07T06:42:00Z`. Fill the other columns only if a local rule says how. This line closes the window, so it comes last.
 
 **If a write failed**, do not add that line, and say in the briefing that the pass is not closed. Do not undo anything. The next pass starts from the same window and finds part of the work done: before it adds a card, an entry or a line, it looks for the one already there.
 

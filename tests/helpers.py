@@ -34,6 +34,14 @@ def boards(**changes):
     return [["Name", "Link"], list(board.values())]
 
 
+def monthly(*flows, months=(), **changes):
+    """An opening whose settings hold the two tabs of the monthly step."""
+    return opening(**{
+        "settings": settings(tabs__flows="Flows", tabs__months="Months"),
+        "flows": [["Flow", "Document", "Document due", "Payment due"], *flows],
+        "months": [["Month", "Closed on", "Found", "Still missing"], *months], **changes})
+
+
 def opening(**changes):
     """What the agent gives the opening script."""
     return {

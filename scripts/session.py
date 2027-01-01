@@ -58,3 +58,17 @@ def drive_id(url):
     """The identifier in the link of a Google file or folder, or None."""
     found = re.search(r"/(?:d|folders)/([A-Za-z0-9_-]+)", str(url or ""))
     return found[1] if found else None
+
+
+def cell(text):
+    """The tab, the row and the column of a place such as `Charges!F5`, or None.
+
+    The row and the column count from zero, as the connector wants them.
+    """
+    found = re.fullmatch(r"(?:'((?:[^']|'')+)'|([^'!]+))!([A-Z]{1,2})([1-9][0-9]*)", str(text or "").strip())
+    if not found:
+        return None
+    column = 0
+    for letter in found[3]:
+        column = column * 26 + ord(letter) - ord("A") + 1
+    return (found[1] or found[2]).replace("''", "'"), int(found[4]) - 1, column - 1

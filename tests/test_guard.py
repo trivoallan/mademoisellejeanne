@@ -8,7 +8,7 @@ from pathlib import Path
 
 GUARD = Path(__file__).parent.parent / "scripts" / "guard.py"
 sys.path.insert(0, str(GUARD.parent))
-from guard import CHANGES, READS, REFUSED, refusal  # noqa: E402
+from guard import CHANGES, PLAN_READS, READS, REFUSED, refusal  # noqa: E402
 
 # A bare environment, plus what coverage needs to measure the subprocess.
 ENV = {"PATH": "/usr/bin:/bin",
@@ -59,6 +59,11 @@ read_doc update_doc
 
 append_values batch_clear_values copy_sheet_to_another_spreadsheet get_spreadsheet get_values insert_dimension
 update_formulas update_spreadsheet update_values
+
+create_category create_scheduled_transaction create_transaction get_ynab_skill get_ynab_skill_data list_accounts
+list_category_details list_current_month list_months list_payee_activity list_plans list_scheduled_transactions
+list_transactions search_payees update_categories update_category_group update_month_categories
+update_scheduled_transaction update_transactions
 """
 
 
@@ -109,11 +114,11 @@ class Guard(unittest.TestCase):
         self.refused("mcp__Google_Calendar__create_event", {**event, "guestPermissions": {"guestsCanModify": True}})
 
     def test_every_listed_tool_has_one_ruling(self):
-        """The tools of the six connectors, as listed on 1 January 2027."""
+        """The tools of the seven connectors, as listed on 1 January 2027."""
         reads = refused = 0
         for tool in CONNECTOR_TOOLS.split():
             families = {key.split()[0] for key in CHANGES} if tool.startswith("trelloWrite") else set(CHANGES)
-            rulings = (tool in READS) + (tool in REFUSED) + (tool in families)
+            rulings = (tool in READS) + (tool in PLAN_READS) + (tool in REFUSED) + (tool in families)
             self.assertEqual(rulings, 1, tool)
             reads += refusal(f"mcp__x__{tool}", {}, DRY) is None
             refused += tool in REFUSED
@@ -216,6 +221,43 @@ class Guard(unittest.TestCase):
         for other in ("update_values", "append_values", "batch_clear_values"):
             self.refused("mcp__Google_Sheets__" + other, {"spreadsheetId": "BOOK"})
         self.allowed("mcp__Google_Sheets__get_values", state=DRY)
+
+    def test_ynab_is_only_read_and_only_the_named_plans(self):
+        state = {**DRY, "plans": ["HOME"]}
+        self.allowed("mcp__YNAB__list_plans", state=DRY)
+        for tool in PLAN_READS:
+            self.allowed("mcp__YNAB__" + tool, {"plan_id": "HOME"}, state=state)
+            self.refused("mcp__YNAB__" + tool, {"plan_id": "OTHER"}, state=state)
+            self.refused("mcp__YNAB__" + tool, state=state)
+            self.refused("mcp__YNAB__" + tool, {"plan_id": "HOME"}, state=DRY)
+        self.refused("mcp__YNAB__update_month_categories", {"plan_id": "HOME"}, state={**LIVE, "plans": ["HOME"]})
+
+    def test_budget_cells(self):
+        tool = "mcp__Google_Sheets__update_spreadsheet"
+        state = {**LIVE, "budget": {"file": "BUDGET", "cells": [[0, 4, 5]]}}
+
+        def edit(value={"numberValue": 84.5}, row=4, fields="userEnteredValue", **more):
+            return {"start": {"sheetId": 0, "rowIndex": row, "columnIndex": 5}, "fields": fields,
+                    "rows": [{"values": [{"userEnteredValue": value}]}], **more}
+
+        def call(*edits, kind="updateCells"):
+            return {"spreadsheetId": "BUDGET", "requests": [{kind: e} for e in edits]}
+        self.allowed(tool, call(edit(), edit()), state=state)
+        self.refused(tool, call(edit()), state={**state, "mode": "dry-run"})
+        self.refused(tool, call(edit()), state=LIVE)
+        two = [{"values": [{"userEnteredValue": {"numberValue": 1}}] * 2}]
+        for wrong in (edit(row=5), edit({"stringValue": "84"}), edit({"formulaValue": "=1"}), edit({"numberValue": True}),
+                      edit({}), edit(fields="*"), edit(rows=two), edit(rows=[]), edit(range={})):
+            self.refused(tool, call(edit(), wrong), state=state)
+        self.refused(tool, call(edit(), kind="appendCells"), state=state)
+        self.refused(tool, {"spreadsheetId": "BUDGET", "requests": "x"}, state=state)
+
+    def test_the_assistant_does_not_list_the_budget_cells_itself(self):
+        tool = "mcp__Google_Sheets__update_spreadsheet"
+        for text, ok in (("Charges!F5", False), ("'My costs'!F5", False), ("Paid!", True)):
+            rows = [{"values": [{"userEnteredValue": {"stringValue": text}}]}]
+            args = {"spreadsheetId": "BOOK", "requests": [{"appendCells": {"sheetId": 1, "rows": rows}}]}
+            (self.allowed if ok else self.refused)(tool, args)
 
     def test_docs(self):
         tool = "mcp__Google_Docs__update_doc"
