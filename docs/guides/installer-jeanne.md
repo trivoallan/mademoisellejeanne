@@ -57,5 +57,5 @@ Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) exist
 
 - [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
 - [Laisser Jeanne agir](laisser-jeanne-agir.md)
-- [Débloquer Jeanne quand elle s'arrête](debloquer-un-passage.md)
+- [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
 - [Accueil](../../README.md)

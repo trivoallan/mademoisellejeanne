@@ -51,5 +51,5 @@ Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claud
 ## Voir aussi
 
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Débloquer Jeanne quand elle s'arrête](debloquer-un-passage.md)
+- [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
 - [Accueil](../../README.md)

@@ -89,6 +89,6 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 ## Voir aussi
 
-- [Débloquer Jeanne quand elle s'arrête](../guides/debloquer-un-passage.md)
+- [Débloquer Jeanne quand elle s'arrête](../guides/debloquer-jeanne.md)
 - [Modes et outils à bloquer](modes-et-garde-fou.md)
 - [Accueil](../../README.md)

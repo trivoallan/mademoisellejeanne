@@ -47,5 +47,5 @@ Le titre du briefing porte le nom de la configuration.
 ## Voir aussi
 
 - [Choisir ses comptes Google](comptes-google.md)
-- [Demander et programmer un point](programmer-un-passage.md)
+- [Demander et programmer un point](programmer-un-point.md)
 - [Accueil](../../README.md)

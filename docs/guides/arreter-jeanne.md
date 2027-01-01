@@ -43,5 +43,5 @@ Les mails archivés restent dans « Tous les messages ». Jeanne ne les remet pa
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Demander et programmer un point](programmer-un-passage.md)
+- [Demander et programmer un point](programmer-un-point.md)
 - [Accueil](../../README.md)

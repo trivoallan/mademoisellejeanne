@@ -25,6 +25,6 @@ Avant le premier changement, elle annonce combien de mails, d'actions, de rendez
 ## Voir aussi
 
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Demander et programmer un point](programmer-un-passage.md)
+- [Demander et programmer un point](programmer-un-point.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Accueil](../../README.md)
