@@ -45,7 +45,7 @@ Jeanne fait ensuite son premier passage. Le briefing arrive dans la conversation
 > **Ce que j'aurais fait**
 > 41 mails archivés, 6 actions notées, 3 pièces rangées.
 
-La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
+La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 
 « J'aurais fait » est le mot important. Ouvrez Gmail : vos mails n'ont pas bougé.
 
