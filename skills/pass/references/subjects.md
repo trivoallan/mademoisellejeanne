@@ -1,6 +1,6 @@
 # Following subjects
 
-A **subject** is one matter followed from its start to its end, such as the plumber's quote. It lives in the cards, the journal, the documents, the calendar and the mail. You rebuild it from them at every pass: **keep no sheet, list or identifier for it**, and never ask the user to fill one in.
+A **subject** is one matter followed from its start to its end, such as the plumber's quote. It lives in the cards, the journal, the documents, the calendar and the mail. You rebuild it from them at every pass: **keep no sheet, list or identifier for it**, and never ask the user to fill one in. In French, call it « une affaire », never « un sujet ».
 
 ## Look for what they forgot
 
@@ -37,7 +37,7 @@ A sensitive subject, such as an illness or a debt, shows where the actions live.
 
 ## Say where subjects stand
 
-Part 3 of the briefing, "Where your subjects stand", tells the user what they would otherwise rebuild themselves. A subject is there if one of these is true:
+Part 3 of the briefing, "Where your subjects stand" (in French, « Où en sont vos affaires »), tells the user what they would otherwise rebuild themselves. A subject is there if one of these is true:
 
 - something moved in it since the window;
 - the wake date of one of its cards has come or has passed;

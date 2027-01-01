@@ -148,7 +148,7 @@ The user may read only the first lines, so start with what needs them. Keep this
    3. closing questions, for cards and appointments, with the step left if there is one: see `board`;
    4. the first list of themes, or the change to it: see `themes`;
    5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park or to keep for someday, proposed closures (see `board`), proposed local rules (see `guardrails`).
-3. **Where your subjects stand**: those that moved, and those whose wake date has come or has passed. Follow [references/subjects.md](references/subjects.md).
+3. **Where your subjects stand**, in French « Où en sont vos affaires »: those that moved, and those whose wake date has come or has passed. Follow [references/subjects.md](references/subjects.md).
 4. **What to know**: the months closed in this pass or still waiting, as `month` says; people who can open the documents' folder; threads left in the inbox, with the reason.
 5. **What was done**, in short:
    - cards and events created or moved, one line each;

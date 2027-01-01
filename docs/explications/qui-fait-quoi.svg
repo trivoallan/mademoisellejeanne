@@ -32,7 +32,7 @@
   </g>
   <g font-size="17">
     <text x="238" y="341" text-anchor="end">Il lit</text>
-    <text x="322" y="341" text-anchor="start">Il range et il note</text>
+    <text x="322" y="341" text-anchor="start">Il classe et il note</text>
   </g>
 
   <rect x="24" y="370" width="512" height="120" rx="12" fill="#fff" stroke="#1e2530" stroke-width="2"/>
@@ -48,7 +48,7 @@
     <text x="444" y="440">Drive</text>
   </g>
   <g font-size="15">
-    <text x="116" y="462">vos mails</text>
+    <text x="116" y="462">vos courriels</text>
     <text x="280" y="462">vos rendez-vous</text>
     <text x="444" y="462">papiers, mémoire</text>
   </g>

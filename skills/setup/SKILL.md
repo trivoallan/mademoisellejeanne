@@ -72,7 +72,7 @@ Write its title as `drive.name` and its link as `drive.url` in the draft of step
 
 ## 3. Write the spreadsheet first
 
-Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the choices. Translate the names of the columns, states, labels, tabs and headers into the user's language. In French, the tab `Passes` is called `Points`. Leave the keys alone, and the links empty, except the one of an adopted folder.
+Copy [assets/draft.json](assets/draft.json) into the folder the session started in, and fill in the choices. Translate the names of the columns, states, labels, tabs and headers into the user's language. In French, the tab `Passes` is called `Points`, and `Wanted` is `Papiers manquants`. The columns `Subject` and `Document` are `Affaire` and `Papier`. Leave the keys alone, and the links empty, except the one of an adopted folder.
 
 Then compare with what exists: the Gmail labels, the open boards with Trello, and the folders at the root of Drive. If the board, one of the labels, the documents' folder or a folder "Mademoiselle Jeanne" is already there, it belongs to the user. Stop, show them, and choose other names together. Never take over or rename one. The only exception is the documents' folder they gave you the link of.
 

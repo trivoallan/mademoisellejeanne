@@ -1,6 +1,6 @@
 # Demander et programmer un point
 
-Faire le point, c'est parcourir vos mails, vos rendez-vous, vos actions et vos papiers, puis vous dire où vous en êtes. Demandez-le quand vous voulez. Une tâche programmée peut aussi le lancer à heure fixe. Il faut que Jeanne soit installée.
+Faire le point, c'est parcourir vos courriels, vos rendez-vous, vos actions et vos papiers, puis vous dire où vous en êtes. Demandez-le quand vous voulez. Une tâche programmée peut aussi le lancer à heure fixe. Il faut que Jeanne soit installée.
 
 ## Demander un point
 
@@ -8,12 +8,12 @@ Faire le point, c'est parcourir vos mails, vos rendez-vous, vos actions et vos p
 2. Écrivez « fais le point ».
 3. Lisez le briefing, puis répondez aux questions.
 
-Prenez une conversation neuve à chaque point : une vieille garde en tête des réglages et des mails dépassés.
+Prenez une conversation neuve à chaque point : une vieille garde en tête des réglages et des courriels dépassés.
 
 ## Décider si vous le programmez
 
 > [!WARNING]
-> Un point programmé lit vos mails sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
+> Un point programmé lit vos courriels sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
 Lancez aussi vous-même le premier point où Jeanne agit : c'est le plus gros. Elle vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce point agit sans attendre, et donne les nombres dans le briefing.
 
