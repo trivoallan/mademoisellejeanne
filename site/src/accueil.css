@@ -5,28 +5,29 @@
   padding-block: clamp(1.5rem, 5vmin, 5rem);
 }
 [data-has-hero] .hero h1 {
-  font-size: clamp(1.75rem, 3.4vw, 3rem);
-}
-[data-has-hero] .hero .tagline {
-  font-size: var(--sl-text-lg);
-  line-height: 1.5;
+  font-size: clamp(min(1.75rem, 6.2vw), 3.4vw, 3rem);
+  text-wrap: balance;
 }
 [data-has-hero] .content-panel {
   padding-block: 0.5rem;
 }
-[data-has-hero] .card {
-  padding: 1.25rem 1.5rem;
-  gap: 0.5rem;
+[data-has-hero] .card-grid {
+  gap: 1rem;
 }
-[data-has-hero] .card .title {
-  font-size: var(--sl-text-lg);
+/* The longest title fits one line. */
+[data-has-hero] .sl-link-card .title {
+  font-size: var(--sl-text-base);
+}
+/* Every description fits two lines. */
+[data-has-hero] .sl-link-card .description {
+  font-size: 0.9375rem;
 }
 /* It would only hold links to other pages, which the text already gives. */
 [data-has-hero] main footer {
   display: none;
 }
 [data-has-hero] .sl-markdown-content > * + * {
-  margin-top: 1.5rem;
+  margin-top: 1.125rem;
 }
 /* No picture beside the title: centred, as Starlight does on a phone. */
 @media (min-width: 50rem) {

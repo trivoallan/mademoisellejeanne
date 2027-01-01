@@ -1,16 +1,18 @@
 # Mademoiselle Jeanne
 
-Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
+Une assistante personnelle, dans Claude. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
-Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
+Voici ce que vous recevez quand Jeanne fait le point :
 
 > **Ce qui attend une réponse**
-> - Plombier : je ne trouve pas de réponse à votre mail du 12 mars. Vous a-t-il rappelé ?
+> - Plombier : je ne trouve pas de réponse à votre courriel du 12 mars. Vous a-t-il rappelé ?
 > - École : attestation d'assurance demandée avant vendredi. Je l'ai trouvée dans votre dossier « École ».
 >
 > **Ce qui a été fait**
-> - Électricité : facture rangée, 84 € à payer le 15.
+> - Électricité : facture classée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
+
+Six pages courtes montrent [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne. Pour l'instant, laissez-la observer, comme au départ.
 >
@@ -19,7 +21,7 @@ Voici ce que vous recevez quand Jeanne fait le point (exemple inventé) :
 
 ## Avant d'installer
 
-- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto : restez en dehors de ce mode.
@@ -51,7 +53,7 @@ Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas bes
 
 Tout passe par GitHub, avec un compte gratuit. Tout est lu, sans délai promis.
 
-- **Signaler un bug** : les [issues](https://github.com/trivoallan/mademoisellejeanne/issues). Elles sont publiques : n'y collez ni mail, ni nom, ni document.
+- **Signaler un bug** : les [issues](https://github.com/trivoallan/mademoisellejeanne/issues). Elles sont publiques : n'y collez ni courriel, ni nom, ni document.
 - **Signaler une faille** : [en privé](https://github.com/trivoallan/mademoisellejeanne/blob/main/SECURITY.md), jamais dans une issue.
 - **Modifier le plugin** : [le guide du contributeur](https://github.com/trivoallan/mademoisellejeanne/blob/main/CONTRIBUTING.md).
 
