@@ -5,8 +5,9 @@ Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferai
 ## Passer en live
 
 1. Lisez ses comptes rendus, et corrigez-la si elle se trompe. Un bon repère : trois comptes rendus de suite, à des jours différents, sans rien à corriger. C'est un conseil, pas une condition.
-2. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
-3. Ouvrez une conversation neuve et demandez un passage.
+2. Bloquez [les outils qui envoient, partagent ou suppriment](../reference/modes-et-garde-fou.md#outils-à-bloquer). C'est un conseil aussi : sans cela, seuls ses consignes et l'accord demandé par Claude la retiennent.
+3. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `dry-run` par `live`. Elle a pour règle de ne jamais le faire à votre place.
+4. Ouvrez une conversation neuve et demandez un passage.
 
 ## Le premier passage
 

@@ -22,7 +22,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc, et vous seul la faites passer en `live`.
-- Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto : restez en dehors de ce mode.
 - Elle se trompe parfois. C'est un logiciel expérimental, sans garantie.
 
 Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/donnees.md).
@@ -32,9 +32,8 @@ Lisez [les risques en deux minutes](https://github.com/trivoallan/mademoiselleje
 Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans.
 
 1. Branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets dans [les connecteurs de Claude](https://claude.ai/customize/connectors).
-2. Dans la même page, bloquez [les outils qui envoient, partagent ou suppriment](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md#outils-à-bloquer).
-3. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
-4. Dans une conversation neuve, demandez « installe mademoisellejeanne ».
+2. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
+3. Dans une conversation neuve, demandez « installe mademoisellejeanne ».
 
 Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 

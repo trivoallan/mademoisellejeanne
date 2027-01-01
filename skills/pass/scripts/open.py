@@ -448,7 +448,8 @@ def report(data, now):
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
     lines += first_live(passes, data["scheduled"]) if live else []
-    lines += unsafe
+    # In a dry run the user is there, and Claude asks before each action. Antigravity has its rules from the setup on.
+    lines += unsafe if values["mode"] == "live" or data.get("commands") else []
     lines += places
     lines += [f"drive       {values['drive.name']}\n            {values['drive.url']}",
               f"journal     {values['files.journal']}", f"dry runs    {values['files.dry_runs']}"]

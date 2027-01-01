@@ -7,7 +7,7 @@ Jeanne vous demande beaucoup de confiance. Cette page vous aide à décider si e
 - Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc, et vous seul la faites passer en `live`.
-- Elle a pour règle de ne rien envoyer, partager ni supprimer. Seul le blocage de ces outils, que vous réglez dans Claude, l'en empêche vraiment.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.
 - Elle se trompe parfois. C'est un logiciel expérimental.
 
 ## Elle lit beaucoup et change peu
@@ -20,10 +20,10 @@ Le vrai pari porte donc sur la lecture. Si vous ne voulez pas que Claude lise vo
 
 Jeanne suit des règles écrites. Aucun programme ne vérifie qu'elle les respecte, même à blanc. Deux choses réduisent le risque :
 
-- **Bloquer les outils** qui envoient, partagent ou suppriment. Claude les refuse alors, quoi que Jeanne décide. [La liste et ses limites](../reference/modes-et-garde-fou.md) tiennent en une page.
-- **Garder l'accord demandé par Claude** avant une action sensible. En mode Auto, Claude peut s'en passer.
+- **Garder l'accord demandé par Claude** avant chaque action. En mode Auto, ou pour un outil réglé sur « Toujours autoriser », Claude peut s'en passer.
+- **Bloquer les outils** qui envoient, partagent ou suppriment, avant de la laisser agir. Claude les refuse alors, quoi que Jeanne décide. [La liste et ses limites](../reference/modes-et-garde-fou.md) tiennent en une page.
 
-Un mail peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, seuls les outils bloqués l'arrêtent.
+Un mail peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, il reste votre refus quand Claude demande, et les outils bloqués.
 
 Rien n'empêche non plus de mal lire une date. C'est la raison du départ à blanc : vous jugez son travail avant qu'il ait des effets.
 

@@ -35,6 +35,8 @@ Every sorted thread lands in exactly one section, or in information or machine n
 - **Volume is not a signal.** Four identical notices are not more urgent than one.
 - **When in doubt, `review`.** Do not pick the least unlikely section.
 
+**The labels are created in `live`.** The setup only chooses their names, in `mail.labels` and `mail.draft_label`. In a dry run they may be missing: that is normal, so rely on the stars and do not report it. In `live`, before you first label a thread or a draft, list the labels and create those that are missing. In the first pass in `live`, this waits for the same "ok" as the other changes: see `references/first-live.md` in the skill `pass`. If one is missing at a later pass, create it again and say so in the briefing.
+
 Sections are not columns. A section holds threads and a column holds actions. One thread may lead to no card, or to three. Keep no link between the two.
 
 ## A mail the user sent to themselves

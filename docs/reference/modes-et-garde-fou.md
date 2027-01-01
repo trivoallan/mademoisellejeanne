@@ -14,7 +14,9 @@ Seul l'utilisateur écrit `live`. Le mode est relu à chaque ouverture. Ces limi
 
 ## Outils à bloquer
 
-Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
+Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un passage à blanc. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+
+Le blocage est conseillé avant le passage en `live`, et nécessaire pour qu'un passage programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 
 | Connecteur | Envoi et partage | Suppression |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi 
 
 ### Dans Antigravity
 
-Ouvrez Paramètres > Autorisations > Commandes de terminal. Ajoutez ces cinq règles une par une, chacune sur « refuser ». Elles ont été essayées le 1er janvier 2027.
+Ici, les règles se posent dès l'installation. Ouvrez Paramètres > Autorisations > Commandes de terminal. Ajoutez ces cinq règles une par une, chacune sur « refuser ». Elles ont été essayées le 1er janvier 2027.
 
 ```text
 regex:gmail mutate (send|send-draft|send-with-attachment|reply|forward|react|trash|delete-draft|delete-label|batch-modify|thread-modify|filter-apply)
@@ -42,7 +44,7 @@ regex:gsheets mutate (share|delete|clear)
 
 Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun passage complet.
 
-## Si un outil reste ouvert
+## Si un outil reste ouvert en live
 
 | Passage | Ce que fait Jeanne |
 | --- | --- |

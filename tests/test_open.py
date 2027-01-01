@@ -405,6 +405,10 @@ class Tools(unittest.TestCase):
         self.assertIn("open tools  Drive: share_file (shares)\n", text)
         self.assertNotIn("label_thread", text)
 
+    def test_a_dry_run_asks_for_no_blocking(self):
+        for scheduled in (False, True):
+            self.assertNotIn("open tools", self.mode("dry-run", scheduled, self.OPEN))
+
     def test_a_scheduled_pass_only_reads_when_a_tool_is_open(self):
         self.assertIn("DRY RUN for this pass", self.mode("live", True, self.OPEN))
         self.assertIn("mode        live\n", self.mode("live", True, self.OPEN[:1]))
@@ -425,11 +429,12 @@ class Tools(unittest.TestCase):
                 report(opening(**changes), NOW)
 
     def test_antigravity_gives_commands_instead_of_tools(self):
-        def pass_(scheduled=False, **commands):
-            return report(opening(settings=settings(mode="live"), tools=None, scheduled=scheduled,
+        def pass_(mode="live", scheduled=False, **commands):
+            return report(opening(settings=settings(mode=mode), tools=None, scheduled=scheduled,
                                   commands={**dict.fromkeys(RULES, "refused"), **commands}), NOW)
         self.assertNotIn("open tools", pass_())
         self.assertIn("open tools  gdocs: this rule is missing: regex:gdocs mutate (share|delete-doc)\n", pass_(gdocs="open"))
+        self.assertIn("open tools  gdocs", pass_("dry-run", gdocs="open"))
         self.assertIn("mode        live\n", pass_(gdocs="open"))
         self.assertIn("DRY RUN for this pass", pass_(scheduled=True, gdocs="open"))
         for commands in ({"gmail": "not found"}, {"gmial": "refused"}):

@@ -18,7 +18,7 @@ Elle peut ouvrir tout ce que le dossier contient, sous-dossiers compris. Déplac
 ## Donner le dossier pendant l'installation
 
 1. Copiez le lien du dossier dans Google Drive.
-2. Collez-le quand Jeanne demande où sont vos documents.
+2. Collez-le quand Jeanne annonce le dossier où ranger vos papiers.
 3. Relisez ce qu'elle annonce, puis donnez votre accord.
 
 ## Ajouter un dossier après l'installation

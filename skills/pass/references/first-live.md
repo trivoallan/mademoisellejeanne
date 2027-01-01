@@ -19,7 +19,7 @@ Count the list, never an estimate:
 - the events to create, and those to move;
 - the documents to file.
 
-Add one line for the rest, if there is any: drafts, journal entries, new labels or tabs, budget cells. Say how many of these changes come from the answers they gave in the dry runs. Leave out a number that is zero.
+Add one line for the rest, if there is any: drafts, journal entries, new tabs, the labels to create in Gmail, budget cells. Say how many of these changes come from the answers they gave in the dry runs. Leave out a number that is zero.
 
 > **Before I begin.** This first pass will archive 84 mails, create 12 actions, move 3, add 2 events and file 9 documents. Of these, 6 come from your earlier answers. Nothing has moved yet. Shall I go on?
 

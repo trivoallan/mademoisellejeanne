@@ -4,7 +4,7 @@ Jeanne s'arrête quand continuer serait risqué. Elle dit pourquoi, et n'a alors
 
 ## Jeanne signale des outils ouverts
 
-Le passage ne s'arrête pas, mais un passage programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer). Puis demandez un passage dans une conversation neuve.
+Cela n'arrive qu'en `live`. Le passage ne s'arrête pas, mais un passage programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer). Puis demandez un passage dans une conversation neuve.
 
 Si un outil bloqué est encore signalé, dites-le dans une [issue](https://github.com/trivoallan/mademoisellejeanne/issues).
 

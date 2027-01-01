@@ -32,9 +32,9 @@ Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre 
 
 | Moment | Changements |
 | --- | --- |
-| Installation | Elle crée le dossier privé, le classeur, le journal, les labels et le dossier des pièces, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
+| Installation | Elle crée le dossier privé, le classeur, le journal et le dossier des pièces, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
 | À blanc | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
-| En `live` | Elle étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des pièces, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
+| En `live` | Elle crée ses labels dans Gmail, étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des pièces, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
 
 Un mail archivé reste dans « Tous les messages ». Si elle reformule une action, seul le briefing garde vos mots d'origine.
 
