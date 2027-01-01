@@ -67,6 +67,8 @@ If it prints **account** lines, the user has several Google accounts. Follow [re
 
 It also prints the **mode**. In a dry run, follow every step but change nothing outside the report: see [Dry run](#dry-run). What it prints wins over the settings: a scheduled pass can be a dry run although they say `live`.
 
+If it prints a **first live** line, change nothing yet, whatever the next steps say. Follow [references/first-live.md](references/first-live.md): it says when the changes may begin.
+
 If it prints **open tools** lines, begin the briefing with them: see "Block the tools" in `guardrails`.
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
