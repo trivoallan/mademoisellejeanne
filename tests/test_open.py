@@ -151,6 +151,36 @@ class Monthly(unittest.TestCase):
         self.assertIn("budget needs", self.errors(settings=settings(budget__plans="Home")))
 
 
+class Accounts(unittest.TestCase):
+    HEAD = ["Account", "Use", "Folder"]
+    MAIN = ["alex@example.com", "main"]
+
+    def open(self, *rows, **changes):
+        return report(opening(**{"settings": settings(tabs__accounts="Accounts"), "accounts": [self.HEAD, *rows],
+                                 **changes}), NOW)
+
+    def test_one_account_changes_nothing(self):
+        self.assertEqual(self.open(), report(opening(), NOW))
+
+    def test_prints_the_accounts_and_tells_the_guard(self):
+        folder = "https://drive.google.com/drive/folders/CLUB"
+        text, state = self.open(self.MAIN, ["Club@Example.com", "sort", folder], ["old@example.com", "ignore"])
+        self.assertIn(f"account     Club@Example.com: sort, folder {folder}", text)
+        self.assertIn("account     old@example.com: ignore", text)
+        self.assertEqual(state["accounts"], {"alex@example.com": "main", "club@example.com": "sort",
+                                             "old@example.com": "ignore"})
+
+    def test_refuses_a_tab_it_cannot_trust(self):
+        drive = "https://drive.google.com/drive/folders/"
+        for rows, changes, reason in (((), {"accounts": None}, "'Accounts' was not read"),
+                                      ((["club@example.com", "sort"],), {}, "exactly one"),
+                                      ((self.MAIN, ["c@example.com", "sort", drive + "RULES"]), {}, "private folder"),
+                                      ((self.MAIN, ["c@example.com", "sort", drive + "DOCUMENTS"]), {}, "already")):
+            with self.assertRaises(Refusal) as caught:
+                self.open(*rows, **changes)
+            self.assertIn(reason, str(caught.exception))
+
+
 class Themes(unittest.TestCase):
     HEAD = ["Theme", "Subject", "State", "Label", "Folder"]
     IDS = {"https://trello.com/b/EXAMPLE2": "ari:board/1"}

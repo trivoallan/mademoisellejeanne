@@ -81,11 +81,20 @@ def _state(value):
     return None if value in THEME_STATES else "must be " + ", ".join(THEME_STATES)
 
 
+def _address(value):
+    return None if re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value) else "is not an address"
+
+
+def _use(value):
+    return None if value in USES else "must be " + ", ".join(USES)
+
+
 def _web(value):
     return None if value.startswith("https://") else "is not a link"
 
 
 THEME_STATES = ("open", "closed", "refused")
+USES = ("main", "sort", "read", "ignore")
 
 REQUIRED, OPTIONAL, LIST = "required", "optional", "list"
 
@@ -118,6 +127,8 @@ SETTINGS = {
     "tabs.months": (OPTIONAL, _text),
     # Missing from a file made before the themes.
     "tabs.themes": (OPTIONAL, _text),
+    # Missing from a file made before several accounts.
+    "tabs.accounts": (OPTIONAL, _text),
     "budget.plans": (LIST, _text),
     "budget.file": (OPTIONAL, _sheet),
 }
@@ -148,6 +159,13 @@ THEME = {
     "subject": (OPTIONAL, _text),
     "state": (REQUIRED, _state),
     "label": (OPTIONAL, _text),
+    "folder": (OPTIONAL, _folder),
+}
+
+# The columns of the accounts tab, in order: the Google accounts, and what the user allows in each.
+ACCOUNT = {
+    "address": (REQUIRED, _address),
+    "use": (REQUIRED, _use),
     "folder": (OPTIONAL, _folder),
 }
 
@@ -258,6 +276,25 @@ def read_themes(rows):
     if _header(rows, 2) in THEME_STATES:
         errors.append("the header line of the themes is gone: put a first line back above them")
     return themes, errors
+
+
+def read_accounts(rows):
+    """Returns the Google accounts, and the errors. No account means that the user has only one."""
+    accounts, errors = _table(rows, ACCOUNT, "account")
+    addresses = [account["address"].casefold() for account in accounts]
+    errors += [f"the account {value!r} is there twice"
+               for value in sorted({value for value in addresses if addresses.count(value) > 1})]
+    if accounts and [account["use"] for account in accounts].count("main") != 1:
+        errors.append("exactly one account must be main: it holds the spreadsheet and the journal")
+    for account in accounts:
+        if account["folder"] and account["use"] == "main":
+            errors.append(f"account {account['address']}: the folder of the main account is drive.url")
+        elif account["folder"] and account["use"] != "sort":
+            errors.append(f"account {account['address']}: only a sorted account can have a folder, "
+                          "since documents are filed there")
+    if _header(rows, 1) in USES:
+        errors.append("the header line of the accounts is gone: put a first line back above them")
+    return accounts, errors
 
 
 def read_boards(rows):
