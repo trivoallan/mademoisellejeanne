@@ -10,7 +10,6 @@ status: accepted
 date: 2027-01-01
 authors: [Tristan Rivoallan]
 supersedes: [ontrack-engineering/ADR-0008]
-check: npx --no-install ontrack-engineering-check ADR-0008
 traits:
   docs:
     tool: starlight
@@ -58,6 +57,7 @@ Le site vit dans `site/`, avec ses propres dépendances. Le zip du plugin ne le 
 
 - Environ 370 paquets npm à tenir à jour, pour la construction seulement.
 - Un déploiement de plus à surveiller.
+- Aucun contrôle d'ontrack ne couvre cette décision : celui de l'ADR-0008 lit encore l'ancienne valeur. La construction du site, sur chaque pull request, en tient lieu.
 - Le README garde son sommaire pour qui le lit sur GitHub.
 
 ### Neutral

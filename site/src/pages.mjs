@@ -1,7 +1,7 @@
 // What the site publishes, and where each link of a page goes. The pages stay
 // plain Markdown that GitHub also shows: no frontmatter, a title as the first
 // heading, relative links between them.
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 export const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -16,6 +16,17 @@ export function slugOf(file) {
   if (file === 'docs/glossary.md') return 'glossary';
   const page = /^docs\/(.+)\.md$/.exec(file)?.[1];
   return page && FOLDERS.includes(page.split('/')[0]) ? page : null;
+}
+
+// The menu entries of one folder, by file name. Starlight's own `autogenerate`
+// finds no page outside src/content/docs/.
+export function menuOf(folder) {
+  const directory = path.join(ROOT, 'docs', folder);
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory, { recursive: true })
+    .filter((file) => file.endsWith('.md'))
+    .sort()
+    .map((file) => ({ slug: `${folder}/${file.slice(0, -3).split(path.sep).join('/')}` }));
 }
 
 // The README names docs/ by full address, because the plugin's zip has no docs/.
