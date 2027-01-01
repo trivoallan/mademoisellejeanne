@@ -18,7 +18,7 @@ Pour des milliers de courriels, [une feuille de calcul](../guides/vider-une-tres
 
 ## Recevoir moins de publicités
 
-Elle vous montre [où vous désabonner](../guides/vider-sa-boite.md#arrêter-les-prochains-mails) dans Gmail. Vous le faites vous-même.
+Elle vous montre [où vous désabonner](../guides/vider-sa-boite.md#arrêter-les-prochains-courriels) dans Gmail. Vous le faites vous-même.
 
 ## Revenir en arrière
 

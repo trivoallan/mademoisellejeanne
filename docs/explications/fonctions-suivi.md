@@ -4,7 +4,7 @@ Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous l
 
 ## Savoir où en est une affaire
 
-[Confiez-la en une phrase](../guides/suivre-un-sujet.md). Jeanne cherche la dernière trace écrite, et repère aussi vos courriels restés sans réponse.
+[Confiez-la en une phrase](../guides/suivre-une-affaire.md). Jeanne cherche la dernière trace écrite, et repère aussi vos courriels restés sans réponse.
 
 > **Vous :** « Où en est le devis du plombier ? »
 >
