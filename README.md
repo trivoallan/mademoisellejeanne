@@ -78,6 +78,8 @@ Après l'installation, chaque passage est à blanc : Jeanne dit ce qu'elle ferai
 
 Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche programmée. C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation. Il vérifie aussi les réponses que vous avez données à blanc, puis les applique.
 
+Avant le premier changement, elle annonce combien de mails, d'actions, de rendez-vous et de pièces vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce passage. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
+
 Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
 
 ## Documentation

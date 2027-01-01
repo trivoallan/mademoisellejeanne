@@ -70,6 +70,15 @@ def window(passes, now, line=-1):
     return closed.astimezone(timezone.utc)
 
 
+def first_live(passes, scheduled):
+    """The setup writes the first line, and only a pass in `live` adds one: see the sheet first-live."""
+    if passes[0] != passes[-1]:
+        return []
+    what = ("nobody is here: do not wait, and give its numbers in the briefing" if scheduled
+            else "announce its numbers, and wait for the user's ok before the first change")
+    return [f"first live  {what}. See the sheet first-live"]
+
+
 def closure_advice(closures):
     """Stop proposing after five lists of two cards or more, all accepted whole."""
     last = [(row + ["", ""])[1:3] for row in closures[-STREAK:]]
@@ -406,7 +415,8 @@ def report(data, now):
         raise Refusal("drive.url is the private folder, or a folder in it. The documents need a folder of their own, "
                       "which others may open")
     zone = ZoneInfo(values["timezone"])
-    since = window(cells(data["passes"]), now)
+    passes = cells(data["passes"])
+    since = window(passes, now)
 
     mode = "live" if live else "DRY RUN: change nothing, write a report"
     if values["mode"] == "live" and not live:
@@ -417,6 +427,7 @@ def report(data, now):
         f"window      since {since:%Y-%m-%dT%H:%M:%SZ} ({since.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
+    lines += first_live(passes, data["scheduled"]) if live else []
     lines += unsafe
     lines += places
     lines += [f"drive       {values['drive.name']}\n            {values['drive.url']}",

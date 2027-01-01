@@ -56,7 +56,7 @@ Explain it at the end of the setup, then whenever they ask how to go live, leave
 
 1. **What changes**, as the next paragraph lists it.
 2. **Where to write it**: the link of the spreadsheet, its first tab, the line `mode`. They replace `dry-run` with `live`.
-3. **When it counts**: from the next opening. Advise them to start that first pass themselves, rather than leave it to a schedule. It is the largest: it handles all that has gathered since the setup, and applies the answers they gave in the dry runs. Ask for a new conversation.
+3. **When it counts**: from the next opening. Advise them to start that first pass themselves, rather than leave it to a schedule. It is the largest: it handles all that has gathered since the setup, and applies the answers they gave in the dry runs. Before the first change, you will give the numbers and wait for their "ok". A scheduled pass does not wait. Ask for a new conversation.
 4. **How to go back**: write `dry-run` in the same cell. What a pass already did stays done.
 
 In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create the labels of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay forbidden.
