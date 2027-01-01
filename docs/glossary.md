@@ -10,6 +10,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
+| declutter | grand tri |  | grand ménage | Une séance, hors de tout passage, où l'utilisateur vide sa boîte mail par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
 | documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
 | dry run | passage à blanc | dryrun, trial run, test run | passage d'essai, essai à blanc | Un passage qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `dry-run`. |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |

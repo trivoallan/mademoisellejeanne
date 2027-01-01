@@ -24,6 +24,10 @@ Au premier passage, pour trouver vos thèmes, elle voit sans rien ouvrir :
 
 Elle ouvre aussi quelques mails envoyés ces 12 derniers mois, pour trouver une affaire restée sans réponse. Vous pouvez refuser ces deux recherches.
 
+## Pendant un grand tri
+
+Elle lit l'expéditeur, l'objet, la date et les premiers mots de mails de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. C'est vous qui archivez.
+
 ## Ce qu'elle change
 
 | Moment | Changements |

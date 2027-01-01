@@ -25,6 +25,7 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 | `pass` | Le passage, de l'ouverture au briefing |
 | `board` | Les actions, leurs états et la clôture |
 | `mail` | Le tri de la boîte mail |
+| `declutter` | Le grand tri d'une boîte pleine, hors de tout passage |
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les pièces |
 | `month` | Le bouclage du mois et les échéances suivantes |
