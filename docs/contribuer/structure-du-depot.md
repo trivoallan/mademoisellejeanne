@@ -29,7 +29,7 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 | `mail` | Le tri de la boîte mail |
 | `declutter` | Le grand tri d'une boîte pleine, hors de tout point |
 | `calendar` | Les rendez-vous |
-| `records` | Le journal et les pièces |
+| `records` | Le journal et les papiers |
 | `month` | Le bouclage du mois et les échéances suivantes |
 | `review` | La revue de la semaine, et ce qui est gardé pour un jour |
 | `now` | Le choix de quoi faire maintenant |

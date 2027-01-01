@@ -4,7 +4,7 @@ Jeanne vous demande beaucoup de confiance. Cette page vous aide à décider si e
 
 ## L'essentiel
 
-- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos mails, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.
@@ -29,7 +29,7 @@ Rien n'empêche non plus de mal lire une date. C'est pourquoi elle observe d'abo
 
 ## Vos mails parlent aussi d'autres gens
 
-Vos correspondants n'ont rien demandé. Si vous partagez le dossier des pièces, les autres voient ce qu'elle y dépose.
+Vos correspondants n'ont rien demandé. Si vous partagez le dossier des papiers, les autres voient ce qu'elle y dépose.
 
 > [!WARNING]
 > N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.

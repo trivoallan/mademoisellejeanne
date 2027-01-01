@@ -14,9 +14,9 @@ Un point d'observation ne ferme pas la fenêtre. C'est pourquoi le premier point
 
 Cette séparation explique la question de clôture. Quand une action se termine, Jeanne demande ce qu'elle a établi, pour que le fait survive à l'action.
 
-## Sujets et thèmes
+## Affaires et thèmes
 
-Un sujet est une affaire précise, comme le devis du plombier. Jeanne ne tient aucune fiche pour lui : elle le reconstitue à partir des mails, des actions et des pièces. Un thème est plus large et dure, comme la maison. Il sert à ranger.
+Une affaire a un début et une fin, comme le devis du plombier. Jeanne ne tient aucune fiche pour elle : elle la reconstitue à partir des mails, des actions et des papiers. Un thème est plus large et dure, comme la maison. Il sert à ranger.
 
 ## Elle demande au lieu d'affirmer
 
@@ -30,7 +30,7 @@ Chaque boîte mail a ses habitudes. Tant que Jeanne observe, une erreur coûte u
 
 ## Tout vit chez vous
 
-Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des pièces contient vos documents, et peut se partager.
+Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des papiers contient vos documents, et peut se partager.
 
 ## Voir aussi
 

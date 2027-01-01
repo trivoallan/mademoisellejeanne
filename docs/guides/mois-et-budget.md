@@ -1,16 +1,16 @@
 # Suivre les mois et un budget
 
-Au premier point d'un nouveau mois, Jeanne boucle le précédent. Elle réclame les pièces attendues, signale les écarts de montant et liste les échéances à venir. Le budget est facultatif.
+Au premier point d'un nouveau mois, Jeanne boucle le précédent. Elle réclame les papiers attendus, signale les écarts de montant et liste les échéances à venir. Le budget est facultatif.
 
 ## Accepter la liste de ce qui revient
 
 Jeanne propose des flux : loyer, salaire, prêts, abonnements. Acceptez, corrigez ou refusez chaque ligne dans la conversation.
 
-Si vous ignorez quand une pièce doit arriver, dites-le. Jeanne n'attend alors rien.
+Si vous ignorez quand un papier doit arriver, dites-le. Jeanne n'attend alors rien.
 
 ## Lire le bouclage
 
-Le briefing dit ce qui a été comparé, et ce que le mois attend encore. Pour finir un mois en attente, déposez la pièce manquante dans le dossier des pièces.
+Le briefing dit ce qui a été comparé, et ce que le mois attend encore. Pour finir un mois en attente, déposez le papier manquant dans le dossier des papiers.
 
 ## Ajouter un budget YNAB
 

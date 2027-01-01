@@ -14,7 +14,7 @@ Si c'est la première fois, elle demande votre accord. Elle regarde alors l'exp�
 | --- | --- |
 | Gmail | Les mails reçus et envoyés, depuis les 30 jours avant l'installation |
 | Google Agenda | L'agenda choisi à l'installation |
-| Google Drive | Le dossier privé et le dossier des pièces |
+| Google Drive | Le dossier privé et le dossier des papiers |
 | Trello, en option | Les boards inscrits dans les réglages, et la boîte de réception |
 | YNAB, en option | Les plans nommés dans les réglages |
 
@@ -40,9 +40,9 @@ Pour une très grosse boîte, [une feuille à copier](../guides/vider-une-tres-g
 
 | Moment | Changements |
 | --- | --- |
-| Installation | Elle crée le dossier privé, le classeur, le journal et le dossier des pièces, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
+| Installation | Elle crée le dossier privé, le classeur, le journal et le dossier des papiers, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
 | Quand elle observe | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
-| Quand elle agit | Elle crée ses labels dans Gmail, étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des pièces, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
+| Quand elle agit | Elle crée ses labels dans Gmail, étiquette et archive des mails, écrit des brouillons, crée des rendez-vous, range des papiers, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
 
 Un mail archivé reste dans « Tous les messages ». Si elle reformule une action, seul le briefing garde vos mots d'origine.
 
@@ -51,7 +51,7 @@ Un mail archivé reste dans « Tous les messages ». Si elle reformule une actio
 | Où | Quoi | Combien de temps |
 | --- | --- | --- |
 | Dossier privé | Réglages, actions, index, journal, règles locales, comptes rendus | Jusqu'à ce que vous le supprimiez |
-| Dossier des pièces | Vos documents | Jusqu'à ce que vous le supprimiez |
+| Dossier des papiers | Vos documents | Jusqu'à ce que vous le supprimiez |
 | Anthropic | Vos conversations, avec ce que Claude y a lu | [30 jours après leur suppression](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), sauf exceptions |
 | Auteur de Jeanne | Rien | – |
 

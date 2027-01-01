@@ -32,7 +32,7 @@ Si vous renommez ce compte dans Claude, corrigez aussi son nom dans la feuille.
 
 ## Donner son propre dossier à un compte
 
-Par défaut, toutes les pièces vont dans le dossier principal. Pour un compte réglé sur `sort`, collez le lien d'un dossier de ce compte dans la dernière colonne.
+Par défaut, tous les papiers vont dans le dossier principal. Pour un compte réglé sur `sort`, collez le lien d'un dossier de ce compte dans la dernière colonne.
 
 ## Vérifier
 

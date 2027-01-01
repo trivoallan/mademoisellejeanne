@@ -49,6 +49,6 @@ Au prochain point, le même cas ne doit plus donner la même erreur. S'il revien
 ## Voir aussi
 
 - [Gérer ses actions](gerer-ses-actions.md)
-- [Suivre un sujet](suivre-un-sujet.md)
+- [Suivre une affaire](suivre-une-affaire.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Accueil](../../README.md)

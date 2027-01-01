@@ -32,11 +32,11 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 
 L'installation fixe `mail.since` à 30 jours avant elle.
 
-## Pièces et fichiers
+## Papiers et fichiers
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
-| `drive.name` | Nom du dossier des pièces | Oui |
+| `drive.name` | Nom du dossier des papiers | Oui |
 | `drive.url` | Son lien | Oui |
 | `files.journal` | Lien du journal | Oui |
 | `files.rules` | Lien du dossier des règles locales | Oui |
@@ -62,8 +62,8 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 | Nom | Feuille | Oblig. |
 | --- | --- | --- |
-| `tabs.index` | Index des pièces | Oui |
-| `tabs.wanted` | Pièces manquantes | Oui |
+| `tabs.index` | Index des papiers | Oui |
+| `tabs.wanted` | Papiers manquants | Oui |
 | `tabs.passes` | Points | Oui |
 | `tabs.closures` | Clôtures proposées | Oui |
 | `tabs.flows` | Flux | Non |

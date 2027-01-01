@@ -12,7 +12,7 @@ const DAILY = guides(
   'programmer-un-point',
   'repondre-et-corriger',
   'gerer-ses-actions',
-  'suivre-un-sujet',
+  'suivre-une-affaire',
   'faire-sa-revue',
   'vider-sa-boite',
   'vider-une-tres-grosse-boite',
@@ -48,6 +48,7 @@ export default defineConfig({
   redirects: {
     '/guides/programmer-un-passage': `${base}guides/programmer-un-point/`,
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
+    '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,
   },
   markdown: { processor: unified({ remarkPlugins: [[remarkPages, { base, ref }]] }) },
   integrations: [

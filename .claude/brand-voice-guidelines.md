@@ -32,7 +32,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 | Contexte | Ton | Exemple |
 |---|---|---|
 | Annonce | Personnel, parti du problème | « Mes mails, mes rendez-vous et mes papiers débordaient. » |
-| Avant d'installer | Sérieux et direct | « Jeanne lit vos mails, votre agenda et vos pièces. » |
+| Avant d'installer | Sérieux et direct | « Jeanne lit vos mails, votre agenda et vos papiers. » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
 | Briefing | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
 | Point d'observation | Au conditionnel | « Ce que j'aurais fait : 41 mails archivés. » |
@@ -67,8 +67,11 @@ Le glossaire du dépôt fait foi. Les plus utiles :
 | briefing | rapport quotidien |
 | bouclage | clôture du mois |
 | gérer ses actions | tenir ses actions |
+| affaire, vos affaires en cours | sujet, démarche |
+| papiers, dossier des papiers, papiers manquants | pièces |
 
-- **Papiers ou pièces :** « papiers » dans les textes de présentation, « pièces » pour le dossier et la feuille qui les liste. On les range, on ne les « classe » pas.
+- **Affaires :** ce que Jeanne suit d'un début à une fin. Présenter par « vos affaires en cours », car le mot seul fait penser au travail.
+- **Papiers :** le même mot partout, pour un PDF comme pour une photo. « Pièce jointe » reste le fichier attaché à un mail. On range les papiers, on ne les « classe » pas.
 - **Mots techniques :** expliquer « plugin », « marketplace » et « connecteur » en une ligne à leur première apparition.
 - **Typographie :** guillemets « », espace avant `; : ! ?`.
 

@@ -19,7 +19,7 @@ It is in the tab `tabs.themes`, one line per theme and one per subject. The open
 | Column | What it holds |
 | --- | --- |
 | Theme | Its name, in the user's language |
-| Subject | Empty on the line of the theme itself |
+| Subject | Empty on the line of the theme itself. In French, a new spreadsheet heads this column « Affaire » |
 | State | `open`, `closed` or `refused`. These words stay in English |
 | Label | The name of its Trello label, once it exists. Empty for a subject, and without Trello |
 | Folder | The link of its folder in Drive, once it exists |

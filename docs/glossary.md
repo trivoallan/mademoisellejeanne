@@ -12,27 +12,28 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
 | connector | connecteur |  |  | Ce qui ouvre à Claude un compte de l'utilisateur, comme Gmail ou Trello. L'utilisateur le branche et le débranche dans Claude. |
 | declutter | grand tri |  | grand ménage | Une séance, hors de tout point, où l'utilisateur vide sa boîte mail par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
-| documents' folder | dossier des pièces |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
+| document | papier |  |  | Ce que Jeanne range, d'un contrat en PDF à la photo d'un courrier. « Pièce jointe » reste le fichier attaché à un mail. Les anciennes notes de version disent « pièce ». |
+| documents' folder | dossier des papiers |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
 | dry run | point d'observation | dryrun, trial run, test run | point d'essai, passage d'essai, essai à blanc | Un point qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « passage à blanc ». |
-| flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Sa pièce et son paiement ont chacun leurs mois. |
+| flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Son papier et son paiement ont chacun leurs mois. |
 | go live | laisser Jeanne agir |  |  | Lui permettre de faire les changements qu'elle annonçait. L'utilisateur seul l'écrit, dans le classeur : `agir`, ou `live` hors du français. Les anciennes notes de version disent « passer en `live` ». |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
-| index | index |  |  | La feuille du classeur qui liste les pièces rangées, avec ce que chacune a établi. |
+| index | index |  |  | La feuille du classeur qui liste les papiers rangés, avec ce que chacun a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |
 | local rule | règle locale | custom rule, user rule | règle personnalisée, règle utilisateur | Un Google Doc daté, dans le dossier privé de l'utilisateur, qui complète les skills ou les modifie. |
 | main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
 | marketplace | marketplace |  |  | L'adresse où Claude trouve un plugin et cherche ses mises à jour. Celle de Jeanne est son dépôt GitHub. |
 | month close | bouclage |  | clôture du mois | La vérification, au premier point d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
 | open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
-| pass | point | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les pièces et la boîte mail. L'utilisateur la demande par « fais le point ». Les anciennes notes de version disent « passage ». |
+| pass | point | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les papiers et la boîte mail. L'utilisateur la demande par « fais le point ». Les anciennes notes de version disent « passage ». |
 | plugin | plugin |  |  | Ce qui apprend à Claude une façon de travailler. Jeanne en est un : des consignes et quelques scripts, sans aucune donnée de l'utilisateur. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le briefing. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | someday | un jour | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
-| spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des pièces manquantes. |
-| subject | sujet |  | sous-thème | Une affaire précise, suivie du début à la fin, comme le devis du plombier. Il a un sous-dossier quand ses pièces s'accumulent, jamais d'étiquette. |
+| spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des papiers manquants. |
+| subject | affaire |  | sous-thème | Ce que Jeanne suit d'un début à une fin, comme le devis du plombier. Une affaire peut demander plusieurs actions, ou n'en avoir aucune. Elle a un sous-dossier quand ses papiers s'accumulent, jamais d'étiquette. Ce qui revient est un flux, ce qui dure un thème. Les anciennes notes de version disent « sujet ». |
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
-| theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des pièces. |
+| theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des papiers. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une action en attente d'une date revient dans les choses à faire. |
 | window | fenêtre |  |  | Le temps écoulé depuis le point précédent. Ce qui y a bougé revient à ce point. |

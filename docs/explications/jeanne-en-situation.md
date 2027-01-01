@@ -50,6 +50,6 @@ C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-insta
 ## Voir aussi
 
 - [Qui fait quoi autour de Jeanne](qui-fait-quoi.md)
-- [Suivre un sujet](../guides/suivre-un-sujet.md)
+- [Suivre une affaire](../guides/suivre-une-affaire.md)
 - [Faire sa revue de la semaine](../guides/faire-sa-revue.md)
 - [Accueil](../../README.md)

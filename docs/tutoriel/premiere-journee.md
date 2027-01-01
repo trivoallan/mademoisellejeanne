@@ -33,7 +33,7 @@ Claude peut aussi vous demander d'autoriser la création d'un dossier ou d'un fi
 Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
 
 - **« Mademoiselle Jeanne »** est son dossier privé. Ne le partagez pas. Il contient son classeur, où sont ses réglages et vos actions.
-- **Le dossier des pièces** attend vos documents.
+- **Le dossier des papiers** attend vos documents.
 
 Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observer` quand l'installation est finie. Jeanne regarde, mais n'agit pas.
 
@@ -47,7 +47,7 @@ Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fa
 > - École : l'école réclame une attestation d'assurance. Je ne l'ai pas trouvée. L'avez-vous ?
 >
 > **Ce que j'aurais fait**
-> 41 mails archivés, 6 actions notées, 3 pièces rangées.
+> 41 mails archivés, 6 actions notées, 3 papiers rangés.
 
 La première question vient d'une recherche dans 12 mois de mails envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le briefing commence par les autres questions.
 

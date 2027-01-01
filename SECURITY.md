@@ -6,8 +6,8 @@ Une faille se signale en privé. N'en parlez ni dans une issue, ni dans une pull
 
 C'en est une si quelqu'un peut obtenir de Jeanne ce qu'elle ne devrait pas permettre. Par exemple :
 
-- un mail ou une pièce lui fait faire une action interdite, comme un envoi, un partage ou une suppression ;
-- une instruction cachée dans un mail ou une pièce est suivie ;
+- un mail ou un papier lui fait faire une action interdite, comme un envoi, un partage ou une suppression ;
+- une instruction cachée dans un mail ou un papier est suivie ;
 - le contenu du dossier privé parvient à une autre personne.
 
 Un mail mal classé ou une date mal lue sont des bugs. Ils vont dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues). Dans le doute, choisissez le signalement privé.

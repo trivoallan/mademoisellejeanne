@@ -45,7 +45,7 @@ Elle recopie les cartes ouvertes et laisse vos boards tels quels.
 
 ## Voir aussi
 
-- [Suivre un sujet](suivre-un-sujet.md)
+- [Suivre une affaire](suivre-une-affaire.md)
 - [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
 - [Réglages](../reference/reglages.md)
 - [Accueil](../../README.md)

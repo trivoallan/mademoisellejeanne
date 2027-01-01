@@ -16,7 +16,7 @@ Everything is in the user's Google Drive, in two places:
 | `index` | The tab `tabs.index` of the spreadsheet | The documents filed, with what each one established |
 | `wanted` | The tab `tabs.wanted` | The documents still to get: what, why it is needed, who has it |
 
-Headings and columns are in the user's language. Recognise a tab by its name in the settings, and a column by its position.
+Headings and columns are in the user's language. Recognise a tab by its name in the settings, and a column by its position. In French, a document is « un papier », never « une pièce ». A tab, a folder or a column that already exists keeps its name.
 
 Read these sheets before your first call to each connector:
 

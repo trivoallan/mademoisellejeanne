@@ -1,6 +1,6 @@
 # Ranger par thème
 
-Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il range vos actions, vos pièces et votre briefing. Jeanne propose, vous décidez.
+Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il range vos actions, vos papiers et votre briefing. Jeanne propose, vous décidez.
 
 ## Autoriser ou refuser la recherche
 
@@ -18,7 +18,7 @@ Un thème retiré ne revient pas.
 
 ## Choisir un nom neutre
 
-Le nom d'un thème se voit dans le dossier des pièces et sur un board Trello. Si vous les partagez, prenez un nom neutre pour un sujet sensible, comme « Personnel » pour la santé.
+Le nom d'un thème se voit dans le dossier des papiers et sur un board Trello. Si vous les partagez, prenez un nom neutre pour un domaine sensible, comme « Personnel » pour la santé.
 
 ## Changer la liste plus tard
 
@@ -31,11 +31,11 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 
 ## Vérifier le rangement
 
-Au prochain point, le briefing regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec sa première pièce.
+Au prochain point, le briefing regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
 
 ## Voir aussi
 
 - [Feuilles du classeur](../reference/classeur.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Suivre un sujet](suivre-un-sujet.md)
+- [Suivre une affaire](suivre-une-affaire.md)
 - [Accueil](../../README.md)
