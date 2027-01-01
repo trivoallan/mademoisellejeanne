@@ -43,8 +43,9 @@ They read as a timeline. The two waiting columns look alike but sit on opposite 
 | `todo` | The user's move | Deadline |
 | `waiting` | Waiting for a signal from outside | Wake date |
 | `done` | The user considers it done | – |
+| `someday` | Kept without a promise. Read once a month: see `review` | – |
 
-A board may leave `scheduled` out. Cards that would go there then stay in `todo`.
+A board may leave `scheduled` out. Cards that would go there then stay in `todo`. `someday` may be missing from an older file: then do not offer it.
 
 **One date, one meaning.** A deadline says when the action must be finished. A wake date says when to look at the card again. Never write a date about the card's execution anywhere but in the due field. When a card leaves a waiting column for `todo`, replace the wake date with the deadline, or clear it if none is known.
 
@@ -53,6 +54,7 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 - **`waiting` for something nobody asked for.** The wake date is a date to review the card.
 - **Waking up.** When the wake date of a `scheduled` card has come, move it to `todo` and say so. This states a fact about the calendar and nothing else. Leave the others alone, and do not mention them.
 - **Overdue.** Name in the briefing every card of a waiting column whose wake date has passed, under its subject: see `pass`. The size of a column is not a problem in itself.
+- **`someday` needs agreement too.** Offer it for a request without a date or any urgency. Never move a card there yourself: a real task would be forgotten.
 - **Parking needs agreement.** A wake date is your guess. List the cards you would park and their dates in the briefing, and move them once the user agrees.
 
 ## Anatomy of a card
@@ -65,7 +67,7 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 | Label | The label of its theme, or none if it fits no theme: see `themes` |
 | `Notes` checklist | Empty. It belongs to the user |
 
-Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards. No card tells the story of a subject: the briefing does.
+Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards. For a large one, such as a move, write every action that can start today, and none that cannot yet. No card tells the story of a subject: the briefing does.
 
 `Context` is a pointer a human can read, such as "Context: journal, 7 January 2030, heating". Keep no identifier, lookup table or state file to link cards and the file. Reading the board at the start of each pass is what prevents duplicates, and a visible duplicate costs less than an index to maintain.
 
@@ -98,6 +100,16 @@ Moving a card to `done` says that the world has changed. That is the user's deci
 | Is missing | Ask anyway |
 
 An extra question costs a line. A lost closure cannot be recovered.
+
+### The next step
+
+An open subject always keeps a card, because nothing else holds it. When a card closes, look for what shows the end of its subject: a payment received, a contract signed, an action that stood alone.
+
+- **The end is visible**: say nothing.
+- **Another card of the subject is open**: say nothing.
+- **Neither**: ask "is it settled, or is there a step left?", and offer the step you would write. Put it in the same question as the closing question, never in a second one.
+
+Write the step once the user accepts it.
 
 ### Proposing closures
 

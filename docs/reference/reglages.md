@@ -50,9 +50,10 @@ L'installation fixe `mail.since` à 30 jours avant elle.
 | `actions.todo` | Mot pour « à faire » |
 | `actions.waiting` | Mot pour « attend quelqu'un » |
 | `actions.done` | Mot pour « fait » |
+| `actions.someday` | Mot pour « un jour » |
 | `actions.closed` | Mot pour « classé » |
 
-Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, les six mots sont obligatoires et différents.
+Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, les mots sont tous différents. Seul `actions.someday` est facultatif : Jeanne l'ajoute aux classeurs plus anciens.
 
 ## Noms des feuilles
 
@@ -66,8 +67,15 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | `tabs.months` | Mois | Non |
 | `tabs.themes` | Thèmes | Non |
 | `tabs.accounts` | Autres comptes Google | Non |
+| `tabs.reviews` | Revues de la semaine | Non |
 
 `tabs.flows` et `tabs.months` vont ensemble. Si vous renommez une feuille, changez aussi sa ligne.
+
+## Revue de la semaine
+
+| Nom | Valeur | Oblig. |
+| --- | --- | --- |
+| `review.day` | Jour de la revue, en anglais, comme `monday`. Sans cette ligne : `friday` | Non |
 
 ## Budget
 

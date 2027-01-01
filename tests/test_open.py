@@ -5,7 +5,7 @@ import sys
 import unittest
 from datetime import datetime, timezone
 
-from helpers import OWNER, ROOT, SKILLS, STATES, monthly, opening, settings, tracked
+from helpers import OWNER, ROOT, SKILLS, STATES, boards, monthly, opening, settings, tracked
 from open import UNSAFE, Refusal, closure_advice, report, window
 
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
@@ -239,7 +239,7 @@ class Actions(unittest.TestCase):
                 (self.line("closed", seen="To sort"), "moved it from triage"),
                 (self.line("Done"), "not closed yet"),
                 (["Buy seeds"], "the user wrote it; no state yet"),
-                (self.line("Later"), "none of the six"),
+                (self.line("Later"), "not one of the settings"),
                 (self.line("Not yet", "2030-01-07"), "wake date"),
                 (self.line("Waiting", "2030-01-02"), "wake date"),
                 (self.line("To do", "2030-01-06"), "has passed"),
@@ -270,6 +270,85 @@ class Actions(unittest.TestCase):
             with self.assertRaises(Refusal) as caught:
                 report(tracked(**changes), NOW)
             self.assertIn(reason, str(caught.exception))
+
+
+class Review(unittest.TestCase):
+    """NOW is Monday 7 January 2030, so the last Friday is the 4th."""
+
+    def review(self, *lines, reviews=(["2029-12-28", "3", "0"],), now=NOW, asked=False, **changes):
+        names = {f"actions__{state}": name for state, name in {**STATES, "someday": "Someday"}.items()}
+        values = {"mode": "live", "tabs__boards": None, "tabs__actions": "Actions", "tabs__reviews": "Reviews", **names}
+        data = tracked(*lines, settings=settings(**{**values, **changes}), review=asked,
+                       reviews=[["Date", "Shown", "Left"], *reviews])
+        text = report(data, now).splitlines()
+        start = next((i for i, line in enumerate(text) if line.startswith("review")), len(text))
+        return [line for line in text[start:] if line.startswith(("review", "  "))]
+
+    def line(self, name, state="To do", date="", created="2029-06-01", moved="2029-12-01"):
+        return [name, state, date, "", "", "", "", created, state, moved]
+
+    def test_a_file_made_before_says_how_to_set_it_up(self):
+        self.assertEqual(self.review(tabs__reviews=None), ["review      not set up: see the skill review"])
+
+    def test_a_dry_run_has_no_review(self):
+        self.assertEqual(self.review(mode="dry-run"), [])
+        self.assertEqual(self.review(mode="dry-run", reviews=(), asked=True), [])
+
+    def test_the_count_starts_with_an_empty_line(self):
+        self.assertIn("not started", self.review(reviews=())[0])
+        self.assertEqual(self.review(reviews=(["2030-01-07", "", ""],)), [])
+        friday = datetime(2030, 1, 11, 7, tzinfo=timezone.utc)
+        self.assertIn("due since 2030-01-11", self.review(reviews=(["2030-01-10", "", ""],), now=friday)[0])
+
+    def test_it_stays_due_until_it_is_made(self):
+        for reviews, found in (((["2029-12-14", "3", "0"],), True), ((["2029-12-31", "3", "0"],), True),
+                               ((["2030-01-02", "3", "0"],), False), ((["2030-01-04", "3", "0"],), False)):
+            self.assertEqual(bool(self.review(reviews=reviews)), found, reviews)
+        self.assertIn("due since 2030-01-07", self.review(review__day="monday")[0])
+
+    def test_the_user_can_ask_any_day(self):
+        text = self.review(reviews=(["2030-01-04", "3", "0"],), asked=True)
+        self.assertIn("asked by the user", text[0])
+        self.assertFalse([line for line in text if "month" in line])
+
+    def test_shows_what_sleeps_the_oldest_first(self):
+        text = self.review(
+            self.line("recent", moved="2029-12-25"), self.line("asleep", moved="2029-12-24"),
+            self.line("older", "Waiting", moved=""), self.line("dated", date="2030-02-01"),
+            self.line("late", date="2029-12-30"), self.line("done", "Done"), self.line("closed", "Closed"),
+            self.line("lost", created="", moved=""), self.line("odd", "Later"),
+            reviews=(["2029-12-28", "3", "0"], ["2030-01-01", "", ""]))
+        names = [line.split("'")[1] for line in text if line.startswith("  line")]
+        self.assertEqual(names, ["lost", "older", "late", "asleep"])
+        self.assertIn("  actions   7 open, 0 for someday", text)
+
+    def test_the_first_of_the_month_looks_further(self):
+        lines = (self.line("passport", date="2030-05-03"), self.line("piano", "Someday", moved="2029-11-01"),
+                 self.line("photos", "Someday", moved="2029-06-01"), self.line("near", date="2030-03-01"))
+        text = "\n".join(self.review(*lines))
+        for words in ("'passport': far date", "'piano': someday", "'photos': someday, kept since", "2 open, 2 for"):
+            self.assertIn(words, text)
+        self.assertNotIn("near", text)
+        later = "\n".join(self.review(*lines, reviews=(["2030-01-04", "3", "0"],), asked=True))
+        self.assertNotIn("passport", later)
+        self.assertNotIn("piano", later)
+
+    def test_refuses_a_tab_it_cannot_trust(self):
+        for reviews, reason in (((["2030-02-01", "1", "0"],), "in the future"), ((["Friday"],), "is not a date")):
+            with self.assertRaises(Refusal) as caught:
+                self.review(reviews=reviews)
+            self.assertIn(reason, str(caught.exception))
+        for rows, reason in ((None, "was not read"), ([["2030-01-04", "1", "0"]], "header line")):
+            with self.assertRaises(Refusal) as caught:
+                report(opening(settings=settings(tabs__reviews="Reviews"), reviews=rows), NOW)
+            self.assertIn(reason, str(caught.exception))
+
+    def test_with_trello_it_gives_the_dates_and_names_the_column(self):
+        data = opening(settings=settings(mode="live", tabs__reviews="Reviews"), boards=boards(someday="Someday"),
+                       reviews=[["Date"], ["2029-12-28", "1", "0"]])
+        text = report(data, NOW)
+        self.assertIn("without a trace since 2029-12-24", text)
+        self.assertIn("someday = Someday", text)
 
 
 class Themes(unittest.TestCase):
@@ -318,6 +397,9 @@ class Tools(unittest.TestCase):
         self.assertIn("DRY RUN for this pass", self.mode("live", True, self.OPEN))
         self.assertIn("mode        live\n", self.mode("live", True, self.OPEN[:1]))
         self.assertIn("DRY RUN: change", self.mode("dry-run", True, self.OPEN))
+        data = opening(settings=settings(mode="live", tabs__reviews="Reviews"), reviews=[["Date"]], scheduled=True)
+        self.assertIn("review      not started", report(data, NOW))
+        self.assertNotIn("review  ", report({**data, "tools": self.OPEN}, NOW))
 
     def test_the_lists_the_user_reads_name_the_same_tools(self):
         for page in (SKILLS / "guardrails" / "SKILL.md", ROOT / "docs" / "reference" / "modes-et-garde-fou.md"):

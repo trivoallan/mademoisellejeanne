@@ -50,7 +50,7 @@ class Book(Case):
         text = book(self.draft, self.out, NOW)
         tabs, _ = load(self.out)
         self.assertEqual(list(tabs), ["Settings", "Actions", "Index", "Wanted", "Passes", "Closures", "Flows", "Months",
-                                      "Themes", "Accounts"])
+                                      "Themes", "Accounts", "Reviews"])
         values, errors, warnings = read_settings(tabs["Settings"])
         self.assertEqual((values["mode"], values["mail.since"], warnings), ("setup", "2029-12-08", []))
         self.assertEqual(values["drive.name"], 'Éphémère & "co"')
@@ -89,7 +89,8 @@ class Book(Case):
     def test_the_draft_knows_every_required_setting(self):
         required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
         self.assertEqual(set(self.draft["settings"]), required | {"tabs.actions", "tabs.boards", *(f"actions.{state}" for state in STATES),
-                                                                "tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts"})
+                                                                "tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts",
+                                                                "tabs.reviews"})
         self.assertEqual(len(self.draft["headers"]["flows"]), len(FLOW))
         self.assertEqual(len(self.draft["headers"]["months"]), len(MONTH))
         self.assertEqual(len(self.draft["headers"]["themes"]), len(THEME))

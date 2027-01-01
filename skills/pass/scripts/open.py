@@ -10,20 +10,22 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
      "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}], "configured": ["<label>"],
      "own": ["Gmail_0a1b2c3e"], "book_tabs": [{"title": "...", "sheetId": 0}],
+     "reviews": [[...]], "review": true,
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
 `tools` names every tool of the connectors the session has, and `scheduled` says that
 nobody asked for this pass. The settings name either `actions` or `boards`. From `flows`
 on, each one is only there when the settings name it. `book_tabs` goes with `themes` or
 `actions`. `configured` names the accounts that hold another configuration, and `own` the
-five servers of this one, when it does not live in the main account.
+five servers of this one, when it does not live in the main account. `review` is there
+when the user asks for the weekly review.
 
 Refuses, with exit code 1, whenever the answer could be wrong.
 """
 
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -32,12 +34,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
 import shared  # noqa: E402
 from shared import Refusal, drive_id  # noqa: E402
 from settings import (  # noqa: E402
-    COLUMNS, STATES, cells, day, due, read_accounts, read_actions, read_boards, read_flows, read_months,
-    read_settings, read_themes)
+    COLUMNS, STATES, WEEKDAYS, cells, day, due, read_accounts, read_actions, read_boards, read_flows,
+    read_months, read_reviews, read_settings, read_themes)
 
 STREAK = 5
 QUIET = 3
 OWN = 5  # Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets
+# The weekly review, in days: what sleeps, what is too far to trust its date, what was kept
+# long enough to ask again, and how early a review counts for the coming one.
+SLEEPS, FAR, OLD, EARLY = (timedelta(days=days) for days in (14, 61, 182, 3))
 
 # The tools the assistant never uses, and that the user can block in Claude. A tool
 # left out of this list is still forbidden by the skill `guardrails`.
@@ -218,7 +223,7 @@ def signals(action, today):
     elif role == "done":
         found.append("not closed yet")
     if not role:
-        found.append(f"its state {action['state']!r} is none of the six: ask" if action["state"] else "no state yet")
+        found.append(f"its state {action['state']!r} is not one of the settings: ask" if action["state"] else "no state yet")
     if when and role != "closed":
         if day(when):
             found.append(f"its date {when!r} cannot be read")
@@ -269,6 +274,59 @@ def read_own(servers):
         raise Refusal("own: give one server for each of Gmail, Google Calendar, Google Drive, Google Docs and Google "
                       "Sheets. If one is missing, the user connects it for this account")
     return servers
+
+
+def asleep(action, today, monthly):
+    """Why the weekly review looks at an action, or None."""
+    role, when = action["role"], action["date"]
+    moved = action["moved"] or action["created"]
+    since = None if day(moved) else date.fromisoformat(moved)
+    if role == "someday":
+        old = since and since <= today - OLD
+        return f"someday{f', kept since {moved}: ask once whether to keep it' if old else ''}" if monthly else None
+    if role in (None, "done", "closed"):
+        return None
+    if when and not day(when) and (due_on := date.fromisoformat(when)) >= today:
+        return f"far date {when}: check that it still holds" if monthly and due_on > today + FAR else None
+    if since is None:
+        return "nothing says since when: look for its last trace"
+    return f"no change since {moved}" if since <= today - SLEEPS else None
+
+
+def read_review(data, values, now, live):
+    """The lines about the weekly review, and the errors. A dry run has none."""
+    if "tabs.reviews" not in values:
+        return ["review      not set up: see the skill review"], []
+    if not data.get("reviews"):
+        return [], [f"the tab {values['tabs.reviews']!r} was not read, header included"]
+    reviews, errors = read_reviews(data["reviews"])
+    if errors or not live:
+        return [], errors
+    today = now.astimezone(ZoneInfo(values["timezone"])).date()
+    if late := [r["date"] for r in reviews if date.fromisoformat(r["date"]) > today]:
+        return [], [f"the review {when} is in the future" for when in late]
+    asked = bool(data.get("review"))
+    if not reviews and not asked:
+        return ["review      not started: add a first line with the date of today, and nothing else"], []
+    target = today - timedelta(days=(today.weekday() - WEEKDAYS.index(values.get("review.day", "friday"))) % 7)
+    # A review made just before its day counts for it. The line that starts the count does not.
+    made = any(date.fromisoformat(r["date"]) >= (target - EARLY if r["shown"] else target) for r in reviews)
+    if made and not asked:
+        return [], []
+    monthly = not any(r["shown"] and r["date"][:7] == f"{today:%Y-%m}" for r in reviews)
+    lines = [f"review      {'asked by the user' if asked else f'due since {target}'}: follow the skill review",
+             f"  asleep    without a trace since {today - SLEEPS}", f"  calendar  until {today + SLEEPS}"]
+    if monthly:
+        lines.append(f"  month     first review of the month: also the someday list, and the dates after {today + FAR}")
+    if "tabs.actions" in values:
+        names = {state: values[f"actions.{state}"] for state in STATES if f"actions.{state}" in values}
+        actions = [a for a in read_actions(data["actions"], names)[0] if a["role"] not in ("done", "closed")]
+        found = [(a["moved"] or a["created"], a, why) for a in actions if (why := asleep(a, today, monthly))]
+        idle = sum(a["role"] == "someday" for a in actions)
+        lines.append(f"  actions   {len(actions) - idle} open, {idle} for someday")
+        lines += [f"  line {a['line']}   {a['role']}: {a['action']!r}: {why}"
+                  for _, a, why in sorted(found, key=lambda f: f[0])]
+    return lines, []
 
 
 def read_google(data, values, now, own):
@@ -334,8 +392,10 @@ def report(data, now):
         errors.append(f"mail.since is in the future: {values['mail.since']!r}")
     steps = []
     if not errors:
+        live = values["mode"] == "live" and not (data["scheduled"] and unsafe)
+        review, wrong = read_review(data, values, now, live)
         for lines, wrong, doubts in (read_google(data, values, now, own), read_monthly(data, values, now),
-                                     read_subjects(data, values)):
+                                     read_subjects(data, values), (review, wrong, [])):
             steps, errors, warnings = steps + lines, errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))
@@ -350,8 +410,8 @@ def report(data, now):
     zone = ZoneInfo(values["timezone"])
     since = window(cells(data["passes"]), now)
 
-    mode = "live" if values["mode"] == "live" else "DRY RUN: change nothing, write a report"
-    if values["mode"] == "live" and data["scheduled"] and unsafe:
+    mode = "live" if live else "DRY RUN: change nothing, write a report"
+    if values["mode"] == "live" and not live:
         mode = "DRY RUN for this pass: nobody is here, and some tools are open. Change nothing, write a report"
     lines = [
         f"mode        {mode}",

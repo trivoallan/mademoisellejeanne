@@ -22,7 +22,9 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
 | pass | passage | triage run | tournée | Une exécution de l'assistant sur le board, l'agenda, les pièces et la boîte mail. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
+| review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le briefing. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
+| someday | un jour | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des pièces manquantes. |
 | subject | sujet |  | sous-thème | Une affaire précise, suivie du début à la fin, comme le devis du plombier. Il a un sous-dossier quand ses pièces s'accumulent, jamais d'étiquette. |
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
