@@ -12,7 +12,7 @@ Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit 
 Le plugin porte la méthode, la même pour tout le monde. Vos données, vos réglages et vos propres règles vivent dans votre Google Drive, à deux endroits :
 
 - **Le dossier privé**, « Mademoiselle Jeanne », contient un classeur, le journal, vos règles locales et les comptes rendus des passages à blanc. Le classeur porte les réglages, vos actions, l'index et la liste des pièces manquantes. Vous seul pouvez ouvrir ce dossier : s'il est partagé, l'assistant s'arrête.
-- **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient. Ce dossier peut être neuf, ou [celui que vous avez déjà](#partir-dun-dossier-déjà-rempli).
+- **Le dossier des pièces** contient les PDF, les scans et les photos. Vous les consultez et en ajoutez depuis votre téléphone. Le passage suivant inscrit dans l'index celles que vous avez ajoutées. Vous pouvez partager ce dossier avec un proche. S'il est ouvert par un lien public, l'assistant n'y dépose plus rien et vous prévient. Ce dossier peut être neuf, ou [celui que vous avez déjà](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/dossier-existant.md).
 
 L'assistant commence en `dry-run` : il lit, et n'écrit que ses comptes rendus et vos thèmes. En `live`, il agit pour de bon. Dans les deux modes, un garde-fou refuse d'envoyer, de partager, d'inviter ou de supprimer.
 
@@ -60,48 +60,6 @@ Lancez ce premier passage vous-même, plutôt que de le laisser à une tâche pr
 
 Pour revenir en arrière, écrivez `dry-run` au même endroit. Ce qui a déjà été fait le reste.
 
-### Partir d'un dossier déjà rempli
-
-Vos documents sont déjà dans un dossier Google Drive ? Donnez son lien pendant l'installation. L'assistant l'adopte tel quel :
-
-- il ne renomme, ne déplace et ne supprime rien de ce qui s'y trouve ;
-- il inscrit chaque fichier dans l'index par son nom, et ne l'ouvre que si un sujet le demande ;
-- il range les nouvelles pièces dans vos sous-dossiers, et n'en crée un que si aucun ne convient.
-
-Le dossier doit vous appartenir, et il n'y en a qu'un par compte Google. L'assistant peut ouvrir tout ce qu'il contient : sortez-en d'abord ce qu'il ne doit pas voir. Les personnes avec qui vous le partagez verront aussi les pièces qu'il ajoute.
-
-Après l'installation, glissez votre ancien dossier dans celui des pièces. Le passage suivant l'inscrit de la même façon.
-
-### Choisir vos comptes Google
-
-Claude peut être relié à plusieurs comptes Google. Jeanne travaille dans le compte principal, celui du classeur. Pour chaque autre compte, vous choisissez :
-
-| Choix | Ce que fait Jeanne |
-| --- | --- |
-| `read` | Elle lit le compte, sans rien y changer |
-| `sort` | Elle le trie comme le principal |
-| `ignore` | Elle n'y lit rien |
-
-L'installation pose la question si plusieurs comptes sont branchés. Le choix se change ensuite dans la feuille des comptes, et vaut dès le passage suivant. Un compte branché plus tard reste fermé tant que vous ne l'avez pas choisi : un briefing vous le signale.
-
-Il n'y a qu'un briefing, un journal et un index. Les pièces vont dans le dossier principal, sauf si vous donnez à un compte trié son propre dossier.
-
-Plusieurs comptes Gmail ont été observés le 1er janvier 2027. Les passages programmés, et les comptes multiples de l'agenda et de Drive, n'ont pas encore été essayés.
-
-### Tenir plusieurs configurations
-
-Jeanne peut s'occuper de plusieurs dossiers séparés depuis le même compte Claude, par exemple le vôtre et celui d'une association. Chaque configuration a son propre compte Google, avec son classeur, son journal, ses pièces, ses mails et son agenda.
-
-1. Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), ajoutez le compte dédié à Gmail, Google Agenda, Drive, Docs et Sheets.
-2. Dans une nouvelle conversation, demandez « installe une autre configuration » et donnez-lui un nom.
-3. Nommez la configuration dans chaque tâche programmée, y compris celles qui existaient déjà. Sinon, le passage s'arrête.
-
-Quand vous demandez un passage sans dire lequel, Jeanne vous pose la question. Une conversation ne sert qu'une configuration. Une fois celle-ci choisie, le garde-fou ferme les comptes Google des autres.
-
-Si vous utilisez Trello ou YNAB, ils restent communs, et seule la première configuration lit la boîte de réception de Trello. Jeanne ne travaille que sur les boards de la configuration ouverte, mais le garde-fou ne peut pas le garantir.
-
-Cette fonction n'a pas encore été essayée avec deux configurations réelles.
-
 ### Vivre avec Jeanne
 
 - [Demander et programmer un passage](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/programmer-un-passage.md)
@@ -112,28 +70,16 @@ Cette fonction n'a pas encore été essayée avec deux configurations réelles.
 - [Arrêter Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/arreter-jeanne.md)
 - [Tous les réglages](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/reglages.md)
 
-### Ranger par thème
+### Adapter Jeanne
 
-Au premier passage, l'assistant cherche les thèmes de votre vie, comme la maison, la voiture ou l'école. Il regarde, sans rien ouvrir :
+Rien de tout cela n'est nécessaire pour commencer.
 
-- les expéditeurs, les objets et les extraits de 12 mois de mails ;
-- les titres de 12 mois de rendez-vous ;
-- les noms des dossiers et des fichiers de tout votre Drive.
-
-Il propose huit thèmes au plus, avec les indices qui l'y ont conduit. Rien n'est créé sans votre accord. Un thème accepté range vos actions. Il devient un dossier des pièces et un groupe de lignes dans le briefing. Si un nom est sensible, l'assistant vous prévient que d'autres peuvent le voir et en propose un plus neutre.
-
-La liste vit dans la feuille « Thèmes » du classeur, que vous pouvez corriger.
-
-### Suivre les mois, et un budget
-
-Au premier passage d'un nouveau mois, l'assistant boucle le précédent. Il réclame les pièces qui devaient arriver et signale les écarts de montant. Il liste ensuite les échéances à venir. Il s'appuie sur la feuille des flux, où figure ce qui revient : loyer, salaire, prêts, abonnements. Il vous propose les lignes, et vous les acceptez.
-
-Deux réglages, facultatifs, ajoutent votre budget :
-
-- **`budget.plans`** nomme un plan YNAB, une ligne par plan. L'assistant le lit sans jamais le modifier. Vos comptes et vos paiements passent alors par Claude, et parfois ceux d'un proche. En ajoutant la ligne, vous donnez votre accord.
-- **`budget.file`** porte le lien de votre budget Google Sheets. L'assistant n'y écrit que des montants, dans les cases que vous avez inscrites vous-même dans la feuille des flux.
-
-Quand vous avez rempli YNAB, dites-lui « c'est saisi » : il compare vos enveloppes aux échéances.
+- [Partir d'un dossier déjà rempli](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/dossier-existant.md)
+- [Ranger par thème](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/ranger-par-theme.md)
+- [Suivre les mois et un budget](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/mois-et-budget.md)
+- [Choisir ses comptes Google](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/comptes-google.md), quand plusieurs sont reliés à Claude
+- [Gérer plusieurs configurations](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/plusieurs-configurations.md), pour une association par exemple
+- [Les feuilles du classeur](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/classeur.md)
 
 ### Venir d'un dépôt GitHub
 
