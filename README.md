@@ -18,7 +18,7 @@ Voici ce que vous recevez à chaque passage (exemple inventé) :
 
 ## Avant d'installer
 
-- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google si vous choisissez Antigravity.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence à blanc, et vous seul la faites passer en `live`.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
@@ -63,6 +63,21 @@ Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jea
 Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
 
 La page [Votre première journée avec Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/tutoriel/premiere-journee.md) vous accompagne pas à pas.
+
+### Dans Antigravity, à l'essai
+
+Jeanne s'installe aussi dans Antigravity, l'outil de Google qui fait travailler Gemini. **Aucun passage n'y a encore abouti** : le 1er janvier 2027, le quota gratuit de la semaine s'est épuisé pendant l'installation. Préférez Claude pour l'instant.
+
+Pour l'essayer quand même :
+
+1. Dans *Paramètres > Compte*, coupez la télémétrie. Sinon, des relecteurs de Google peuvent voir vos échanges. Google n'a pas précisé tout ce que ce réglage arrête.
+2. Dans *Plug-ins*, installez ceux de Google : Gmail, Agenda, Drive, Docs et Sheets.
+3. Bloquez les commandes dangereuses avec [ces cinq règles](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/reference/modes-et-garde-fou.md#dans-antigravity).
+4. Dans le Terminal, lancez la commande ci-dessous. Demandez ensuite « installe mademoisellejeanne » dans une conversation neuve.
+
+```text
+agy plugin install https://github.com/trivoallan/mademoisellejeanne
+```
 
 ### Mettre à jour
 

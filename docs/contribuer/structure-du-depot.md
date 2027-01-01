@@ -7,6 +7,7 @@
 | `.claude-plugin/` | Fiche du plugin et marketplace | Oui |
 | `.antigravity-plugin/` | Fiche du plugin pour Antigravity | Non |
 | `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Non |
+| `assets/` | Le logo, que la place de marché d'Antigravity affiche | Non |
 | `skills/` | La méthode, en anglais | Oui |
 | `scripts/` | Les scripts partagés et le contrôle des skills | Non |
 | `tests/` | Les tests des scripts | Non |
