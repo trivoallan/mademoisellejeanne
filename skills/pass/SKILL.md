@@ -109,7 +109,7 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 
 1. **What went wrong**: a source you could not read, a folder open to others, a write that failed, a pass that is not closed.
-2. **What needs an answer**: seven questions at most, numbered, so that the user can answer "1 yes, 3 no". When there are more, choose in this order:
+2. **What needs an answer**: seven questions at most, asked as [Ask the questions](#ask-the-questions) says. When there are more, choose in this order:
    1. access to an account, as `mail` describes;
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments;
@@ -122,13 +122,23 @@ The user may read only the first lines, so start with what needs them. Keep this
      > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
    - machine noise, one line per problem;
    - mail archived, as a count for each category. Nothing disappears silently.
-5. **Other questions**: those beyond the seven, one line each, numbered on from the seventh. Say in part 2 how many there are. Never drop one: some are asked only once.
+5. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
 
-Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one lettered line per card. Say why you hesitate about a thread in Review in the question itself.
+Questions with the same answer are one question: ask once about ten newsletters, not ten times. Cards to park make one question, and so do proposed closures, with one line per card. Say why you hesitate about a thread in Review in the question itself.
 
 A proposed closure asks "is it done?" before the card moves. A closing question asks "what did it establish?" afterwards. The user may answer both at once: then move the card, write the fact, and do not ask again.
 
-Do not wait for answers during a scheduled pass. Finish it, and apply the answers when they come.
+### Ask the questions
+
+**When the user is there**, because they started the pass or came back to it, ask with the `AskUserQuestion` tool, after the close of step 8. Part 2 of the briefing then only says how many questions follow.
+
+- A call takes four questions, each with two to four options. Make a second call for the rest.
+- The user can always type another answer. For an open question, such as what a closure established, offer "Nothing to record" and "Later". Add an answer of your own only if a trace supports it, and quote the trace.
+- Closures and cards to park take one question each with several choices allowed, one card per option, and the trace or the date in its description. Four cards fit. The others go to part 5. A card left unselected is not agreed to. For a single card, offer yes and no.
+- Recommend no option for a closure or an access to an account.
+- If the user closes the questions, write those left as a numbered list, and do not ask again.
+
+**In a scheduled pass, or without that tool**, write the questions in part 2 as a numbered list, so that the user can answer "1 yes, 3 no". Never call the tool in a scheduled pass: it waits for an answer, and the pass would stay open. Finish, and apply the answers when they come.
 
 ## 8. Close
 

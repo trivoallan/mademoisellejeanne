@@ -88,7 +88,7 @@ Propose a card when a trace you can observe satisfies its `Done when`. Give thre
 
 - A deduction is not a trace. Without a trace you can quote, do not propose the card.
 - A card without `Done when` is never proposed. What is missing is the criterion.
-- Propose five cards at most, the oldest cards first, and say how many are left for the next pass. A longer list gets a "yes to all".
+- Propose four cards at most, the oldest cards first, and say how many are left for the next pass. A longer list gets a "yes to all".
 - Move only the cards the user names. Silence about a line is not agreement.
 - An answer is valid for the pass that asked, until the next pass opens. After that, propose again from the board as it is.
 
