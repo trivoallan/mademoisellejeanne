@@ -4,7 +4,7 @@ Un assistant personnel expérimental, sous la forme d'un plugin Claude. Il suit 
 
 > **État : à peine éprouvé.** Un premier passage à blanc a abouti le 1er janvier 2027. Le mode `live` n'a servi que ce jour-là, chez une seule personne : gardez l'assistant en `dry-run` pour l'instant. La marche à suivre pour [le laisser agir](#laisser-jeanne-agir) est déjà décrite.
 >
-> **Version décrite : la 0.7.1.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
+> **Version décrite : la 0.8.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest).
 > Sinon, mettez le plugin à jour.
 
 ## Fonctionnement
