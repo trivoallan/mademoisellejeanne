@@ -24,7 +24,11 @@
   --sl-color-accent: var(--jeanne-red-deep);
   --sl-color-accent-high: #5a1119;
 }
-.site-title {
+/* Titles, as on the home page. The text below them keeps the font of the home's text. */
+.site-title,
+.content-panel h1,
+.sl-markdown-content :is(h2, h3):not(:where(.not-content *)),
+.pagination-links .link-title {
   font-family: var(--jeanne-letters);
   font-style: italic;
   font-weight: 400;
