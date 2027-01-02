@@ -8,7 +8,7 @@ Ce plan est un document de travail : il se supprime avant la fusion. Les titres 
 
 **Périmètre** : toute la documentation, comparée aux skills de la version 0.16.0. La section « Débuter » a déjà eu son propre plan le 2 janvier 2027 (PR 249, « ouvrir « Débuter » sur « Qui est Jeanne ? » »). Ce plan n'y change qu'une phrase et des liens.
 
-**En bref** : la structure est bonne et reste. Il manque deux guides, et sept pages taisent quelque chose que Jeanne fait.
+**En bref** : la structure est bonne et reste. Il manque deux guides, et six pages taisent quelque chose que Jeanne fait.
 
 ## Project Summary
 
@@ -85,7 +85,7 @@ Chaque dossier a son type, et presque toutes les pages s'y tiennent. Aucun fichi
 4. **Les sept états d'une action ne sont décrits nulle part.** Le lecteur les choisit dans la feuille, mais ne sait pas ce que « fait » ou « classé » déclenchent.
 5. **« Modes et garde-fou » mélange deux types.** C'est une référence de plus de 700 mots, avec un mode d'emploi au milieu. Cinq pages du site y envoient le lecteur pour bloquer des outils.
 6. **Trois comportements fréquents sont tus.** Jeanne crée un rendez-vous trouvé dans un courriel. Elle demande « était-ce vous ? » devant un avis de connexion. Elle propose de clore une action, preuve à l'appui.
-7. **Un arrêt manque au guide de dépannage.** Si le dossier des papiers est ouvert par un lien, Jeanne n'y classe plus rien. Seul « Partir d'un dossier déjà rempli » en parle.
+7. **Un dossier des papiers ouvert par un lien** : Jeanne n'y classe plus rien. Seul « Partir d'un dossier déjà rempli » le dit. Ce n'est pas un arrêt : le nouveau guide des papiers le dira.
 8. **Quatre pages ne sont liées par aucune autre page du site** : « Que dire à Jeanne ? », « Débrancher Jeanne », « Les rituels de Jeanne » et « Jeanne en situation ».
 9. **Le README annonce un glossaire sur le site**, où le menu ne le montre pas.
 
@@ -137,6 +137,7 @@ Rien à créer. Le dépôt a choisi de ne pas tenir de document d'architecture, 
 - **Une page de plus pour Trello** : deux courtes sections suffisent à une option.
 - **Découper les autres références** : ce sont des tableaux, que l'on consulte sans les lire en entier.
 - **Le glossaire dans le menu** : il sert à ceux qui écrivent les pages.
+- **Un cas de plus dans « Débloquer Jeanne »** : Tristan ne l'a jamais vue bloquée. La page reste, car Jeanne en donne le lien quand son script d'ouverture refuse de continuer.
 - **Les étoiles de couleur** : seule la jaune a été revérifiée. Les autres attendent un essai.
 
 ## Documentation Plan
@@ -180,7 +181,7 @@ La mettre au parfum
   - Choisir ses comptes Google
   - Gérer plusieurs configurations
 En cas de besoin
-  ~ Débloquer Jeanne quand elle s'arrête
+  - Débloquer Jeanne quand elle s'arrête (un lien change)
   + Bloquer les outils dangereux
   - Débrancher Jeanne
 Comprendre
@@ -289,7 +290,6 @@ Les corrections suivantes ajoutent ou changent quelques phrases. Le type, l'adre
 | `docs/reference/classeur.md` | reference | Un tableau des sept états : ce que chacun veut dire, et ce que Jeanne en fait | Required |
 | `docs/guides/traiter-ses-courriels.md` | how-to | L'étoile jaune pour la corriger, un rendez-vous trouvé, un avis de connexion | Required |
 | `docs/guides/mois-et-budget.md` | how-to | Une phrase sur la copie du relevé YNAB | Required |
-| `docs/guides/debloquer-jeanne.md` | how-to | Le cas du dossier des papiers ouvert par un lien | Required |
 | `docs/guides/repondre-et-corriger.md` | how-to | Les propositions de clôture, et leur preuve | Recommended |
 | `docs/guides/laisser-jeanne-agir.md` | how-to | Avant le premier « ok », on peut voir la liste et en retirer des lignes | Recommended |
 | `README.md` | hors type | Retirer la mention du glossaire | Optional |
@@ -324,6 +324,7 @@ Statut : Existing. Leur type est celui de leur dossier.
 | Partir d'un dossier déjà rempli | Faire adopter son dossier | Recommended |
 | Choisir ses comptes Google | Dire ce que Jeanne fait de chaque compte | Recommended |
 | Gérer plusieurs configurations | Séparer deux vies | Optional |
+| Débloquer Jeanne quand elle s'arrête | Corriger ce qui l'a arrêtée | Recommended |
 | Débrancher Jeanne | Faire une pause, ou arrêter | Required |
 | Affaires, actions et papiers | Relier les notions | Recommended |
 | Les rituels de Jeanne | Dire pourquoi trois moments reviennent | Recommended |
@@ -339,7 +340,7 @@ Avant d'écrire, lisez `.claude/brand-voice-guidelines.md` et les exemples de l'
 
 - [ ] Lisez `plugin/skills/records/SKILL.md`, et `references/google-drive.md` à côté.
 - [ ] Écrivez le guide. Ces faits doivent y être : Jeanne voit un nouveau fichier au topo suivant. Elle propose un nom et un dossier. Drive peut lui refuser de renommer votre fichier : vous le faites alors vous-même.
-- [ ] Partage : avec des personnes nommées, elle continue et le dit. Avec un lien ouvert, elle ne classe plus rien.
+- [ ] Partage : avec des personnes nommées, elle continue et le dit. Avec un lien ouvert, elle ne classe plus rien : donnez le geste qui ferme l'accès, et dites que les courriels concernés restent dans la boîte en attendant.
 - [ ] Photo d'un courrier : invitez à relire la date et le montant. L'essai (issue 109, « Essayer la lecture d'un courrier photographié ») n'a pas encore eu lieu.
 - [ ] Ajoutez un dialogue, dans l'histoire `porte`.
 - [ ] Placez la page dans `DAILY`, dans `site/astro.config.mjs`.
@@ -362,7 +363,6 @@ Avant d'écrire, lisez `.claude/brand-voice-guidelines.md` et les exemples de l'
 
 - [ ] Faites les corrections du tableau, page par page.
 - [ ] « Traiter ses nouveaux courriels » : un rendez-vous sans invité est créé, un rendez-vous avec invités reste à envoyer par vous.
-- [ ] « Débloquer Jeanne » : donnez le geste dans Google Drive. Dites que les courriels restent dans la boîte en attendant.
 
 #### Tâche 5 : la navigation
 
