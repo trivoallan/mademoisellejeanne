@@ -2,21 +2,11 @@
    It fits one laptop screen, 1280 by 720, without scrolling: check it after a
    change to the text. */
 
-/* DM Serif Display, SIL Open Font License 1.1: accueil/OFL.txt. */
-@font-face {
-  font-family: 'DM Serif Display';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./accueil/dm-serif-display-latin-400-italic.woff2') format('woff2');
-}
-
-/* Its own colours, cream and red: the other pages keep those of Starlight. */
+/* Its own cream and dark grounds. The red and the letters come from identite.css. */
 :root[data-has-hero] {
   --accueil-night: #0d0b0f;
-  --accueil-red: #bf2f3c;
-  --accueil-letters: 'DM Serif Display', Georgia, serif;
-  --sl-color-white: #fff8f0;
+  --accueil-cream: #fff8f0;
+  --sl-color-white: var(--accueil-cream);
   --sl-color-gray-2: #e2d5cf;
   --sl-color-gray-3: #cdbfbc;
   --sl-color-gray-5: #46353a;
@@ -25,7 +15,6 @@
   --sl-color-bg-nav: #1a1315;
   --sl-color-hairline: #46353a;
   --sl-color-hairline-shade: #46353a;
-  --sl-color-text-accent: #f08a90;
   --accueil-card: #251b1e;
 }
 :root[data-has-hero][data-theme='light'] {
@@ -39,13 +28,7 @@
   --sl-color-bg-nav: #fbf6f0;
   --sl-color-hairline: #e6d8cb;
   --sl-color-hairline-shade: #e6d8cb;
-  --sl-color-text-accent: #9f2431;
   --accueil-card: #fff;
-}
-[data-has-hero] .site-title {
-  font-family: var(--accueil-letters);
-  font-style: italic;
-  font-weight: 400;
 }
 
 /* The photo spans the window, the cards keep the width of the text. */
@@ -80,8 +63,8 @@
   align-items: flex-start;
 }
 [data-has-hero] .hero h1 {
-  color: #fff8f0;
-  font: italic 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--accueil-letters);
+  color: var(--accueil-cream);
+  font: italic 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--jeanne-letters);
 }
 [data-has-hero] .hero h1 small {
   display: block;
@@ -89,12 +72,16 @@
   line-height: 1.35;
 }
 [data-has-hero] .hero .sl-link-button {
-  background: var(--accueil-red);
-  border-color: var(--accueil-red);
+  background: var(--jeanne-red);
+  border-color: var(--jeanne-red);
   color: #fff;
 }
+[data-has-hero] .hero .sl-link-button:hover {
+  background: var(--jeanne-red-deep);
+  border-color: var(--jeanne-red-deep);
+}
 [data-has-hero] .hero .sl-link-button:focus-visible {
-  outline-color: #fff8f0;
+  outline-color: var(--accueil-cream);
 }
 @media (min-width: 50rem) {
   [data-has-hero] .hero {
