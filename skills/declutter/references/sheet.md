@@ -58,4 +58,4 @@ Advise against it for banks, administrations, health, schools, insurers, and for
 
 ## When it is over
 
-Offer to clean up, and let them do it: move the copy to the trash in Drive, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail. If they used the trash, advise keeping the sheet for 30 days.
+Offer to clean up, and let them do it: move the copy to the trash in Drive, from its link, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail. If they used the trash, advise keeping the sheet for 30 days.

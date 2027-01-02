@@ -2,7 +2,7 @@
 
 Tried on 1 January 2027 on a small invented file. When a call contradicts this sheet, trust the call and report the difference.
 
-This Google Sheets file belongs to the user. Two things decide what you may write in it: the setting `budget.file`, and the column "Budget cell" of the flows. The user writes both. Show them the text to copy, such as `Charges!F5`: never write it yourself.
+This Google Sheets file belongs to the user. Two things decide what you may write in it: the setting `budget.file`, and the column "Budget cell" of the flows. The user writes both. Show them the text to copy, such as `Charges!F5`, with the link to the cell that takes it. Never write it yourself.
 
 For each flow with a budget cell:
 

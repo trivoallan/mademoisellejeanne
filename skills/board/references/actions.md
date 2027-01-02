@@ -51,6 +51,6 @@ The tab keeps no history. **Last seen** replaces it: when it differs from State,
 
 ## Limits
 
-- **A line the user deletes leaves no trace.** You may propose the same action again. Tell them once to write the state `closed` instead.
+- **A line the user deletes leaves no trace.** You may propose the same action again. Tell them once to write the state `closed` instead, with the link to the tab.
 - **Nothing warns them between two passes.** The tab sends no reminder. Name in the briefing every deadline that falls before the next pass.
 - **Only the user opens this file.** Someone who follows actions with others needs Trello.

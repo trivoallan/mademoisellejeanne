@@ -33,7 +33,7 @@ It is in the tab `tabs.accounts`, one line per account other than the main one.
 
 An account that holds another configuration can only be ignored here. If the user says that another configuration already follows an account, ignore it here too: an account belongs to one configuration.
 
-Only the user chooses. Never change a `Use`, except to write down their answer. If Claude shows a new label for an account, the account is closed until the user corrects the line.
+Only the user chooses. Never change a `Use`, except to write down their answer. If Claude shows a new label for an account, the account is closed until the user corrects the line: give the link to it.
 
 ## An account the user did not choose
 

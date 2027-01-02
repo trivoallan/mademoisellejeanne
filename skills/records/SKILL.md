@@ -30,7 +30,7 @@ In Antigravity, Google is a set of shell commands. Read these instead: [google-d
 
 The journal holds income, debts and other people's data, and the local rules command the assistant. **Check who can open the private folder when a pass opens, and again just before you write in it**, dry-run reports and late answers included. Its only entry must be the user, as owner. Check the file you are about to change in the same way.
 
-If anyone else can open it, write nothing, say who, and stop the pass. The user closes the access in Drive.
+If anyone else can open it, write nothing, say who, and stop the pass. Give the link to what is open: the user closes the access in Drive.
 
 ## The journal
 
@@ -113,7 +113,7 @@ Never put a document in the private folder. An index line without a link is a do
 
 Check the folder at every pass, before you file anything. Check a subfolder too, just before you file in it: it can be more open than the folder.
 
-- **Anyone with the link, or a whole organisation**, can open the folder: file nothing. If it is only a subfolder, file nothing in that one. Say so first in the briefing. The user closes the access in Drive.
+- **Anyone with the link, or a whole organisation**, can open the folder: file nothing. If it is only a subfolder, file nothing in that one. Say so first in the briefing. Give the link to what is open: the user closes the access in Drive.
 - **Named people** can open it: go on, and name them in the briefing.
 - **A file already there is open** by a link or to an organisation, and its folder is not: go on filing. Name the file in the briefing, with its link, and write the date you did so in the note of its index line. Do not repeat it at every pass.
 
@@ -152,7 +152,7 @@ A file is gone when Drive says so for that very file. An empty list proves nothi
 
 ## When Drive does not answer
 
-Go on with the pass. The threads whose document you could not file stay in the inbox, as `mail` says. Name them in the briefing. Do the same when the folder is open to anyone, or when a file is too large to upload. In that last case, ask the user to add it to the folder.
+Go on with the pass. The threads whose document you could not file stay in the inbox, as `mail` says. Name them in the briefing. Do the same when the folder is open to anyone, or when a file is too large to upload. In that last case, ask the user to add it to the folder, with the link of both.
 
 ## Two halves of one inventory
 

@@ -4,7 +4,7 @@ Pour vous faire un topo, Jeanne parcourt vos courriels, vos rendez-vous, vos act
 
 ## Demander un topo
 
-1. Ouvrez une conversation neuve dans Claude.
+1. Ouvrez [une conversation neuve](https://claude.ai/new) dans Claude.
 2. Écrivez « fais-moi un topo ».
 3. Lisez le topo, puis [répondez aux questions](repondre-et-corriger.md).
 
@@ -25,7 +25,7 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 ## Programmer le topo
 
 1. Demandez à Jeanne « fais-moi un topo chaque matin à 8 heures ». Si elle a l'outil qu'il faut, elle crée la tâche après votre accord.
-2. Sinon, créez une tâche programmée dans Claude, avec ce texte :
+2. Sinon, créez [une tâche programmée](https://claude.ai/scheduled-task) dans Claude, avec ce texte :
 
    ```text
    Run the `pass` skill of mademoisellejeanne
@@ -50,4 +50,4 @@ Surveillez les premiers topos programmés, et ne comptez pas dessus ordinateur �
 
 ## Arrêter la tâche
 
-Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claude.
+Supprimez-la là où vous l'avez créée, dans [les tâches programmées](https://claude.ai/scheduled-task) de Claude.
