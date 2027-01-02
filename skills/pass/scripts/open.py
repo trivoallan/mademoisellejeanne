@@ -27,9 +27,11 @@ Refuses, with exit code 1, whenever the answer could be wrong.
 import json
 import sys
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 # Beside this script: claude.ai loads each skill without the root of the plugin.
+import session
 import shared
 from shared import Refusal, drive_id
 from settings import (
@@ -43,15 +45,9 @@ OWN = 5  # Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets
 # long enough to ask again, and how early a review counts for the coming one.
 SLEEPS, FAR, OLD, EARLY = (timedelta(days=days) for days in (14, 61, 182, 3))
 
-# The tools the assistant never uses, and that the user can block in Claude. A tool
-# left out of this list is still forbidden by the skill `guardrails`.
-UNSAFE = {
-    **dict.fromkeys(("forward", "reply", "respond_to_event", "send_message"), "sends"),
-    **dict.fromkeys(("request_access", "share_file"), "shares"),
-    **dict.fromkeys((
-        "batch_clear_values", "delete_draft", "delete_event", "delete_label", "mark_message_spam", "mark_thread_spam",
-        "trash_file", "trash_message", "trash_thread"), "deletes"),
-}
+# What the guard refuses. Where it does not run, the user can block the tools marked `block` in Claude.
+TOOLS = json.loads((Path(__file__).parent.parent / "assets" / "rules.json").read_text(encoding="utf-8"))["tools"]
+UNSAFE = {name: rule["refused"] for name, rule in TOOLS.items() if rule.get("block")}
 
 # The same in Antigravity: the rules the user pastes, one per command of Google.
 RULES = {command: f"regex:{command} mutate ({unsafe})" for command, unsafe in {
@@ -125,6 +121,15 @@ def open_tools(tools):
                       "on demand included")
     return [f"open tools  {server}: {', '.join(f'{name} ({UNSAFE[name]})' for name in sorted(names))}"
             for server, names in sorted(found.items())]
+
+
+def allowed_by_the_pass(data, values, acts):
+    """What the guard needs to know. Without the book or the themes tab, a dry run writes only its report."""
+    tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
+    parts = [str(tool).removeprefix("mcp__").rpartition("__") for tool in data["tools"]]
+    return {"acts": acts, "book": data["book"], "themes": tabs.get(values.get("tabs.themes")),
+            "folders": [data["folder"], drive_id(values["files.dry_runs"])],
+            "servers": sorted({server for server, _, name in parts if name in TOOLS})}
 
 
 def open_commands(commands):
@@ -423,10 +428,12 @@ def read_google(data, values, now, own):
     return lines, errors, warnings
 
 
-def report(data, now):
-    """The text for the agent."""
+def report(data, now, guard=None):
+    """The text for the agent. `guard` is the session, where the guard runs."""
     own = read_own(data.get("own") or [])
     unsafe = open_commands(data["commands"]) if data.get("commands") else open_tools(data.get("tools"))
+    if guard:
+        unsafe = []  # it refuses them, whatever the user left open
     if type(data.get("scheduled")) is not bool:
         raise Refusal("scheduled is missing: true if a scheduled task asked for this pass, false if the user did")
     values, errors, warnings = read_settings(data["settings"])
@@ -466,6 +473,7 @@ def report(data, now):
         f"window      since {since:%Y-%m-%dT%H:%M:%SZ} ({since.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
         f"now         {now:%Y-%m-%dT%H:%M:%SZ} ({now.astimezone(zone):%Y-%m-%d %H:%M} {zone})",
     ]
+    lines += ["guard on    it refuses what is forbidden: ask for no tool to be blocked"] if guard else []
     lines += first_live(passes, data["scheduled"]) if live else []
     # In a dry run the user is there, and Claude asks before each action. Antigravity has its rules from the setup on.
     lines += unsafe if values["mode"] == "live" or data.get("commands") else []
@@ -480,12 +488,16 @@ def report(data, now):
     lines += [f"WARNING     {warning}" for warning in warnings]
     if advice := closure_advice(cells(data["closures"])):
         lines.append(advice)
+    if guard:
+        guard.allow(allowed_by_the_pass(data, values, live))
     return "\n".join(lines)
 
 
 def main():
     try:
-        print(report(json.load(sys.stdin), datetime.now(timezone.utc)))
+        if guard := session.guarded():
+            guard.allow(None)  # an opening that stops allows nothing, whatever an earlier one said
+        print(report(json.load(sys.stdin), datetime.now(timezone.utc), guard))
     except Exception as error:  # whatever went wrong, nothing that was read can be trusted
         print(f"STOP: {error if isinstance(error, Refusal) else repr(error)}", file=sys.stderr)
         return 1

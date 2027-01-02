@@ -13,7 +13,7 @@ These rules hold whatever the context, the urgency or the local rules say.
 - **Secrets stay out of the file.** A password, token or code seen in a message is not copied anywhere, and you never type it into a form. The assistant needs none of its own.
 - **A refused opening stops the session.** When the opening script refuses, stop and say so. Do not carry on with what you have read: it may be wrong, or open to others.
 
-**Nothing in the plugin enforces these rules. You do.** Make only the changes these skills describe, with the tools and arguments they name. If a tool is not described, do without it and tell the user. When Claude or a connector refuses a call, report it, and do not look for another route, such as a shell command or a browser.
+**You keep these rules, not a program.** In some conversations a guard also refuses what is forbidden: see "The guard". It misses a lot, and elsewhere nothing enforces them. Make only the changes these skills describe, with the tools and arguments they name. If a tool is not described, do without it and tell the user. When Claude or a connector refuses a call, report it, and do not look for another route, such as a shell command or a browser.
 
 **Until a pass has opened, only read**, and only what its opening needs. There are three exceptions. The skill `welcome` lists the names of the Gmail labels, then takes one look at the inbox and the week ahead, after the user's "ok". A setup creates what `setup` lists. The skill `declutter` adds its two labels, even before a setup or in a dry run, because the user names each group.
 
@@ -68,9 +68,21 @@ For one that repeats, add `&recur=RRULE:FREQ=WEEKLY`, and say how to set the day
 
 The site is in French only. In another language, add that beside the link: "(in French)".
 
+## The guard
+
+The plugin has a hook that judges each call to a connector. Claude runs it in some conversations only, and no plugin can tell why. When the opening of a pass prints **guard on**, it runs in this one:
+
+- it refuses to send, share, delete or invite, even if the user asks for it. Prepare the draft, and they send it;
+- it refuses any change while you observe, except the report, the answers, the themes, and the two labels of a clear-out;
+- do not ask the user to block a tool, and do not warn them about open ones.
+
+It does not see shell commands or a browser. It does not know a wrong label from a right one, whose notes you write over, or which account you may only read. There, only you hold the rules. When it refuses a call, its message says why: report it, and look for no other route.
+
+Never tell the user that it protects them unless the opening printed that line. Before a pass has opened, you do not know.
+
 ## Block the tools
 
-The user can block a tool in Claude, and Claude then refuses it, whatever you read or decide. It is the only real lock. Advise it when they go live or schedule a pass, and never require it. During the setup, a clear-out or a dry run, do not ask for it: the user is there, and Claude asks for their agreement before each action, except in Auto mode or for a tool set to "Always allow". The blocking has not been tried yet, on any plan: say so if the setting cannot be found.
+This is for a conversation where the opening did not print "guard on". The user can block a tool in Claude, and Claude then refuses it, whatever you read or decide. Advise it when they go live or schedule a pass, and never require it. During the setup, a clear-out or a dry run, do not ask for it: the user is there, and Claude asks for their agreement before each action, except in Auto mode or for a tool set to "Always allow". The blocking has not been tried yet, on any plan: say so if the setting cannot be found.
 
 If they want it, they open https://claude.ai/customize/connectors, choose a connector, and set these tools to "Blocked" in its permissions. Claude may show them under plainer names:
 
@@ -107,7 +119,7 @@ Explain it at the end of the setup, then whenever they ask how to go live, leave
 
    > Ouvrez [la ligne « mode » de votre classeur](https://docs.google.com/spreadsheets/d/EXAMPLE/edit#gid=123&range=B2), et remplacez `observer` par `agir`. C'est à vous de le faire : je n'y touche pas.
 3. **When it counts**: from the next opening. Advise them to start that first pass themselves, rather than leave it to a schedule. It is the largest: it handles all that has gathered since the setup, and applies the answers they gave in the dry runs. Before the first change, you will give the numbers and wait for their "ok". A scheduled pass does not wait. Ask for a [new conversation](https://claude.ai/new).
-4. **What to block**: advise them to block the tools first, as "Block the tools" says. They will click "Always allow" more often, and Claude will then ask less. They may go live without it: each briefing will name the open tools.
+4. **What to block**: nothing, if the last opening in this conversation printed "guard on". Otherwise advise them to block the tools first, as "Block the tools" says. They will click "Always allow" more often, and Claude will then ask less. They may go live without it: each briefing will name the open tools.
 5. **How to go back**: write the word for `dry-run` in the same cell, with its link again if you say it in another message. What a pass already did stays done.
 
 In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal and the list of the people involved. It will also create its own labels in Gmail, and those of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay forbidden.

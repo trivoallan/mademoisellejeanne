@@ -1,6 +1,6 @@
-# Modes et outils à bloquer
+# Modes et garde-fou
 
-Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle peut changer. Les outils se bloquent dans Claude, et c'est le seul vrai verrou.
+Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle peut changer. Là où Claude le fait tourner, un garde-fou refuse ce qui est interdit. Ailleurs, vous pouvez bloquer les outils vous-même.
 
 ## Modes
 
@@ -10,13 +10,46 @@ Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle pe
 | `observer` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
 | `agir` | Faire les changements que décrivent les skills |
 
-Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Ces limites sont des consignes : aucun programme ne les impose.
+Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Là où le garde-fou ne tourne pas, ces limites sont de simples consignes.
 
 `dry-run` et `live` sont les anciens noms d'`observer` et d'`agir`. Ils marchent toujours, et servent aux classeurs qui ne sont pas en français.
 
+## Garde-fou
+
+C'est un programme du plugin. Il juge chaque appel de Jeanne à un connecteur avant qu'il parte. Il refuse toujours, même si vous le demandez :
+
+- d'envoyer, de transférer ou de répondre : Jeanne prépare un brouillon ;
+- d'inviter quelqu'un, ou de commenter une carte Trello ;
+- de partager un fichier, ou de changer qui peut le lire ;
+- de supprimer, de mettre à la corbeille ou en spam, et d'effacer dans vos fichiers ;
+- de modifier YNAB ;
+- d'écrire `agir` à votre place.
+
+Tant que Jeanne observe, il refuse aussi tout autre changement. Restent permis l'installation, les comptes rendus, les thèmes et les étiquettes du grand tri.
+
+### Où il tourne
+
+| Où | État |
+| --- | --- |
+| App de Claude sur Mac, forfait Max | Essayé le 2 janvier 2027, côté chat et côté Code |
+| Compte gratuit, web, téléphone, topo programmé | Pas encore essayé |
+| Antigravity | Il ne tourne pas |
+
+Jeanne ne connaît pas votre forfait. À chaque topo, elle constate si le garde-fou tourne. Il a besoin de Python.
+
+### Ce qu'il ne voit pas
+
+- Les commandes du terminal et les actions dans un navigateur.
+- Une erreur de jugement, comme un courriel mal classé.
+- Vos notes dans la feuille des actions, et les comptes réglés sur `read`.
+
+Il ne s'active que dans les conversations où Jeanne travaille.
+
 ## Outils à bloquer
 
-Rien n'est à bloquer pour accueillir Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+Là où le garde-fou tourne, vous n'avez rien à bloquer.
+
+Ailleurs, rien n'est à bloquer pour accueillir Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
 
 Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 

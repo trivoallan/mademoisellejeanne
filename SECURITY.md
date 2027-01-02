@@ -29,5 +29,5 @@ En attendant, vous pouvez écrire `observer` à la ligne `mode` du classeur, ou 
 
 ## Voir aussi
 
-- [Modes et outils à bloquer](docs/reference/modes-et-garde-fou.md)
+- [Modes et garde-fou](docs/reference/modes-et-garde-fou.md)
 - [Contribuer](CONTRIBUTING.md)

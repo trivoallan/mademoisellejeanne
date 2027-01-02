@@ -10,6 +10,7 @@ from pathlib import Path
 from helpers import ROOT, SKILLS
 
 COPIES = [SKILLS / skill / "scripts" / name for skill in ("pass", "setup") for name in ("settings.py", "shared.py")]
+COPIES += [SKILLS / "pass" / "scripts" / "session.py", SKILLS / "pass" / "assets" / "rules.json"]
 
 
 class Standalone(unittest.TestCase):

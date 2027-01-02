@@ -4,9 +4,13 @@ Jeanne s'arrête quand continuer serait risqué. Elle dit pourquoi, et n'a alors
 
 ## Jeanne signale des outils ouverts
 
-Cela n'arrive que si vous laissez Jeanne agir. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer).
+Cela n'arrive que si vous laissez Jeanne agir, et que son garde-fou ne tourne pas. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer).
 
 Si un outil bloqué est encore signalé, dites-le dans une [issue](https://github.com/trivoallan/mademoisellejeanne/issues).
+
+## Le garde-fou refuse une action
+
+Jeanne vous dit ce qu'il a refusé. Un envoi, un partage ou une suppression reste toujours à faire par vous. Pour le reste, c'est qu'elle observe encore : [laissez-la agir](laisser-jeanne-agir.md), puis ouvrez une conversation neuve.
 
 ## Un réglage est faux
 
