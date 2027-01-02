@@ -54,7 +54,7 @@ Après un changement de l'accueil ou du grand tri, [jouez les scènes du lab](do
 - Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(courriel): garder les courriels sans date`. Il devient le message du commit.
 - Prenez le scope, facultatif, dans la liste de `commitlint.config.mjs`.
 
-Le workflow `check` doit passer. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
+Les contrôles `check`, `scan` et CodeQL doivent passer avant la fusion. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
 
 ## Voir aussi
 

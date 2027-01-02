@@ -5,27 +5,23 @@ title: Review and merge
 summary: >-
   A person reviews every change before it lands, and an agent never merges
   its own work. Recommended: the maintainer's merge is the review.
-status: proposed
+status: rejected
 revision: 4
-date:
-authors: []
+date: 2027-01-02
+authors: [Tristan Rivoallan]
 supersedes: []
 check: npx --no-install ontrack-engineering-check ADR-0022
 instructions:
   - "Open a pull request ready for review, not as a draft, say when its checks are green, and never approve a pull request, yours or another's, under any account."
   - "When `review.by` is `maintainer`, merge nothing, even when asked to, not with `gh pr merge`, not with `--auto`, not through the API, not by pushing to the default branch, and give the maintainer the merge command instead."
   - "When `review.by` is `peer`, merge only once GitHub accepts the merge, never by working around the ruleset; when it is `agent`, merge once the checks are green."
-traits:
-  review:
-    by:
-    approvals:
 ---
 
 # Review and merge
 
 ## Status
 
-Proposed
+Rejected
 
 ## Context
 
@@ -160,89 +156,22 @@ With `copilot`, the same hooks on `glab mr approve`, `glab mr merge` and
 `glab mr accept`. On GitLab too, the role closes the merge; the deny guards
 against a mistake.
 
-Everything below disappears when you rule, from this sentence up to the
-Consequences heading, which stays. To rule, follow the steps in
-[ADR-0001](ADR-0001-record-architecture-decisions.md).
-
-**What ontrack-engineering recommends, and why.**
-
-| Key | Recommended value | Reason |
-| --- | --- | --- |
-| `review.by` | `maintainer` | a person reads every change before it lands, and in a repository kept by one person, their merge is the only review GitHub allows. Rule `peer` once another account can approve |
-| `review.approvals` | `0` with `maintainer`, `1` with `peer` | the number of approvals the ruleset requires, written where an agent and the check can read it |
-
-**The `check:` line stays.** Once this ADR is `accepted`, `ontrack check`
-runs it from your repository's root:
-
-- It fails when the two keys disagree: `maintainer` or `agent` with
-  `approvals` other than `0`, `peer` with `0`. With `agent`, there is
-  nothing else to check.
-- With `maintainer` or `peer`, it checks each host of ADR-0017's
-  `agent.hosts`, and fails if one fails. The commands to deny are
-  `gh pr review`, and with `maintainer` also `gh pr merge`:
-  - with `claude-code`, the committed `.claude/settings.json` holds, under
-    `permissions.deny`, an entry that starts with `Bash(` and the command.
-    The same entry under `allow` or `ask` fails, and
-    `.claude/settings.local.json` is not read;
-  - with `copilot`, the committed `.claude/settings.json` holds, under
-    `hooks.PreToolUse`, an entry whose `matcher` covers `Bash` (absent,
-    empty, `*`, or a pattern matching `Bash`) with a `command` hook that
-    contains the command. A `permissions` entry alone fails, and the check
-    does not run the hook: one that names the command without blocking it
-    passes;
-  - with `opencode`, it reads the committed `opencode.json`, then
-    `.opencode/opencode.json`, and joins their `permissions` in that order.
-    It replays them as opencode does, for the command alone and with an
-    argument. The last rule whose `action` matches `shell` and whose
-    `resource` matches the command must be a `deny`. A later `allow`, no
-    rule at all, an `opencode.jsonc`, or the V1 `permission` object fails.
-    `policies` and the rules outside the repository (global, agent-level)
-    are not read;
-  - with `agent.hosts: []`, or no accepted ADR-0017, there is no deny to
-    check. ADR-0017 still holding its revision 1 key `agent.host` fails,
-    with the line to write.
-- In GitHub Actions only, it reads the rules active on the default branch
-  through `gh api`. They must require a pull request with exactly
-  `review.approvals` approvals, or it fails. With `peer`, they must also
-  dismiss stale approvals and require approval of the most recent push. Pass the job's
-  token as `GH_TOKEN`. Outside GitHub Actions it says it did not read the
-  ruleset.
-  It reads rulesets, not classic branch protection.
-- **It cannot see the bypass list**: reading it needs admin rights. Its
-  output says the bypass list is not verified.
-- With ADR-0011's `forge.vendor: gitlab`, the commands to deny are
-  `glab mr approve` and, with `maintainer`, `glab mr merge` and
-  `glab mr accept`; the `gh` denies do not count. It calls no API: its output says that protected branches are
-  not read on GitLab, and the agent's role is not verified.
-- `review.merge_by`, left from revision 1, fails and names `review.by`.
-
-**The check denies nothing itself, and the deny has a ceiling.** It
-protects against an agent that approves or merges by mistake, not against
-one working around the rule. Claude Code and opencode both match the entry
-inside a compound command (`cd x && gh pr merge 1`). The `copilot` hook
-matches the command anywhere in the call. But each matches command text, and
-Claude Code's documentation says deny rules are not a security boundary. `gh
-api` on the review or merge endpoint matches none of them, nor does a push
-to the default branch. `/usr/bin/gh pr merge` passes the denies, though not
-the hook. The ruleset above closes the merge; nothing closes an approval
-made under a teammate's token except the deny or the hook.
+Rejected: the maintainer chose to let an agent merge at their word, which
+`maintainer` forbids. Local ADR-0020 stands in for this one.
 
 ## Consequences
 
 ### Positive
 
-- An agent at a green pull request knows what to do, and no approval in
-  a person's name comes from it.
+- An agent that reads the log finds which rule applies, and why this one does not.
 
 ### Negative
 
-- With `maintainer`, every change waits for the maintainer.
-- The denies guard against a mistake, not a workaround.
+- The check of this ADR does not run. Local ADR-0020 has its own, and it reads less.
 
 ### Neutral
 
-- The ruleset lives on the forge; the check reads it in CI, not its
-  bypass list.
+None.
 
 ## Alternatives Considered
 

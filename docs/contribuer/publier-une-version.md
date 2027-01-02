@@ -19,17 +19,13 @@ Faites-le avant de fusionner la pull request de version. Sinon, la publication �
 
 ## Fusionner la pull request de version
 
-GitHub ne lance pas les tests sur cette pull request.
+Un robot ouvre cette pull request. GitHub attend donc votre accord pour lancer les contrôles, et la fusion reste bloquée sans eux.
 
-1. Lancez-les à la main, avec son numéro :
+1. En bas de la pull request, approuvez le lancement des workflows.
+2. Relisez le changelog pendant qu'ils tournent.
+3. Fusionnez quand tout est vert.
 
-   ```sh
-   gh pr checkout NUMÉRO
-   mise run check
-   ```
-
-2. Relisez le changelog.
-3. Fusionnez.
+Chaque changement dans `main` peut mettre à jour cette pull request. Il faut alors approuver de nouveau.
 
 Elle change elle-même ces numéros, à ne jamais modifier à la main :
 
@@ -46,6 +42,12 @@ Ouvrez la [dernière version](https://github.com/trivoallan/mademoisellejeanne/r
 - le bon numéro ;
 - le texte de présentation, sous « À retenir », puis le changelog ;
 - le zip du plugin.
+
+Le zip porte une preuve d'origine. Après l'avoir téléchargé, vérifiez-la :
+
+```sh
+gh attestation verify mademoisellejeanne-X.Y.Z.zip -R trivoallan/mademoisellejeanne
+```
 
 Mettez ensuite le plugin à jour depuis la marketplace, et vérifiez que la nouvelle version arrive.
 
