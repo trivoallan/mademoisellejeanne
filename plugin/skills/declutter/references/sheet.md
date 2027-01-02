@@ -1,6 +1,6 @@
 # The clear-out sheet, for a very large inbox
 
-A spreadsheet that the user creates in their own Google account, with a script that they paste in it. The script counts the mails of every big sender, and archives the lines the user ticks. If the user asks for it in the menu, it also puts archived mail in the trash. Its code is in `clear-out-sheet/` of https://github.com/trivoallan/mademoisellejeanne .
+A spreadsheet that the user copies into their own Google account. The script inside counts the mails of every big sender, and archives the lines the user ticks. If the user asks for it in the menu, it also puts archived mail in the trash. Its code is in `clear-out-sheet/` of https://github.com/trivoallan/mademoisellejeanne .
 
 **Tried in part, on 1 January 2027**: the count, the trash and taking mails out of it worked on a very large mailbox. Archiving from the inbox, and putting back there, were not tried. Say so before you offer it. Use it in Claude and in Antigravity alike.
 
@@ -10,22 +10,18 @@ After the first group has left the inbox, and only if more than 1,000 conversati
 
 Tell them, then wait for a yes:
 
-- it counts exactly, and archives thousands of mails in a few clicks. It needs a computer and a few minutes to prepare, and is in French;
-- Google will warn that it has not verified this app. This is true: the script belongs to the user's own sheet;
+- it counts exactly, and archives thousands of mails in a few clicks. It needs a computer, and is in French;
+- Google will warn that it has not verified this app. This is true: the script belongs to the user's copy;
 - the access they give also allows sending and trashing. The script sends nothing, trashes only what they ask for, and anyone can read its code;
 - the sheet will hold the addresses of their senders and some subjects. Nobody else sees it unless they share it. You will read it.
 
 ## Set it up
 
-Guide them one step at a time, and wait for each. The same steps, in French: https://trivoallan.github.io/mademoisellejeanne/guides/vider-une-tres-grosse-boite/
+1. Give the link: https://docs.google.com/spreadsheets/d/1ZR6Vmo9TRY5YTbSJSlA3CaOIx_NuVp6wbaH3Ny8TfZg/copy . They choose « Créer une copie ».
+2. In the menu « Mademoiselle Jeanne », they choose « 1. Compter la boîte de réception », give the access, then choose it again. They repeat it until the sheet says that the count is done. The other count, « 1. Compter aussi les mails archivés », adds what already left the inbox. It is longer: offer it only if they ask about the whole mailbox.
+3. They give you the link of their copy.
 
-1. They download https://github.com/trivoallan/mademoisellejeanne/releases/latest/download/grand-tri.zip and open it.
-2. They open an empty spreadsheet at https://sheets.new , with the Google account to clear out, and name it « Grand tri ».
-3. In Extensions > Apps Script, they replace the whole content of `Code.gs` with the content of `Code.gs.txt`.
-4. In the project settings, the gear, they show the manifest file `appsscript.json`. Back in the editor, they replace its whole content with the content of `appsscript.json.txt`.
-5. They save both files and reload the spreadsheet. The menu « Mademoiselle Jeanne » appears after a few seconds. If it does not, one of the two files was not saved or not replaced in full.
-6. In the menu « Mademoiselle Jeanne », they choose « 1. Compter la boîte de réception », give the access, then choose it again. They repeat it until the sheet says that the count is done. The other count, « 1. Compter aussi les mails archivés », adds what already left the inbox. It is longer: offer it only if they ask about the whole mailbox.
-7. They give you the link of their sheet.
+A copy keeps the script of the day it was made. For the latest one, they make a new copy, and keep the old one as long as they may want to put mails back from it.
 
 ## Write your advice
 
@@ -64,4 +60,4 @@ Advise against it for banks, administrations, health, schools, insurers, and for
 
 ## When it is over
 
-Offer to clean up, and let them do it: move the sheet to the trash in Drive, from its link, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail. If they used the trash, advise keeping the sheet for 30 days.
+Offer to clean up, and let them do it: move the copy to the trash in Drive, from its link, then remove the access at https://myaccount.google.com/connections . The labels stay, so the mails can still be put back from Gmail. If they used the trash, advise keeping the sheet for 30 days.

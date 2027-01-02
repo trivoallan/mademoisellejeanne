@@ -293,7 +293,7 @@ plugin_folder:
 ```yaml
 delivery:
   target: none
-  environments: [github-pages]
+  environments: [github-pages, grand-tri]
   release_tool: release-please
   release_notes: highlights
   registry: none
@@ -303,7 +303,8 @@ deployment:
 ```
 
 - Commit `docs/releases/v<version>/highlights.md` to `main` before the release pull request is merged.
-- Point people to a released version, never to `main`: the marketplace for Claude, the branch `stable` for Antigravity, and `releases/latest/download/grand-tri.zip` for the script of the clear-out sheet. Only the workflow `release` moves `stable`. Never host a sheet for people to copy.
+- Point people to a released version, never to `main`: the marketplace for Claude, the branch `stable` for Antigravity, and the Google Sheets model for the clear-out sheet. Only the workflow `release` moves `stable`, and only the workflow `sheet` writes the script of the model.
+- Never print, copy or ask for the Google access of the environment `grand-tri`. Only `sheet.yml` reads it.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 

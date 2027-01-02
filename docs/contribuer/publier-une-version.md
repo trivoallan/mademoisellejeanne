@@ -41,6 +41,8 @@ Ouvrez la [dernière version](https://github.com/trivoallan/mademoisellejeanne/r
 
 La branche `stable` doit désigner ce tag, car Antigravity installe Jeanne depuis elle. N'y poussez rien à la main.
 
+Le workflow [`sheet`](https://github.com/trivoallan/mademoisellejeanne/actions/workflows/sheet.yml) doit être vert : il met le script dans le modèle que les gens copient. Sinon, [réparez l'accès](modifier-la-feuille.md#réparer-un-accès-refusé).
+
 Chaque zip porte une preuve d'origine. Après en avoir téléchargé un, vérifiez-la :
 
 ```sh

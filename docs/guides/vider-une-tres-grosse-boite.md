@@ -9,26 +9,15 @@ Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous
 > [!WARNING]
 > L'accès que Google vous demande permet aussi d'envoyer des courriels. Le script n'en envoie aucun, et [son code est public](https://github.com/trivoallan/mademoisellejeanne/tree/main/clear-out-sheet).
 
-- Google avertit qu'il n'a pas validé l'application. C'est normal : le script est dans votre feuille, et vous en êtes le propriétaire.
-- Votre feuille contient les adresses de vos expéditeurs et quelques objets. Ne la partagez pas.
-
-## Préparer la feuille
-
-1. Téléchargez [grand-tri.zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest/download/grand-tri.zip) et ouvrez-le. Il contient deux textes à coller.
-2. Avec le compte Google à trier, ouvrez [une feuille de calcul vide](https://sheets.new) et nommez-la « Grand tri ».
-3. Ouvrez *Extensions*, puis *Apps Script*.
-4. Remplacez tout le contenu de `Code.gs` par celui de `Code.gs.txt`.
-5. Dans les paramètres du projet, la roue dentée, affichez le fichier manifeste `appsscript.json`.
-6. Revenez à l'éditeur, et remplacez tout le contenu de ce fichier par celui de `appsscript.json.txt`.
-7. Enregistrez les deux fichiers, puis rechargez la feuille de calcul.
-
-Le menu « Mademoiselle Jeanne » apparaît au bout de quelques secondes.
+- Google avertit qu'il n'a pas validé l'application. C'est normal : le script est dans votre copie, et vous en êtes le propriétaire.
+- Votre copie contient les adresses de vos expéditeurs et quelques objets. Ne la partagez pas.
 
 ## Compter
 
-1. Dans ce menu, choisissez un des deux comptes ci-dessous.
-2. Donnez l'accès, puis choisissez à nouveau le même compte.
-3. Recommencez tant que la feuille dit qu'il reste des courriels à compter.
+1. Ouvrez [la feuille](https://docs.google.com/spreadsheets/d/1ZR6Vmo9TRY5YTbSJSlA3CaOIx_NuVp6wbaH3Ny8TfZg/copy) et choisissez « Créer une copie ».
+2. Attendez que le menu « Mademoiselle Jeanne » apparaisse, puis choisissez un des deux comptes ci-dessous.
+3. Donnez l'accès, puis choisissez à nouveau le même compte.
+4. Recommencez tant que la feuille dit qu'il reste des courriels à compter.
 
 | Compte | Ce qu'il montre |
 | --- | --- |
@@ -39,7 +28,7 @@ Les gros expéditeurs ont chacun leur ligne. Les lettres des petits sont réunie
 
 ## Décider et archiver
 
-1. Donnez à Jeanne le lien de votre feuille. Elle écrit un conseil à côté des lignes.
+1. Donnez à Jeanne le lien de votre copie. Elle écrit un conseil à côté des lignes.
 2. Cochez ce que vous voulez archiver.
 3. Choisissez « 2. Archiver les lignes cochées », et confirmez.
 
@@ -68,9 +57,13 @@ Cochez la ligne, puis choisissez :
 - « Remettre dans la boîte les lignes cochées », pour des courriels archivés ;
 - « Ressortir de la corbeille les lignes cochées », dans les 30 jours.
 
+## Passer à une nouvelle version
+
+Votre copie garde le script du jour où vous l'avez faite. Pour avoir le dernier, faites une nouvelle copie. Gardez l'ancienne tant que vous pourriez vouloir revenir en arrière : elle seule sait ce qu'elle a archivé.
+
 ## Terminer
 
-1. Mettez votre feuille à la corbeille dans Google Drive.
+1. Mettez votre copie à la corbeille dans Google Drive.
 2. Retirez l'accès dans [les connexions de votre compte Google](https://myaccount.google.com/connections).
 
 Les labels restent dans Gmail : vous pourrez encore remettre les courriels archivés. Si vous avez utilisé la corbeille, gardez la feuille 30 jours.

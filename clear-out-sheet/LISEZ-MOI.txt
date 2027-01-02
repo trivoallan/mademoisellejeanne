@@ -1,16 +1,14 @@
 LA FEUILLE DU GRAND TRI
 
-Elle compte vos gros expéditeurs, puis archive leurs courriels par milliers. Le script tourne dans votre compte Google.
+Elle compte vos gros expéditeurs, puis archive leurs courriels par milliers.
 
-Avant de commencer, lisez ce que vous acceptez, puis suivez les étapes :
+Pour vous en servir, vous n'avez pas besoin de ce zip. Copiez la feuille déjà prête, en suivant le guide :
 https://trivoallan.github.io/mademoisellejeanne/guides/vider-une-tres-grosse-boite/
 
-Il vous faut un ordinateur, et les deux autres fichiers de ce dossier :
+Ce zip sert à la recréer soi-même, par exemple pour lire ou changer le script :
 
 - Code.gs.txt : le script ;
 - appsscript.json.txt : ses réglages, dont les accès qu'il demande.
-
-En bref :
 
 1. Ouvrez une feuille de calcul vide : https://sheets.new
 2. Ouvrez Extensions, puis Apps Script.

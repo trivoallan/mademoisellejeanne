@@ -9,9 +9,11 @@ agy plugin install https://github.com/trivoallan/mademoisellejeanne/tree/stable/
 - **Cette adresse donne toujours la dernière version publiée.** Relancez la commande pour mettre Jeanne à jour.
 - **Jeanne y est moins éprouvée que dans Claude.** Seul le Mac a été essayé, et elle n'y a mené qu'un topo d'observation.
 
-**La feuille du grand tri arrive avec chaque version**
+**La feuille du grand tri suit les versions**
 
-Pour une boîte de plusieurs milliers de courriels, téléchargez [grand-tri.zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest/download/grand-tri.zip). Vous collez son script dans une feuille vide, en suivant [le guide](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-une-tres-grosse-boite.md#préparer-la-feuille). Il n'y a plus de modèle à copier, et une copie déjà faite marche toujours.
+La feuille que vous copiez pour [vider une très grosse boîte](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/vider-une-tres-grosse-boite.md) reçoit maintenant le script de chaque version. Une copie déjà faite garde le sien et marche toujours.
+
+Pour lire le script ou recréer la feuille vous-même, téléchargez [grand-tri.zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest/download/grand-tri.zip).
 
 **Une documentation plus complète**
 
@@ -25,5 +27,4 @@ Pour une boîte de plusieurs milliers de courriels, téléchargez [grand-tri.zip
 
 **Ce qui n'a pas été essayé**
 
-- L'installation depuis l'adresse `stable`, qui naît avec cette version.
-- Les nouvelles étapes de la feuille, dans une vraie conversation avec Jeanne.
+L'installation depuis l'adresse `stable`, qui naît avec cette version.
