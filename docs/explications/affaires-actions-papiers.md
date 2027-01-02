@@ -20,7 +20,9 @@ Jeanne relie ce qui vous arrive à ce que vous avez à faire. Au centre, il y a 
 
 Jeanne la reconstitue à partir des courriels, des rendez-vous, des actions et des papiers. Elle peut demander plusieurs actions, ou aucune. Quand ses papiers s'accumulent, Jeanne vous propose de lui donner un dossier.
 
-> **Jeanne :** « Pour l'affaire du ruban, j'ai une photo et le courriel du mercier. Il n'a vu ce nœud que sur des bateaux. Il n'y a pas encore d'action. Je note : demander à un marin ? »
+> **Vous :** « Où en est l'affaire du ruban ? »
+>
+> **Jeanne :** « J'ai une photo et le courriel du mercier. Il n'a vu ce nœud que sur des bateaux. Il n'y a pas encore d'action. Je note : demander à un marin ? »
 
 ## Une action s'oublie, un fait reste
 

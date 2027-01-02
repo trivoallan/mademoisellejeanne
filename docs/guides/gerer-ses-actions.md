@@ -14,7 +14,9 @@ Choisissez le plus simple :
 
 Au prochain topo, Jeanne la reformule et la complète. Elle montre vos mots à côté des siens.
 
-> **Jeanne :** « Vous avez écrit « trou mur ». J'ai noté : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
+> **Vous :** « Note : trou derrière l'armoire. Demander au propriétaire pour la dent. »
+>
+> **Jeanne :** « J'ai noté deux actions : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
 
 ## Savoir quoi faire maintenant
 

@@ -9,6 +9,8 @@ Rien ne s'efface tout seul : vos données restent chez vous jusqu'à ce que vous
 
 Sans topo demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un topo : il rattrape ce qui a bougé depuis le dernier.
 
+> **Vous :** « On reprend. Fais-moi un topo. »
+>
 > **Jeanne :** « Votre annonce « Trouvé, grand singe roux » a une réponse. Un marin viendra ce soir. Il demande si les voisins ont parlé. »
 
 ## La retirer

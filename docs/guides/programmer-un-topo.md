@@ -43,6 +43,8 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 Ouvrez la conversation du premier topo programmé. Elle doit contenir une liste numérotée de questions. [Répondez-y](repondre-et-corriger.md#répondre-aux-questions) dans la même conversation.
 
 > **Jeanne :** « 1. Le serrurier a trouvé la porte et les fenêtres fermées de l'intérieur. Je note sa facture ? 2. Un voisin demande qui marchait sur le toit. Que lui répondre ? »
+>
+> **Vous :** « 1 oui. 2 que je dormais. »
 
 Surveillez les premiers topos programmés, et ne comptez pas dessus ordinateur éteint.
 

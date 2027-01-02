@@ -39,6 +39,8 @@ Demandez « reprends l'installation de mademoisellejeanne ». Jeanne repart de c
 Reconnectez-le dans [les connecteurs de Claude](https://claude.ai/customize/connectors). Pour un topo programmé, vérifiez aussi que la tâche y a accès.
 
 > **Jeanne :** « Je ne vois plus votre agenda. Dernière ligne lue : Jardin des Plantes, 15 heures, pour la cage. Est-ce toujours prévu ? »
+>
+> **Vous :** « Oui. Je rebranche l'agenda. »
 
 ## Jeanne demande quelle configuration ouvrir
 

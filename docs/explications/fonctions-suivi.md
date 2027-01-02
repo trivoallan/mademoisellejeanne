@@ -25,17 +25,23 @@ Elle prépare la relance dans vos brouillons. Vous la relisez, et vous l'envoyez
 Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans Trello](../guides/gerer-ses-actions.md). Un rendez-vous fixé par courriel rejoint votre agenda.
 
 > **Jeanne :** « Rendez-vous noté : Montparnasse, mardi à 23 h 40. Le lieu ferme à 18 heures. Est-ce la bonne heure ? »
+>
+> **Vous :** « Oui. On m'ouvrira. »
 
 ## Choisir quoi faire maintenant
 
 Dites le temps et l'énergie que vous avez, où vous êtes, et ce que vous avez sous la main. Elle propose [trois actions au plus](../guides/gerer-ses-actions.md#savoir-quoi-faire-maintenant) qui s'y prêtent.
 
 > **Vous :** « J'ai vingt minutes à la boutique, sans ordinateur, et pas le courage de téléphoner. »
+>
+> **Jeanne :** « Deux actions s'y prêtent : étiqueter la pendule, et mesurer la caisse pour Naples. Le transporteur attend sa longueur. »
 
 ## Réveiller ce qui dort
 
 Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou remettez à plus tard.
 
+> **Vous :** « Fais ma revue. »
+>
 > **Jeanne :** « Votre femme de ménage a rendu sa clé il y a deux semaines. Son courriel parle d'une odeur de vers à soie. Je prépare une réponse ? »
 
 Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md).
