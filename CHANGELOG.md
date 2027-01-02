@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.1...v0.15.0) (2027-01-02)
+
+
+### Nouveautés
+
+* présenter la version 0.15.0 ([#233](https://github.com/trivoallan/mademoisellejeanne/issues/233)) ([9531342](https://github.com/trivoallan/mademoisellejeanne/commit/9531342e52a8a6e7715f5e8eaa2fc89c7db52dcd))
+
 ## [0.14.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.0...v0.14.1) (2027-01-02)
 
 
