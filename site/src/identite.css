@@ -24,10 +24,11 @@
   --sl-color-accent: var(--jeanne-red-deep);
   --sl-color-accent-high: #5a1119;
 }
-/* Titles and menus, as on the home page. The text keeps the font of the home's text. */
+/* Titles, as on the home page, those of the menus included. The text and the links
+   of the menus keep the font of the home's text. */
 .site-title,
-.sidebar-content :is(a, .group-label, .large),
-starlight-toc :is(a, h2),
+.sidebar-content .large,
+starlight-toc h2,
 .content-panel h1,
 .sl-markdown-content :is(h2, h3):not(:where(.not-content *)),
 .pagination-links .link-title {
@@ -38,11 +39,6 @@ starlight-toc :is(a, h2),
 /* One size for her name, on every page and every screen. */
 .site-title {
   font-size: 1.5rem;
-}
-/* These letters are finer than those of the text: one size up in the menus. */
-.sidebar-content a,
-starlight-toc a {
-  font-size: 1rem;
 }
 .sidebar-content .large,
 starlight-toc h2 {
