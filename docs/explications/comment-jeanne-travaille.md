@@ -8,23 +8,13 @@ Un topo couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une se
 
 Un topo d'observation ne ferme pas la fenêtre. C'est pourquoi le premier topo où Jeanne agit est le plus gros : il reprend tout depuis l'installation. Elle l'annonce donc avant de commencer.
 
-## Une action ou un fait
-
-« Demander le devis au serrurier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur feuille, les faits dans le journal, avec leur date et leur source.
-
-Quand une action se termine, Jeanne demande donc ce qu'elle a établi, pour que le fait survive à l'action.
-
-## Affaires et thèmes
-
-Une affaire a un début et une fin, comme le devis du serrurier. Jeanne ne tient aucune fiche pour elle : elle la reconstitue à partir des courriels, des actions et des papiers. Un thème est plus large et dure, comme la maison. Il sert à classer.
-
 ## Elle demande au lieu d'affirmer
 
 Jeanne ne voit que les traces écrites. Si le serrurier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Vous seul avez l'autre moitié de l'histoire.
 
 > **Jeanne :** « Six voisins décrivent une voix étrangère, et aucun ne cite la même langue. Je ne sais pas qui parlait. Et vous ? »
 
-Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
+Vos réponses deviennent sa mémoire. Une décision entre dans le journal, parmi [les faits](affaires-actions-papiers.md), et une correction qui vaut pour la suite devient une règle locale.
 
 ## Elle commence par observer
 
