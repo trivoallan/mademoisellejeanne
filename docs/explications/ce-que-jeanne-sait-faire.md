@@ -3,7 +3,7 @@
 Jeanne aide de six façons.
 
 - **[Suivre vos affaires](fonctions-suivi.md)** : savoir où en est un devis, relancer, choisir quoi faire maintenant.
-- **[Trier vos courriels](fonctions-courriels.md)** : voir ce qui demande une réponse, et vider une boîte pleine.
+- **[Trier vos courriels](fonctions-courriels.md)** : voir ce qui demande une réponse, et désencombrer votre boîte.
 - **[Classer vos papiers](fonctions-classement.md)** : retrouver une facture, un montant ou une date.
 - **[Vous faire un topo](fonctions-topo.md)** : tout passer en revue, puis vous poser quelques questions.
 - **[Vous laisser la main](fonctions-controle.md)** : observer d'abord, apprendre de vos corrections, ne rien envoyer.

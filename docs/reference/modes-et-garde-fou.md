@@ -16,7 +16,7 @@ Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Ces limi
 
 ## Outils à bloquer
 
-Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+Rien n'est à bloquer pour installer Jeanne, désencombrer votre boîte ou faire un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
 
 Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 

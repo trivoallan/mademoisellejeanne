@@ -1,11 +1,11 @@
-# Vider une boîte de réception pleine
+# Désencombrer sa boîte de réception
 
-Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
+Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun.
 
 Il marche sans installation, et même si Jeanne en est encore à observer.
 
 > [!NOTE]
-> Le grand tri est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
+> Ce tri est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
 
 ## Avant de commencer
 
@@ -52,13 +52,13 @@ Jeanne vous le rappelle une fois par séance. Elle ne se désabonne jamais à vo
 Rien n'est supprimé. Un courriel archivé quitte la boîte de réception, et la recherche de Gmail le retrouve.
 
 - **Un paquet** : dites « remets les courriels de cette boutique ».
-- **Toute la séance** : dites « remets le grand tri du 15 janvier ».
+- **Toute la séance** : dites « remets tout ce qu'on a archivé le 15 janvier ».
 
 Dans Claude, Jeanne donne le lien, et vous remettez les courriels dans la boîte. Au-delà de 50 conversations, triez d'abord les résultats par « Les plus récents » : sinon, Gmail cache le lien qui sélectionne tout. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.
 
 ## Voir aussi
 
-- [Vider une très grosse boîte avec une feuille](vider-une-tres-grosse-boite.md)
+- [Faire le Grand Tri](vider-une-tres-grosse-boite.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
 - [Accueil](../../README.md)
