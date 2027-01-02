@@ -27,7 +27,7 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 ## Changer ses habitudes
 
-1. Dites ce que vous voulez à l'avenir : « classe les actions du club sans me demander ».
+1. Dites ce que vous voulez à l'avenir : « classe les courriels de l'ancienne locataire avec les miens ».
 2. Jeanne propose une règle locale. Relisez-la : elle dit ce qui change, où et pourquoi.
 3. Acceptez-la. Elle vaut dès le prochain point.
 

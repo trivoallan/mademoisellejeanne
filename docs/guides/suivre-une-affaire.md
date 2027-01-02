@@ -19,6 +19,8 @@ Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre age
 - voici la dernière trace, et à qui semble être le tour ;
 - rien trouvé, avec les endroits où elle a cherché.
 
+> **Jeanne :** « Le syndic a transmis une troisième plainte pour bruit, le 12 octobre à 2 heures. Votre agenda vous place à Lyon cette nuit-là. Je ne vois pas de réponse de votre part. »
+
 > [!TIP]
 > Elle ne voit ni les appels ni les conversations de vive voix. Complétez si besoin : « il m'a téléphoné hier ».
 

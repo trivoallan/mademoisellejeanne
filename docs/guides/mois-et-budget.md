@@ -10,7 +10,11 @@ Si vous ignorez quand un papier doit arriver, dites-le. Jeanne n'attend alors ri
 
 ## Lire le bouclage
 
-Le briefing dit ce qui a été comparé, et ce que le mois attend encore. Pour finir un mois en attente, déposez le papier manquant dans le dossier des papiers.
+Le briefing dit ce qui a été comparé, et ce que le mois attend encore.
+
+> **Jeanne :** « Le loyer d'octobre est passé. La quittance est au nom de l'ancienne locataire, comme en septembre. Est-ce normal ? »
+
+Pour finir un mois en attente, déposez le papier manquant dans le dossier des papiers.
 
 ## Ajouter un budget YNAB
 

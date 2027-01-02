@@ -39,6 +39,8 @@ Le retard se rattrape :
 
 « Où en est le devis ? » ou « j'ai vingt minutes » se disent n'importe quand. Jeanne répond sans faire le point.
 
+> **Jeanne :** « Le ramoneur a fini : 90 €. Il a trouvé des poils gris. Avez-vous un chien ? »
+
 ## Voir aussi
 
 - [Demander et programmer un point](../guides/programmer-un-point.md)
