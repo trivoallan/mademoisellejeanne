@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="600" viewBox="0 0 560 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#1e2530">
-  <title>Qui fait quoi autour de Jeanne</title>
+  <title>Avec qui Jeanne travaille</title>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0 0 10 5 0 10z" fill="#4a5568"/>
@@ -20,19 +20,19 @@
   </g>
 
   <rect x="90" y="150" width="380" height="150" rx="12" fill="#fff" stroke="#1e2530" stroke-width="2"/>
-  <text x="280" y="182" font-size="20" font-weight="700">Claude</text>
-  <text x="280" y="204" font-size="16">lit, réfléchit et écrit</text>
+  <text x="280" y="182" font-size="20" font-weight="700">Claude ou Antigravity</text>
+  <text x="280" y="204" font-size="16">l’IA qui lit, réfléchit et écrit</text>
   <rect x="130" y="220" width="300" height="64" rx="10" fill="#f9dcdd" stroke="#bf2f3c" stroke-width="2"/>
   <text x="280" y="247" font-size="20" font-weight="700">Jeanne</text>
-  <text x="280" y="270" font-size="16">la méthode que Claude suit</text>
+  <text x="280" y="270" font-size="16">la méthode que l’IA suit</text>
 
   <g stroke="#4a5568" stroke-width="2" marker-end="url(#a)">
     <path d="M250 366V306"/>
     <path d="M310 304V364"/>
   </g>
   <g font-size="17">
-    <text x="238" y="341" text-anchor="end">Il lit</text>
-    <text x="322" y="341" text-anchor="start">Il classe et il note</text>
+    <text x="238" y="341" text-anchor="end">Elle lit</text>
+    <text x="322" y="341" text-anchor="start">Elle classe et elle note</text>
   </g>
 
   <rect x="24" y="370" width="512" height="120" rx="12" fill="#fff" stroke="#1e2530" stroke-width="2"/>

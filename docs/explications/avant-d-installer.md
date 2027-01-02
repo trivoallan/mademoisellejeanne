@@ -4,7 +4,7 @@ Jeanne vous demande beaucoup de confiance.
 
 ## L'essentiel
 
-- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google dans Antigravity.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.

@@ -1,6 +1,6 @@
 # Jeanne s'installe
 
-Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
+Ce guide installe Jeanne dans Claude. Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 

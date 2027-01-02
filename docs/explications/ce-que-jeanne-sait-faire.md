@@ -11,18 +11,18 @@ Jeanne est une assistante personnelle à base d'IA. Elle vous aide de six façon
 
 ## Avec qui elle travaille
 
-Jeanne est une méthode de travail que vous confiez à Claude, pour qu'il s'occupe de vos courriels et de vos papiers.
+Jeanne est une méthode de travail. Vous la confiez à une IA, qui s'occupe alors de vos courriels et de vos papiers.
 
-![Vous parlez à Claude, qui suit la méthode de Jeanne. Claude lit et classe dans votre compte Google : Gmail, Agenda et Drive. Trello et YNAB sont en option.](qui-fait-quoi.svg)
+![Vous parlez à une IA, Claude ou Antigravity, qui suit la méthode de Jeanne. Elle lit et classe dans votre compte Google : Gmail, Agenda et Drive. Trello et YNAB sont en option.](qui-fait-quoi.svg)
 
 - **Vous** demandez, répondez et décidez. Les courriels partent de votre main.
-- **Claude** est l'assistant d'Anthropic. C'est lui qui lit, réfléchit et écrit. Tout passe par les serveurs d'Anthropic.
-- **Jeanne** est un ensemble de consignes que Claude suit : quoi regarder, comment classer, quand vous poser une question.
+- **L'IA** lit, réfléchit et écrit. C'est Claude, d'Anthropic, ou Antigravity, de Google. Tout ce qu'elle lit passe par les serveurs de l'un ou de l'autre.
+- **Jeanne** est un ensemble de consignes que l'IA suit : quoi regarder, comment classer, quand vous poser une question.
 - **Votre compte Google** contient vos courriels, vos rendez-vous et vos papiers. Jeanne y garde aussi sa mémoire, dans des fichiers que vous pouvez ouvrir.
 
 Deux services sont en option : Trello, si vous y suivez déjà vos actions, et YNAB, pour comparer un budget à vos échéances.
 
-L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce que Claude lit chez vous. Si vous arrêtez Jeanne, vos courriels, vos papiers et ses notes vous restent.
+L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce que l'IA lit chez vous. Si vous arrêtez Jeanne, vos courriels, vos papiers et ses notes vous restent.
 
 Si elle vous tente, lisez d'abord [les risques à connaître](avant-d-installer.md).
 

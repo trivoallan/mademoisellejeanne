@@ -76,7 +76,7 @@ regex:gdocs mutate (share|delete-doc)
 regex:gsheets mutate (share|delete|clear)
 ```
 
-Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun topo complet.
+Elles valent pour toutes vos conversations Antigravity. Un topo d'observation y a abouti. Jeanne n'y a encore jamais agi.
 
 ## Si un outil reste ouvert quand Jeanne agit
 
