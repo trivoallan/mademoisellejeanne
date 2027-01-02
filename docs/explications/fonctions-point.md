@@ -24,6 +24,8 @@ Ses questions viennent [sur des cartes ou dans une liste](../guides/repondre-et-
 
 Avec un abonnement Claude, le point peut [se lancer à heure fixe](../guides/programmer-un-point.md). Entre deux points, rien ne vous prévient.
 
+**[Installer Jeanne](../guides/installer-jeanne.md)**
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
