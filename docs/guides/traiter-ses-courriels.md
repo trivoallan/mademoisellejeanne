@@ -1,6 +1,6 @@
 # Traiter ses nouveaux courriels
 
-À chaque topo, Jeanne lit les courriels arrivés depuis le précédent. Tant qu'elle [observe](laisser-jeanne-agir.md), elle dit seulement où elle les mettrait.
+À chaque topo, Jeanne lit les courriels arrivés depuis le précédent. Tant qu'elle [observe](laisser-jeanne-agir.md), elle dit seulement où elle les mettrait, et les réponses restent dans son compte rendu.
 
 Votre boîte déborde d'anciens courriels ? Commencez par [le Grand Tri](vider-sa-boite.md) : un topo n'y touche pas.
 
