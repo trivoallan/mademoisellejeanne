@@ -26,11 +26,3 @@ Jeanne ne veille pas en continu : rien ne bouge tant que vous ne demandez pas un
 Un courriel archivé quitte la boîte de réception, mais reste dans « Tous les messages ».
 
 Au début, Jeanne se contente d'observer : elle dit ce qu'elle ferait, sans toucher à vos courriels ni à vos papiers.
-
-## Voir aussi
-
-- [Jeanne en situation](jeanne-en-situation.md)
-- [Avant d'installer](avant-d-installer.md)
-- [Installer Jeanne](../guides/installer-jeanne.md)
-- [Comment Jeanne travaille](comment-jeanne-travaille.md)
-- [Accueil](../../README.md)

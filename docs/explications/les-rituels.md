@@ -4,9 +4,9 @@ Trois moments reviennent avec Jeanne : le topo, la revue de la semaine et le bou
 
 | Rituel | Quand | La question |
 | --- | --- | --- |
-| Le topo | Quand vous voulez | Qu'est-ce qui a bougé ? |
-| La revue | Au premier topo à partir du vendredi | Qu'est-ce qui ne bouge plus ? |
-| Le bouclage | Au premier topo d'un nouveau mois | Qu'est-ce qui devait arriver ? |
+| [Le topo](../guides/programmer-un-topo.md) | Quand vous voulez | Qu'est-ce qui a bougé ? |
+| [La revue](../guides/faire-sa-revue.md) | Au premier topo à partir du vendredi | Qu'est-ce qui ne bouge plus ? |
+| [Le bouclage](../guides/mois-et-budget.md) | Au premier topo d'un nouveau mois | Qu'est-ce qui devait arriver ? |
 
 ## Pourquoi trois et pas un seul
 
@@ -37,11 +37,3 @@ Le retard se rattrape :
 « Où en est le devis ? » ou « j'ai vingt minutes » se disent n'importe quand. Jeanne répond sans faire de topo.
 
 > **Jeanne :** « Le serrurier a fini : 90 €. La fenêtre du quatrième était déjà fermée. »
-
-## Voir aussi
-
-- [Demander et programmer un topo](../guides/programmer-un-topo.md)
-- [Faire sa revue de la semaine](../guides/faire-sa-revue.md)
-- [Suivre les mois et un budget](../guides/mois-et-budget.md)
-- [Comment Jeanne travaille](comment-jeanne-travaille.md)
-- [Accueil](../../README.md)

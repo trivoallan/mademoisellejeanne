@@ -25,12 +25,4 @@ La première revue du mois relit aussi [ce que vous avez remis à plus tard](ger
 - **Vous l'avez sautée** : chaque topo la rappelle en une ligne.
 - **Vous la voulez maintenant** : demandez « fais ma revue ».
 
-Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, comme `monday`.
-
-## Voir aussi
-
-- [Gérer ses actions](gerer-ses-actions.md)
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Réglages](../reference/reglages.md)
-- [Les rituels de Jeanne](../explications/les-rituels.md)
-- [Accueil](../../README.md)
+Pour changer de jour, ajoutez [le réglage `review.day`](../reference/reglages.md#revue-de-la-semaine) avec le jour en anglais, comme `monday`.

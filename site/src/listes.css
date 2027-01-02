@@ -1,4 +1,4 @@
-/* Two lists that pages.mjs recognises. In no @layer, like steps.css. */
+/* A list that pages.mjs recognises. In no @layer, like steps.css. */
 
 /* Cards, as on the home page: the whole card leads to its page. */
 .sl-markdown-content ul.jeanne-cards {
@@ -42,16 +42,4 @@
 .jeanne-cards a::after {
   content: '→' / '';
   font: 400 1rem / 2rem var(--__sl-font);
-}
-
-/* « Voir aussi »: links on one line, a comma between two. */
-.sl-markdown-content ul.jeanne-also {
-  list-style: none;
-  padding: 0;
-}
-.sl-markdown-content ul.jeanne-also > li {
-  display: inline;
-}
-.jeanne-also > li:not(:last-child)::after {
-  content: ', ';
 }

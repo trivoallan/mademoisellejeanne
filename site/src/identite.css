@@ -80,15 +80,15 @@ starlight-toc h2 {
 }
 
 /* Links in the text. The underline stays, since colour alone does not mark a link, but
-   thin, pale and clear of the letters. */
-.sl-markdown-content a:not(:where(.not-content *)) {
+   thin, pale and clear of the letters. The cards of the home page are not text. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-card *)) {
   text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
   text-underline-offset: 0.25em;
 }
-.sl-markdown-content a:hover:not(:where(.not-content *)) {
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-card *)) {
   text-decoration-color: currentColor;
 }
 /* Paler than the accent, which is hard to read in small letters on black. */
-:where(:root[data-theme='dark']) .sl-markdown-content a:not(:where(.not-content *, :hover)) {
+:where(:root[data-theme='dark']) .sl-markdown-content a:not(:where(.not-content *, .sl-link-card *, :hover)) {
   color: #fbcfd1;
 }

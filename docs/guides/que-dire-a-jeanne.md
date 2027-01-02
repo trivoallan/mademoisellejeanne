@@ -43,7 +43,7 @@ Elle donne [la dernière trace écrite](suivre-une-affaire.md#demander-où-elle-
 Surveille le remboursement du dentiste.
 ```
 
-Elle [suit l'affaire](suivre-une-affaire.md) de topo en topo, jusqu'à sa fin.
+Elle [suit l'affaire](suivre-une-affaire.md) de topo en topo, jusqu'à ce qu'elle soit réglée.
 
 ## Je cherche un papier
 
@@ -96,10 +96,3 @@ Quelle règle as-tu suivie ?
 ```
 
 Elle explique son choix. Vous pouvez alors [changer ses habitudes](repondre-et-corriger.md#changer-ses-habitudes).
-
-## Voir aussi
-
-- [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Ce que Jeanne sait faire](../explications/ce-que-jeanne-sait-faire.md)
-- [Jeanne en situation](../explications/jeanne-en-situation.md)
-- [Accueil](../../README.md)

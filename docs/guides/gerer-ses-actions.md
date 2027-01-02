@@ -2,7 +2,7 @@
 
 Une action est une chose précise à faire, comme relancer le serrurier. Son devis est [une affaire](suivre-une-affaire.md), qui peut demander plusieurs actions.
 
-Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au topo suffit.
+Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : [répondre au topo](repondre-et-corriger.md) suffit.
 
 ## Noter une action entre deux topos
 
@@ -51,10 +51,3 @@ Si d'autres voient le board, ils voient aussi ce que Jeanne y écrit.
 3. Vérifiez la comparaison que Jeanne affiche.
 
 Elle recopie les cartes ouvertes et laisse vos boards tels quels.
-
-## Voir aussi
-
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Réglages](../reference/reglages.md)
-- [Accueil](../../README.md)

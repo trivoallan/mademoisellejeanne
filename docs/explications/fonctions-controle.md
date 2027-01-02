@@ -25,9 +25,3 @@ Corrigez-la en une phrase. Pour la suite, elle propose [une règle](../guides/re
 Un réglage faux, ses notes ouvertes à quelqu'un d'autre : elle s'arrête, et [dit pourquoi](../guides/debloquer-jeanne.md).
 
 > **Jeanne :** « Je note vos affaires dans un dossier que vous seul devriez lire. Or le gardien de Montparnasse peut l'ouvrir. J'ai préféré m'arrêter. Est-ce voulu ? »
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [S'adapter à vous](fonctions-adaptation.md)
-- [Accueil](../../README.md)

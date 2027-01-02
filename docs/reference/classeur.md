@@ -84,10 +84,3 @@ Colonnes : mois bouclé, date du bouclage, nombre de trouvailles, ce qui manque 
 | Dossier | Dossier des papiers de ce compte, seulement avec `sort` |
 
 Les mots anglais de cette page ne se traduisent pas.
-
-## Voir aussi
-
-- [Réglages](reglages.md)
-- [Gérer ses actions](../guides/gerer-ses-actions.md)
-- [Suivre les mois et un budget](../guides/mois-et-budget.md)
-- [Accueil](../../README.md)

@@ -33,10 +33,3 @@ Chaque boîte de réception a ses habitudes. Tant que Jeanne observe, une erreur
 ## Tout vit chez vous
 
 Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des papiers contient vos documents, et peut se partager.
-
-## Voir aussi
-
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Les rituels de Jeanne](les-rituels.md)
-- [Accueil](../../README.md)

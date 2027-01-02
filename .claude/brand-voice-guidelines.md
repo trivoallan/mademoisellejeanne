@@ -27,6 +27,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 6. **Des phrases courtes.** Une idée par phrase, 25 mots au plus. Une liste à partir de trois éléments.
 7. **Ni emoji, ni superlatif, ni point d'exclamation.**
 8. **Pas de glose.** Une phrase qui commente la page ou répète l'exemple se supprime : « Ce guide explique… », « Chacune a sa page, courte ». Une limite ou un risque reste.
+9. **Pas de « Voir aussi » sur le site.** Un lien se place dans la phrase où le lecteur en a besoin. Le menu fait le reste.
 
 ## Ce qui s'adapte
 
@@ -34,7 +35,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 |---|---|---|
 | Annonce | Personnel, parti du problème | « Mes courriels, mes rendez-vous et mes papiers débordaient. » |
 | Avant d'installer | Sérieux et direct | « Jeanne lit vos courriels, votre agenda et vos papiers. » |
-| Ce que Jeanne sait faire | Concret, avec un exemple de dialogue obligatoire pour chaque capacité | « Je ne vois pas de réponse du transporteur. Je prépare une relance ? » |
+| Ce que Jeanne sait faire | Concret, un exemple de dialogue par capacité (ADR-0028) | « Je ne vois pas de réponse du transporteur. Je prépare une relance ? » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
 | Topo | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
 | Topo d'observation | Au conditionnel | « Ce que j'aurais fait : 41 courriels archivés. » |

@@ -1,6 +1,6 @@
 # Suivre vos affaires
 
-Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous les yeux jusqu'à sa fin.
+Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous les yeux jusqu'à ce qu'elle soit réglée, ou que vous la laissiez tomber.
 
 ## Savoir où en est une affaire
 
@@ -39,9 +39,3 @@ Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus
 > **Jeanne :** « Votre femme de ménage a rendu sa clé il y a deux semaines. Son courriel parle d'une odeur de vers à soie. Je prépare une réponse ? »
 
 Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md).
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Trier vos courriels](fonctions-courriels.md)
-- [Accueil](../../README.md)

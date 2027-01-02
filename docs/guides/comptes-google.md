@@ -39,9 +39,3 @@ Par défaut, tous les papiers vont dans le dossier principal. Pour un compte ré
 Le topo nomme le compte de chaque ligne qui ne vient pas du principal. Si un compte ne répond pas, il commence par le dire.
 
 > **Jeanne :** « Compte de l'association : la banque confirme le retrait de 4 000 € en pièces d'or. Elles sont restées au milieu du salon. »
-
-## Voir aussi
-
-- [Feuilles du classeur](../reference/classeur.md)
-- [Gérer plusieurs configurations](plusieurs-configurations.md)
-- [Accueil](../../README.md)

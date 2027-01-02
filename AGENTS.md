@@ -221,6 +221,31 @@ docs:
 - Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
 - Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!TIP]` for advice. Never set apart that a feature was not tried yet: keep only what the reader must watch for, in a plain sentence. Number a list only when its items are steps: the site draws it as such.
 
+### Un exemple de dialogue obligatoire (local/ADR-0028-un-exemple-de-dialogue-obligatoire)
+
+```yaml
+dialogues:
+  abilities: required
+  guides: required
+```
+
+- Give an example of dialogue to each section of `docs/explications/fonctions-*.md`, and at least one to each page of `docs/guides/`. Write it as a quote that opens with `**Vous :**` or `**Jeanne :**`.
+- Write a line that someone who does not know how Jeanne works understands. Give a direct link when Jeanne can give one.
+
+### Des exemples qui racontent une histoire (local/ADR-0029-des-exemples-qui-racontent-une-histoire)
+
+```yaml
+stories:
+  examples: strange
+  told_by: papers
+  risk_pages: plain
+```
+
+- Before you write an example in the README or `docs/`, read those of its group of pages, listed in this ADR. Continue their story, and contradict none of its facts.
+- Let the reader guess the story: never explain it, and add nothing crude. The strangeness comes from the papers, mails and appointments Jeanne cites. Jeanne stays sober, and does not remark on it.
+- Keep each example clear to someone who misses the story. Never give a source, a quote or the name of a character.
+- Keep the examples plain in `docs/explications/avant-d-installer.md` and `docs/reference/`.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

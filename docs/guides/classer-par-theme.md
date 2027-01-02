@@ -12,7 +12,9 @@ Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alor
 
 Jeanne propose huit thèmes au plus, avec les indices qui l'y ont conduite. Acceptez la liste, ou changez-la en une phrase :
 
-> Garde Maison et Voisins, réunis Mes papiers et Ancienne locataire sous Appartement, et retire Voyages.
+> **Jeanne :** « Je propose cinq thèmes : Maison, Voisins, Voyages, Mes papiers et Ancienne locataire. Les deux derniers ont les mêmes rendez-vous, aux mêmes heures. »
+>
+> **Vous :** « Garde Maison et Voisins, réunis Mes papiers et Ancienne locataire sous Appartement, et retire Voyages. »
 
 Un thème retiré ne revient pas.
 
@@ -32,10 +34,3 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 ## Vérifier le classement
 
 Le prochain topo regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
-
-## Voir aussi
-
-- [Feuilles du classeur](../reference/classeur.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Accueil](../../README.md)

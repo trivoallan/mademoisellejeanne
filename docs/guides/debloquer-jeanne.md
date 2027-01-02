@@ -54,9 +54,3 @@ Ouvrez une [issue](https://github.com/trivoallan/mademoisellejeanne/issues) avec
 
 > [!WARNING]
 > Une issue est publique : retirez-en les noms, les courriels et les liens. Pour une faille, suivez [Signaler une faille](../../SECURITY.md).
-
-## Voir aussi
-
-- [Réglages](../reference/reglages.md)
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Accueil](../../README.md)
