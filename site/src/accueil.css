@@ -1,18 +1,124 @@
 /* The home page, the only one with a hero. In no @layer, like steps.css.
    It fits one laptop screen, 1280 by 720, without scrolling: check it after a
    change to the text. */
+
+/* DM Serif Display, SIL Open Font License 1.1: accueil/OFL.txt. */
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./accueil/dm-serif-display-latin-400-italic.woff2') format('woff2');
+}
+
+/* Its own colours, cream and red: the other pages keep those of Starlight. */
+:root[data-has-hero] {
+  --accueil-night: #0d0b0f;
+  --accueil-red: #bf2f3c;
+  --accueil-letters: 'DM Serif Display', Georgia, serif;
+  --sl-color-white: #fff8f0;
+  --sl-color-gray-2: #e2d5cf;
+  --sl-color-gray-3: #cdbfbc;
+  --sl-color-gray-5: #46353a;
+  --sl-color-gray-6: #251b1e;
+  --sl-color-black: #1a1315;
+  --sl-color-bg-nav: #1a1315;
+  --sl-color-hairline: #46353a;
+  --sl-color-hairline-shade: #46353a;
+  --sl-color-text-accent: #f08a90;
+  --accueil-card: #251b1e;
+}
+:root[data-has-hero][data-theme='light'] {
+  --sl-color-white: #231a1c;
+  --sl-color-gray-2: #43373a;
+  --sl-color-gray-3: #5d4f50;
+  --sl-color-gray-5: #e6d8cb;
+  --sl-color-gray-6: #f3e9de;
+  --sl-color-gray-7: #f7efe6;
+  --sl-color-black: #fbf6f0;
+  --sl-color-bg-nav: #fbf6f0;
+  --sl-color-hairline: #e6d8cb;
+  --sl-color-hairline-shade: #e6d8cb;
+  --sl-color-text-accent: #9f2431;
+  --accueil-card: #fff;
+}
+[data-has-hero] .site-title {
+  font-family: var(--accueil-letters);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* The photo spans the window, the cards keep the width of the text. */
+[data-has-hero] .content-panel {
+  padding: 0;
+}
+[data-has-hero] .content-panel > .sl-container {
+  max-width: none;
+}
+[data-has-hero] .sl-markdown-content {
+  max-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
+  margin: 1.25rem auto 0;
+  padding-inline: var(--sl-content-pad-x);
+}
+
+/* Red lips, and the title on the dark beside it: below on a phone, on the left
+   elsewhere, in line with the cards. Photo by Alfred T. Palmer, October 1942, public domain,
+   Library of Congress, fsac.1a35326, cropped. */
 [data-has-hero] .hero {
-  padding-block: clamp(1.5rem, 5vmin, 5rem);
+  grid-template-columns: 100%;
+  padding: 17.5rem 1.25rem 1.75rem;
+  background:
+    linear-gradient(180deg, transparent 11rem, var(--accueil-night) 17rem),
+    url('./accueil/levres.jpg') calc(50vw - 30.5rem) -3.5rem / 43.75rem auto no-repeat,
+    var(--accueil-night);
+}
+[data-has-hero] .hero .stack {
+  align-items: flex-start;
+  text-align: start;
+}
+[data-has-hero] .hero .copy {
+  align-items: flex-start;
 }
 [data-has-hero] .hero h1 {
-  font-size: clamp(min(1.75rem, 6.2vw), 3.4vw, 3rem);
-  text-wrap: balance;
+  color: #fff8f0;
+  font: italic 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--accueil-letters);
 }
-[data-has-hero] .content-panel {
-  padding-block: 0.5rem;
+[data-has-hero] .hero h1 small {
+  display: block;
+  font-size: 0.66em;
+  line-height: 1.35;
 }
+[data-has-hero] .hero .sl-link-button {
+  background: var(--accueil-red);
+  border-color: var(--accueil-red);
+  color: #fff;
+}
+[data-has-hero] .hero .sl-link-button:focus-visible {
+  outline-color: #fff8f0;
+}
+@media (min-width: 50rem) {
+  [data-has-hero] .hero {
+    min-height: clamp(19rem, 27vw, 34rem);
+    padding-block: 1.5rem;
+    padding-inline-start: max(var(--sl-content-pad-x), calc(50% - var(--sl-content-width) / 2));
+    background:
+      linear-gradient(270deg, transparent 46%, rgb(13 11 15 / 80%) 62%),
+      url('./accueil/levres.jpg') 0 52% / 100vw auto no-repeat,
+      var(--accueil-night);
+  }
+  [data-has-hero] .hero h1 {
+    font-size: clamp(2rem, 4.1vw, 3.5rem);
+  }
+  [data-has-hero] .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 [data-has-hero] .card-grid {
   gap: 1rem;
+}
+[data-has-hero] .sl-link-card:not(:hover) {
+  background: var(--accueil-card);
 }
 /* The longest title fits one line. */
 [data-has-hero] .sl-link-card .title {
@@ -28,23 +134,4 @@
 }
 [data-has-hero] .sl-markdown-content > * + * {
   margin-top: 1.125rem;
-}
-/* No picture beside the title: centred, as Starlight does on a phone. */
-@media (min-width: 50rem) {
-  [data-has-hero] .hero {
-    grid-template-columns: 1fr;
-  }
-  [data-has-hero] .hero .stack {
-    align-items: center;
-    text-align: center;
-  }
-  [data-has-hero] .hero .copy {
-    align-items: center;
-  }
-  [data-has-hero] .hero .actions {
-    justify-content: center;
-  }
-  [data-has-hero] .card-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
