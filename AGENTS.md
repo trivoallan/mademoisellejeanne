@@ -63,19 +63,6 @@ localization:
 - Write in French what newcomers and contributors read: the README, `docs/`, new ADRs in `docs/adr/local/`, release highlights, and the descriptions in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. So are commit messages, pull request titles and bodies. Keep the Conventional Commits types and scopes, and the section headings of an ADR, as they are.
 - Write skills, code, comments and script messages in English.
 
-### Les pages en Markdown, habillées par le site (local/ADR-0013-pages-markdown-habillees-par-le-site)
-
-```yaml
-docs:
-  tool: starlight
-  root: docs/
-  audience: public
-  channels: [release, main]
-```
-
-- Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
-- Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!NOTE]` for what was never tried, `[!TIP]` for advice. Number a list only when its items are steps: the site draws it as such.
-
 ### Bloquer les outils au passage en live (local/ADR-0014-bloquer-les-outils-au-passage-en-live)
 
 - Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`.
@@ -220,6 +207,19 @@ deployment:
 ### Une application GitHub pour les versions (local/ADR-0026-une-application-github-pour-les-versions)
 
 - Never print, copy or ask for the private key of the release app. Only the `release-please` job of `release.yml` reads it.
+
+### Deux encarts, le risque et le conseil (local/ADR-0027-deux-encarts-risque-et-conseil)
+
+```yaml
+docs:
+  tool: starlight
+  root: docs/
+  audience: public
+  channels: [release, main]
+```
+
+- Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
+- Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!TIP]` for advice. Never set apart that a feature was not tried yet: keep only what the reader must watch for, in a plain sentence. Number a list only when its items are steps: the site draws it as such.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 

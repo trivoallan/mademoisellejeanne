@@ -29,8 +29,7 @@ Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'u
 
 Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude.
 
-> [!NOTE]
-> Ce blocage n'a pas encore été essayé, sur aucun forfait.
+Ce blocage n'a pas encore été essayé, sur aucun forfait.
 
 ### Dans Antigravity
 

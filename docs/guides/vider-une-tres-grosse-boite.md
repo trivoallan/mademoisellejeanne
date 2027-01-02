@@ -4,9 +4,6 @@ Il reste plus de 1 000 conversations après un premier paquet ? Une feuille de c
 
 Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous ensuite devant un ordinateur.
 
-> [!NOTE]
-> Cette feuille est toute neuve. Le compte et la corbeille, retour compris, ont marché sur une très grosse boîte. Archiver depuis la boîte de réception n'a pas encore été essayé.
-
 ## Ce que vous acceptez
 
 > [!WARNING]

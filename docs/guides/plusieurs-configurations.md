@@ -2,9 +2,6 @@
 
 Jeanne peut s'occuper de dossiers séparés depuis le même compte Claude : le vôtre et celui d'une association, par exemple. Chaque configuration a son classeur, son journal, ses courriels et ses règles. Rien ne passe de l'une à l'autre.
 
-> [!NOTE]
-> Cette fonction n'a pas encore été essayée avec deux configurations réelles.
-
 ## Préparer le compte Google
 
 Il faut un compte Google par configuration.
