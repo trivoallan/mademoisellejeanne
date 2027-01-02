@@ -49,14 +49,28 @@
   font-size: 0.66em;
   line-height: 1.35;
 }
+/* An outline on the dark, and one word in red: lighter than the brand's, which
+   is hard to read there. The brand's comes back on the light ground. */
 [data-has-hero] .hero .sl-link-button {
-  background: var(--jeanne-red);
-  border-color: var(--jeanne-red);
-  color: #fff;
+  /* The sentence keeps its own spaces: Starlight's gap would part the word in red. */
+  gap: 0;
+  white-space: pre;
+  background: transparent;
+  border-color: var(--accueil-on-night);
+  color: var(--accueil-on-night);
+}
+[data-has-hero] .hero .sl-link-button svg {
+  margin-inline-start: 0.5rem;
+}
+[data-has-hero] .hero .sl-link-button em {
+  color: #f0566a;
 }
 [data-has-hero] .hero .sl-link-button:hover {
-  background: var(--jeanne-red-deep);
-  border-color: var(--jeanne-red-deep);
+  background: var(--accueil-on-night);
+  color: var(--accueil-night);
+}
+[data-has-hero] .hero .sl-link-button:hover em {
+  color: var(--jeanne-red);
 }
 [data-has-hero] .hero .sl-link-button:focus-visible {
   outline-color: var(--accueil-on-night);

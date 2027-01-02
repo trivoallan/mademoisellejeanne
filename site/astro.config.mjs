@@ -71,8 +71,8 @@ export default defineConfig({
       locales: { root: { label: 'Français', lang: 'fr' } },
       // The pages live outside src/content/docs/, where Starlight looks for asides.
       markdown: { processedDirs: ['../docs', './src'] },
-      // Adds the released version beside the site's name.
-      components: { SiteTitle: './src/SiteTitle.astro' },
+      // The released version beside the site's name, and a word in italics on the home's button.
+      components: { SiteTitle: './src/SiteTitle.astro', Hero: './src/Hero.astro' },
       customCss: ['./src/grille.css', './src/identite.css', './src/steps.css', './src/listes.css', './src/accueil.css'],
       // The icon on a phone's home screen, then the picture a shared link shows. Its source is apercu.html.
       head: [
