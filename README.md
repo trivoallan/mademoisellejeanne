@@ -6,7 +6,7 @@ Voici ce que vous recevez quand Jeanne fait le point :
 
 > **Ce qui attend une réponse**
 > - Opticien : je ne trouve pas de réponse à votre courriel du 25 mars, sur les lunettes qui tiennent sans appui. Vous a-t-il rappelé ?
-> - École : attestation d'assurance demandée avant vendredi. Je l'ai trouvée dans votre dossier « École ».
+> - Assurance : la liste des objets volés est demandée avant vendredi. Je l'ai trouvée dans vos courriels. Le voleur l'a tapée lui-même.
 >
 > **Ce qui a été fait**
 > - Électricité : facture classée, 84 € à payer le 15.

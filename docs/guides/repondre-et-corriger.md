@@ -42,6 +42,8 @@ Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
 
 Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis dites à Jeanne pourquoi elle s'est trompée.
 
+> **Jeanne :** « J'avais pris la loterie pour une publicité. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. Je remets le courriel dans la boîte. »
+
 ## Vérifier le changement
 
 Au prochain point, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».

@@ -41,6 +41,8 @@ https://github.com/trivoallan/mademoisellejeanne
 
 Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présente, demande votre accord pour un premier coup d'œil, puis propose une chose à alléger tout de suite.
 
+> **Jeanne :** « Un expéditeur ressort. Depuis que vous avez acheté ce petit secrétaire, un monsieur vous a écrit 43 fois pour le racheter, toujours plus cher. On commence par lui ? »
+
 ## 4. Installer la suite
 
 À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit quand elle fait le point, attend votre « ok », et fait un premier point, sans rien changer.
