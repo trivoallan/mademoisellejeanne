@@ -16,7 +16,7 @@ Elle note les papiers attendus qui ne sont pas encore là, et qui les a.
 
 ## Se souvenir des faits
 
-Un montant, une date, une décision : elle les écrit dans un journal, avec leur source. Ils servent encore [quand l'affaire est finie](comment-jeanne-travaille.md).
+Un montant, une date, une décision : elle les écrit dans un journal, avec leur source. Ils servent encore [quand l'affaire est finie](affaires-actions-papiers.md#une-action-soublie-un-fait-reste).
 
 > **Vous :** « Combien ai-je payé la pendule ? »
 >
