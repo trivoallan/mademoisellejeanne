@@ -35,6 +35,8 @@ https://github.com/trivoallan/mademoisellejeanne
 Ouvrez une conversation neuve, et laissez-vous guider par [Votre premier bonjour](../tutoriel/premier-bonjour.md). Jeanne se présente, puis propose une chose à alléger tout de suite.
 
 > **Jeanne :** « Un expéditeur ressort. Depuis que vous avez acheté ce petit secrétaire, un monsieur vous a écrit 43 fois pour le racheter, toujours plus cher. On commence par lui ? »
+>
+> **Vous :** « Oui. Je ne vends pas. »
 
 Pour qu'elle suive aussi vos affaires et vos papiers, passez à [Votre premier topo](../tutoriel/premier-topo.md).
 

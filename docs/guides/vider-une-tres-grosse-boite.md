@@ -34,7 +34,9 @@ Les gros expéditeurs ont chacun leur ligne. Les lettres des petits sont réunie
 
 Pour garder les commandes d'une boutique, écrivez des mots dans la colonne « Garder si l'objet contient », séparés par des virgules.
 
-> **Jeanne :** « Avis de décès : 1 204 courriels, de onze journaux. Vous les ouvrez tous, le matin même. Je conseille de garder. »
+> **Vous :** « Que faire des avis de décès ? »
+>
+> **Jeanne :** « Il y en a 1 204, de onze journaux. Vous les ouvrez tous, le matin même. Je conseille de garder. »
 
 La feuille laisse dans la boîte les courriels récents, étoilés ou avec une pièce jointe, et ceux des personnes à qui vous avez écrit.
 

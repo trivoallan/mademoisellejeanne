@@ -7,7 +7,7 @@ DIALOGUE = re.compile(r"^ *> \*\*(Vous|Jeanne) :\*\* «", re.MULTILINE)
 
 
 class Dialogues(unittest.TestCase):
-    """Local ADR-0028: a reader hears Jeanne, or what to say to her."""
+    """Local ADR-0030: a reader hears Jeanne, or what to say to her."""
 
     def test_each_ability_shows_an_example_of_dialogue(self):
         pages = sorted((DOCS / "explications").glob("fonctions-*.md"))

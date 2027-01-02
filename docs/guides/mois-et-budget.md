@@ -13,6 +13,8 @@ Si vous ignorez quand un papier doit arriver, dites-le. Jeanne n'attend alors ri
 Le topo dit ce qui a été comparé, et ce que le mois attend encore.
 
 > **Jeanne :** « Le loyer d'octobre est passé. La quittance est au nom de l'ancienne locataire, comme en septembre. Est-ce normal ? »
+>
+> **Vous :** « Non. Mon nom est sur le bail. »
 
 Pour finir un mois en attente, déposez le papier manquant dans le dossier des papiers.
 

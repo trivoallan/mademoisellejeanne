@@ -221,24 +221,45 @@ docs:
 - Write a user page as plain Markdown in `docs/tutoriel/`, `docs/guides/`, `docs/reference/` or `docs/explications/`: its title as the first heading, no frontmatter, no component, relative links. The site's menu follows the folders.
 - Set apart in a GitHub alert, two per page at most: `[!WARNING]` for a risk, `[!TIP]` for advice. Never set apart that a feature was not tried yet: keep only what the reader must watch for, in a plain sentence. Number a list only when its items are steps: the site draws it as such.
 
-### Un exemple de dialogue obligatoire (local/ADR-0028-un-exemple-de-dialogue-obligatoire)
+### Un échange plutôt qu'un monologue (local/ADR-0030-un-echange-plutot-qu-un-monologue)
 
 ```yaml
 dialogues:
   abilities: required
   guides: required
+  form: exchange-preferred
 ```
 
-- Give an example of dialogue to each section of `docs/explications/fonctions-*.md`, and at least one to each page of `docs/guides/`. Write it as a quote that opens with `**Vous :**` or `**Jeanne :**`.
-- Write a line that someone who does not know how Jeanne works understands. Give a direct link when Jeanne can give one.
+- Give an example of dialogue to each section of `docs/explications/fonctions-*.md`, and at least one to each page of `docs/guides/`. Write it as a quote whose lines open with `**Vous :**` or `**Jeanne :**`.
+- Prefer an exchange to a monologue: one line from the reader and one from Jeanne, three lines at most. Either may speak first. Keep a line alone only when the other one would add nothing.
+- Write lines that someone who does not know how Jeanne works understands. Give a direct link when Jeanne can give one.
 
-### Des exemples qui racontent une histoire (local/ADR-0029-des-exemples-qui-racontent-une-histoire)
+### Des histoires qui se tiennent (local/ADR-0031-des-histoires-qui-se-tiennent)
 
 ```yaml
 stories:
   examples: strange
+  facts: consistent
   told_by: papers
   risk_pages: plain
+  pages:
+    cambrioleur: [README.md, docs/guides/installer-jeanne.md]
+    antiquaire:
+      - docs/explications/fonctions-*.md
+      - docs/guides/vider-sa-boite.md
+      - docs/guides/vider-une-tres-grosse-boite.md
+    chambre: [docs/explications/jeanne-en-situation.md]
+    freres: [docs/tutoriel/]
+    locataire:
+      - docs/guides/classer-par-theme.md
+      - docs/guides/faire-sa-revue.md
+      - docs/guides/gerer-ses-actions.md
+      - docs/guides/mois-et-budget.md
+      - docs/guides/que-dire-a-jeanne.md
+      - docs/guides/repondre-et-corriger.md
+      - docs/guides/suivre-une-affaire.md
+      - docs/guides/traiter-ses-courriels.md
+    porte: others
   sources:
     antiquaire: https://en.wikipedia.org/wiki/The_Necrophiliac
     cambrioleur:
@@ -250,9 +271,10 @@ stories:
     porte: https://www.gutenberg.org/ebooks/20761
 ```
 
-- Before you write an example in the README or `docs/`, read those of its group of pages, listed in this ADR. Continue their story, and contradict none of its facts.
+- Before you write an example in the README or `docs/`, read those of its story, on the pages `stories.pages` lists. Continue the story.
+- Keep the facts of a story consistent. Search the README and `docs/` for each person, object, amount, date and folder you name, diagrams included, and make them agree. When you change one, change it everywhere.
 - Draw the next turn of a story from its text in `stories.sources`: a situation or an object, never a sentence.
-- Let the reader guess the story: never explain it. Write nothing sexual, no child and no body, above all for the antique dealer. The strangeness comes from the papers, mails and appointments Jeanne cites. Jeanne stays sober, and does not remark on it.
+- Let the reader guess the story: never explain it. Write nothing sexual, no child and no body, above all for the antique dealer. The strangeness comes from the reader's words, or from the papers, mails and appointments Jeanne cites. Jeanne stays sober, adds no fact of her own, and does not remark on it.
 - Keep each example clear to someone who misses the story. Never name a source or a character in the page, and never quote one.
 - Keep the examples plain in `docs/explications/avant-d-installer.md` and `docs/reference/`.
 

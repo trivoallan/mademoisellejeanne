@@ -26,7 +26,9 @@ Les noms de vos labels peuvent différer : ils sont dans [les réglages](../refe
 2. Ouvrez vos brouillons dans Gmail, et relisez le texte.
 3. Envoyez-le vous-même.
 
-> **Jeanne :** « Le syndic demande qui arrose les plantes du sixième. L'appartement est vide depuis mars. J'ai préparé une réponse qui ne dit ni oui ni non. »
+> **Vous :** « Prépare une réponse au syndic, sans m'engager. »
+>
+> **Jeanne :** « Il demande qui arrose les plantes du sixième. L'appartement est vide depuis mars. J'ai préparé une réponse qui ne dit ni oui ni non. »
 
 ## Noter une idée par courriel
 
@@ -40,4 +42,6 @@ Dites « les avis de livraison ne m'intéressent pas ». Jeanne l'inscrit dans l
 
 Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis [dites à Jeanne](repondre-et-corriger.md#corriger-une-erreur) pourquoi elle s'est trompée.
 
-> **Jeanne :** « J'avais pris la loterie pour une publicité. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. Je remets le courriel dans la boîte. »
+> **Vous :** « Le courriel de la loterie n'était pas une publicité. »
+>
+> **Jeanne :** « Je le remets dans la boîte. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. »

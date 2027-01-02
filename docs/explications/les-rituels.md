@@ -36,4 +36,6 @@ Le retard se rattrape :
 
 « Où en est le devis ? » ou « j'ai vingt minutes » se disent n'importe quand. Jeanne répond sans faire de topo.
 
-> **Jeanne :** « Le serrurier a fini : 90 €. La fenêtre du quatrième était déjà fermée. »
+> **Vous :** « Où en est le serrurier ? »
+>
+> **Jeanne :** « Il a fini : 400 €, comme prévu au devis. La fenêtre du quatrième était déjà fermée. »

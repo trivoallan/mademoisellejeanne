@@ -41,4 +41,6 @@ Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux board
 
 Le titre du topo porte le nom de la configuration.
 
+> **Vous :** « Fais-moi un topo pour l'association. »
+>
 > **Jeanne :** « Association. Les voisins se réunissent jeudi. L'Italien jure avoir entendu du russe, une langue qu'il ne connaît pas. »

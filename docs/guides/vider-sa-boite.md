@@ -31,7 +31,9 @@ Il marche sans installation, et même si Jeanne en est encore à observer.
 
 Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeanne conseille de le garder.
 
-> **Jeanne :** « Je laisse aussi les courriels des pompes funèbres. Vous leur avez souvent écrit, et elles vous appellent par votre prénom. »
+> **Vous :** « Et les pompes funèbres ? »
+>
+> **Jeanne :** « Je laisse leurs courriels dans la boîte. Vous leur avez souvent écrit, et elles vous appellent par votre prénom. »
 
 ## Arrêter les prochains courriels
 

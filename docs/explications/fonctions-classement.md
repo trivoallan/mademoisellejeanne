@@ -6,13 +6,17 @@ Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et
 
 Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème](../guides/classer-par-theme.md) : maison, voiture, école. Un index en garde la liste.
 
-> **Jeanne :** « La facture d'électricité est classée dans Maison : 84 €, à payer le 15. »
+> **Vous :** « Où est la facture d'électricité ? »
+>
+> **Jeanne :** « Elle est classée dans Boutique : 84 €, à payer le 15. »
 
 ## Savoir ce qui manque
 
 Elle note les papiers attendus qui ne sont pas encore là, et qui les a.
 
-> **Jeanne :** « Il manque un papier pour la caisse expédiée à Naples. La douane demande ce qu'elle contient, au juste. »
+> **Vous :** « Que manque-t-il dans mes papiers ? »
+>
+> **Jeanne :** « Un papier, pour la caisse expédiée à Naples. La douane demande ce qu'elle contient, au juste. »
 
 ## Se souvenir des faits
 
@@ -26,6 +30,8 @@ Un montant, une date, une décision : elle les écrit dans un journal, avec leur
 
 Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/mois-et-budget.md) sont bien passés, et signale les écarts. Elle peut comparer avec votre budget, dans YNAB ou Google Sheets.
 
-> **Jeanne :** « L'électricité de votre boutique d'antiquités passe de 84 à 310 €, depuis que la chambre est réglée sur 4 degrés. Est-ce normal ? »
+> **Vous :** « Tout est passé, le mois dernier ? »
+>
+> **Jeanne :** « Oui, avec un écart. L'électricité de votre boutique d'antiquités passe de 84 à 310 €, depuis que la chambre est réglée sur 4 degrés. Est-ce normal ? »
 
 Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
