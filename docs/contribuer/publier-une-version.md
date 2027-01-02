@@ -1,8 +1,6 @@
 # Publier une version
 
-Ce guide s'adresse au mainteneur. Il suppose que la pull request de version est ouverte.
-
-[release-please](https://github.com/googleapis/release-please) l'ouvre dès que `main` reçoit un `feat` ou un `fix`. Elle s'intitule `chore: version X.Y.Z`.
+[release-please](https://github.com/googleapis/release-please) ouvre la pull request de version dès que `main` reçoit un `feat` ou un `fix`. Elle s'intitule `chore: version X.Y.Z`.
 
 ## Écrire le texte de présentation
 

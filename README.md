@@ -12,7 +12,7 @@ Voici ce que vous recevez quand Jeanne vous fait un topo :
 > - Électricité : facture classée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
 
-Six pages courtes montrent [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
+Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne. Pour l'instant, laissez-la observer, comme au départ.
 >
@@ -45,7 +45,7 @@ Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle fera
 
 ## Documentation
 
-Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides, la référence et le glossaire, avec un menu et une recherche. Il décrit la dernière version publiée.
+Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides, la référence et le glossaire. Il décrit la dernière version publiée.
 
 Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas besoin de la connaître.
 

@@ -1,9 +1,9 @@
 # Jeanne en situation
 
-Que fait Jeanne d'un problème bien concret ? En voici six, et ce qu'elle en dit.
+Six problèmes concrets, et ce que Jeanne en dit.
 
 > [!NOTE]
-> Les situations, les montants et les réponses sont inventés. Ils montrent ce que Jeanne cherche à faire. Aucune de ces scènes n'a encore été jouée telle quelle.
+> Les situations, les montants et les réponses sont inventés. Aucune de ces scènes n'a encore été jouée telle quelle.
 
 ## Trois semaines sans ouvrir sa boîte
 
@@ -44,8 +44,6 @@ C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-insta
 Ils sont partis fin mars sans payer, le soir où vous avez joué du violon.
 
 > « Leur bail signé est dans votre Drive. Vous leur avez écrit le 2 avril, et je ne vois pas de réponse. Vous ont-ils téléphoné ? Sinon, voici une relance à relire. La femme de ménage écrit aussi : pour la chambre de votre frère, tout est réglé. »
-
-Jeanne retrouve la preuve. Elle ne prend pas un silence pour un refus.
 
 ## Voir aussi
 

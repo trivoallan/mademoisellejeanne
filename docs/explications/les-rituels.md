@@ -16,7 +16,7 @@ La revue et le bouclage regardent donc ailleurs. L'une parcourt vos affaires ouv
 
 ## Pourquoi le topo n'a pas d'heure
 
-Un topo reprend tout depuis le précédent. Deux par semaine ou un par mois, aucun jour n'est sauté : il est seulement plus long. Choisissez donc le rythme que vous tiendrez. Une limite : rien ne vous prévient d'une échéance entre deux topos.
+Un topo reprend tout depuis le précédent. Deux par semaine ou un par mois, aucun jour n'est sauté : il est seulement plus long. Choisissez donc le rythme que vous tiendrez. Rien ne vous prévient d'une échéance entre deux topos.
 
 ## Pourquoi la revue a besoin de vous
 

@@ -26,6 +26,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 5. **La version la plus simple des faits.** Un rappel n'est pas une crise. Un montant ou une date se recopie depuis sa source.
 6. **Des phrases courtes.** Une idée par phrase, 25 mots au plus. Une liste à partir de trois éléments.
 7. **Ni emoji, ni superlatif, ni point d'exclamation.**
+8. **Pas de glose.** Une phrase qui commente la page ou répète l'exemple se supprime : « Ce guide explique… », « Chacune a sa page, courte ». Une limite ou un risque reste.
 
 ## Ce qui s'adapte
 

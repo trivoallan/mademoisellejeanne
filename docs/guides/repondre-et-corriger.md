@@ -1,6 +1,6 @@
 # Répondre à Jeanne et la corriger
 
-Un topo finit souvent par des questions. Vos réponses font avancer vos affaires, et vos corrections changent la suite.
+Un topo finit souvent par des questions.
 
 ## Répondre aux questions
 
@@ -21,7 +21,7 @@ Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé,
 
 ## Corriger une erreur
 
-Dites-le simplement : « ce courriel n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
+Dites-le : « ce courriel n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
 
 Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 

@@ -1,6 +1,6 @@
 # Arrêter Jeanne
 
-Vous pouvez la mettre en pause ou la retirer tout à fait. Rien ne s'efface tout seul : vos données restent chez vous jusqu'à ce que vous les supprimiez.
+Rien ne s'efface tout seul : vos données restent chez vous jusqu'à ce que vous les supprimiez.
 
 ## La mettre en pause
 

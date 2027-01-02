@@ -1,6 +1,6 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez. Tout le reste découle de ce rythme.
+Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez.
 
 ## Le topo et sa fenêtre
 
@@ -12,7 +12,7 @@ Un topo d'observation ne ferme pas la fenêtre. C'est pourquoi le premier topo o
 
 « Demander le devis au serrurier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur feuille, les faits dans le journal, avec leur date et leur source.
 
-Cette séparation explique la question de clôture. Quand une action se termine, Jeanne demande ce qu'elle a établi, pour que le fait survive à l'action.
+Quand une action se termine, Jeanne demande donc ce qu'elle a établi, pour que le fait survive à l'action.
 
 ## Affaires et thèmes
 
@@ -20,7 +20,7 @@ Une affaire a un début et une fin, comme le devis du serrurier. Jeanne ne tient
 
 ## Elle demande au lieu d'affirmer
 
-Jeanne ne voit que les traces écrites. Si le serrurier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Ses questions ne sont pas de la timidité : vous seul avez l'autre moitié de l'histoire.
+Jeanne ne voit que les traces écrites. Si le serrurier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Vous seul avez l'autre moitié de l'histoire.
 
 > **Jeanne :** « Six voisins décrivent une voix étrangère, et aucun ne cite la même langue. Je ne sais pas qui parlait. Et vous ? »
 

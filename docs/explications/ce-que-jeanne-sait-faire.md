@@ -1,6 +1,6 @@
 # Ce que Jeanne sait faire
 
-Jeanne aide de six façons. Chacune a sa page, courte, avec des exemples.
+Jeanne aide de six façons.
 
 - **[Suivre vos affaires](fonctions-suivi.md)** : savoir où en est un devis, relancer, choisir quoi faire maintenant.
 - **[Trier vos courriels](fonctions-courriels.md)** : voir ce qui demande une réponse, et vider une boîte pleine.
