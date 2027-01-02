@@ -3,7 +3,7 @@
   "name": "mademoisellejeanne",
   "displayName": "Mademoiselle Jeanne",
   "description": "Assistante personnelle expérimentale : elle trie vos courriels, suit vos affaires en cours et classe vos papiers dans votre Google Drive.",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Tristan Rivoallan"
@@ -16,5 +16,11 @@
     "Fais-moi un topo",
     "J'ai un quart d'heure, que faire ?"
   ],
-  "keywords": ["assistant", "gmail", "google-drive", "gtd", "francais"]
+  "keywords": [
+    "assistant",
+    "gmail",
+    "google-drive",
+    "gtd",
+    "francais"
+  ]
 }
