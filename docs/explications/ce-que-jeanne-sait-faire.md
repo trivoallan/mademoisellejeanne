@@ -8,3 +8,5 @@ Jeanne aide de six façons.
 - **[Vous faire un topo](fonctions-topo.md)** : tout passer en revue, puis vous poser quelques questions.
 - **[Vous laisser la main](fonctions-controle.md)** : observer d'abord, apprendre de vos corrections, ne rien envoyer.
 - **[S'adapter à vous](fonctions-adaptation.md)** : partir de vos comptes et de vos dossiers.
+
+Si elle vous tente, lisez [les risques à connaître](avant-d-installer.md), puis [accueillez-la](../guides/installer-jeanne.md).
