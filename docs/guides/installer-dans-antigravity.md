@@ -32,10 +32,10 @@ Dans *Plugins > Marketplace*, installez les plugins de Google : Gmail, Agenda, D
 Dans le Terminal, lancez :
 
 ```text
-agy plugin install https://github.com/trivoallan/mademoisellejeanne/tree/main/plugin
+agy plugin install https://github.com/trivoallan/mademoisellejeanne/tree/stable/plugin
 ```
 
-Cette adresse donne la version en préparation, parfois en avance sur la dernière version publiée. Pour mettre Jeanne à jour, relancez la même commande.
+Cette adresse donne toujours la dernière version publiée. Pour mettre Jeanne à jour, relancez la même commande.
 
 ## 5. Dire bonjour
 

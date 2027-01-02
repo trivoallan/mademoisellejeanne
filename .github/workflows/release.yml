@@ -1,7 +1,8 @@
 name: release
 
 # Keeps a release pull request open. Merging it tags vX.Y.Z and creates the
-# GitHub release, which then gets the zip of the plugin and its highlights.
+# GitHub release, which then gets its zips and its highlights. The branch `stable`
+# moves to the tag: Antigravity installs from it.
 # Configuration: release-please-config.json.
 on:
   push:
@@ -41,7 +42,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-      # Sign the provenance of the zip (local ADR-0021).
+      # Sign the provenance of the zips (local ADR-0021).
       id-token: write
       attestations: write
     env:
@@ -64,10 +65,22 @@ jobs:
       - run: mise run build
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: mademoisellejeanne-*.zip
-      - name: Attach the zip to import on claude.ai
+          subject-path: |
+            mademoisellejeanne-*.zip
+            grand-tri.zip
+      - name: Attach the plugin and the Grand Tri script
         run: |
-          gh release upload "$TAG" "mademoisellejeanne-${TAG#v}.zip" --clobber
+          gh release upload "$TAG" "mademoisellejeanne-${TAG#v}.zip" grand-tri.zip --clobber
+      # Without force, GitHub refuses to move it back to an older version.
+      - name: Move the branch stable to this version
+        run: |
+          sha="$(git rev-parse "$TAG^{commit}")"
+          refs="repos/$GITHUB_REPOSITORY/git/refs"
+          if [ -n "$(git ls-remote origin refs/heads/stable)" ]; then
+            gh api -X PATCH "$refs/heads/stable" -f sha="$sha" --silent
+          else
+            gh api "$refs" -f ref=refs/heads/stable -f sha="$sha" --silent
+          fi
       - name: Head the release notes with the highlights
         run: |
           file="docs/releases/${TAG}/highlights.md"

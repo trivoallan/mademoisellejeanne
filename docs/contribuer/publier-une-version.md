@@ -25,6 +25,7 @@ L'application GitHub du dépôt ouvre cette pull request, et les contrôles part
 Elle change elle-même ces numéros, à ne jamais modifier à la main :
 
 - celui du plugin, dans ses deux fiches ;
+- celui du script du grand tri ;
 - la version décrite en haut du README.
 
 Le site tire le sien du tag publié. N'écrivez aucun numéro de version dans ses pages.
@@ -35,9 +36,12 @@ Ouvrez la [dernière version](https://github.com/trivoallan/mademoisellejeanne/r
 
 - le bon numéro ;
 - le texte de présentation, sous « À retenir », puis le changelog ;
-- le zip du plugin.
+- le zip du plugin ;
+- `grand-tri.zip`, [le script de la feuille](modifier-la-feuille.md).
 
-Le zip porte une preuve d'origine. Après l'avoir téléchargé, vérifiez-la :
+La branche `stable` doit désigner ce tag, car Antigravity installe Jeanne depuis elle. N'y poussez rien à la main.
+
+Chaque zip porte une preuve d'origine. Après en avoir téléchargé un, vérifiez-la :
 
 ```sh
 gh attestation verify mademoisellejeanne-X.Y.Z.zip -R trivoallan/mademoisellejeanne
@@ -47,7 +51,7 @@ Pour l'instant, la marketplace reste sur la 0.16.0, la dernière version qui s'i
 
 ## Réparer un texte oublié
 
-Si le fichier manquait, le workflow `release` échoue, mais la version et le zip existent déjà.
+Si le fichier manquait, le workflow `release` échoue, mais la version et ses zips existent déjà.
 
 1. Ajoutez le fichier sur `main`.
 2. Relancez le job en échec dans les [actions du dépôt](https://github.com/trivoallan/mademoisellejeanne/actions/workflows/release.yml).

@@ -7,7 +7,7 @@
 | `plugin/` | Tout ce qui sert à Jeanne, et rien d'autre |
 | `.claude-plugin/` | La marketplace, que Claude cherche à la racine du dépôt |
 | `scripts/` | Le contrôle du format des skills |
-| `clear-out-sheet/` | Le script Google de [la feuille du grand tri](publier-la-feuille.md) |
+| `clear-out-sheet/` | Le script Google de [la feuille du grand tri](modifier-la-feuille.md) |
 | `lab/` | Les personnes simulées qui parlent à Jeanne, pour [jouer les scènes](jouer-les-scenes.md) |
 | `tests/` | Les tests des scripts |
 | `docs/` | La documentation et les décisions |
@@ -20,9 +20,10 @@
 | Chemin de `plugin/` | Contenu | Dans le zip |
 | --- | --- | --- |
 | `.claude-plugin/` | Fiche du plugin | Oui |
-| `.antigravity-plugin/` | Fiche du plugin pour Antigravity | Non |
-| `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Non |
-| `assets/`, `README.md` | Le logo et la présentation que demande la place de marché d'Antigravity | Non |
+| `.antigravity-plugin/` | Fiche du plugin pour Antigravity | Oui |
+| `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Oui |
+| `assets/` | Le logo que demande la place de marché d'Antigravity | Oui |
+| `README.md` | La présentation que demande cette place de marché | Non |
 | `skills/` | La méthode, en anglais | Oui |
 | `hooks/` | La déclaration du garde-fou | Oui |
 | `scripts/` | Le garde-fou et les scripts partagés | Oui |
@@ -30,7 +31,7 @@
 
 Le dossier s'installe seul. N'y mettez ni `package.json`, ni outil de développement : un test le refuse.
 
-Le zip contient aussi le README. Ses liens vers `docs/` sont donc des adresses complètes.
+À la place du `README.md` de ce dossier, le zip contient celui du dépôt. Ses liens vers `docs/` sont donc des adresses complètes.
 
 ## Skills
 

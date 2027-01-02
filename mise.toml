@@ -65,12 +65,16 @@ description = "Audit the workflows with zizmor: a finding fails"
 run = "zizmor --offline --no-config --no-progress .github/workflows"
 
 [tasks.build]
-description = "Build the zip to import on claude.ai, from TAG or else from the last commit"
+description = "Build the zips of a release, the plugin and the Grand Tri script, from TAG or else from the last commit"
 run = '''
 name="${TAG:-HEAD}"
-readme="$(mktemp -d)/README.md"
-git show "$name:README.md" > "$readme"
-git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" --add-file="$readme" "$name:plugin" .claude-plugin LICENSE hooks scripts skills
+files="$(mktemp -d)"
+git show "$name:README.md" > "$files/README.md"
+git archive --format=zip -o "mademoisellejeanne-${name#v}.zip" --add-file="$files/README.md" "$name:plugin" .antigravity-plugin .claude-plugin LICENSE assets hooks mcp_config.json scripts skills
+# A double click opens a .txt in a text editor, where a .js could run.
+git show "$name:clear-out-sheet/Code.js" > "$files/Code.gs.txt"
+git show "$name:clear-out-sheet/appsscript.json" > "$files/appsscript.json.txt"
+git archive --format=zip -o grand-tri.zip --add-file="$files/Code.gs.txt" --add-file="$files/appsscript.json.txt" "$name:clear-out-sheet" LISEZ-MOI.txt
 '''
 
 [tasks."build:site"]
