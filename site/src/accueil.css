@@ -64,6 +64,9 @@
 }
 [data-has-hero] .hero .sl-link-button em {
   color: #f0566a;
+  /* The letters of the title, which have no italics. Larger, to match the text's height. */
+  font: 400 1.2em / 1 var(--jeanne-letters);
+  margin-block-end: 0.1em;
 }
 [data-has-hero] .hero .sl-link-button:hover {
   background: var(--accueil-on-night);
