@@ -26,7 +26,7 @@
 .jeanne-cards strong {
   display: block;
   margin-bottom: var(--grid);
-  font: italic 400 1.5rem / 2rem var(--jeanne-letters);
+  font: 400 1.5rem / 2rem var(--jeanne-letters);
 }
 .sl-markdown-content .jeanne-cards a {
   display: flex;

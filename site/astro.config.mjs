@@ -77,7 +77,7 @@ export default defineConfig({
       // The picture a shared link shows. Its source is apercu.html.
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle dans Claude' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle à base d’IA' } },
       ],
       social: [{ icon: 'github', label: 'GitHub', href: REPOSITORY }],
       // A command shows in full, on several lines if need be.
