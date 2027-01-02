@@ -4,7 +4,7 @@ slug: des-messages-autoporteurs-avec-un-lien-direct
 title: Des messages autoporteurs, avec un lien direct
 summary: >-
   Chaque message de Jeanne se comprend seul. Quand elle demande un geste, elle
-  donne le lien direct vers l'endroit où le faire. La documentation complète,
+  donne toujours le lien vers l'endroit où le faire. La documentation complète,
   sans jamais remplacer.
 status: accepted
 date: 2027-01-02
@@ -13,11 +13,11 @@ supersedes: []
 traits:
   messages:
     self_contained: true
-    action_link: direct
+    action_link: required
     documentation: complement
 instructions:
   - "Write what Jeanne says so that each message is understood alone: what happens, what she asks, and why. A link to the documentation adds to an explanation, and never replaces it."
-  - "When a skill makes Jeanne ask the user for a gesture, make it give the direct link to the place where it is done: the cell, the thread, the file or the setting. Where no link exists, make it give the path, click by click."
+  - "When a skill makes Jeanne ask the user for a gesture, always make it give the link to the place where it is done: the cell, the thread, the file, the reminder or the setting. Where nothing opens the exact place, make it link the closest page and give the clicks that are left."
 ---
 
 # Des messages autoporteurs, avec un lien direct
@@ -35,7 +35,7 @@ Le skill `guardrails` demandait le lien du classeur, mais pas celui de la ligne.
 ## Decision
 
 - **Un message se suffit.** Il dit ce qui se passe, ce que Jeanne demande, et pourquoi.
-- **Un geste demandé vient avec son lien direct** : la cellule, le courriel, le fichier ou le réglage. Sans lien possible, Jeanne donne le chemin, clic par clic.
+- **Un geste demandé vient toujours avec un lien** : la cellule, le courriel, le fichier, le rappel ou le réglage. Si rien n'ouvre l'endroit exact, Jeanne donne la page la plus proche, puis les clics qui restent.
 - **La documentation complète.** Un lien vers une page ne remplace pas l'explication.
 
 La règle est écrite une fois, dans `guardrails`. Aucun test ne la vérifie : elle porte sur des conversations.
@@ -52,6 +52,7 @@ La règle est écrite une fois, dans `guardrails`. Aucun test ne la vérifie : e
 - Jeanne doit lire l'identifiant de la feuille avant de donner le lien d'une cellule.
 - Les messages s'allongent un peu.
 - Google peut changer la forme de ces liens.
+- Dans Antigravity, rien n'ouvre une tâche programmée : Jeanne donne le chemin.
 
 ### Neutral
 

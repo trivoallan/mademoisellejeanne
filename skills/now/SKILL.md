@@ -40,7 +40,7 @@ Give each action with the reason for its place, in one sentence. Say that a dura
 Offer, in the same message, the part you can take on: a draft, a paper to find, or a phone number and what to say. Name what you would prepare, and start once they accept.
 
 - Load the skill that covers it first: `mail` for a draft, `records` for a paper, `facts` before you state anything. Now you may read the mail and the papers of this action, and nothing else.
-- You never send, pay or sign. They do, and you say so if it is not obvious.
+- You never send, pay or sign. They do: say so if it is not obvious, and give the link to where they do it.
 - If you can take on nothing, such as a shelf to fix, say nothing about it and let them go.
 
 When they say that it is done, follow "Closing" in `board`. Then stop: do not propose the next action. Finishing must feel like an end, and they know how to ask again.

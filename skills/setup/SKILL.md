@@ -64,7 +64,7 @@ Only one folder can be adopted. If their documents are in several, they pick the
 
 Then tell them, and wait for their agreement:
 
-- you list every file in it by name, subfolders included, and open one when a subject needs it. Nothing inside can be set apart, so they first take out what you must not see;
+- you list every file in it by name, subfolders included, and open one when a subject needs it. Nothing inside can be set apart, so they first take out what you must not see, in the folder you link again;
 - you file new documents in their subfolders, and never rename, move or delete what is already there;
 - who can open the folder will see the documents you add. Name these people. If the folder itself is open by a link or to an organisation, nothing is filed until they close that access.
 
@@ -99,7 +99,7 @@ Write each link in its cell as soon as you have it, with `updateCells`: see the 
 
 - **In the private folder**: a folder for the local rules, a folder for the dry-run reports, and the journal. The journal is a Google Doc made from the template `assets/journal.md` of the skill `records`, translated, with today's date on its first entry.
 - **The documents' folder**, at the root of Drive, only if `drive.url` is empty. Look for it by name once more, because Drive accepts two of the same name.
-- **The board**, only with Trello. Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 6, in the order of the boards tab. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them.
+- **The board**, only with Trello. Look for it by name once more, because Trello accepts two as well. Create it private. If the user has several workspaces, ask which one. Then create the columns with `pos` 1 to 6, in the order of the boards tab. On 1 January 2027 a new board came without any list. If Trello added some, ask the user to archive them, with the link of the board.
 
 **Do not create the Gmail labels.** A dry run uses none. The skill `mail` creates them in `live`, under the names of the spreadsheet.
 
@@ -130,8 +130,8 @@ Say in a few sentences:
 - that they can ask you to watch a matter, or where it stands, in one sentence;
 - that their actions are in a tab of the spreadsheet, which they never have to open. To note an idea between two passes, they tell you, send themselves a mail, or add a line;
 - **to correct the assistant**, they say so, and it proposes a local rule;
-- **to run it regularly**, they first block the tools, as "Block the tools" in `guardrails` says: with one left open, a scheduled pass changes nothing. Then they schedule a task that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
-- **to remember to come back**, whether or not they schedule a task, they can put a repeating reminder in their own calendar, on the days that suit them. Nothing else calls them back without a scheduled task, which a free account does not have. Give them the text to copy into it, in their language, such as "New conversation with Claude: run a pass". With several configurations, it names theirs. Do not create the reminder, even if they ask: in a dry run you do not touch the calendar;
+- **to run it regularly**, they first block the tools, as "Block the tools" in `guardrails` says: with one left open, a scheduled pass changes nothing. Then they schedule a task, at https://claude.ai/scheduled-task, that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
+- **to remember to come back**, whether or not they schedule a task, they can put a repeating reminder in their own calendar, on the days that suit them. Nothing else calls them back without a scheduled task, which a free account does not have. Give the link that fills this reminder in, see "Messages that stand alone" in `guardrails`, with its text in their language, such as "New conversation with Claude: run a pass". With several configurations, it names theirs. Do not create the reminder, even if they ask: in a dry run you do not touch the calendar;
 - **to follow a budget**, which is optional, they add lines to the settings, whose link you give. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
 - **to let it act**, they write the word for `live` in the spreadsheet themselves, when they choose. Give the link to the cell, and the one documentation link of this message: « Quand vous voudrez, vous pourrez [me laisser agir](https://trivoallan.github.io/mademoisellejeanne/guides/laisser-jeanne-agir/). » Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the five points of "Going live" in `guardrails`, the way back included.
 
@@ -142,7 +142,7 @@ Do not suggest going live yourself on the first day, and do not repeat this sign
 A second configuration lives in its own Google account, and shares nothing with the first: see `references/configurations.md` in the skill `pass`. If a pass was opened in this conversation, ask for a new one.
 
 1. List the configurations. If one is unfinished, offer to resume it.
-2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there.
+2. Ask for a **name**, such as "Club", and which connected account it uses. Offer only accounts that hold no configuration. If another configuration follows this account, they first set it to `ignore` there: give the link to that cell.
 3. That account needs its own connection to Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. If one is missing, say where to add it: https://claude.ai/customize/connectors, the connector, then "Add another account". Wait.
 4. If it is not the account with plain names, note its five servers, as `configurations.md` describes. Use only its tools from now on.
 5. Follow this setup from the reads of step 1. Call the spreadsheet `Mademoiselle Jeanne - <name>`, and the private folder too. Propose a documents' folder that carries the name.

@@ -69,7 +69,7 @@ When the user says a kind of mail does not interest them, write the rule in the 
 
 ## Drafts
 
-Save every reply or reminder as a draft, labelled with `mail.draft_label`. Write headings in sentence case, never in capitals, even if the user's earlier letters had them.
+Save every reply or reminder as a draft, labelled with `mail.draft_label`. When you speak of it, give the link where the user reads it again and sends it. Write headings in sentence case, never in capitals, even if the user's earlier letters had them.
 
 ## Before you say "no answer"
 

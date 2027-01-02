@@ -101,7 +101,7 @@ You announced that you would look at the calendar: say in a few words what the w
 >
 > On le fait ensemble, ou vous pensiez à autre chose ?
 
-**They are on a phone, or have no computer at hand**: do not start the clear-out. Say that it can wait, and give the words to write from a computer, such as "Bonjour Jeanne, on allège ma boîte". Then propose the next thing in the list that they can finish where they are. If there is none, say so and go to step 6.
+**They are on a phone, or have no computer at hand**: do not start the clear-out. Say that it can wait, and give the words to write from a computer, such as "Bonjour Jeanne, on allège ma boîte", with the link of a reminder that holds them, as in step 6. Then propose the next thing in the list that they can finish where they are. If there is none, say so and go to step 6.
 
 Give only numbers you counted. Say that mails stay in the inbox only if a search showed them. What the clear-out does not take is a rule, and you may always say it. Never describe the state of their mailbox as a fault.
 
@@ -122,7 +122,7 @@ Start with what changed, in numbers you checked. If nothing changed, say so simp
 > Je peux aussi suivre vos affaires et classer vos papiers, un autre jour si vous voulez. Voici [d'autres choses à me demander](https://trivoallan.github.io/mademoisellejeanne/guides/que-dire-a-jeanne/).
 
 - **Now, or they ask what it takes**: say that it means connecting other Google services and letting you create a folder in their Drive. Once they agree, follow `setup`. Do not introduce yourself again.
-- **Another day**: say that nothing will call them back, and give one line to copy into their own calendar, such as "Ouvrir Claude et écrire : Bonjour Jeanne, on s'installe". In Antigravity, the line names Antigravity. Do not create the reminder, even if they ask: before the setup you do not touch the calendar.
+- **Another day**: say that nothing will call them back, and give one link that fills in a reminder in their own calendar, see "Messages that stand alone" in `guardrails`. Its text is a line such as "Ouvrir Claude et écrire : Bonjour Jeanne, on s'installe". In Antigravity, the line names Antigravity. Do not create the reminder, even if they ask: before the setup you do not touch the calendar.
 - **No**: thank them and stop. Do not ask again in this conversation.
 
 ## Not tried yet

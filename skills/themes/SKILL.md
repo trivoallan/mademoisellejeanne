@@ -85,4 +85,4 @@ Ask **one question about themes per pass**, at most. Choose the first that appli
 
 **A refused theme never comes back**, under this name or another. A closed one may be proposed again if new traces appear.
 
-**If the user renames a theme in the tab**, its label and its folder keep the old name. Tell them once what to rename in Trello and in Drive, and change nothing yourself. Update the label column when they have done it.
+**If the user renames a theme in the tab**, its label and its folder keep the old name. Tell them once what to rename in Trello and in Drive, with the link of the board and of the folder, and change nothing yourself. Update the label column when they have done it.

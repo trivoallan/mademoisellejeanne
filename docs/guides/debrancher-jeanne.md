@@ -4,7 +4,7 @@ Rien ne s'efface tout seul : vos données restent chez vous jusqu'à ce que vous
 
 ## La mettre en pause
 
-1. Supprimez vos tâches programmées dans Claude.
+1. Supprimez [vos tâches programmées](https://claude.ai/scheduled-task) dans Claude.
 2. Pour qu'elle ne change plus rien, écrivez `observer` à la ligne `mode` du classeur.
 
 Sans topo demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un topo : il rattrape ce qui a bougé depuis le dernier.

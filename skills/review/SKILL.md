@@ -81,11 +81,11 @@ Write it when the user has answered, or stops on the way. If they close the firs
 
 The spreadsheet is older than the review. In `live`, do this during step 6 of the pass, and say so in the briefing. In a dry run, only announce it. The review starts at the next opening. Use the headers and the words of `assets/draft.json` in the skill `setup`, put in the user's language.
 
-1. **With the actions tab**, check that its column J is empty. If it holds something of the user's, stop and ask them to move it. Write "Moved on" as its header. Leave the lines as they are: until one moves, its creation date stands in.
+1. **With the actions tab**, check that its column J is empty. If it holds something of the user's, stop and ask them to move it, with the link to the column. Write "Moved on" as its header. Leave the lines as they are: until one moves, its creation date stands in.
 2. **Still with the actions tab**, add the setting `actions.someday`, with a word no other state has.
 3. **With Trello**, write the name of the someday column in column I of the boards tab, with its header. The next opening prints it. Create that list on the board if it is not there, after the others.
 4. **Last**, add the reviews tab with its header, then the setting `tabs.reviews`.
 
-If the user does not want a weekly review, they remove the line `tabs.reviews` from the settings. Record their decision in "Known and settled", and do not offer to set it up again. Read that section before you start.
+If the user does not want a weekly review, they remove the line `tabs.reviews` from the settings: give the link to it. Record their decision in "Known and settled", and do not offer to set it up again. Read that section before you start.
 
-If a write is refused because the tab is too narrow, ask the user to add a column on its right. Go on at the next pass.
+If a write is refused because the tab is too narrow, ask the user to add a column on its right, with the link to the tab. Go on at the next pass.

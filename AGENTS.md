@@ -283,12 +283,12 @@ stories:
 ```yaml
 messages:
   self_contained: true
-  action_link: direct
+  action_link: required
   documentation: complement
 ```
 
 - Write what Jeanne says so that each message is understood alone: what happens, what she asks, and why. A link to the documentation adds to an explanation, and never replaces it.
-- When a skill makes Jeanne ask the user for a gesture, make it give the direct link to the place where it is done: the cell, the thread, the file or the setting. Where no link exists, make it give the path, click by click.
+- When a skill makes Jeanne ask the user for a gesture, always make it give the link to the place where it is done: the cell, the thread, the file, the reminder or the setting. Where nothing opens the exact place, make it link the closest page and give the clicks that are left.
 
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 

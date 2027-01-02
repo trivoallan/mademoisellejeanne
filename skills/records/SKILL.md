@@ -152,7 +152,7 @@ A file is gone when Drive says so for that very file. An empty list proves nothi
 
 ## When Drive does not answer
 
-Go on with the pass. The threads whose document you could not file stay in the inbox, as `mail` says. Name them in the briefing. Do the same when the folder is open to anyone, or when a file is too large to upload. In that last case, ask the user to add it to the folder.
+Go on with the pass. The threads whose document you could not file stay in the inbox, as `mail` says. Name them in the briefing. Do the same when the folder is open to anyone, or when a file is too large to upload. In that last case, ask the user to add it to the folder, with the link of both.
 
 ## Two halves of one inventory
 

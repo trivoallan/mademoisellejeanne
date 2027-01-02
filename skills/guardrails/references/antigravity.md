@@ -9,6 +9,7 @@ Everything in the skills holds, with these differences:
 | Claude | Antigravity |
 | A tool of Gmail, Google Calendar, Google Drive, Google Docs or Google Sheets | A command: the sheets named `...-commands.md` say which one |
 | https://claude.ai/customize/connectors | Plugins > Installed, in Antigravity |
+| https://claude.ai/new, https://claude.ai/scheduled-task | No link opens these here: name the place in Antigravity, click by click |
 | Block a tool in Claude | Paste the five rules below |
 
 Trello and YNAB keep the same tool names.
