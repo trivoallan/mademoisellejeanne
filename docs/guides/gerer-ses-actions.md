@@ -32,7 +32,7 @@ Tant qu'elle observe, elle choisit dans son dernier compte rendu.
 
 ## Avancer ou écarter une action
 
-1. Ouvrez la feuille et changez la case de l'état.
+1. Ouvrez la feuille et changez la case de [l'état](../reference/classeur.md#actions).
 2. Pour écarter une action, choisissez l'état « classé ». Ne supprimez pas la ligne : Jeanne pourrait reproposer l'action.
 3. Corrigez les autres cases si besoin. Écrivez les dates comme `2030-01-07`.
 

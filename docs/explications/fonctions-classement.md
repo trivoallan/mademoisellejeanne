@@ -4,7 +4,7 @@ Factures, contrats, attestations : Jeanne les classe dans votre Google Drive, et
 
 ## Retrouver un papier
 
-Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème](../guides/classer-par-theme.md) : maison, voiture, école. Un index en garde la liste.
+Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème](../guides/classer-par-theme.md) : maison, voiture, école. Un index en garde la liste. Vous pouvez aussi [lui confier un papier vous-même](../guides/confier-ses-papiers.md).
 
 > **Vous :** « Où est la facture d'électricité ? »
 >

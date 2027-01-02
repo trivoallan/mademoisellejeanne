@@ -9,6 +9,8 @@ Jeanne est votre assistante personnelle. Une IA lui prête ses yeux et sa plume.
 - **[Vous laisser la main](fonctions-controle.md)** : observer d'abord, apprendre de vos corrections, ne rien envoyer.
 - **[S'adapter à vous](fonctions-adaptation.md)** : partir de vos comptes et de vos dossiers.
 
+Voyez-la aussi [en situation](jeanne-en-situation.md).
+
 ## Avec qui elle travaille
 
 Jeanne est une méthode de travail. Vous la confiez à une IA\*, qui s'occupe alors de vos courriels et de vos papiers.
@@ -26,7 +28,7 @@ Jeanne est une méthode de travail. Vous la confiez à une IA\*, qui s'occupe al
 
 Deux services sont en option : Trello, si vous y suivez déjà vos actions, et YNAB, pour comparer un budget à vos échéances.
 
-L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce que l'IA lit chez vous. Si vous arrêtez Jeanne, vos courriels, vos papiers et ses notes vous restent.
+L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce que l'IA lit chez vous. Si vous [débranchez Jeanne](../guides/debrancher-jeanne.md), vos courriels, vos papiers et ses notes vous restent.
 
 Si elle vous tente, lisez d'abord [les risques à connaître](avant-d-installer.md).
 

@@ -20,6 +20,10 @@ Dans Gmail, Jeanne archive les courriels qu'elle a triés. Ceux qui vous concern
 
 Les noms de vos labels peuvent différer : ils sont dans [les réglages](../reference/reglages.md). Les publicités et les avis automatiques sont archivés sans label. Le topo en donne le nombre.
 
+Devant un avis de connexion ou un nouveau mot de passe, elle demande « était-ce vous ? ».
+
+Une étoile jaune posée par vous dit « à faire », et l'emporte sur son label.
+
 ## Répondre à quelqu'un
 
 1. Demandez « prépare une réponse au syndic », avec ce que vous voulez dire.
@@ -33,6 +37,10 @@ Les noms de vos labels peuvent différer : ils sont dans [les réglages](../refe
 ## Noter une idée par courriel
 
 Écrivez-vous un courriel depuis votre propre adresse. Au prochain topo, Jeanne en fait [une action](gerer-ses-actions.md).
+
+## Recevoir un rendez-vous par courriel
+
+Quand elle agit, Jeanne le note dans votre agenda, s'il n'y est pas déjà. S'il faut inviter quelqu'un, elle prépare le texte, et vous envoyez l'invitation.
 
 ## Ne plus entendre parler d'un type de courriel
 

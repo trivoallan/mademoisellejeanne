@@ -47,11 +47,9 @@ Il ne s'active que dans les conversations où Jeanne travaille.
 
 ## Outils à bloquer
 
-Là où le garde-fou tourne, vous n'avez rien à bloquer.
+Là où le garde-fou tourne, vous n'avez rien à bloquer. Ailleurs, le guide [Bloquer les outils dangereux](../guides/bloquer-les-outils.md) dit quand et comment le faire.
 
-Ailleurs, rien n'est à bloquer pour accueillir Jeanne, faire un Grand Tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
-
-Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
+Dans Claude, ces outils se bloquent dans les permissions de chaque connecteur. Claude peut les afficher sous un nom plus clair.
 
 | Connecteur | Envoi et partage | Suppression |
 | --- | --- | --- |
@@ -60,13 +58,13 @@ Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'u
 | Google Drive | `share_file`, `request_access` | `trash_file` |
 | Google Sheets | – | `batch_clear_values` |
 
-Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude.
+Chaque compte Google branché a ses propres connecteurs. Le blocage vaut aussi pour vos autres conversations avec Claude.
 
 Ce blocage n'a pas encore été essayé, sur aucun forfait.
 
 ### Dans Antigravity
 
-Ici, les règles se posent dès l'installation. Ouvrez Paramètres > Autorisations > Commandes de terminal. Ajoutez ces cinq règles une par une, chacune sur « refuser ». Elles ont été essayées le 1er janvier 2027.
+Cinq règles refusent les commandes dangereuses. Elles ont été essayées le 1er janvier 2027.
 
 ```text
 regex:gmail mutate (send|send-draft|send-with-attachment|reply|forward|react|trash|delete-draft|delete-label|batch-modify|thread-modify|filter-apply)

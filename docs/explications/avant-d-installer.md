@@ -21,7 +21,7 @@ Si vous ne voulez pas que Claude lise vos courriels, Jeanne n'est pas pour vous.
 Jeanne suit des règles écrites. Un [garde-fou](../reference/modes-et-garde-fou.md#garde-fou) refuse les envois, les partages et les suppressions, mais il ne tourne pas partout et ne voit pas tout. Ailleurs, aucun programme ne vérifie qu'elle les respecte. Deux choses réduisent alors le risque :
 
 - **Garder l'accord demandé par Claude** avant chaque action. En mode Auto, ou pour un outil réglé sur « Toujours autoriser », Claude peut s'en passer.
-- **Bloquer les outils** qui envoient, partagent ou suppriment, avant de la laisser agir. Claude les refuse alors, quoi que Jeanne décide. Voyez [la liste et ses limites](../reference/modes-et-garde-fou.md).
+- **Bloquer les outils** qui envoient, partagent ou suppriment, avant de la laisser agir. Claude les refuse alors, quoi que Jeanne décide. Voyez [comment faire](../guides/bloquer-les-outils.md).
 
 Un courriel peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, il reste le garde-fou s'il tourne, votre refus quand Claude demande, et les outils bloqués.
 

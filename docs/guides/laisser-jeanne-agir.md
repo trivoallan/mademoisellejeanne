@@ -5,7 +5,7 @@ Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle fera
 ## La laisser agir
 
 1. Lisez ses comptes rendus, et [corrigez-la](repondre-et-corriger.md) si elle se trompe. Un bon repère : trois comptes rendus de suite, à des jours différents, sans rien à corriger. C'est un conseil, pas une condition.
-2. Après un topo, dans la même conversation, demandez-lui « ton garde-fou tourne-t-il ? ». Ce [programme](../reference/modes-et-garde-fou.md#garde-fou) refuse les envois et les suppressions. S'il ne tourne pas, bloquez [les outils qui envoient, partagent ou suppriment](../reference/modes-et-garde-fou.md#outils-à-bloquer). C'est un conseil aussi : sans cela, seuls ses consignes et l'accord demandé par Claude la retiennent.
+2. Après un topo, dans la même conversation, demandez-lui « ton garde-fou tourne-t-il ? ». Ce [programme](../reference/modes-et-garde-fou.md#garde-fou) refuse les envois et les suppressions. S'il ne tourne pas, bloquez [les outils qui envoient, partagent ou suppriment](bloquer-les-outils.md). C'est un conseil aussi : sans cela, seuls ses consignes et l'accord demandé par Claude la retiennent.
 3. Ouvrez le classeur du dossier privé. À la première feuille, à la ligne `mode`, remplacez `observer` par `agir`. Si votre classeur dit `dry-run`, écrivez `agir` aussi. Elle a pour règle de ne jamais le faire à votre place.
 4. Ouvrez une conversation neuve et demandez un topo.
 

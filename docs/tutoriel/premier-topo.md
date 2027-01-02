@@ -61,6 +61,6 @@ Son dernier message dit comment revenir, la corriger, la laisser agir. Rien n'es
 
 ## Demain
 
-Ouvrez une conversation neuve et écrivez « fais-moi un topo ». Pour y penser, ouvrez le lien de rappel qu'elle vous a donné. Entre deux topos, demandez [où en est une affaire](../guides/suivre-une-affaire.md).
+Ouvrez une conversation neuve et écrivez « fais-moi un topo ». Pour y penser, ouvrez le lien de rappel qu'elle vous a donné. Entre deux topos, essayez [d'autres phrases](../guides/que-dire-a-jeanne.md), comme « où en est le remboursement ? ».
 
 Si elle se trompe, [corrigez-la](../guides/repondre-et-corriger.md). Quand ses comptes rendus vous conviennent, vous pouvez [la laisser agir](../guides/laisser-jeanne-agir.md).

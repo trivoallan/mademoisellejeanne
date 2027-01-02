@@ -18,7 +18,7 @@ Prenez une conversation neuve à chaque topo : une vieille garde en tête des r�
 Avant de le programmer pour que Jeanne agisse :
 
 - lancez vous-même [le premier topo où elle agit](laisser-jeanne-agir.md#le-premier-topo-où-elle-agit) ;
-- bloquez [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer), sinon elle ne changera rien. Vous pouvez vous en passer là où son [garde-fou](../reference/modes-et-garde-fou.md#garde-fou) tourne.
+- bloquez [les outils dangereux](bloquer-les-outils.md), sinon elle ne changera rien. Vous pouvez vous en passer là où son [garde-fou](../reference/modes-et-garde-fou.md#garde-fou) tourne.
 
 Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rappel dans votre agenda, avec la phrase « fais-moi un topo ».
 
