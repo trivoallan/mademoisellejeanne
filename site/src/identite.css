@@ -11,12 +11,12 @@
   src: url('./accueil/dm-serif-display-latin-400-italic.woff2') format('woff2');
 }
 
-/* Two arabesques of Noto Sans Symbols 2, which few computers have. SIL Open Font
-   License 1.1: ornement/OFL.txt. */
+/* Two arabesques of Libertinus Serif: each font draws these characters its own way.
+   SIL Open Font License 1.1: ornement/OFL.txt. */
 @font-face {
   font-family: 'Arabesques';
   font-display: block;
-  src: url('./ornement/noto-sans-symbols-2-arabesques.woff2') format('woff2');
+  src: url('./ornement/libertinus-serif-arabesques.woff2') format('woff2');
 }
 
 :root {
@@ -71,8 +71,8 @@ starlight-toc h2 {
 }
 /* An arabesque under it. Screen readers skip it. */
 :root:not([data-has-hero]) .content-panel h1::after {
-  content: '\1F65A\1F658';
-  content: '\1F65A\1F658' / '';
+  content: '\2619\2767';
+  content: '\2619\2767' / '';
   display: block;
   margin-top: var(--grid);
   font: 400 2.25rem / 2.5rem 'Arabesques';
