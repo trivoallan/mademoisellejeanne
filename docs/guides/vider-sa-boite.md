@@ -2,7 +2,7 @@
 
 Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun.
 
-Il marche sans installation, et même si Jeanne en est encore à observer.
+Ce tri marche sans installation, et même si Jeanne en est encore à observer.
 
 ## Avant de commencer
 
