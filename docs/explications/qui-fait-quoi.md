@@ -29,7 +29,7 @@ Au début, Jeanne se contente d'observer : elle dit ce qu'elle ferait, sans touc
 
 ## Voir aussi
 
-- [Jeanne en situation](jeanne-en-situation.md), en sept exemples
+- [Jeanne en situation](jeanne-en-situation.md), en six exemples
 - [Avant d'installer](avant-d-installer.md), pour peser les risques
 - [Installer Jeanne](../guides/installer-jeanne.md)
 - [Comment Jeanne travaille](comment-jeanne-travaille.md)

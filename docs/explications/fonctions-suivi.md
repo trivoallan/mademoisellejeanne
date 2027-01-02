@@ -18,6 +18,8 @@ Elle prépare la relance dans vos brouillons. Vous la relisez, et vous l'envoyez
 
 Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans Trello](../guides/gerer-ses-actions.md). Un rendez-vous fixé par courriel rejoint votre agenda.
 
+> **Jeanne :** « Votre agenda du 7 avril dit « revenu à sa place ». Je clos le devis, l'annonce et la question du barbier ? »
+
 ## Choisir quoi faire maintenant
 
 Dites le temps que vous avez. Elle propose [trois actions au plus](../guides/faire-sa-revue.md#savoir-quoi-faire-maintenant).
