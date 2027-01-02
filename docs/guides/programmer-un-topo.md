@@ -15,9 +15,10 @@ Prenez une conversation neuve à chaque topo : une vieille garde en tête des r�
 > [!WARNING]
 > Un topo programmé lit vos courriels sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
-Lancez aussi vous-même le premier topo où Jeanne agit : c'est le plus gros. Elle vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce topo agit sans attendre, et donne les nombres à la fin.
+Avant de le programmer pour que Jeanne agisse :
 
-Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le topo programmé lit sans rien changer.
+- lancez vous-même [le premier topo où elle agit](laisser-jeanne-agir.md#le-premier-topo) ;
+- bloquez [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer), sinon elle ne changera rien.
 
 Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rappel dans votre agenda, avec la phrase « fais-moi un topo ».
 
@@ -39,7 +40,7 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 
 ## Vérifier que la tâche marche
 
-Ouvrez la conversation du premier topo programmé. Elle doit contenir une liste numérotée de questions. Répondez-y à la suite, par exemple « 1 oui, 3 non ».
+Ouvrez la conversation du premier topo programmé. Elle doit contenir une liste numérotée de questions. [Répondez-y](repondre-et-corriger.md#répondre-aux-questions) dans la même conversation.
 
 > **Jeanne :** « 1. Le serrurier a trouvé la porte et les fenêtres fermées de l'intérieur. Je note sa facture ? 2. Un voisin demande qui marchait sur le toit. Que lui répondre ? »
 

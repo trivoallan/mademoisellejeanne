@@ -11,7 +11,7 @@ Copiez une de ces phrases dans une conversation.
 Fais-moi un topo.
 ```
 
-Jeanne parcourt vos courriels, vos rendez-vous, vos actions et vos papiers. Elle vous dit [où vous en êtes](programmer-un-topo.md).
+Jeanne vous dit [où vous en êtes](programmer-un-topo.md).
 
 ```text wrap
 Qu'est-ce que j'ai oublié ?
