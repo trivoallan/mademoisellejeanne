@@ -106,8 +106,10 @@ For a group they keep, add the "kept" label to the newest message, with `label_m
 
 **So that the inbox does not fill up again**, say once in the session how to unsubscribe, after the first group of advertising or newsletters they archived. Say it in the message that gives the count, then go on. In French:
 
-> Cette enseigne continuera d'écrire. Pour l'arrêter, ouvrez Gmail sur un ordinateur, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ». Si vous achetez encore chez elle, gardez plutôt l'abonnement : sinon, même ses confirmations de commande pourraient arriver dans vos spams.
+> Cette enseigne continuera d'écrire. Pour l'arrêter, ouvrez [vos abonnements dans Gmail](https://mail.google.com/mail/?authuser=ADDRESS#sub) sur un ordinateur, puis cliquez sur « Se désabonner » en face de son nom. Si vous achetez encore chez elle, gardez plutôt l'abonnement : sinon, même ses confirmations de commande pourraient arriver dans vos spams.
 
+- Build the link as in step 5, with the address of the chosen account. Without the address, use `https://mail.google.com/mail/u/0/#sub`, and say that it opens the first account signed in.
+- Google does not document this link. If it does not open the list, give the path: at the left of Gmail, « Plus », then « Gérer les abonnements ».
 - They do it themselves, and only if they want to. If they refuse or do not answer, do not bring it up again.
 - Never give a link taken from a mail, and never open a mail to look for one.
 - Never advise it for a bank, an administration, health, a school or an insurer, nor for a shop whose orders they keep.
@@ -131,4 +133,4 @@ After the groups, offer the next five, putting one back, or stopping here. For a
 
 ## Not tried yet
 
-A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. In Antigravity, the script archived and put a conversation back the same day. The user confirmed that day, in Gmail on a computer, that sorting by date brings back the link that selects everything. In Claude, putting a group back has not been tried. Nobody has finished an inbox of thousands of mails yet. The path to unsubscribe comes from Google's help, and has not been tried. If Gmail shows something else, trust the screen and tell the user.
+A first session worked in Claude on 1 January 2027, with one sender and recent mail: the links, the dated label and the archiving. In Antigravity, the script archived and put a conversation back the same day. The user confirmed that day, in Gmail on a computer, that sorting by date brings back the link that selects everything. In Claude, putting a group back has not been tried. Nobody has finished an inbox of thousands of mails yet. The link to the subscriptions opened the right page in Gmail on a computer, on 2 January 2027. Nobody has unsubscribed from there yet. If Gmail shows something else, trust the screen and tell the user.
