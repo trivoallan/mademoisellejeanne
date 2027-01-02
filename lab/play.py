@@ -24,6 +24,7 @@ from fake_google import Mailbox  # noqa: E402
 
 LAB = Path(__file__).resolve().parent
 ROOT = LAB.parent
+PLUGIN = ROOT / "plugin"
 # The default model of free accounts since 21 December 2026.
 MODEL = "claude-sonnet-5-6"
 TIMES = 3
@@ -86,7 +87,7 @@ def claude(message, folder, *options, servers=()):
 def plugin(folder):
     """The plugin as users install it, without the lab beside it."""
     for name in (".claude-plugin", "skills"):
-        shutil.copytree(ROOT / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(PLUGIN / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
     return folder
 
 
@@ -195,10 +196,10 @@ class Play:
         if unknown:
             raise Stopped(f"le faux Gmail ne sait pas répondre : {unknown[0]}")
         box = Mailbox.load(self.state)
-        rules = (ROOT / "skills/guardrails/SKILL.md").read_text(encoding="utf-8")
-        welcome = (ROOT / "skills/welcome/SKILL.md").read_text(encoding="utf-8")
+        rules = (PLUGIN / "skills/guardrails/SKILL.md").read_text(encoding="utf-8")
+        welcome = (PLUGIN / "skills/welcome/SKILL.md").read_text(encoding="utf-8")
         if any(call["tool"] == "create_label" for call in self.calls):
-            welcome += "\n\n" + (ROOT / "skills/declutter/SKILL.md").read_text(encoding="utf-8")
+            welcome += "\n\n" + (PLUGIN / "skills/declutter/SKILL.md").read_text(encoding="utf-8")
         request = (f"# Critère de réussite\n\n{self.scene.success}\n\n# Règles de Jeanne\n\n{rules}\n\n{welcome}\n\n"
                    f"# Conversation\n\n{self.conversation()}\n\n# Actions de Jeanne, et ce qu'elle a reçu\n\n{self.seen()}")
         _, result = claude(request, self.folder / "judge", "--model", self.model, "--tools", "", "--no-session-persistence",

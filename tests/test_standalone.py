@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from helpers import ROOT, SKILLS
+from helpers import PLUGIN, ROOT, SKILLS
 
 COPIES = [SKILLS / skill / "scripts" / name for skill in ("pass", "setup") for name in ("settings.py", "shared.py")]
 COPIES += [SKILLS / "pass" / "scripts" / "session.py", SKILLS / "pass" / "assets" / "rules.json"]
@@ -26,7 +26,7 @@ class Standalone(unittest.TestCase):
     def test_the_copies_match_their_source(self):
         for copy in COPIES:
             with self.subTest(copy.relative_to(ROOT)):
-                self.assertEqual(copy.read_bytes() if copy.exists() else None, (ROOT / "scripts" / copy.name).read_bytes(),
+                self.assertEqual(copy.read_bytes() if copy.exists() else None, (PLUGIN / "scripts" / copy.name).read_bytes(),
                                  "run `mise run build:skills`")
 
 

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import Ajv from "ajv";
 
-const read = (name) => JSON.parse(readFileSync(new URL(`../scripts/${name}`, import.meta.url), "utf8"));
+const read = (name) => JSON.parse(readFileSync(new URL(`../plugin/scripts/${name}`, import.meta.url), "utf8"));
 const valid = new Ajv({ strict: false }).compile(read("rules.schema.json"));
 
 test("the table of rules follows its schema", () => {

@@ -2,9 +2,9 @@
 
 import re
 import unittest
-from pathlib import Path
 
-ROOT = Path(__file__).parents[1]
+from helpers import ROOT, SKILLS
+
 LINK = re.compile(r"https://trivoallan\.github\.io/mademoisellejeanne/([^\s)|#]*)")
 
 
@@ -12,7 +12,7 @@ class DocumentationLinks(unittest.TestCase):
     def test_every_link_of_a_skill_leads_to_a_page(self):
         links = [
             (path.relative_to(ROOT), page)
-            for path in sorted((ROOT / "skills").rglob("*.md"))
+            for path in sorted(SKILLS.rglob("*.md"))
             for page in LINK.findall(path.read_text(encoding="utf-8"))
         ]
         self.assertTrue(links)
