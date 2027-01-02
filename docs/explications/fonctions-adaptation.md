@@ -10,7 +10,7 @@ Gmail suffit pour faire connaissance. Elle demande votre accord, jette un premie
 >
 > **Jeanne :** « Bonjour. Puis-je jeter un coup d'œil à votre boîte de réception ? Je n'ouvrirai aucun courriel. »
 
-[L'installation complète](../guides/installer-jeanne.md) vient ensuite, si vous le voulez. Interrompue, elle reprend où elle en était.
+[L'installation complète](../tutoriel/premier-topo.md) vient ensuite, si vous le voulez. Interrompue, elle reprend où elle en était.
 
 ## Garder votre dossier
 

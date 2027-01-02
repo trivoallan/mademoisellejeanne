@@ -9,7 +9,6 @@ const ref = process.env.SITE_REF ?? 'main';
 
 const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
 const FEATURES = [
-  'ce-que-jeanne-sait-faire',
   'fonctions-suivi',
   'fonctions-courriels',
   'fonctions-classement',
@@ -38,7 +37,7 @@ const ADAPT = guides(
   'plusieurs-configurations',
 );
 const START = [
-  { slug: 'explications/qui-fait-quoi' },
+  { slug: 'explications/ce-que-jeanne-sait-faire' },
   { slug: 'explications/avant-d-installer' },
   ...guides('installer-jeanne'),
   ...menuOf('tutoriel'),
@@ -61,6 +60,7 @@ export default defineConfig({
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
     '/guides/ranger-par-theme': `${base}guides/classer-par-theme/`,
     '/guides/arreter-jeanne': `${base}guides/debrancher-jeanne/`,
+    '/explications/qui-fait-quoi': `${base}explications/ce-que-jeanne-sait-faire/`,
     '/tutoriel/premiere-journee': `${base}tutoriel/premier-topo/`,
     '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,
   },
@@ -86,7 +86,7 @@ export default defineConfig({
       // write the pages: it keeps its address, without a line here.
       sidebar: [
         { label: 'Débuter', items: START },
-        { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
+        { label: 'Ce que Jeanne sait faire', items: FEATURES },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
         { label: 'La mettre au parfum', items: ADAPT },
         { label: 'En cas de besoin', items: HELP },
