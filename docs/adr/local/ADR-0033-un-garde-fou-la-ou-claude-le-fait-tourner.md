@@ -52,7 +52,7 @@ L'ouverture du topo le croit actif s'il a déjà jugé un outil dans la conversa
 
 - Il y a deux fonctionnements à expliquer et à essayer.
 - Le hook ne voit ni le terminal ni le navigateur, et ne juge pas le tri.
-- Un outil nouveau au nom trompeur peut passer quand Jeanne agit.
+- Il est moins strict que la liste fermée de l'ADR-0005 (un garde-fou à liste fermée).
 
 ### Neutral
 
