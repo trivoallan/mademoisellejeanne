@@ -240,6 +240,7 @@ stories:
   told_by: papers
   risk_pages: plain
   sources:
+    antiquaire: https://en.wikipedia.org/wiki/The_Necrophiliac
     cambrioleur:
       - https://fr.wikisource.org/wiki/Ars%C3%A8ne_Lupin_gentleman-cambrioleur
       - https://fr.wikisource.org/wiki/Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s
@@ -251,7 +252,7 @@ stories:
 
 - Before you write an example in the README or `docs/`, read those of its group of pages, listed in this ADR. Continue their story, and contradict none of its facts.
 - Draw the next turn of a story from its text in `stories.sources`: a situation or an object, never a sentence.
-- Let the reader guess the story: never explain it, and add nothing crude. The strangeness comes from the papers, mails and appointments Jeanne cites. Jeanne stays sober, and does not remark on it.
+- Let the reader guess the story: never explain it. Write nothing sexual, no child and no body, above all for the antique dealer. The strangeness comes from the papers, mails and appointments Jeanne cites. Jeanne stays sober, and does not remark on it.
 - Keep each example clear to someone who misses the story. Never name a source or a character in the page, and never quote one.
 - Keep the examples plain in `docs/explications/avant-d-installer.md` and `docs/reference/`.
 
