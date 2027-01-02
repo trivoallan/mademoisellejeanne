@@ -66,7 +66,7 @@ Jeanne garde votre réponse dans son dossier privé. Ouvrez le dossier des compt
 Pensez à une affaire en cours, et demandez par exemple :
 
 ```text
-Où en est le devis du plombier ?
+Où en est le devis de l'opticien ?
 ```
 
 Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a cherché.

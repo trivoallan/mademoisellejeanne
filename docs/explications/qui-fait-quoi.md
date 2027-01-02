@@ -17,11 +17,11 @@ L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce qu
 
 ## Le trajet d'un courriel
 
-Prenons un exemple : le plombier vous envoie son devis.
+Prenons un exemple : l'opticien vous envoie son devis.
 
-![Le plombier envoie son devis dans Gmail. Vous écrivez « fais le point » dans Claude. Jeanne trouve le devis, le classe dans Drive, note son montant et archive le courriel. Dans Claude, elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après les travaux, la facture arrive dans Gmail. Vous redemandez un point. Jeanne classe la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
+![L'opticien envoie son devis dans Gmail. Vous écrivez « fais le point » dans Claude. Jeanne trouve le devis, le classe dans Drive, note son montant et archive le courriel. Dans Claude, elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après l'essayage, la facture arrive dans Gmail. Vous redemandez un point. Jeanne classe la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
 
-Jeanne ne veille pas en continu : rien ne bouge tant que vous ne demandez pas un point. En chemin, elle tient aussi votre liste d'actions : « Répondre au plombier », puis « Payer le plombier ».
+Jeanne ne veille pas en continu : rien ne bouge tant que vous ne demandez pas un point. En chemin, elle tient aussi votre liste d'actions : « Répondre à l'opticien », puis « Payer l'opticien ».
 
 Un courriel archivé quitte la boîte de réception, mais reste dans « Tous les messages ».
 
@@ -29,7 +29,7 @@ Au début, Jeanne se contente d'observer : elle dit ce qu'elle ferait, sans touc
 
 ## Voir aussi
 
-- [Jeanne en situation](jeanne-en-situation.md), en six exemples
+- [Jeanne en situation](jeanne-en-situation.md), en sept exemples
 - [Avant d'installer](avant-d-installer.md), pour peser les risques
 - [Installer Jeanne](../guides/installer-jeanne.md)
 - [Comment Jeanne travaille](comment-jeanne-travaille.md)

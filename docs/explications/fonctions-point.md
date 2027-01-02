@@ -12,7 +12,7 @@ Une phrase suffit. Jeanne reprend tout [depuis la dernière fois](comment-jeanne
 
 Elle finit par un briefing : ce qui attend une réponse, puis ce qui a été fait.
 
-> **Jeanne :** « Trois choses vous attendent. La taxe de 143 € est à payer avant le 31. Le dentiste a déplacé votre rendez-vous. L'école veut une signature. »
+> **Jeanne :** « Trois choses vous attendent. La taxe de 143 € est à payer avant le 31. L'école veut une signature. Le commissariat a retrouvé ce que vous cherchiez : il montait dans le car de Riga, avec un passeport. »
 
 ## Répondre en quelques mots
 

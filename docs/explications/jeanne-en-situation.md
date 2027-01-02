@@ -1,6 +1,6 @@
 # Jeanne en situation
 
-Que fait Jeanne d'un problème bien concret ? En voici six, et ce qu'elle en dit.
+Que fait Jeanne d'un problème bien concret ? En voici sept, et ce qu'elle en dit.
 
 > [!NOTE]
 > Les situations, les montants et les réponses sont inventés. Ils montrent ce que Jeanne cherche à faire. Aucune de ces scènes n'a encore été jouée telle quelle.
@@ -46,6 +46,14 @@ C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-insta
 « Faire réparer la guitare » traîne dans vos actions depuis sept mois. Vous n'avez pas le temps, mais vous ne voulez pas y renoncer.
 
 > « Je la remets à plus tard. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. »
+
+## Le devis devenu inutile
+
+Le 7 avril au matin, vous écrivez : « Laisse tomber le devis de l'opticien. »
+
+> « C'est noté. Deux affaires du 25 mars restent ouvertes : l'annonce au journal et la question du barbier. Votre agenda dit, ce matin : « revenu à sa place ». Je les clos aussi ? »
+
+Elle relie ce qui va ensemble, et vous laisse conclure.
 
 ## Voir aussi
 

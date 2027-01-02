@@ -6,9 +6,9 @@ Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous l
 
 [Confiez-la en une phrase](../guides/suivre-une-affaire.md). Jeanne cherche la dernière trace écrite, et repère aussi vos courriels restés sans réponse.
 
-> **Vous :** « Où en est le devis du plombier ? »
+> **Vous :** « Où en est le devis de l'opticien ? »
 >
-> **Jeanne :** « Il l'a envoyé le 3 mars : 400 €. Je ne vois pas de réponse de votre part. »
+> **Jeanne :** « Il l'a envoyé le 27 mars : 400 €, pour des lunettes qui tiennent sans appui. Je ne vois pas de réponse de votre part. »
 
 ## Relancer sans y penser
 
@@ -28,7 +28,7 @@ Dites le temps que vous avez. Elle propose [trois actions au plus](../guides/fai
 
 Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou remettez à plus tard.
 
-> **Jeanne :** « La caution n'a pas bougé depuis deux semaines. Je prépare une relance ? »
+> **Jeanne :** « Le barbier attend depuis deux semaines. Il demande quoi faire de ce qu'il a trouvé dans son pain. Je prépare une réponse ? »
 
 Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md).
 
