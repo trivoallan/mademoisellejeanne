@@ -85,7 +85,7 @@
 }
 @media (min-width: 50rem) {
   [data-has-hero] .hero {
-    min-height: clamp(19rem, 27vw, 34rem);
+    min-height: clamp(19rem, 24vw, 34rem);
     padding-block: 1.5rem;
     padding-inline-start: max(var(--sl-content-pad-x), calc(50% - var(--sl-content-width) / 2));
     background:
@@ -107,9 +107,15 @@
 [data-has-hero] .sl-link-card:not(:hover) {
   background: var(--accueil-card);
 }
-/* The longest title fits one line. */
+/* Each title has its own line, as the name has at the top. What follows it fits
+   one line too. */
 [data-has-hero] .sl-link-card .title {
-  font-size: var(--sl-text-base);
+  font: italic 400 1.5rem / 1.2 var(--jeanne-letters);
+}
+[data-has-hero] .sl-link-card .title small {
+  display: block;
+  margin-top: 0.125rem;
+  font: 600 var(--sl-text-base) / 1.5 var(--__sl-font);
 }
 /* Every description fits two lines. */
 [data-has-hero] .sl-link-card .description {
