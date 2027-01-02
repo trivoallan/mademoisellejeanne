@@ -147,6 +147,8 @@ SETTINGS = {
     # Both are missing from a file made before the weekly review. Without a day, it is friday.
     "tabs.reviews": (OPTIONAL, _text),
     "review.day": (OPTIONAL, _weekday),
+    # Missing from a file made before the people.
+    "tabs.people": (OPTIONAL, _text),
     "budget.plans": (LIST, _text),
     "budget.file": (OPTIONAL, _sheet),
 }
@@ -210,7 +212,10 @@ BOARD = {
 
 # The columns of the actions tab, in order. The user edits it by hand, so nothing
 # is refused here: the opening reports what it cannot read.
-ACTION = ("action", "state", "date", "theme", "done_when", "context", "notes", "created", "seen", "moved")
+ACTION = ("action", "state", "date", "theme", "done_when", "context", "notes", "created", "seen", "moved", "with")
+
+# The columns of the people tab, in order. Like the actions, it is edited by hand: the opening only reports.
+PERSON = ("name", "role", "addresses", "phone", "contact", "kept")
 
 
 def cells(rows):
@@ -342,6 +347,20 @@ def read_boards(rows):
     if _header(rows, 1).startswith("https://"):
         errors.append("the header line of the boards is gone: put a first line back above them")
     return boards, errors or ([] if boards else ["no board is listed"])
+
+
+def read_people(rows):
+    """Returns the people the user's subjects involve, the errors and the warnings."""
+    people = [dict(zip(PERSON, row + [""] * len(PERSON))) for row in cells(rows)]
+    for person in people:
+        person["addresses"] = [part.casefold() for part in re.split(r"[\s,;]+", person["addresses"]) if part]
+    addresses = [address for person in people for address in set(person["addresses"])]
+    names = [person["name"].casefold() for person in people]
+    warnings = ["a line of the people has no name: ask who it is"] if "" in names else []
+    warnings += [f"{value!r} is on two lines of the people: ask whether they are the same"
+                 for listed in (names, addresses) for value in sorted({v for v in listed if v and listed.count(v) > 1})]
+    errors = ["the header line of the people is gone: put a first line back above them"] if "@" in _header(rows, 2) else []
+    return people, errors, warnings
 
 
 def read_actions(rows, names):

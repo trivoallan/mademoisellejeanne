@@ -18,6 +18,7 @@ The opening prints the tab, its `sheetId`, the user's word for each state, and t
 | Created on | The day the line was written | Yours |
 | Last seen | The state you left the line in | Yours |
 | Moved on | The day the line last changed, as `2030-01-07` | Yours |
+| With | Who the action depends on, as the people tab spells it, or nothing | Yours |
 
 The user may correct any cell. Their correction stands.
 
@@ -25,11 +26,13 @@ The user may correct any cell. Their correction stands.
 
 **Moved on** feeds the weekly review. Write today in it whenever you create a line, or change its action, its state or its date. Do the same for a state the user changed, when you copy it into Last seen. If the column is not there yet, see "Set it up" in `review`.
 
+**With** is column K. If it is not there yet, see "Set it up" in `references/people.md`, in the skill `pass`. Filling it in is not a change that Moved on records.
+
 ## Write
 
 - **A new action** is a new line at the end, with `appendCells`. Leave the notes empty. Write the same word in State and in Last seen.
 - **Find the line again just before each change.** Read the tab, and look for the action by its text. The user may have sorted it, so a line number from the opening may be wrong by now. If two lines have the same text, compare the other cells. If you still cannot tell, change neither, and ask.
-- **When you change a state**, write Last seen with the same word, in the same call. State and Last seen stand on each side of the notes, so they take two `updateCells`. Moved on goes with the second. Never send a change that covers the notes: it would erase them.
+- **When you change a state**, write Last seen with the same word, in the same call. State and Last seen stand on each side of the notes, so they take two `updateCells`. Moved on and With go with the second. Never send a change that covers the notes: it would erase them.
 
 ## What the user changed
 

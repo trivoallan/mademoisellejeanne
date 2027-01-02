@@ -42,7 +42,7 @@ Pour une très grosse boîte, [une feuille à copier](../guides/vider-une-tres-g
 | --- | --- |
 | Installation | Elle crée le dossier privé, le classeur, le journal et le dossier des papiers, sauf si vous donnez le vôtre. Avec Trello, elle crée un board privé |
 | Quand elle observe | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
-| Quand elle agit | Elle crée ses labels dans Gmail, étiquette et archive des courriels, écrit des brouillons, crée des rendez-vous, classe des papiers, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
+| Quand elle agit | Elle crée ses labels dans Gmail, étiquette et archive des courriels, écrit des brouillons, crée des rendez-vous, classe des papiers, et met à jour les actions, les personnes et le journal. Elle remplit les cases de budget que vous avez inscrites |
 
 Un courriel archivé reste dans « Tous les messages ». Si elle reformule une action, seul le topo garde vos mots d'origine.
 
@@ -50,7 +50,7 @@ Un courriel archivé reste dans « Tous les messages ». Si elle reformule une a
 
 | Où | Quoi | Combien de temps |
 | --- | --- | --- |
-| Dossier privé | Réglages, actions, index, journal, règles locales, comptes rendus | Jusqu'à ce que vous le supprimiez |
+| Dossier privé | Réglages, actions, personnes et leurs coordonnées, index, journal, règles locales, comptes rendus | Jusqu'à ce que vous le supprimiez |
 | Dossier des papiers | Vos documents | Jusqu'à ce que vous le supprimiez |
 | Anthropic | Vos conversations, avec ce que Claude y a lu | [30 jours après leur suppression](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), sauf exceptions |
 | Auteur de Jeanne | Rien | – |

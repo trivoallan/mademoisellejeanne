@@ -231,6 +231,35 @@ class Accounts(unittest.TestCase):
             self.assertIn(reason, str(caught.exception))
 
 
+class People(unittest.TestCase):
+    HEAD = ["Name", "Role", "Addresses"]
+
+    def open(self, *rows, **changes):
+        data = {"settings": settings(tabs__people="People"), "people": [self.HEAD, *rows],
+                "book_tabs": [{"title": "People", "sheetId": 9}], **changes}
+        return report(opening(**data), NOW)
+
+    def test_a_file_made_before_says_how_to_set_it_up(self):
+        self.assertIn("people      not set up", report(opening(), NOW))
+
+    def test_prints_who_the_subjects_involve(self):
+        text = self.open(["Canal", "building manager", "desk@canal.example"], ["Town hall", "", "", "", "", "2030-01-01"])
+        self.assertIn("people      tab 'People', sheetId 9: 2 listed", text)
+        self.assertIn("  person    Canal, building manager, desk@canal.example\n", text)
+        self.assertIn("  person    Town hall: the user keeps this line", text)
+        self.assertNotIn("WARNING", text)
+
+    def test_a_doubt_warns_and_does_not_stop(self):
+        text = self.open(["Canal"], ["canal"], book_tabs=None)
+        self.assertIn("is on two lines", text)
+        self.assertIn("do not write in it", text)
+
+    def test_refuses_a_tab_that_was_not_read(self):
+        with self.assertRaises(Refusal) as caught:
+            self.open(people=None)
+        self.assertIn("'People' was not read", str(caught.exception))
+
+
 class Actions(unittest.TestCase):
     def line(self, state="To do", date="", seen=None):
         return ["Call the plumber", state, date, "", "", "", "", "", state if seen is None else seen]

@@ -46,6 +46,12 @@ Où en est le devis ?
 Elle donne [la dernière trace écrite](suivre-une-affaire.md#demander-où-elle-en-est), et dit à qui semble être le tour.
 
 ```text wrap
+Où en est-on avec le syndic ?
+```
+
+Elle réunit [toutes les affaires en cours](suivre-une-affaire.md#demander-où-vous-en-êtes-avec-quelquun) avec cette personne ou cet organisme.
+
+```text wrap
 Surveille le remboursement du dentiste.
 ```
 
