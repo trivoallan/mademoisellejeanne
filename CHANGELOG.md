@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.16.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.15.0...v0.16.0) (2027-01-02)
+
+
+### Nouveautés
+
+* donner des liens directs et renvoyer à la documentation ([#237](https://github.com/trivoallan/mademoisellejeanne/issues/237)) ([5f5f0c4](https://github.com/trivoallan/mademoisellejeanne/commit/5f5f0c4083905f98d89ee31708382f4bf43675a6))
+* **now:** répondre à « et maintenant ? » ([#235](https://github.com/trivoallan/mademoisellejeanne/issues/235)) ([470d0d3](https://github.com/trivoallan/mademoisellejeanne/commit/470d0d37a2bf6a9e6770a886dab81a9a97ae4766))
+* refuser les envois et les suppressions par un garde-fou ([#239](https://github.com/trivoallan/mademoisellejeanne/issues/239)) ([ff20792](https://github.com/trivoallan/mademoisellejeanne/commit/ff20792e1f8654fd2fc95eff6bf3f41062a1f776))
+* suivre les affaires par personne ([#242](https://github.com/trivoallan/mademoisellejeanne/issues/242)) ([86ba682](https://github.com/trivoallan/mademoisellejeanne/commit/86ba682c2a5c1f267e5e05f33b39862ef930f125))
+
+
+### Corrections
+
+* **guardrails:** relire le mode quand on demande de réessayer ([#238](https://github.com/trivoallan/mademoisellejeanne/issues/238)) ([4f0faa0](https://github.com/trivoallan/mademoisellejeanne/commit/4f0faa0c43c114aefb16299e8cf4555c4e0e40d0))
+
 ## [0.15.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.1...v0.15.0) (2027-01-02)
 
 
