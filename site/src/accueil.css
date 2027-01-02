@@ -40,10 +40,6 @@
 [data-has-hero] .hero .copy {
   align-items: flex-start;
 }
-/* On a phone the two buttons stack, in line with the title. */
-[data-has-hero] .hero .actions {
-  justify-content: flex-start;
-}
 [data-has-hero] .hero h1 {
   color: var(--accueil-on-night);
   font: 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--jeanne-letters);
@@ -61,15 +57,6 @@
 [data-has-hero] .hero .sl-link-button:hover {
   background: var(--jeanne-red-deep);
   border-color: var(--jeanne-red-deep);
-}
-[data-has-hero] .hero .sl-link-button.secondary {
-  background: transparent;
-  border-color: var(--accueil-on-night);
-  color: var(--accueil-on-night);
-}
-[data-has-hero] .hero .sl-link-button.secondary:hover {
-  background: var(--accueil-on-night);
-  color: var(--accueil-night);
 }
 [data-has-hero] .hero .sl-link-button:focus-visible {
   outline-color: var(--accueil-on-night);
