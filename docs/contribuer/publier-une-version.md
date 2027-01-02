@@ -19,13 +19,10 @@ Faites-le avant de fusionner la pull request de version. Sinon, la publication �
 
 ## Fusionner la pull request de version
 
-Un robot ouvre cette pull request. GitHub attend donc votre accord pour lancer les contrôles, et la fusion reste bloquée sans eux.
+L'application GitHub du dépôt ouvre cette pull request, et les contrôles partent seuls.
 
-1. En bas de la pull request, approuvez le lancement des workflows.
-2. Relisez le changelog pendant qu'ils tournent.
-3. Fusionnez quand tout est vert.
-
-Chaque changement dans `main` peut mettre à jour cette pull request. Il faut alors approuver de nouveau.
+1. Relisez le changelog pendant qu'ils tournent.
+2. Fusionnez quand tout est vert.
 
 Elle change elle-même ces numéros, à ne jamais modifier à la main :
 
@@ -57,6 +54,14 @@ Si le fichier manquait, le workflow `release` échoue, mais la version et le zip
 
 1. Ajoutez le fichier sur `main`.
 2. Relancez le job en échec dans les [actions du dépôt](https://github.com/trivoallan/mademoisellejeanne/actions/workflows/release.yml).
+
+## Remplacer la clé de l'application
+
+Faites-le si le job `release-please` ne peut plus obtenir son jeton, ou si la clé a pu fuiter.
+
+1. Ouvrez [vos applications GitHub](https://github.com/settings/apps), puis celle du dépôt.
+2. Générez une clé privée, et supprimez l'ancienne.
+3. Collez la nouvelle dans le secret `RELEASE_APP_PRIVATE_KEY` du dépôt.
 
 ## Voir aussi
 

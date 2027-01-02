@@ -217,6 +217,10 @@ deployment:
 
 - Commit `docs/releases/v<version>/highlights.md` to `main` before the release pull request is merged.
 
+### Une application GitHub pour les versions (local/ADR-0026-une-application-github-pour-les-versions)
+
+- Never print, copy or ask for the private key of the release app. Only the `release-please` job of `release.yml` reads it.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
