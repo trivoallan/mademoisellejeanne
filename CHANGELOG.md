@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.17.0...v0.18.0) (2027-01-02)
+
+
+### Nouveautés
+
+* donner au site l'adresse mademoiselle.incongru.org ([#260](https://github.com/trivoallan/mademoisellejeanne/issues/260)) ([ed1f6ec](https://github.com/trivoallan/mademoisellejeanne/commit/ed1f6ec954c28ad7601d94584bb011fe6ea89d65))
+
 ## [0.17.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.16.0...v0.17.0) (2027-01-02)
 
 
