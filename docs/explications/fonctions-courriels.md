@@ -4,7 +4,7 @@ Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boî
 
 ## Trier ce qui arrive
 
-À chaque topo, elle lit les nouveaux courriels, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+À chaque topo, elle lit [les nouveaux courriels](../guides/traiter-ses-courriels.md), leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 > **Jeanne :** « Le voisin du dessous demande d'où vient le parfum dans l'escalier. Les 41 publicités sont archivées. »
 

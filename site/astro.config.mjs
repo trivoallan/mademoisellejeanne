@@ -21,14 +21,14 @@ const DAILY = guides(
   'que-dire-a-jeanne',
   'programmer-un-topo',
   'repondre-et-corriger',
+  'traiter-ses-courriels',
   'gerer-ses-actions',
   'suivre-une-affaire',
   'faire-sa-revue',
   'vider-sa-boite',
   'vider-une-tres-grosse-boite',
-  'debloquer-jeanne',
-  'debrancher-jeanne',
 );
+const HELP = guides('debloquer-jeanne', 'debrancher-jeanne');
 const ADAPT = guides(
   'classer-par-theme',
   'dossier-existant',
@@ -44,7 +44,7 @@ const START = [
   ...menuOf('tutoriel'),
   ...guides('laisser-jeanne-agir'),
 ];
-const placed = new Set([...START, ...FEATURES, ...DAILY, ...ADAPT].map(({ slug }) => slug));
+const placed = new Set([...START, ...FEATURES, ...DAILY, ...ADAPT, ...HELP].map(({ slug }) => slug));
 // The pages of a folder that no list above names: a new page needs no line here.
 const others = (folder) => menuOf(folder).filter(({ slug }) => !placed.has(slug));
 
@@ -88,6 +88,7 @@ export default defineConfig({
         { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
         { label: 'Adapter Jeanne', items: ADAPT },
+        { label: 'En cas de besoin', items: HELP },
         { label: 'Comprendre', items: others('explications') },
         { label: 'Référence', items: menuOf('reference') },
       ].map((group) => ({ ...group, collapsed: true })),

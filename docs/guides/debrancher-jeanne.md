@@ -36,12 +36,6 @@ Les courriels archivés restent dans « Tous les messages ». Jeanne ne les reme
 > [!WARNING]
 > Supprimez en dernier le dossier privé : sans lui, une nouvelle installation repart de zéro.
 
-## Vérifier que tout est arrêté
-
-- Aucune tâche programmée ne nomme mademoisellejeanne.
-- Le plugin n'apparaît plus dans la liste de Claude.
-- Les connecteurs inutiles sont débranchés.
-
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
