@@ -16,7 +16,7 @@ Six pages courtes montrent [tout ce que Jeanne sait faire](https://github.com/tr
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne. Pour l'instant, laissez-la observer, comme au départ.
 >
-> **Version décrite : la 0.14.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
+> **Version décrite : la 0.14.1.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
 > Sinon, mettez le plugin à jour.
 
 ## Avant d'installer

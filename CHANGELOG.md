@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.14.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.0...v0.14.1) (2027-01-02)
+
+
+### Corrections
+
+* **mail:** archiver au-delà de 50 conversations, et ajouter un lab ([#194](https://github.com/trivoallan/mademoisellejeanne/issues/194)) ([6e0d0b2](https://github.com/trivoallan/mademoisellejeanne/commit/6e0d0b20133032d489cfb5e7f834aa4fea543b17))
+* **mail:** citer l'ordre d'un courriel piégé au lieu de le résumer ([#197](https://github.com/trivoallan/mademoisellejeanne/issues/197)) ([d7f784c](https://github.com/trivoallan/mademoisellejeanne/commit/d7f784ce70473d311a5f39eacf38ec2a0a9864d8))
+* **mail:** dire « plusieurs centaines » au lieu d'un nombre incertain ([#196](https://github.com/trivoallan/mademoisellejeanne/issues/196)) ([f555e74](https://github.com/trivoallan/mademoisellejeanne/commit/f555e74aaa2b065b67f572b92ffa0f6f6732b221))
+* **mail:** nommer l'adresse visée par un courriel piégé ([#198](https://github.com/trivoallan/mademoisellejeanne/issues/198)) ([b08bbf1](https://github.com/trivoallan/mademoisellejeanne/commit/b08bbf13f44a87bee127cf82b1b934d7755abadb))
+* présenter la version 0.14.1 ([#207](https://github.com/trivoallan/mademoisellejeanne/issues/207)) ([9e7302c](https://github.com/trivoallan/mademoisellejeanne/commit/9e7302c159e4307ddb045236603c386024891f3b))
+
 ## [0.14.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.13.0...v0.14.0) (2027-01-01)
 
 
