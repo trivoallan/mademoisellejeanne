@@ -28,7 +28,7 @@ Jeanne est une méthode de travail. Vous la confiez à une IA\*, qui s'occupe al
 
 Deux services sont en option : Trello, si vous y suivez déjà vos actions, et YNAB, pour comparer un budget à vos échéances.
 
-L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce que l'IA lit chez vous. Si vous [débranchez Jeanne](../guides/debrancher-jeanne.md), vos courriels, vos papiers et ses notes vous restent.
+L'auteur de Jeanne publie la méthode, gratuitement, et raconte [pourquoi](pourquoi-jeanne.md). Il ne reçoit rien de ce que l'IA lit chez vous. Si vous [débranchez Jeanne](../guides/debrancher-jeanne.md), vos courriels, vos papiers et ses notes vous restent.
 
 Si elle vous tente, lisez d'abord [les risques à connaître](avant-d-installer.md).
 

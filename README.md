@@ -12,7 +12,7 @@ Voici ce que vous recevez quand Jeanne vous fait un topo :
 > - Électricité : facture classée, 84 € à payer le 15.
 > - Boîte de réception : 41 publicités archivées.
 
-Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
+Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md), et [pourquoi elle existe](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/pourquoi-jeanne.md).
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'agit pour de bon que depuis le 1er janvier 2027, chez une seule personne.
 >
