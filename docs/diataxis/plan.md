@@ -46,7 +46,7 @@ Deux coupures comptent pour la documentation :
 | Liens | Un fichier absent fait échouer la construction. Une ancre fausse, non |
 | Contrôles | `mise run check` : tests, Vale, site, ADR |
 | Règles | 400 mots, 25 mots par phrase, deux encarts au plus, un dialogue par guide |
-| Exemples | « Installer Jeanne » suit le cambrioleur, le tutoriel les trois frères (ADR-0029, des exemples qui racontent une histoire) |
+| Exemples | « Accueillir Jeanne » suit le cambrioleur, le tutoriel les trois frères (ADR-0029, des exemples qui racontent une histoire) |
 
 ## Existing Documentation
 
@@ -117,7 +117,7 @@ Excludes: les consignes
 | --- | --- | --- |
 | Comprendre | Qui fait quoi autour de Jeanne | Il sait qui lit ses courriels |
 | Décider | Les risques à connaître | Il accepte les risques, ou renonce |
-| Installer | Installer Jeanne | Le plugin est là |
+| Installer | Accueillir Jeanne | Le plugin est là |
 | Premier succès | Votre premier bonjour | Sa boîte est plus légère |
 | Deuxième succès | Votre premier topo | Il a lu un topo et répondu à une question |
 | Confier | Laisser Jeanne agir | Jeanne change ce qu'elle annonce |
@@ -129,7 +129,7 @@ Le lecteur peut s'arrêter après chaque page. C'est aussi ce que Jeanne lui dit
 ```text
 Task group: Installer
 User goal: avoir Jeanne dans Claude, et la garder à jour
-Likely documents: Installer Jeanne
+Likely documents: Accueillir Jeanne
 Related reference: aucune
 Related explanation: Les risques à connaître
 
@@ -153,7 +153,7 @@ Rien à créer. Les pages de la section renvoient à « Ce que Jeanne lit, chang
 | Action | Pages |
 | --- | --- |
 | Garder | Qui fait quoi, Les risques à connaître, Laisser Jeanne agir |
-| Raccourcir | Installer Jeanne |
+| Raccourcir | Accueillir Jeanne |
 | Couper en deux | Votre première journée avec Jeanne |
 | Déplacer dans le menu | Jeanne en situation |
 | Compléter d'une phrase | Ce que Jeanne sait faire |
@@ -168,7 +168,7 @@ Rien à créer. Les pages de la section renvoient à « Ce que Jeanne lit, chang
 Commencer
   - Qui fait quoi autour de Jeanne
   - Les risques à connaître
-  - Installer Jeanne
+  - Accueillir Jeanne
   - Votre premier bonjour (nouveau)
   - Votre premier topo (ex « Votre première journée avec Jeanne »)
   - Laisser Jeanne agir
@@ -208,14 +208,14 @@ Contents:
 Depends on:
   - Qui fait quoi autour de Jeanne
 Related documents:
-  - Installer Jeanne
+  - Accueillir Jeanne
   - Modes et outils à bloquer
 Priority: Required
 Status: Existing
 ```
 
 ```text
-Title: Installer Jeanne
+Title: Accueillir Jeanne
 Path: Commencer, 3
 File: docs/guides/installer-jeanne.md
 Diátaxis classification: how-to
@@ -257,7 +257,7 @@ Contents:
   - 4. Vérifiez dans Gmail
   - Arrêtez-vous là, ou continuez
 Depends on:
-  - Installer Jeanne
+  - Accueillir Jeanne
 Related documents:
   - Faire le Grand Tri
   - Votre premier topo
@@ -350,7 +350,7 @@ Diátaxis classification: explanation
 Purpose: résumer les six familles, et ouvrir la voie vers l'installation
 Contents:
   - la liste, inchangée
-  - une phrase vers « Les risques à connaître » et « Installer Jeanne »
+  - une phrase vers « Les risques à connaître » et « Accueillir Jeanne »
 Depends on:
   - rien
 Related documents:
@@ -388,7 +388,7 @@ Avant d'écrire, lisez le guide de voix, `.claude/brand-voice-guidelines.md`, et
 - [ ] Retirez l'étape « Demandez où en est une affaire ». « Suivre une affaire » en parle déjà. Vérifiez que la réplique du ramoneur ne manque à aucune autre page.
 - [ ] Remplacez la liste « La suite » par deux liens, placés dans les phrases de « Demain ».
 
-#### Tâche 3 : « Installer Jeanne »
+#### Tâche 3 : « Accueillir Jeanne »
 
 - [ ] Retirez « 3. Dire bonjour », « 4. Installer la suite » et la phrase sur l'installation interrompue.
 - [ ] Étape 1 : Gmail seul. Les quatre autres connecteurs passent dans « Votre premier topo ».
@@ -399,7 +399,7 @@ Avant d'écrire, lisez le guide de voix, `.claude/brand-voice-guidelines.md`, et
 #### Tâche 4 : le menu et l'entrée
 
 - [ ] Dans `site/astro.config.mjs`, passez `jeanne-en-situation` de `START` à la fin de `FEATURES`.
-- [ ] À la fin de « Ce que Jeanne sait faire », ajoutez une phrase, à ajuster : « Si elle vous tente, lisez [ce que vous lui confiez](avant-d-installer.md), puis [installez-la](../guides/installer-jeanne.md). »
+- [ ] À la fin de « Ce que Jeanne sait faire », ajoutez une phrase, à ajuster : « Si elle vous tente, lisez [ce que vous lui confiez](avant-d-installer.md), puis [accueillez-la](../guides/installer-jeanne.md). »
 - [ ] Ne touchez pas à l'accueil.
 
 #### Tâche 5 : vérifier

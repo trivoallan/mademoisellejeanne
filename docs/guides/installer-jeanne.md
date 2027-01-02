@@ -1,4 +1,4 @@
-# Installer Jeanne
+# Accueillir Jeanne
 
 Rien ne changera dans vos courriels : Jeanne commence par observer.
 
