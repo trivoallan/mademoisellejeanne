@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { defineCollection } from 'astro:content';
 import { glob, type Loader } from 'astro/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
-import { FOLDERS, HOME, slugOf, typeset } from './pages.mjs';
+import { FOLDERS, HOME, slugOf, summaryOf, typeset } from './pages.mjs';
 
 const pages = glob({
   base: '..',
@@ -16,16 +16,18 @@ const banner = released && {
   content: `Ces pages décrivent la prochaine version de Jeanne. <a href="${released}">Lire celles de la version publiée</a>.`,
 };
 
-// The title is the page's first heading, so that no page
-// needs a frontmatter. Only the home page has one.
+// The title is the page's first heading and its description the first paragraph,
+// so that no page needs a frontmatter. Only the home page has one.
 const loader: Loader = {
   name: 'repository-pages',
   load: (context) =>
     pages.load({
       ...context,
       parseData: async (entry) => {
-        const title = /^# (.+)$/m.exec(await readFile(entry.filePath!, 'utf8'))?.[1];
-        return context.parseData({ ...entry, data: { title: title && typeset(title), ...(banner && { banner }), ...entry.data } });
+        const markdown = await readFile(entry.filePath!, 'utf8');
+        const title = /^# (.+)$/m.exec(markdown)?.[1];
+        const data = { title: title && typeset(title), description: summaryOf(markdown) };
+        return context.parseData({ ...entry, data: { ...data, ...(banner && { banner }), ...entry.data } });
       },
     }),
 };
