@@ -29,7 +29,7 @@ J'ai vingt minutes.
 Je suis dans le train.
 ```
 
-Elle propose [trois actions au plus](faire-sa-revue.md#savoir-quoi-faire-maintenant), faisables là où vous êtes.
+Elle propose [trois actions au plus](gerer-ses-actions.md#savoir-quoi-faire-maintenant), faisables là où vous êtes.
 
 ## J'attends une réponse
 
@@ -67,7 +67,7 @@ Elle l'ajoute à [vos actions](gerer-ses-actions.md).
 Remets ça à plus tard.
 ```
 
-L'envie quitte la liste du moment. [La première revue du mois](faire-sa-revue.md#remettre-une-envie-à-plus-tard) vous la rappelle.
+L'envie quitte la liste du moment. [La première revue du mois](gerer-ses-actions.md#remettre-une-envie-à-plus-tard) vous la rappelle.
 
 ```text wrap
 Laisse tomber le devis.

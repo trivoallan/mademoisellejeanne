@@ -19,17 +19,25 @@ Au prochain topo, Jeanne la reformule et la complète. Elle montre vos mots à c
 
 > **Jeanne :** « Vous avez écrit « trou mur ». J'ai noté : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
 
+## Savoir quoi faire maintenant
+
+Dites « j'ai vingt minutes », « je suis dans le train » ou « je n'ai plus d'énergie ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.
+
 ## Avancer ou écarter une action
 
 1. Ouvrez la feuille et changez la case de l'état.
 2. Pour écarter une action, choisissez l'état « classé ». Ne supprimez pas la ligne : Jeanne pourrait reproposer l'action.
 3. Corrigez les autres cases si besoin. Écrivez les dates comme `2030-01-07`.
 
-Pour une envie sans date, choisissez l'état « plus tard » : voir [la revue de la semaine](faire-sa-revue.md).
-
 La colonne « Notes » est à vous : Jeanne la lit et n'y écrit jamais.
 
 Jeanne relève vos changements au prochain topo. Rien ne vous prévient d'une échéance entre deux topos.
+
+## Remettre une envie à plus tard
+
+« Changer d'appartement » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « plus tard » dans la feuille.
+
+[La première revue du mois](faire-sa-revue.md) vous la rappelle. Après six mois, Jeanne demande une fois si vous la gardez.
 
 ## Choisir Trello à la place
 
