@@ -24,9 +24,6 @@ Chaque affaire endormie finit par un choix : relancer, attendre une date, remett
 
 Une fois par mois, elle relit ce que vous avez remis à plus tard. Une envie n'a pas d'échéance : inutile d'y revenir chaque semaine.
 
-> [!NOTE]
-> La revue n'a pas encore servi pour de vrai.
-
 ## Et si vous en sautez un
 
 Le retard se rattrape :

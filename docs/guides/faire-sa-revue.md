@@ -2,9 +2,6 @@
 
 Le topo dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe que si vous laissez Jeanne agir.
 
-> [!NOTE]
-> Cette revue n'a pas encore servi pour de vrai.
-
 ## Répondre à la revue
 
 Elle suit le premier topo à partir du vendredi. Jeanne compte vos affaires ouvertes et dit ce qu'il faut préparer pour les deux semaines à venir. Puis elle montre une carte par affaire sans mouvement depuis deux semaines.

@@ -2,9 +2,6 @@
 
 Six problèmes concrets, et ce que Jeanne en dit.
 
-> [!NOTE]
-> Les situations, les montants et les réponses sont inventés. Aucune de ces scènes n'a encore été jouée telle quelle.
-
 ## Trois semaines sans ouvrir sa boîte
 
 Votre frère ne sort plus de sa chambre, et vous avez eu d'autres soucis que vos courriels : 412 non lus.

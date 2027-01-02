@@ -4,9 +4,6 @@ Une action est une chose précise à faire, comme relancer le serrurier. Son dev
 
 Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au topo suffit.
 
-> [!NOTE]
-> Cette feuille n'a pas encore servi pour de vrai.
-
 ## Noter une action entre deux topos
 
 Choisissez le plus simple :

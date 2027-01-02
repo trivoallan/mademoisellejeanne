@@ -52,8 +52,7 @@ Un arrêt ne dit rien de Jeanne. Il signale une limite atteinte, ou une recherch
 
 Inventez tous les courriels.
 
-> [!NOTE]
-> Le lab ne remplace ni une vraie personne, ni un essai dans claude.ai. Il tourne dans Claude Code, et accorde d'avance toutes les demandes de Claude.
+Le lab ne remplace ni une vraie personne, ni un essai dans claude.ai. Il tourne dans Claude Code, et accorde d'avance toutes les demandes de Claude.
 
 ## Voir aussi
 
