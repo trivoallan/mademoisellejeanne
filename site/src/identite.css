@@ -1,0 +1,122 @@
+/* What makes every page Jeanne's: the letters of her name, and her red in place
+   of Starlight's blue. The colours of the home page alone are in accueil.css.
+   In no @layer, like steps.css. */
+
+/* Federo, by Cyreal, SIL Open Font License 1.1: accueil/OFL.txt. */
+@font-face {
+  font-family: 'Federo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./accueil/federo-latin-400-normal.woff2') format('woff2');
+}
+
+/* Two arabesques of Noto Sans Symbols 2, which few computers have. SIL Open Font
+   License 1.1: ornement/OFL.txt. */
+@font-face {
+  font-family: 'Arabesques';
+  font-display: block;
+  src: url('./ornement/noto-sans-symbols-2-arabesques.woff2') format('woff2');
+}
+
+:root {
+  --jeanne-letters: 'Federo', 'Trebuchet MS', sans-serif;
+  --jeanne-red: #bf2f3c;
+  --jeanne-red-deep: #9f2431;
+  --sl-color-accent-low: #3a1217;
+  --sl-color-accent: var(--jeanne-red);
+  --sl-color-accent-high: #f08a90;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f9dcdd;
+  --sl-color-accent: var(--jeanne-red-deep);
+  --sl-color-accent-high: #5a1119;
+}
+/* A brown close to black, to match the photo of the home page, in place of Starlight's
+   blue grey. The light theme keeps Starlight's white. */
+:root[data-theme='dark'] {
+  --sl-color-gray-2: #e2d5cf;
+  --sl-color-gray-3: #cdbfbc;
+  --sl-color-gray-5: #46353a;
+  --sl-color-gray-6: #251b1e;
+  --sl-color-black: #1a1315;
+  --sl-color-bg-nav: #1a1315;
+  --sl-color-bg-sidebar: #1a1315;
+  --sl-color-hairline: #46353a;
+  --sl-color-hairline-shade: #46353a;
+}
+/* Titles, as on the home page, those of the menus included. The text, its headings and
+   the links of the menus keep the font of the home's text. */
+.site-title,
+.sidebar-content .large,
+starlight-toc h2,
+.content-panel h1,
+.pagination-links .link-title {
+  font-family: var(--jeanne-letters);
+  font-weight: 400;
+}
+/* One size for her name, on every page and every screen. */
+.site-title {
+  font-size: 1.5rem;
+}
+.sidebar-content .large,
+starlight-toc h2 {
+  font-size: 1.25rem;
+}
+
+/* What Jeanne and the reader say to each other, as in the script of a play: no frame,
+   and the names in red. */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border: 0;
+  padding: 0 0 0 calc(3 * var(--grid));
+  color: var(--sl-color-white);
+}
+.sl-markdown-content blockquote strong:not(:where(.not-content *)) {
+  color: var(--sl-color-text-accent);
+}
+
+/* The title of a page, centred over its text. The home page keeps its own on the left. */
+:root:not([data-has-hero]) .content-panel h1 {
+  text-align: center;
+  text-wrap: balance;
+}
+/* An arabesque under it. Screen readers skip it. */
+:root:not([data-has-hero]) .content-panel h1::after {
+  content: '\1F65A\1F658';
+  content: '\1F65A\1F658' / '';
+  display: block;
+  margin-top: var(--grid);
+  font: 400 2.25rem / 2.5rem 'Arabesques';
+  color: var(--sl-color-text-accent);
+}
+
+/* Links in the text. The underline stays, since colour alone does not mark a link, but
+   thin, pale and clear of the letters. The cards of the home page are not text. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-card *)) {
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.25em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-card *)) {
+  text-decoration-color: currentColor;
+}
+/* Paler than the accent, which is hard to read in small letters on black. */
+:where(:root[data-theme='dark']) .sl-markdown-content a:not(:where(.not-content *, .sl-link-card *, :hover)) {
+  color: #fbcfd1;
+}
+
+/* The button of the home page, in a page. pages.mjs sets the class. */
+.sl-markdown-content .jeanne-button {
+  margin-top: calc(4 * var(--grid));
+}
+.sl-markdown-content .jeanne-button a:not(:where(.not-content *)) {
+  display: inline-block;
+  border-radius: 999rem;
+  padding: calc(2 * var(--grid)) calc(3 * var(--grid));
+  background: var(--jeanne-red);
+  color: #fff;
+  font-weight: 400;
+  text-decoration: none;
+}
+.sl-markdown-content .jeanne-button a:not(:where(.not-content *)):hover {
+  background: var(--jeanne-red-deep);
+}

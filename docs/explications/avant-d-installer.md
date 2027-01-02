@@ -1,42 +1,42 @@
-# Avant d'installer
+# Les risques à connaître
 
-Jeanne vous demande beaucoup de confiance. Cette page vous aide à décider si elle la mérite.
+Jeanne vous demande beaucoup de confiance.
 
 ## L'essentiel
 
-- Jeanne lit vos mails, votre agenda et vos pièces. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google dans Antigravity.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence à blanc, et vous seul la faites passer en `live`.
-- Elle a pour règle de ne rien envoyer, partager ni supprimer. Seul le blocage de ces outils, que vous réglez dans Claude, l'en empêche vraiment.
+- Elle commence par observer, et vous seul décidez de la laisser agir.
+- Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.
 - Elle se trompe parfois. C'est un logiciel expérimental.
 
 ## Elle lit beaucoup et change peu
 
-Pour repérer ce qui traîne, il faut tout regarder. Les limites de ce que Jeanne lit sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout votre compte.
+Pour repérer ce qui traîne, il faut tout regarder. Les limites de [ce que Jeanne lit](../reference/donnees.md) sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout votre compte.
 
-Le vrai pari porte donc sur la lecture. Si vous ne voulez pas que Claude lise vos mails, Jeanne n'est pas pour vous.
+Si vous ne voulez pas que Claude lise vos courriels, Jeanne n'est pas pour vous.
 
-## Ses limites sont des consignes
+## Ses limites sont surtout des consignes
 
-Jeanne suit des règles écrites. Aucun programme ne vérifie qu'elle les respecte, même à blanc. Deux choses réduisent le risque :
+Jeanne suit des règles écrites. Un [garde-fou](../reference/modes-et-garde-fou.md#garde-fou) refuse les envois, les partages et les suppressions, mais il ne tourne pas partout et ne voit pas tout. Ailleurs, aucun programme ne vérifie qu'elle les respecte. Deux choses réduisent alors le risque :
 
-- **Bloquer les outils** qui envoient, partagent ou suppriment. Claude les refuse alors, quoi que Jeanne décide. [La liste et ses limites](../reference/modes-et-garde-fou.md) tiennent en une page.
-- **Garder l'accord demandé par Claude** avant une action sensible. En mode Auto, Claude peut s'en passer.
+- **Garder l'accord demandé par Claude** avant chaque action. En mode Auto, ou pour un outil réglé sur « Toujours autoriser », Claude peut s'en passer.
+- **Bloquer les outils** qui envoient, partagent ou suppriment, avant de la laisser agir. Claude les refuse alors, quoi que Jeanne décide. Voyez [comment faire](../guides/bloquer-les-outils.md).
 
-Un mail peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, seuls les outils bloqués l'arrêtent.
+Un courriel peut contenir des instructions destinées à Claude. Jeanne a pour règle de les citer sans les suivre. Si elle se laisse tromper, il reste le garde-fou s'il tourne, votre refus quand Claude demande, et les outils bloqués.
 
-Rien n'empêche non plus de mal lire une date. C'est la raison du départ à blanc : vous jugez son travail avant qu'il ait des effets.
+Rien n'empêche non plus de mal lire une date. C'est pourquoi elle observe d'abord : vous jugez son travail avant qu'il ait des effets.
 
-## Vos mails parlent aussi d'autres gens
+## Vos courriels parlent aussi d'autres gens
 
-Vos correspondants n'ont rien demandé. Si vous partagez le dossier des pièces, les autres voient ce qu'elle y dépose.
+Vos correspondants n'ont rien demandé. Jeanne note dans votre dossier privé les coordonnées de ceux qui ont une affaire en cours avec vous. Si vous partagez le dossier des papiers, les autres voient ce qu'elle y dépose.
 
 > [!WARNING]
 > N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.
 
-## Un passage programmé travaille sans vous
+## Un topo programmé travaille sans vous
 
-C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque passage.
+Personne n'est là pour l'arrêter. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez [vous en passer](../guides/programmer-un-topo.md#décider-si-vous-le-programmez) et demander chaque topo vous-même.
 
 ## Sans garantie
 
@@ -44,10 +44,3 @@ Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Elle 
 
 > [!WARNING]
 > Ne comptez pas sur elle seule pour une échéance lourde de conséquences : impôts, justice, santé, loyer.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md), en détail
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Installer Jeanne](../guides/installer-jeanne.md)
-- [Accueil](../../README.md)

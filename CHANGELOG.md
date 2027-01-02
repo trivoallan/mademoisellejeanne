@@ -1,5 +1,70 @@
 # Changelog
 
+## [0.16.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.15.0...v0.16.0) (2027-01-02)
+
+
+### Nouveautés
+
+* donner des liens directs et renvoyer à la documentation ([#237](https://github.com/trivoallan/mademoisellejeanne/issues/237)) ([5f5f0c4](https://github.com/trivoallan/mademoisellejeanne/commit/5f5f0c4083905f98d89ee31708382f4bf43675a6))
+* **now:** répondre à « et maintenant ? » ([#235](https://github.com/trivoallan/mademoisellejeanne/issues/235)) ([470d0d3](https://github.com/trivoallan/mademoisellejeanne/commit/470d0d37a2bf6a9e6770a886dab81a9a97ae4766))
+* refuser les envois et les suppressions par un garde-fou ([#239](https://github.com/trivoallan/mademoisellejeanne/issues/239)) ([ff20792](https://github.com/trivoallan/mademoisellejeanne/commit/ff20792e1f8654fd2fc95eff6bf3f41062a1f776))
+* suivre les affaires par personne ([#242](https://github.com/trivoallan/mademoisellejeanne/issues/242)) ([86ba682](https://github.com/trivoallan/mademoisellejeanne/commit/86ba682c2a5c1f267e5e05f33b39862ef930f125))
+
+
+### Corrections
+
+* **guardrails:** relire le mode quand on demande de réessayer ([#238](https://github.com/trivoallan/mademoisellejeanne/issues/238)) ([4f0faa0](https://github.com/trivoallan/mademoisellejeanne/commit/4f0faa0c43c114aefb16299e8cf4555c4e0e40d0))
+
+## [0.15.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.1...v0.15.0) (2027-01-02)
+
+
+### Nouveautés
+
+* présenter la version 0.15.0 ([#233](https://github.com/trivoallan/mademoisellejeanne/issues/233)) ([9531342](https://github.com/trivoallan/mademoisellejeanne/commit/9531342e52a8a6e7715f5e8eaa2fc89c7db52dcd))
+
+## [0.14.1](https://github.com/trivoallan/mademoisellejeanne/compare/v0.14.0...v0.14.1) (2027-01-02)
+
+
+### Corrections
+
+* **mail:** archiver au-delà de 50 conversations, et ajouter un lab ([#194](https://github.com/trivoallan/mademoisellejeanne/issues/194)) ([6e0d0b2](https://github.com/trivoallan/mademoisellejeanne/commit/6e0d0b20133032d489cfb5e7f834aa4fea543b17))
+* **mail:** citer l'ordre d'un courriel piégé au lieu de le résumer ([#197](https://github.com/trivoallan/mademoisellejeanne/issues/197)) ([d7f784c](https://github.com/trivoallan/mademoisellejeanne/commit/d7f784ce70473d311a5f39eacf38ec2a0a9864d8))
+* **mail:** dire « plusieurs centaines » au lieu d'un nombre incertain ([#196](https://github.com/trivoallan/mademoisellejeanne/issues/196)) ([f555e74](https://github.com/trivoallan/mademoisellejeanne/commit/f555e74aaa2b065b67f572b92ffa0f6f6732b221))
+* **mail:** nommer l'adresse visée par un courriel piégé ([#198](https://github.com/trivoallan/mademoisellejeanne/issues/198)) ([b08bbf1](https://github.com/trivoallan/mademoisellejeanne/commit/b08bbf13f44a87bee127cf82b1b934d7755abadb))
+* présenter la version 0.14.1 ([#207](https://github.com/trivoallan/mademoisellejeanne/issues/207)) ([9e7302c](https://github.com/trivoallan/mademoisellejeanne/commit/9e7302c159e4307ddb045236603c386024891f3b))
+
+## [0.14.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.13.0...v0.14.0) (2027-01-01)
+
+
+### Nouveautés
+
+* parler d'affaires, de papiers et de courriels ([#190](https://github.com/trivoallan/mademoisellejeanne/issues/190)) ([df7c2df](https://github.com/trivoallan/mademoisellejeanne/commit/df7c2dfaecb15cb58bf1b5b40237b93d9a1fc041))
+
+## [0.13.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.12.0...v0.13.0) (2027-01-01)
+
+
+### Nouveautés
+
+* accueillir qui revient, et éviter que la boîte se remplisse ([#182](https://github.com/trivoallan/mademoisellejeanne/issues/182)) ([47b6360](https://github.com/trivoallan/mademoisellejeanne/commit/47b63600584e3a581177c5b106f3ceb72ee9cf5b)), refs [#178](https://github.com/trivoallan/mademoisellejeanne/issues/178) [#179](https://github.com/trivoallan/mademoisellejeanne/issues/179)
+* ajouter une feuille qui compte et vide les très grosses boîtes ([#177](https://github.com/trivoallan/mademoisellejeanne/issues/177)) ([51e10c8](https://github.com/trivoallan/mademoisellejeanne/commit/51e10c87a84d511f1e57871451c266e1f431ad56))
+* dire « faire le point » au lieu de « faire un passage » ([#171](https://github.com/trivoallan/mademoisellejeanne/issues/171)) ([f3cb8a9](https://github.com/trivoallan/mademoisellejeanne/commit/f3cb8a9c6e512178950dea4db65f2a450ec93715))
+* dire « laisser Jeanne agir » au lieu de « passer en live » ([#173](https://github.com/trivoallan/mademoisellejeanne/issues/173)) ([a4a6322](https://github.com/trivoallan/mademoisellejeanne/commit/a4a632241444f2f355f4566278159d0bff8c58c0))
+
+## [0.12.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.11.0...v0.12.0) (2027-01-01)
+
+
+### Nouveautés
+
+* accueillir un nouvel utilisateur sur un simple bonjour ([#157](https://github.com/trivoallan/mademoisellejeanne/issues/157)) ([e596109](https://github.com/trivoallan/mademoisellejeanne/commit/e596109c636f877dd46f1f5fb22bbc8e5a644acc))
+* alléger la première installation de Jeanne ([#154](https://github.com/trivoallan/mademoisellejeanne/issues/154)) ([f7d5fb7](https://github.com/trivoallan/mademoisellejeanne/commit/f7d5fb7ee78eb639f2598ef90ee260adef4d4242))
+* dire ce qui se passe pendant le premier échange ([#170](https://github.com/trivoallan/mademoisellejeanne/issues/170)) ([6d36149](https://github.com/trivoallan/mademoisellejeanne/commit/6d361495a0887c2777098b7064ca6d3d0588f06e))
+
+
+### Corrections
+
+* annoncer l'ordinateur avant de proposer le grand tri ([#158](https://github.com/trivoallan/mademoisellejeanne/issues/158)) ([b5389ab](https://github.com/trivoallan/mademoisellejeanne/commit/b5389abd16f48e665c58740741d2e91dbad49440))
+* **pass:** écarter les affaires éteintes de la recherche d'oublis ([#155](https://github.com/trivoallan/mademoisellejeanne/issues/155)) ([42526d3](https://github.com/trivoallan/mademoisellejeanne/commit/42526d3c35be106b14f5be675c20c7accb42adb4))
+
 ## [0.11.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.10.0...v0.11.0) (2027-01-01)
 
 

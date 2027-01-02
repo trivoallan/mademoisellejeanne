@@ -1,0 +1,71 @@
+{
+  "settings": {
+    "mode": "setup",
+    "language": "",
+    "timezone": "",
+    "calendar": "",
+    "mail.labels.today": "Sort/Today",
+    "mail.labels.todo": "Sort/To do",
+    "mail.labels.follow_up": "Sort/Follow up",
+    "mail.labels.ideas": "Sort/Ideas",
+    "mail.labels.review": "Sort/Review",
+    "mail.draft_label": "assistant",
+    "drive.name": "",
+    "drive.url": "",
+    "files.journal": "",
+    "files.rules": "",
+    "files.dry_runs": "",
+    "tabs.actions": "Actions",
+    "actions.triage": "To sort",
+    "actions.scheduled": "Waiting for a date",
+    "actions.todo": "To do",
+    "actions.waiting": "Waiting for someone",
+    "actions.done": "Done",
+    "actions.someday": "Someday",
+    "actions.closed": "Closed",
+    "tabs.boards": "Boards",
+    "tabs.index": "Index",
+    "tabs.wanted": "Wanted",
+    "tabs.passes": "Passes",
+    "tabs.closures": "Closures",
+    "tabs.flows": "Flows",
+    "tabs.months": "Months",
+    "tabs.themes": "Themes",
+    "tabs.accounts": "Accounts",
+    "tabs.reviews": "Reviews",
+    "tabs.people": "People"
+  },
+  "trello": false,
+  "boards": [
+    {
+      "name": "",
+      "url": "",
+      "scope": "everything",
+      "triage": "To sort",
+      "scheduled": "Waiting for a date",
+      "todo": "To do",
+      "waiting": "Waiting for someone",
+      "done": "Done",
+      "someday": "Someday"
+    }
+  ],
+  "accounts": [],
+  "titles": {
+    "settings": "Settings"
+  },
+  "headers": {
+    "settings": ["Setting", "Value"],
+    "actions": ["Action", "State", "Date", "Theme", "Done when", "Context", "Notes", "Created on", "Last seen", "Moved on", "With"],
+    "boards": ["Name", "Link", "Scope", "Triage", "Scheduled", "To do", "Waiting", "Done", "Someday"],
+    "index": ["Document", "Date", "What it established", "State", "Note"],
+    "wanted": ["Document", "Why it is needed", "Who has it"],
+    "passes": ["Date"],
+    "closures": ["Date", "Proposed", "Accepted"],
+    "flows": ["Flow", "Document", "Document due", "Payment due", "Amount", "Source", "Budget cell", "Budget label"],
+    "months": ["Month", "Closed on", "Found", "Still missing"],
+    "themes": ["Theme", "Subject", "State", "Label", "Folder"],
+    "accounts": ["Account", "Use", "Since", "Folder"],
+    "reviews": ["Date", "Shown", "Left"],
+    "people": ["Name", "Role", "Addresses", "Phone", "Contact", "Kept on"]
+  }
+}

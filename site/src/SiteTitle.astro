@@ -1,0 +1,40 @@
+---
+// The site's name, and beside it the released version, which leads to what it
+// changed. Under next/ there is no number: the banner says what the pages are.
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import { REPOSITORY } from './pages.mjs';
+
+// build-channels.sh gives the tag of the release, or `main`.
+const tag = /^v\d/.test(process.env.SITE_REF ?? '') ? process.env.SITE_REF : undefined;
+const version = tag?.slice(1);
+---
+
+<Default />
+{
+  version && (
+    <a class="version" href={`${REPOSITORY}/releases/tag/${tag}`} aria-label={`Version ${version} : voir les nouveautés`}>
+      {version}
+    </a>
+  )
+}
+
+<style>
+  .version {
+    flex-shrink: 0;
+    align-self: center;
+    margin-inline-start: 0.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .version:hover {
+    color: var(--sl-color-white);
+    text-decoration: underline;
+  }
+  /* On a phone, the name would lose its last letter to the number. */
+  @media (max-width: 30rem) {
+    :global(.site-title:has(+ .version)) {
+      font-size: var(--sl-text-base);
+    }
+  }
+</style>

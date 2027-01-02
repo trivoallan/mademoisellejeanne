@@ -2,7 +2,7 @@ import unittest
 
 from helpers import boards, settings
 from shared import cell
-from settings import due, read_accounts, read_boards, read_flows, read_months, read_settings, read_themes
+from settings import due, read_accounts, read_boards, read_flows, read_months, read_people, read_settings, read_themes
 
 
 class Settings(unittest.TestCase):
@@ -21,6 +21,11 @@ class Settings(unittest.TestCase):
                      "files.journal is missing"):
             self.assertIn(text, found)
         self.assertEqual(len(found.splitlines()), 6)
+
+    def test_the_mode_in_french_or_in_english(self):
+        for written, mode in (("observer", "dry-run"), ("agir", "live"), ("Agir", "live"), ("dry-run", "dry-run"), ("live", "live")):
+            values, errors, _ = read_settings(settings(mode=written))
+            self.assertEqual((values["mode"], errors), (mode, []), written)
 
     def test_an_empty_optional_setting_is_an_error(self):
         self.assertIn("mail.since is empty", self.errors(settings(mail__since="")))
@@ -121,6 +126,19 @@ class Settings(unittest.TestCase):
                      "folder is not the link"):
             self.assertIn(text, errors)
         self.assertIn("header line", read_themes([home])[1][0])
+
+    def test_people(self):
+        head = ["Name", "Role", "Addresses", "Phone", "Contact", "Kept on"]
+        manager = ["Canal", "building manager", "Desk@canal.example, keys@canal.example"]
+        people, errors, warnings = read_people([head, manager, [], ["Town hall", "", "", "", "", "2030-01-01"]])
+        self.assertEqual((errors, warnings), ([], []))
+        self.assertEqual([p["addresses"] for p in people], [["desk@canal.example", "keys@canal.example"], []])
+        self.assertEqual(people[1]["kept"], "2030-01-01")
+        self.assertEqual(read_people([head]), ([], [], []))
+        warnings = "\n".join(read_people([head, manager, ["canal"], ["Other", "", "keys@canal.example"], ["", "x"]])[2])
+        for text in ("'canal' is on two lines", "'keys@canal.example' is on two lines", "has no name"):
+            self.assertIn(text, warnings)
+        self.assertIn("header line", read_people([manager])[1][0])
 
     def test_boards(self):
         found, errors = read_boards(boards())

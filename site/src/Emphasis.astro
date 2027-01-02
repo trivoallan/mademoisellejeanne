@@ -1,0 +1,6 @@
+---
+// Gives its tag back to each escaped <em> of what it holds. See Hero.astro.
+const html = (await Astro.slots.render('default')).replace(/&lt;(\/?)em&gt;/g, '<$1em>');
+---
+
+<Fragment set:html={html} />

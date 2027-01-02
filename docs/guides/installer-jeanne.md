@@ -1,56 +1,54 @@
-# Installer Jeanne
+# Jeanne s'installe
 
-Ce guide branche vos comptes, ajoute le plugin et lance l'installation. Rien ne changera dans vos mails : Jeanne commence à blanc.
-
-Vous préférez Gemini ? Suivez [Installer Jeanne dans Antigravity](installer-dans-antigravity.md).
-
-Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
+Ce guide installe Jeanne dans Claude. Pour Gemini, suivez [Jeanne s'installe dans Antigravity](installer-dans-antigravity.md). Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 
 - avoir 18 ans, l'âge que demande Claude ;
-- un compte Claude. Un compte gratuit devrait suffire, mais personne ne l'a encore essayé ;
-- un compte Google.
+- un compte Claude ;
+- un compte Google ;
+- un ordinateur, pour l'installation et le premier bonjour.
 
-## 1. Brancher les connecteurs
+## 1. Brancher Gmail
 
-Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
+Un connecteur ouvre à Claude un de vos comptes, comme Gmail.
 
-## 2. Bloquer les outils dangereux
+Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail. Il suffit pour faire connaissance.
 
-Dans la même page, ouvrez chaque connecteur et bloquez les outils qui envoient, partagent ou suppriment. [La liste est ici](../reference/modes-et-garde-fou.md#outils-à-bloquer). Claude ne pourra plus s'en servir, même dans vos autres conversations.
+## 2. Ajouter le plugin
 
-## 3. Ajouter le plugin
+Un plugin apprend à Claude une façon de travailler : ici, celle de Jeanne. Une marketplace est l'adresse où Claude le trouve et cherche ses mises à jour.
 
-**Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
+1. Ouvrez [les réglages de Claude](https://claude.ai/customize), puis *Plugins*.
+2. Choisissez d'ajouter une marketplace, depuis un dépôt.
+3. Collez cette adresse, puis validez :
 
-```text
-https://github.com/trivoallan/mademoisellejeanne
-```
+   ```text
+   https://github.com/trivoallan/mademoisellejeanne
+   ```
 
-**Dans Claude Code**, lancez :
+4. Dans la liste des plugins à découvrir, choisissez *Mademoiselle Jeanne* et ajoutez-le.
+
+Jeanne apparaît alors parmi vos plugins.
+
+Si vous ne vous servez que de Claude Code, lancez plutôt :
 
 ```text
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-## 4. Installer Jeanne
+## 3. Faire connaissance
 
-Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne dit ce qu'elle va lire et attend votre « ok ». Elle pose quatre questions, crée ses dossiers, puis fait un premier passage à blanc.
+Ouvrez une conversation neuve, et laissez-vous guider par [Votre premier bonjour](../tutoriel/premier-bonjour.md). Jeanne se présente, puis propose une chose à alléger tout de suite.
 
-Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
+> **Jeanne :** « Un expéditeur ressort. Depuis que vous avez acheté ce petit secrétaire, un monsieur vous a écrit 43 fois pour le racheter, toujours plus cher. On commence par lui ? »
+>
+> **Vous :** « Oui. Je ne vends pas. »
 
-La page [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md) vous accompagne pas à pas.
+Pour qu'elle suive aussi vos affaires et vos papiers, passez à [Votre premier topo](../tutoriel/premier-topo.md).
 
 ## Mettre à jour
 
 Dans Claude, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez une seule copie du plugin.
 
 Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) existe aussi, mais il faut l'importer de nouveau à chaque version.
-
-## Voir aussi
-
-- [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
-- [Laisser Jeanne agir](laisser-jeanne-agir.md)
-- [Débloquer un passage qui s'arrête](debloquer-un-passage.md)
-- [Accueil](../../README.md)

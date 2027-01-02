@@ -1,40 +1,35 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle travaille par passages, et chacun se termine par un briefing. Tout le reste découle de ce rythme.
+Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez. [Deux autres rituels](les-rituels.md) viennent avec lui.
 
-## Le passage et sa fenêtre
+## Le topo et sa fenêtre
 
-Un passage regarde ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans passage n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux passages.
+Un topo couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans topo n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux topos.
 
-Un passage à blanc ne ferme pas la fenêtre. C'est pourquoi le premier passage en `live` est le plus gros : il reprend tout depuis l'installation. Jeanne l'annonce donc avant d'agir.
+Un topo d'observation ne ferme pas la fenêtre. C'est pourquoi le premier topo où Jeanne agit est le plus gros : il reprend tout depuis l'installation. Elle l'annonce donc avant de commencer.
 
-## Une action ou un fait
+## Le trajet d'un courriel
 
-« Demander le devis au plombier » est une action : elle se termine, puis s'oublie. « Le devis est de 400 euros » est un fait : il servira encore dans un an. Les actions vont dans leur feuille, les faits dans le journal, avec leur date et leur source.
+Le serrurier vous envoie son devis. Voici son trajet quand Jeanne agit :
 
-Cette séparation explique la question de clôture. Quand une action se termine, Jeanne demande ce qu'elle a établi, pour que le fait survive à l'action.
+![Le serrurier envoie son devis dans Gmail. Vous écrivez « fais-moi un topo » dans la conversation. Jeanne trouve le devis, le classe dans Drive, note son montant et archive le courriel. Elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après les travaux, la facture arrive dans Gmail. Vous redemandez un topo. Jeanne classe la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
 
-## Sujets et thèmes
-
-Un sujet est une affaire précise, comme le devis du plombier. Jeanne ne tient aucune fiche pour lui : elle le reconstitue à partir des mails, des actions et des pièces. Un thème est plus large et dure, comme la maison. Il sert à ranger.
+En chemin, elle tient votre liste d'actions : « Répondre au serrurier », puis « Payer le serrurier ». Un courriel archivé quitte la boîte de réception, mais reste dans « Tous les messages ».
 
 ## Elle demande au lieu d'affirmer
 
-Jeanne ne voit que les traces écrites. Si le plombier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Ses questions ne sont pas de la timidité : vous seul avez l'autre moitié de l'histoire.
+Jeanne ne voit que les traces écrites. Si le serrurier a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Vous seul avez l'autre moitié de l'histoire.
 
-Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
+> **Jeanne :** « Six voisins décrivent une voix étrangère, et aucun ne cite la même langue. Je ne sais pas qui parlait. Et vous ? »
+>
+> **Vous :** « Moi non plus. Note que la voix était aiguë. »
 
-## Elle commence à blanc
+Vos réponses deviennent sa mémoire. Une décision entre dans le journal, parmi [les faits](affaires-actions-papiers.md), et une correction qui vaut pour la suite devient une règle locale.
 
-Chaque boîte mail a ses habitudes. À blanc, une erreur coûte une ligne dans un compte rendu. En `live`, elle coûte un mail mal rangé. Vous décidez seul quand passer de l'un à l'autre.
+## Elle commence par observer
+
+Chaque boîte de réception a ses habitudes. Tant que Jeanne observe, une erreur coûte une ligne dans un compte rendu. Quand elle agit, un courriel mal classé. Vous décidez seul quand passer de l'un à l'autre.
 
 ## Tout vit chez vous
 
-Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des pièces contient vos documents, et peut se partager.
-
-## Voir aussi
-
-- [Glossaire](../glossary.md)
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Accueil](../../README.md)
+Le plugin n'apporte qu'une méthode. Sa mémoire est dans votre Google Drive, en fichiers que vous pouvez lire, corriger et emporter. Le dossier privé contient ce qu'elle sait de vous, et personne d'autre ne doit l'ouvrir. Le dossier des papiers contient vos documents, et peut se partager.

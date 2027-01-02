@@ -1,0 +1,51 @@
+---
+// The doorbell of the home page's button, on a click: a ding-dong made in code, no
+// file to load. Not on hover: a browser blocks sound before the first click on a site.
+---
+
+<script>
+  // Seconds between the two notes, and between a click and the page it opens.
+  const GAP = 0.3;
+  const WAIT = 0.5;
+
+  const button = document.querySelector<HTMLAnchorElement>('.hero .sl-link-button');
+  let context: AudioContext | undefined;
+  let leaving = false;
+
+  // A chime: the note and two softer overtones, which fade sooner.
+  function note(audio: AudioContext, pitch: number, start: number, length: number) {
+    for (const [ratio, volume, fade] of [[1, 0.18, 1], [2, 0.045, 0.6], [3, 0.018, 0.35]]) {
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.value = pitch * ratio;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + length * fade);
+      tone.connect(gain).connect(audio.destination);
+      tone.start(start);
+      tone.stop(start + length * fade);
+    }
+  }
+
+  async function ring() {
+    context ??= new AudioContext();
+    await context.resume();
+    const now = context.currentTime + 0.02;
+    note(context, 659.3, now, 0.7);
+    note(context, 523.3, now + GAP, 1);
+  }
+
+  button?.addEventListener('click', (event) => {
+    // A click for a new tab or window keeps its usual effect, at once.
+    const plain = event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+    if (!plain) return;
+    event.preventDefault();
+    if (leaving) return;
+    leaving = true;
+    // No sound is never an error: the page opens without it.
+    ring().catch(() => {});
+    setTimeout(() => location.assign(button.href), WAIT * 1000);
+  });
+  // The browser's Back button may bring the page back as it was left.
+  addEventListener('pageshow', () => (leaving = false));
+</script>

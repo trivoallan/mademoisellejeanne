@@ -1,0 +1,41 @@
+# Les rituels de Jeanne
+
+Trois moments reviennent avec Jeanne : le topo, la revue de la semaine et le bouclage du mois. Vous demandez le topo, ou vous le programmez. Les deux autres viennent avec lui, quand leur jour arrive.
+
+| Rituel | Quand | La question |
+| --- | --- | --- |
+| [Le topo](../guides/programmer-un-topo.md) | Quand vous voulez | Qu'est-ce qui a bougé ? |
+| [La revue](../guides/faire-sa-revue.md) | Au premier topo à partir du vendredi | Qu'est-ce qui ne bouge plus ? |
+| [Le bouclage](../guides/mois-et-budget.md) | Au premier topo d'un nouveau mois | Qu'est-ce qui devait arriver ? |
+
+## Pourquoi trois et pas un seul
+
+Le topo part de ce qui arrive. Or une affaire oubliée n'envoie pas de courriel : elle se tait. Un loyer qui n'est pas passé ne prévient pas non plus.
+
+La revue et le bouclage regardent donc ailleurs. L'une parcourt vos affaires ouvertes et montre celles qui dorment. L'autre compare le mois fini à ce qui revient d'habitude : loyer, salaire, abonnements.
+
+## Pourquoi le topo n'a pas d'heure
+
+Un topo reprend tout depuis le précédent. Deux par semaine ou un par mois, aucun jour n'est sauté : il est seulement plus long. Choisissez donc le rythme que vous tiendrez. Rien ne vous prévient d'une échéance entre deux topos.
+
+## Pourquoi la revue a besoin de vous
+
+Chaque affaire endormie finit par un choix : relancer, attendre une date, remettre à plus tard ou laisser tomber. Jeanne ne le fait pas à votre place. Vos choix changent vos actions : la revue n'existe donc que si [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md). Le bouclage non plus ne s'inscrit pas tant qu'elle observe.
+
+Une fois par mois, elle relit ce que vous avez remis à plus tard. Une envie n'a pas d'échéance : inutile d'y revenir chaque semaine.
+
+## Et si vous en sautez un
+
+Le retard se rattrape :
+
+- **un topo** : le suivant reprend là où le dernier s'est arrêté ;
+- **une revue** : chaque topo la rappelle en une ligne, et deux revues manquées n'en font qu'une ;
+- **un bouclage** : chaque mois en retard est bouclé à son tour, le plus ancien d'abord.
+
+## Ce qui n'est pas un rituel
+
+« Où en est le devis ? », « j'ai vingt minutes » ou « et maintenant ? » se disent n'importe quand. Jeanne répond sans faire de topo.
+
+> **Vous :** « Où en est le serrurier ? »
+>
+> **Jeanne :** « Il a fini : 400 €, comme prévu au devis. La fenêtre du quatrième était déjà fermée. »

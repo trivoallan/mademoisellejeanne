@@ -1,0 +1,45 @@
+/* A list that pages.mjs recognises. In no @layer, like steps.css. */
+
+/* Cards, as on the home page: the whole card leads to its page. */
+.sl-markdown-content ul.jeanne-cards {
+  display: grid;
+  gap: calc(2 * var(--grid));
+  list-style: none;
+  padding: 0;
+}
+@media (min-width: 40rem) {
+  .sl-markdown-content ul.jeanne-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.sl-markdown-content ul.jeanne-cards > li {
+  position: relative;
+  margin: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--grid);
+  padding: calc(2 * var(--grid) - 1px) calc(2 * var(--grid));
+  box-shadow: var(--sl-shadow-sm);
+}
+.sl-markdown-content ul.jeanne-cards > li:hover {
+  border-color: var(--jeanne-red);
+}
+.jeanne-cards strong {
+  display: block;
+  margin-bottom: var(--grid);
+  font: 400 1.5rem / 2rem var(--jeanne-letters);
+}
+.sl-markdown-content .jeanne-cards a {
+  display: flex;
+  justify-content: space-between;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+.jeanne-cards a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.jeanne-cards a::after {
+  content: '→' / '';
+  font: 400 1rem / 2rem var(--__sl-font);
+}

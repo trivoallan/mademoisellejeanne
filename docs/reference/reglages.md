@@ -11,12 +11,12 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
-| `mode` | `dry-run` ou `live` | Oui |
+| `mode` | `observer` ou `agir` | Oui |
 | `language` | La langue de Jeanne | Oui |
 | `timezone` | Un fuseau, comme `Europe/Paris` | Oui |
 | `calendar` | L'agenda à lire et à remplir | Oui |
 
-## Mail
+## Courriel
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
@@ -26,17 +26,17 @@ Les réglages tiennent dans la première feuille du classeur, une ligne par rég
 | `mail.labels.ideas` | Label des lectures | Oui |
 | `mail.labels.review` | Label des doutes | Oui |
 | `mail.draft_label` | Label des brouillons | Oui |
-| `mail.since` | Date, comme `2030-01-07`. Les mails plus anciens ne sont pas triés | Non |
+| `mail.since` | Date, comme `2030-01-07`. Les courriels plus anciens ne sont pas triés | Non |
 | `mail.sent_query` | Recherche Gmail qui cible vos envois | Non |
-| `mail.ideas_sources` | Expéditeur à ranger dans les lectures. Une ligne chacun | Non |
+| `mail.ideas_sources` | Expéditeur à classer dans les lectures. Une ligne chacun | Non |
 
 L'installation fixe `mail.since` à 30 jours avant elle.
 
-## Pièces et fichiers
+## Papiers et fichiers
 
 | Nom | Valeur | Oblig. |
 | --- | --- | --- |
-| `drive.name` | Nom du dossier des pièces | Oui |
+| `drive.name` | Nom du dossier des papiers | Oui |
 | `drive.url` | Son lien | Oui |
 | `files.journal` | Lien du journal | Oui |
 | `files.rules` | Lien du dossier des règles locales | Oui |
@@ -53,7 +53,7 @@ L'installation fixe `mail.since` à 30 jours avant elle.
 | `actions.todo` | Mot pour « à faire » |
 | `actions.waiting` | Mot pour « attend quelqu'un » |
 | `actions.done` | Mot pour « fait » |
-| `actions.someday` | Mot pour « un jour » |
+| `actions.someday` | Mot pour « plus tard » |
 | `actions.closed` | Mot pour « classé » |
 
 Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, les mots sont tous différents. Seul `actions.someday` est facultatif : Jeanne l'ajoute aux classeurs plus anciens.
@@ -62,15 +62,16 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 
 | Nom | Feuille | Oblig. |
 | --- | --- | --- |
-| `tabs.index` | Index des pièces | Oui |
-| `tabs.wanted` | Pièces manquantes | Oui |
-| `tabs.passes` | Passages | Oui |
+| `tabs.index` | Index des papiers | Oui |
+| `tabs.wanted` | Papiers manquants | Oui |
+| `tabs.passes` | Topos | Oui |
 | `tabs.closures` | Clôtures proposées | Oui |
 | `tabs.flows` | Flux | Non |
 | `tabs.months` | Mois | Non |
 | `tabs.themes` | Thèmes | Non |
 | `tabs.accounts` | Autres comptes Google | Non |
 | `tabs.reviews` | Revues de la semaine | Non |
+| `tabs.people` | Personnes | Non |
 
 `tabs.flows` et `tabs.months` vont ensemble. Si vous renommez une feuille, changez aussi sa ligne.
 
@@ -86,9 +87,3 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | --- | --- | --- |
 | `budget.plans` | Nom d'un plan YNAB. Une ligne chacun | Non |
 | `budget.file` | Lien d'un budget Google Sheets | Non |
-
-## Voir aussi
-
-- [Débloquer un passage qui s'arrête](../guides/debloquer-un-passage.md)
-- [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Accueil](../../README.md)

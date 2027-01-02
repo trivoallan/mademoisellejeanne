@@ -47,7 +47,7 @@ export function resolveLink(url, from, { base, ref }) {
 const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 
 // The asides of Starlight and their titles, by the GitHub alert that stands for each.
-const ASIDES = { WARNING: ['caution', 'Attention'], NOTE: ['note', 'À l’essai'], TIP: ['tip', 'Conseil'] };
+const ASIDES = { WARNING: ['caution', 'Attention'], TIP: ['tip', 'Conseil'] };
 
 // `> [!WARNING]` is an alert on GitHub. Here it becomes one of Starlight's asides.
 function dressAlert(node, from) {
@@ -62,14 +62,59 @@ function dressAlert(node, from) {
   Object.assign(node, { type: 'containerDirective', name, children: [label, ...node.children] });
 }
 
+// French typography, which the pages leave to the site: a space that never breaks
+// inside « » and before ; : ! ?, and curly apostrophes.
+export function typeset(text) {
+  return text
+    .replace(/ (?=[;!?])/g, '\u202f')
+    .replace(/ (?=[:»])|(?<=«) /g, '\u00a0')
+    .replace(/(?<=\p{L})'(?=\p{L})/gu, '\u2019');
+}
+
+// What a shared link says of a page: its first paragraph, without the Markdown.
+// Titles, lists, quotes, tables, code and comments are not paragraphs.
+export function summaryOf(markdown) {
+  const paragraph = markdown.split(/\n\s*\n/).map((block) => block.trim()).find((block) => block && !/^(#|>|\||```|<|[-*] |\d+\. )/.test(block));
+  return paragraph && typeset(paragraph.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*|`/g, '').replace(/\s+/g, ' '));
+}
+
+// A list whose every item is `**[Title](page.md)** : what it is` becomes cards.
+// Drawn by listes.css.
+const CARD_TEXT = /^ : (.)/u;
+function dressList(node) {
+  const items = node.children.map((item) => item.children[0]?.children ?? []);
+  const isCard = ([title, text, ...others]) =>
+    !others.length && title?.children?.[0]?.type === 'link' && text?.type === 'text' && CARD_TEXT.test(text.value);
+  if (!items.every(isCard)) return;
+  node.data = { hProperties: { class: 'jeanne-cards', role: 'list' } };
+  for (const [, text] of items) {
+    const value = text.value.replace(CARD_TEXT, (_, first) => first.toUpperCase());
+    Object.assign(text, { type: 'emphasis', data: { hName: 'span' }, children: [{ type: 'text', value }] });
+    delete text.value;
+  }
+}
+
+// A paragraph that holds one link in bold, and nothing else, is a button. GitHub
+// shows the link in bold. Drawn by identite.css.
+function dressButton(node) {
+  const [strong, ...others] = node.children;
+  if (others.length || strong?.type !== 'strong') return;
+  if (strong.children.length === 1 && strong.children[0].type === 'link') node.data = { hProperties: { class: 'jeanne-button' } };
+}
+
 // Starlight shows the title itself, so the first heading leaves the body.
 export function remarkPages(options) {
   const visit = (node, from) => {
     if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
+    if (node.type === 'text') node.value = typeset(node.value);
     if (node.type === 'blockquote') dressAlert(node, from);
+    if (node.type === 'paragraph') dressButton(node);
     // Drawn by steps.css.
     if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
-    node.children?.forEach((child) => visit(child, from));
+    node.children?.forEach((child) => {
+      if (child.type === 'list' && !child.ordered) dressList(child);
+      visit(child, from);
+    });
   };
   return (tree, file) => {
     const title = tree.children.findIndex((node) => node.type === 'heading' && node.depth === 1);

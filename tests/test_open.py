@@ -231,6 +231,35 @@ class Accounts(unittest.TestCase):
             self.assertIn(reason, str(caught.exception))
 
 
+class People(unittest.TestCase):
+    HEAD = ["Name", "Role", "Addresses"]
+
+    def open(self, *rows, **changes):
+        data = {"settings": settings(tabs__people="People"), "people": [self.HEAD, *rows],
+                "book_tabs": [{"title": "People", "sheetId": 9}], **changes}
+        return report(opening(**data), NOW)
+
+    def test_a_file_made_before_says_how_to_set_it_up(self):
+        self.assertIn("people      not set up", report(opening(), NOW))
+
+    def test_prints_who_the_subjects_involve(self):
+        text = self.open(["Canal", "building manager", "desk@canal.example"], ["Town hall", "", "", "", "", "2030-01-01"])
+        self.assertIn("people      tab 'People', sheetId 9: 2 listed", text)
+        self.assertIn("  person    Canal, building manager, desk@canal.example\n", text)
+        self.assertIn("  person    Town hall: the user keeps this line", text)
+        self.assertNotIn("WARNING", text)
+
+    def test_a_doubt_warns_and_does_not_stop(self):
+        text = self.open(["Canal"], ["canal"], book_tabs=None)
+        self.assertIn("is on two lines", text)
+        self.assertIn("do not write in it", text)
+
+    def test_refuses_a_tab_that_was_not_read(self):
+        with self.assertRaises(Refusal) as caught:
+            self.open(people=None)
+        self.assertIn("'People' was not read", str(caught.exception))
+
+
 class Actions(unittest.TestCase):
     def line(self, state="To do", date="", seen=None):
         return ["Call the plumber", state, date, "", "", "", "", "", state if seen is None else seen]
@@ -399,11 +428,17 @@ class Tools(unittest.TestCase):
         return report(opening(settings=settings(mode=mode), scheduled=scheduled, tools=tools), NOW)
 
     def test_names_what_is_left_open_and_goes_on(self):
+        self.assertEqual(self.mode("agir", True, self.OPEN), self.mode("live", True, self.OPEN))
+        self.assertEqual(self.mode("observer", False, self.OPEN), self.mode("dry-run", False, self.OPEN))
         text = self.mode("live", False, self.OPEN)
         self.assertIn("mode        live\n", text)
         self.assertIn("open tools  Gmail: send_message (sends)\n", text)
         self.assertIn("open tools  Drive: share_file (shares)\n", text)
         self.assertNotIn("label_thread", text)
+
+    def test_a_dry_run_asks_for_no_blocking(self):
+        for scheduled in (False, True):
+            self.assertNotIn("open tools", self.mode("dry-run", scheduled, self.OPEN))
 
     def test_a_scheduled_pass_only_reads_when_a_tool_is_open(self):
         self.assertIn("DRY RUN for this pass", self.mode("live", True, self.OPEN))
@@ -425,11 +460,12 @@ class Tools(unittest.TestCase):
                 report(opening(**changes), NOW)
 
     def test_antigravity_gives_commands_instead_of_tools(self):
-        def pass_(scheduled=False, **commands):
-            return report(opening(settings=settings(mode="live"), tools=None, scheduled=scheduled,
+        def pass_(mode="live", scheduled=False, **commands):
+            return report(opening(settings=settings(mode=mode), tools=None, scheduled=scheduled,
                                   commands={**dict.fromkeys(RULES, "refused"), **commands}), NOW)
         self.assertNotIn("open tools", pass_())
         self.assertIn("open tools  gdocs: this rule is missing: regex:gdocs mutate (share|delete-doc)\n", pass_(gdocs="open"))
+        self.assertIn("open tools  gdocs", pass_("dry-run", gdocs="open"))
         self.assertIn("mode        live\n", pass_(gdocs="open"))
         self.assertIn("DRY RUN for this pass", pass_(scheduled=True, gdocs="open"))
         for commands in ({"gmail": "not found"}, {"gmial": "refused"}):

@@ -1,0 +1,117 @@
+/* The home page, the only one with a hero. In no @layer, like steps.css.
+   It fits one laptop screen, 1280 by 720, without scrolling: check it after a
+   change to the text. */
+
+/* The photo's own dark, and the text on it. The grounds are those of every page:
+   see identite.css. */
+:root[data-has-hero] {
+  --accueil-night: #0d0b0f;
+  --accueil-on-night: #fff8f0;
+}
+
+/* The photo spans the window, the cards keep the width of the text. */
+[data-has-hero] .content-panel {
+  padding: 0;
+}
+[data-has-hero] .content-panel > .sl-container {
+  max-width: none;
+}
+[data-has-hero] .sl-markdown-content {
+  max-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
+  margin: 1rem auto 0;
+  padding-inline: var(--sl-content-pad-x);
+}
+
+/* Red lips, and the title on the dark beside it: below on a phone, on the left
+   elsewhere, in line with the cards. Photo by Alfred T. Palmer, October 1942, public domain,
+   Library of Congress, fsac.1a35326, cropped. */
+[data-has-hero] .hero {
+  grid-template-columns: 100%;
+  padding: 17.5rem 1.25rem 1.5rem;
+  background:
+    linear-gradient(180deg, transparent 11rem, var(--accueil-night) 17rem),
+    url('./accueil/levres.jpg') calc(50vw - 30.5rem) -3.5rem / 43.75rem auto no-repeat,
+    var(--accueil-night);
+}
+[data-has-hero] .hero .stack {
+  align-items: flex-start;
+  text-align: start;
+}
+[data-has-hero] .hero .copy {
+  align-items: flex-start;
+}
+[data-has-hero] .hero h1 {
+  color: var(--accueil-on-night);
+  font: 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--jeanne-letters);
+}
+[data-has-hero] .hero h1 small {
+  display: block;
+  font-size: 0.66em;
+  line-height: 1.35;
+}
+/* One word in the title's letters, larger than the rest. The sentence keeps its
+   own spaces: Starlight's gap would part that word. */
+[data-has-hero] .hero .sl-link-button {
+  align-items: baseline;
+  gap: 0;
+  white-space: pre;
+  background: var(--jeanne-red);
+  border-color: var(--jeanne-red);
+  color: #fff;
+}
+[data-has-hero] .hero .sl-link-button svg {
+  align-self: center;
+  margin-inline-start: 0.5rem;
+}
+[data-has-hero] .hero .sl-link-button em {
+  font: 400 1.6em / 1 var(--jeanne-letters);
+}
+[data-has-hero] .hero .sl-link-button:hover {
+  background: var(--jeanne-red-deep);
+  border-color: var(--jeanne-red-deep);
+}
+[data-has-hero] .hero .sl-link-button:focus-visible {
+  outline-color: var(--accueil-on-night);
+}
+@media (min-width: 50rem) {
+  [data-has-hero] .hero {
+    min-height: clamp(19rem, 24vw, 34rem);
+    padding-block: 1.5rem;
+    padding-inline-start: max(var(--sl-content-pad-x), calc(50% - var(--sl-content-width) / 2));
+    background:
+      linear-gradient(270deg, transparent 46%, rgb(13 11 15 / 80%) 62%),
+      url('./accueil/levres.jpg') 0 52% / 100vw auto no-repeat,
+      var(--accueil-night);
+  }
+  [data-has-hero] .hero h1 {
+    font-size: clamp(2rem, 4.1vw, 3.5rem);
+  }
+  [data-has-hero] .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+[data-has-hero] .card-grid {
+  gap: 1rem;
+}
+/* Each title has its own line, as the name has at the top. What follows it fits
+   one line too. */
+[data-has-hero] .sl-link-card .title {
+  font: 400 1.5rem / 2rem var(--jeanne-letters);
+}
+[data-has-hero] .sl-link-card .title small {
+  display: block;
+  font: 600 var(--sl-text-base) / 1.5rem var(--__sl-font);
+}
+/* Every description fits two lines. */
+[data-has-hero] .sl-link-card .description {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+}
+/* It would only hold links to other pages, which the text already gives. */
+[data-has-hero] main footer {
+  display: none;
+}
+[data-has-hero] .sl-markdown-content > * + * {
+  margin-top: 1rem;
+}

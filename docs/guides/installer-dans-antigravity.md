@@ -1,53 +1,54 @@
-# Installer Jeanne dans Antigravity
+# Jeanne s'installe dans Antigravity
 
-Antigravity est l'outil de Google qui fait travailler Gemini. Jeanne s'y installe aussi, à l'essai. Le chemin habituel reste [Claude](installer-jeanne.md).
+Antigravity est l'outil de Google qui fait travailler Gemini. Jeanne y est moins éprouvée que [dans Claude](installer-jeanne.md) : elle n'y a mené qu'un topo d'observation, et n'y a encore jamais agi.
 
-Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md). Dans Antigravity, ce que Jeanne lit passe par les serveurs de Google, et non par ceux d'Anthropic.
-
-> [!NOTE]
-> Seul le Mac a été essayé : n'installez pas Jeanne dans Antigravity sur un autre système pour l'instant. Le mode `live` n'y a pas encore servi.
+Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md). Ici, ce que Jeanne lit passe par les serveurs de Google.
 
 ## Ce qu'il vous faut
 
-- un Mac, avec Antigravity ;
+- un Mac, car aucun autre système n'a été essayé ;
+- [Antigravity](https://antigravity.google/), avec sa commande `agy` ;
 - un compte Google.
 
-Deux personnes ont essayé l'installation le 1er janvier 2027 :
-
-- avec Google AI Plus, elle est allée au bout, et un passage à blanc aussi. Il restait ensuite 94 % de la limite affichée ;
-- avec un compte gratuit, la limite de la semaine s'est épuisée pendant l'installation, après d'autres essais le même jour.
+Un compte gratuit peut ne pas suffire. Le 1er janvier 2027, sa limite de la semaine s'est épuisée pendant une installation, après d'autres essais. Le même jour, avec Google AI Plus, l'installation et un topo sont allés au bout.
 
 ## 1. Couper la télémétrie
 
-Dans *Paramètres > Compte*, coupez la télémétrie.
+Dans *Paramètres > Compte*, coupez la télémétrie. Jeanne ne lit rien tant que vous ne lui avez pas dit que c'est fait.
 
 > [!WARNING]
-> Sinon, des relecteurs de Google peuvent voir vos échanges, donc vos mails. Google n'a pas précisé tout ce que ce réglage arrête.
+> Sinon, des relecteurs de Google peuvent voir vos échanges, donc vos courriels. Google ne précise pas tout ce que ce réglage arrête.
 
 ## 2. Brancher Google
 
-Dans *Plug-ins*, installez ceux de Google : Gmail, Agenda, Drive, Docs et Sheets.
+Dans *Plugins > Marketplace*, installez les plugins de Google : Gmail, Agenda, Drive, Docs et Sheets. Chacun vous demande de vous connecter à sa première utilisation. Prenez toujours le même compte.
 
 ## 3. Bloquer les commandes dangereuses
 
-Ajoutez [ces cinq règles](../reference/modes-et-garde-fou.md#dans-antigravity) dans les autorisations d'Antigravity. Elles valent pour toutes vos conversations.
+[Posez les cinq règles](bloquer-les-outils.md#poser-les-règles-dans-antigravity) qui refusent les envois, les partages et les suppressions. Elles valent pour toutes vos conversations.
 
 ## 4. Ajouter le plugin
 
 Dans le Terminal, lancez :
 
 ```text
-agy plugin install https://github.com/trivoallan/mademoisellejeanne
+agy plugin install https://github.com/trivoallan/mademoisellejeanne/tree/main/plugin
 ```
 
-## 5. Installer Jeanne
+Cette adresse donne la version en préparation, parfois en avance sur la dernière version publiée. Elle n'a pas encore été essayée avec Jeanne.
 
-Ouvrez une conversation neuve et demandez « installe mademoisellejeanne ». Jeanne commence à blanc : rien ne change dans vos mails.
+## 5. Dire bonjour
 
-Google refuse parfois d'écrire dans Drive. Jeanne vous demande alors de créer un dossier vous-même et de coller son lien.
+Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ».
 
-## Voir aussi
+> **Jeanne :** « Bonjour. Ici, ce que je lis passe par les serveurs de Google. Avez-vous coupé la télémétrie ? »
+>
+> **Vous :** « Oui. Et la porte est fermée de l'intérieur. »
 
-- [Installer Jeanne dans Claude](installer-jeanne.md)
-- [Modes et garde-fou](../reference/modes-et-garde-fou.md)
-- [Accueil](../../README.md)
+Antigravity peut vous demander votre accord avant une commande. Donnez-le pour cette fois seulement.
+
+## 6. Installer le suivi et les papiers
+
+Écrivez « Bonjour Jeanne, on s'installe ». Elle crée ses dossiers et son classeur, puis vous propose un topo d'observation : rien ne change dans vos courriels.
+
+Google refuse parfois d'écrire dans Drive. Jeanne vous demande alors de créer les dossiers vous-même et de coller leurs liens.

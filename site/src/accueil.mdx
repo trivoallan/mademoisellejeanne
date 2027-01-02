@@ -1,58 +1,55 @@
 ---
 title: Mademoiselle Jeanne
-description: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers.
+description: "Jeanne trie vos courriels, suit vos affaires en cours et classe vos papiers."
 template: splash
+next: false
+head:
+  - tag: title
+    content: "Mademoiselle Jeanne a plus d’un tour dans son sac"
 hero:
-  tagline: Une assistante personnelle, dans Claude. Elle trie vos mails, suit vos affaires en cours et range vos papiers. Puis elle vous dit ce qui attend une réponse.
+  title: Mademoiselle Jeanne<br><small>a plus d’un tour dans son sac…</small>
   # Relative to the page: the site has one base path per channel.
   actions:
-    - text: Installer Jeanne
-      link: guides/installer-jeanne/
+    - text: "Quel est son <em>secret</em> ?"
+      link: explications/ce-que-jeanne-sait-faire/
       icon: right-arrow
-    - text: Avant d'installer
-      link: explications/avant-d-installer/
-      variant: minimal
 ---
 
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Sonnette from './Sonnette.astro';
 
-Jeanne est gratuite. Il faut un compte Claude et un compte Google.
-
-## Ce que vous recevez
-
-Vous demandez un passage, et Jeanne vous répond par un briefing. En voici un, inventé :
-
-> **Ce qui attend une réponse**
-> - Maison : le syndic attend votre vote avant vendredi.
-> - École : l'école réclame une attestation d'assurance. L'avez-vous ?
->
-> **Ce qui a été fait**
->
-> 41 mails archivés, 6 actions notées, 3 pièces rangées.
-
-## Ce qu'elle fait pour vous
-
+{/* Relative to the page, like the button. The build checks no link of a card. */}
 <CardGrid>
-  <Card title="Vos mails" icon="email">
-    Elle trie ce qui arrive et vous montre ce qui demande une réponse.
-  </Card>
-  <Card title="Vos papiers" icon="document">
-    Elle range vos pièces dans votre Google Drive et signale celles qui manquent.
-  </Card>
-  <Card title="Vos affaires en cours" icon="list-format">
-    Demandez-lui où en est le devis du plombier : elle retrouve la dernière trace écrite.
-  </Card>
+  <LinkCard
+    title="Vos affaires <small>Elle les gère</small>"
+    description="Le devis, la caution, l’inscription : elle les suit jusqu’au bout."
+    href="explications/fonctions-suivi/"
+  />
+  <LinkCard
+    title="Vos courriels <small>Enfin triés</small>"
+    description="Ce qui attend une réponse d’un côté, les publicités de l’autre."
+    href="explications/fonctions-courriels/"
+  />
+  <LinkCard
+    title="Vos papiers <small>Classés comme jamais</small>"
+    description="Chaque chose à sa place, et une place pour chaque chose."
+    href="explications/fonctions-classement/"
+  />
+  <LinkCard
+    title="Vos priorités <small>Deviennent les siennes</small>"
+    description="Ce que vous devez savoir, uniquement quand vous en avez besoin."
+    href="explications/fonctions-topo/"
+  />
+  <LinkCard
+    title="Vos décisions <small>Elle les respecte</small>"
+    description="Elle prépare les réponses. C’est vous qui les envoyez."
+    href="explications/fonctions-controle/"
+  />
+  <LinkCard
+    title="Vos manies <small>C’est toute sa vie</small>"
+    description="Collaborez avec une éminente spécialiste de vos habitudes."
+    href="explications/fonctions-adaptation/"
+  />
 </CardGrid>
 
-## Avant de lui confier vos mails
-
-> [!WARNING]
-> Jeanne est expérimentale et sans garantie. Elle se trompe parfois. Elle n'a encore agi pour de bon que le 1er janvier 2027, chez une seule personne.
-
-- Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google si vous choisissez Antigravity. Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
-- Elle commence à blanc : elle dit ce qu'elle ferait, sans toucher à vos mails. Vous seul la laissez agir.
-- Elle a pour règle de ne rien envoyer, partager ni supprimer. Bloquez ces outils dans Claude : sinon, rien d'autre que cette règle ne la retient.
-
-Lisez [les risques en deux minutes](../../docs/explications/avant-d-installer.md), puis [ce qu'elle lit, change et garde](../../docs/reference/donnees.md).
-
-<LinkButton href="guides/installer-jeanne/" icon="right-arrow">Installer Jeanne</LinkButton>
+<Sonnette />

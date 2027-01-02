@@ -1,11 +1,13 @@
-// Commit format of ADR-0006. CI lints the pull request title with it.
-// The scopes are `commits.scopes` in
-// docs/adr/ontrack-engineering/ADR-0006-commits.md: change both together.
+// Commit format of local ADR-0022. CI lints the pull request title with it.
+// The scopes are the skills: a new skill adds its own here.
 export default {
   extends: ['@commitlint/config-conventional'],
   rules: {
     // Dependabot starts its titles with a capital: "chore: Bump …".
     'subject-case': [0],
-    'scope-enum': [2, 'always', ['pass', 'board', 'mail', 'calendar', 'records', 'facts', 'guard']],
+    'scope-enum': [2, 'always', [
+      'board', 'calendar', 'declutter', 'facts', 'guardrails', 'mail', 'month', 'now', 'pass', 'records', 'review', 'setup',
+      'themes', 'welcome',
+    ]],
   },
 };

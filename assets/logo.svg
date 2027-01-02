@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Mademoiselle Jeanne">
-  <rect x="51" y="51" width="410" height="410" rx="92" fill="#1F4FD1"/>
-  <rect x="196" y="122" width="168" height="200" rx="14" fill="#FFC247"/>
-  <path d="M256 160h78M256 200h50" stroke="#17202B" stroke-width="16" stroke-linecap="round"/>
-  <path d="M120 222a22 22 0 0 1 22-22h72a22 22 0 0 1 18 9l16 23a22 22 0 0 0 18 10h104a22 22 0 0 1 22 22v100a22 22 0 0 1-22 22H142a22 22 0 0 1-22-22z" fill="#FFFFFF"/>
-  <path d="M218 316l28 28 50-54" fill="none" stroke="#1F4FD1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>

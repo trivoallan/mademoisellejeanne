@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "What the guard refuses, in every mode or while the assistant observes",
+  "description": "Checked in the tests only. A tool listed here changes something. Without `refused`, it is allowed when the user lets the assistant act.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reasons", "never_written", "internal_servers", "verbs", "tools"],
+  "definitions": {
+    "reason": { "enum": ["sends", "shares", "invites", "notifies", "deletes", "types", "budget"] },
+    "words": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "value": {
+      "description": "What an argument may hold: only these values, or none of them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "oneOf": [{ "required": ["only"] }, { "required": ["none_of"] }],
+      "properties": {
+        "only": { "$ref": "#/definitions/words" },
+        "none_of": { "$ref": "#/definitions/words" },
+        "required": { "description": "Refuse the call when the argument is missing.", "const": true },
+        "reason": { "$ref": "#/definitions/reason" }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["connector"],
+      "properties": {
+        "connector": {
+          "enum": ["Gmail", "Google Calendar", "Google Drive", "Google Docs", "Google Sheets", "Trello", "YNAB"]
+        },
+        "refused": { "description": "Refused in every mode, for this reason.", "$ref": "#/definitions/reason" },
+        "block": {
+          "description": "Where the guard does not run, the user can block this tool in Claude.",
+          "const": true
+        },
+        "allowed_by": {
+          "description": "Before a pass opens, the tool is allowed once one of these skills is loaded.",
+          "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["declutter", "setup"] }
+        },
+        "never": {
+          "description": "Arguments that are always refused, each with its reason.",
+          "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/reason" }
+        },
+        "values": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/value" } },
+        "edits": { "description": "The only kinds of `requests` allowed inside a file.", "$ref": "#/definitions/words" }
+      },
+      "dependencies": { "block": ["refused"] },
+      "if": { "required": ["refused"] },
+      "then": { "properties": { "allowed_by": false, "never": false, "values": false, "edits": false } }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "reasons": {
+      "description": "What the assistant reads when a call is refused.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/definitions/reason" },
+      "required": ["sends", "shares", "invites", "notifies", "deletes", "types", "budget"],
+      "additionalProperties": { "type": "string", "minLength": 20 }
+    },
+    "never_written": { "description": "Words that only the user writes in the spreadsheet.", "$ref": "#/definitions/words" },
+    "internal_servers": { "description": "The servers of the Claude apps themselves, never judged.", "$ref": "#/definitions/words" },
+    "verbs": {
+      "description": "How to judge a tool that is not listed, from the words of its name.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reads", "refused"],
+      "properties": { "reads": { "$ref": "#/definitions/words" }, "refused": { "$ref": "#/definitions/words" } }
+    },
+    "tools": {
+      "description": "A Trello tool does several things: `tool action` wins over `tool`.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Za-z_]+( [a-z_]+)?$" },
+      "additionalProperties": { "$ref": "#/definitions/tool" }
+    }
+  }
+}

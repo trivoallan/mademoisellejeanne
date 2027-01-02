@@ -4,8 +4,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-SKILLS = ROOT / "skills"
-sys.path[:0] = [str(ROOT / "scripts"), str(SKILLS / "pass" / "scripts"), str(SKILLS / "setup" / "scripts")]
+PLUGIN = ROOT / "plugin"
+SKILLS = PLUGIN / "skills"
+sys.path[:0] = [str(PLUGIN / "scripts"), str(SKILLS / "pass" / "scripts"), str(SKILLS / "setup" / "scripts")]
 
 OWNER = {"type": "user", "role": "owner", "emailAddress": "alex@example.com"}
 

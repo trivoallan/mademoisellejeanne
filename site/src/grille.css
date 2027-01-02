@@ -1,0 +1,100 @@
+/* The typographic grid of every page. One unit of 8 pixels: every line height,
+   margin and padding of the text is a multiple of it, so that each block starts
+   on it. Six text sizes, 14, 16, 20, 24, 32 and 40, and
+   the title of the home page, which follows the window. Only what comes after a
+   diagram leaves the grid.
+   In rem, so that it follows the reader's own text size. In no @layer, like steps.css. */
+
+:root {
+  /* Sizes, each with its line height below. */
+  --sl-text-2xs: 0.875rem;
+  --sl-text-xs: 0.875rem;
+  --sl-text-sm: 0.875rem;
+  --sl-text-base: 1rem;
+  --sl-text-lg: 1rem;
+  --sl-text-xl: 1.25rem;
+  --sl-text-2xl: 1.25rem;
+  --sl-text-3xl: 1.5rem;
+  --sl-text-4xl: 2rem;
+  --sl-text-5xl: 2.5rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1rem;
+  --sl-text-h5: 1rem;
+  --grid: 0.5rem;
+  --line: calc(3 * var(--grid));
+  --sl-line-height: 1.5;
+  --sl-content-gap-y: calc(2 * var(--grid));
+}
+@media (min-width: 72rem) {
+  :root {
+    --sl-text-h1: 2.5rem;
+  }
+}
+
+/* Headings: two or three times more space above than below, so that each one
+   belongs to the text it opens. */
+.content-panel h1 {
+  line-height: calc(var(--sl-text-h1) + var(--grid));
+}
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  line-height: calc(4 * var(--grid));
+}
+.sl-markdown-content h4:not(:where(.not-content *)) {
+  line-height: var(--line);
+}
+.sl-markdown-content .sl-heading-wrapper:not(:first-child) {
+  margin-top: calc(4 * var(--grid));
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+  margin-top: calc(6 * var(--grid));
+}
+.sl-markdown-content .sl-heading-wrapper + * {
+  margin-top: var(--grid);
+}
+
+/* Text set in small or in code keeps the line of the text around it. */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  line-height: 1;
+}
+.sl-markdown-content li + li:not(:where(.not-content *)) {
+  margin-top: var(--grid);
+}
+.sl-markdown-content
+  :is(ol, ul):has(> li > :not(a, strong, em, del, span, input, code, br, script, ol, ul))
+  > li
+  > :last-child:not(a, strong, em, del, span, input, code, br, script, :where(.not-content *)) {
+  margin-bottom: calc(2 * var(--grid));
+}
+
+/* A border takes its pixel from the padding beside it. */
+.content-panel {
+  padding-block: calc(3 * var(--grid));
+}
+.content-panel + .content-panel {
+  padding-top: calc(3 * var(--grid) - 1px);
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding-block: var(--grid) calc(var(--grid) - 1px);
+  line-height: var(--line);
+}
+.sl-markdown-content .expressive-code pre > code {
+  padding-block: calc(2 * var(--grid) - 1px);
+}
+.sl-markdown-content .expressive-code {
+  --ec-codeFontSize: 0.875rem;
+  --ec-codeLineHt: 1.5rem;
+}
+.starlight-aside__title {
+  line-height: var(--line);
+}
+
+/* The menus. */
+.sidebar-content :is(a, summary),
+starlight-toc :is(a, h2) {
+  line-height: var(--line);
+}
+.sidebar-content :is(a, summary) {
+  padding-block: calc(var(--grid) / 2);
+}

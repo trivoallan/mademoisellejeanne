@@ -1,11 +1,8 @@
-# Vider une boîte mail pleine
+# Faire le Grand Tri
 
-Votre boîte de réception contient des milliers de mails ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
+Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **Grand Tri**.
 
-Vous pouvez commencer par là : il marche sans installation, et même si Jeanne est à blanc.
-
-> [!NOTE]
-> Le grand tri est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
+Il suffit que [le plugin soit ajouté](installer-jeanne.md). Le reste de l'installation peut attendre, et Jeanne peut en être encore à observer.
 
 ## Avant de commencer
 
@@ -15,36 +12,45 @@ Vous pouvez commencer par là : il marche sans installation, et même si Jeanne 
 
 ## Faire le tri
 
-1. Dites « désencombre ma boîte mail ». Jeanne explique ce qu'elle va regarder, et attend votre accord.
+1. Dites « désencombre ma boîte de réception ». Jeanne explique ce qu'elle va regarder, et attend votre accord.
 2. Elle propose cinq paquets, chacun avec un nombre, quelques objets et un conseil.
 3. Répondez par numéros : « archive 1 et 3, garde 2 ». Les autres restent dans la boîte.
 4. **Dans Claude**, ouvrez le lien qu'elle donne pour chaque paquet. Suivez ses étapes dans Gmail, puis dites « c'est fait ».
-   **Dans Antigravity**, Jeanne archive elle-même les paquets que vous avez nommés. C'est long quand il y a des milliers de mails.
-5. Demandez les cinq suivants, ou arrêtez-vous là.
+   **Dans Antigravity**, Jeanne archive elle-même les paquets que vous avez nommés. C'est long quand il y a des milliers de courriels.
+5. Demandez les cinq suivants, ou arrêtez-vous là. S'il reste plus de 1 000 conversations, passez à [la feuille de calcul](vider-une-tres-grosse-boite.md).
 
 > [!WARNING]
 > Dans Claude, posez bien le label du jour avant d'archiver. C'est lui qui permet de tout remettre.
 
 ## Ce que Jeanne laisse dans la boîte
 
-- Les mails de moins de 30 jours, sauf si vous acceptez une exception pour un site qui envoie beaucoup de notifications.
+- Les courriels de moins de 30 jours, sauf si vous acceptez une exception pour un site qui envoie beaucoup de notifications.
 - Ceux qui ont une étoile ou une pièce jointe.
-- Les mails des personnes à qui vous avez déjà écrit.
+- Les courriels des personnes à qui vous avez déjà écrit.
 - Les avis de connexion à vos comptes.
 
 Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeanne conseille de le garder.
 
+> **Vous :** « Et les pompes funèbres ? »
+>
+> **Jeanne :** « Je laisse leurs courriels dans la boîte. Vous leur avez souvent écrit, et elles vous appellent par votre prénom. »
+
+## Arrêter les prochains courriels
+
+Archiver ne dit rien à l'expéditeur : il continuera d'écrire. Pour l'arrêter, [Gmail réunit vos abonnements](https://support.google.com/mail/answer/15621070?hl=fr&co=GENIE.Platform%3DDesktop) :
+
+1. Sur un ordinateur, ouvrez [vos abonnements dans Gmail](https://mail.google.com/mail/u/0/#sub). Si le lien échoue, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ».
+2. En face de l'expéditeur, cliquez sur « Se désabonner ».
+
+Cela peut prendre quelques jours, et ne vaut que pour les courriels à venir. Les nouveaux courriels de cet expéditeur peuvent ensuite aller dans le spam, même une confirmation de commande. Gardez donc l'abonnement des boutiques où vous achetez encore.
+
+Jeanne vous le rappelle une fois par séance. Elle ne se désabonne jamais à votre place.
+
 ## Revenir en arrière
 
-Rien n'est supprimé. Un mail archivé quitte la boîte de réception, et la recherche de Gmail le retrouve.
+Rien n'est supprimé. Un courriel archivé quitte la boîte de réception, et la recherche de Gmail le retrouve.
 
-- **Un paquet** : dites « remets les mails de cette boutique ».
+- **Un paquet** : dites « remets les courriels de cette boutique ».
 - **Toute la séance** : dites « remets le grand tri du 15 janvier ».
 
-Dans Claude, Jeanne donne le lien, et vous remettez les mails dans la boîte. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
-- [Accueil](../../README.md)
+Dans Claude, Jeanne donne le lien, et vous remettez les courriels dans la boîte. Au-delà de 50 conversations, triez d'abord les résultats par « Les plus récents » : sinon, Gmail cache le lien qui sélectionne tout. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.

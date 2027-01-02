@@ -2,13 +2,14 @@ import json
 import re
 import subprocess
 import unittest
-from pathlib import Path
 
-RECORDS = Path(__file__).parent.parent / "skills" / "records"
+from helpers import SKILLS
+
+RECORDS = SKILLS / "records"
 SKILL = (RECORDS / "SKILL.md").read_text(encoding="utf-8")
 
 
-HEADERS = json.loads((RECORDS.parent / "setup" / "assets" / "draft.json").read_text(encoding="utf-8"))["headers"]
+HEADERS = json.loads((SKILLS / "setup" / "assets" / "draft.json").read_text(encoding="utf-8"))["headers"]
 
 
 class Templates(unittest.TestCase):
