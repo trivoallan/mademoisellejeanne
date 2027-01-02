@@ -4,7 +4,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 
 | english | french | avoid english | avoid french | definition |
 | --- | --- | --- | --- | --- |
-| action | action |  |  | Une chose précise à faire, comme relancer le serrurier. Elle a une ligne dans la feuille des actions, ou une carte dans Trello. Ce qu'elle fait avancer est une affaire. |
+| action | action |  |  | Une chose précise à faire, comme relancer le serrurier. Elle a une ligne dans la feuille des actions, ou une carte dans Trello. Ce qu'elle fait avancer est une affaire. « Tâche » est réservé aux tâches programmées de Claude. |
 | actions tab | feuille des actions |  |  | La feuille du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
 | board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à la feuille des actions. Son périmètre est fixé dans les réglages. |
 | briefing | topo | daily report, morning report | rapport quotidien, compte rendu du matin | Ce que l'utilisateur lit quand le travail se termine : ce qui attend une réponse, puis ce qui a été fait. Le français n'a qu'un mot pour ce texte et pour le travail qui le produit, voir « pass ». Le compte rendu, lui, est le document écrit à un topo d'observation. Les anciennes notes de version disent « briefing ». |
