@@ -30,11 +30,11 @@ Nommez la configuration dans le texte de chaque tâche, y compris les anciennes 
 Run the `pass` skill of mademoisellejeanne for the configuration Association
 ```
 
-Sans nom, le point s'arrête.
+Sans nom, le topo s'arrête.
 
-## Demander un point
+## Demander un topo
 
-Dites « fais le point pour l'association ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
+Dites « fais-moi un topo pour l'association ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
 
 ## Savoir ce qui reste commun
 
@@ -49,5 +49,5 @@ Le titre du topo porte le nom de la configuration.
 ## Voir aussi
 
 - [Choisir ses comptes Google](comptes-google.md)
-- [Demander et programmer un point](programmer-un-point.md)
+- [Demander et programmer un topo](programmer-un-topo.md)
 - [Accueil](../../README.md)

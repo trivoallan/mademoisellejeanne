@@ -16,9 +16,9 @@ Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Ces limi
 
 ## Outils à bloquer
 
-Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un point d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+Rien n'est à bloquer pour installer Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
 
-Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un point programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
+Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 
 | Connecteur | Envoi et partage | Suppression |
 | --- | --- | --- |
@@ -44,13 +44,13 @@ regex:gdocs mutate (share|delete-doc)
 regex:gsheets mutate (share|delete|clear)
 ```
 
-Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun point complet.
+Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait aucun topo complet.
 
 ## Si un outil reste ouvert quand Jeanne agit
 
-| Point | Ce que fait Jeanne |
+| Topo | Ce que fait Jeanne |
 | --- | --- |
-| Demandé par vous | Elle le signale en tête du topo, et continue |
+| Demandé par vous | Elle le signale dès les premières lignes, et continue |
 | Programmé | Elle lit et le signale, mais ne change rien ce jour-là |
 
 ## Ce que le blocage n'empêche pas

@@ -4,9 +4,9 @@ Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il c
 
 ## Autoriser ou refuser la recherche
 
-Avant le premier point, Jeanne annonce qu'elle regardera 12 mois de courriels et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
+Avant le premier topo, Jeanne annonce qu'elle regardera 12 mois de courriels et de rendez-vous, et les noms des fichiers de votre Drive. Elle n'ouvre rien pour trouver les thèmes.
 
-Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alors peu à peu, au fil des points.
+Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alors peu à peu, au fil des topos.
 
 ## Répondre à la première liste
 
@@ -31,7 +31,7 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 
 ## Vérifier le classement
 
-Au prochain point, le topo regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
+Le prochain topo regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
 
 ## Voir aussi
 

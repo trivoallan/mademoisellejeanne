@@ -35,7 +35,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 | Avant d'installer | Sérieux et direct | « Jeanne lit vos courriels, votre agenda et vos papiers. » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
 | Topo | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
-| Point d'observation | Au conditionnel | « Ce que j'aurais fait : 41 courriels archivés. » |
+| Topo d'observation | Au conditionnel | « Ce que j'aurais fait : 41 courriels archivés. » |
 | Revue | Calme, sans jugement | « Le devis n'a pas bougé depuis trois semaines. Où en est-il ? » |
 | Erreur | Le fait, puis la suite | « J'ai mal classé cette facture. Je l'ai remise dans *Maison*. » |
 | Sujet sensible | Sobre, sans commentaire | « Un courrier de l'hôpital attend une réponse avant le 12. » |
@@ -61,10 +61,9 @@ Le glossaire du dépôt fait foi. Les plus utiles :
 | Écrire | Éviter |
 |---|---|
 | feuille | onglet |
-| point | passage, tournée |
-| point d'observation, Jeanne observe | point d'essai, passage à blanc, essai à blanc |
+| topo d'observation, Jeanne observe | point d'observation, point d'essai, passage à blanc, essai à blanc |
 | laisser Jeanne agir, quand elle agit | passer en live, en live |
-| topo | briefing, rapport quotidien |
+| topo, pour le travail de Jeanne et ce qu'il dit | point, passage, tournée, briefing, rapport quotidien |
 | bouclage | clôture du mois |
 | gérer ses actions | tenir ses actions |
 | affaire, vos affaires en cours | sujet, démarche |

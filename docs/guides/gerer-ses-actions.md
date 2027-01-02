@@ -5,7 +5,7 @@ Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous 
 > [!NOTE]
 > Cette feuille n'a pas encore servi pour de vrai.
 
-## Noter une action entre deux points
+## Noter une action entre deux topos
 
 Choisissez le plus simple :
 
@@ -13,7 +13,7 @@ Choisissez le plus simple :
 - envoyez-vous un courriel ;
 - ajoutez une ligne à la feuille, avec vos mots.
 
-Au prochain point, Jeanne la reformule et la complète. Le topo montre vos mots à côté des siens.
+Au prochain topo, Jeanne la reformule et la complète. Elle montre vos mots à côté des siens.
 
 > **Jeanne :** « Vous avez écrit « trou mur ». J'ai noté : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
 
@@ -27,7 +27,7 @@ Pour une envie sans date, choisissez l'état « plus tard » : voir [la revue de
 
 La colonne « Notes » est à vous : Jeanne la lit et n'y écrit jamais.
 
-Jeanne relève vos changements au prochain point. Rien ne vous prévient d'une échéance entre deux points.
+Jeanne relève vos changements au prochain topo. Rien ne vous prévient d'une échéance entre deux topos.
 
 ## Choisir Trello à la place
 

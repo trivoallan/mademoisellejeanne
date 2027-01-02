@@ -6,15 +6,15 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | --- | --- | --- | --- | --- |
 | actions tab | feuille des actions |  |  | La feuille du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
 | board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à la feuille des actions. Son périmètre est fixé dans les réglages. |
-| briefing | topo | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un point dit à l'utilisateur quand il se termine : ce qui attend une réponse, puis ce qui a été fait. Le compte rendu, lui, est le document écrit à un point d'observation. Les anciennes notes de version disent « briefing ». |
+| briefing | topo | daily report, morning report | rapport quotidien, compte rendu du matin | Ce que l'utilisateur lit quand le travail se termine : ce qui attend une réponse, puis ce qui a été fait. Le français n'a qu'un mot pour ce texte et pour le travail qui le produit, voir « pass ». Le compte rendu, lui, est le document écrit à un topo d'observation. Les anciennes notes de version disent « briefing ». |
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
 | connector | connecteur |  |  | Ce qui ouvre à Claude un compte de l'utilisateur, comme Gmail ou Trello. L'utilisateur le branche et le débranche dans Claude. |
-| declutter | grand tri |  | grand ménage | Une séance, hors de tout point, où l'utilisateur vide sa boîte de réception par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
+| declutter | grand tri |  | grand ménage | Une séance, hors de tout topo, où l'utilisateur vide sa boîte de réception par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
 | document | papier |  |  | Ce que Jeanne classe, d'un contrat en PDF à la photo d'un courrier. « Pièce jointe » reste le fichier attaché à un courriel. Les anciennes notes de version disent « pièce ». |
 | documents' folder | dossier des papiers |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
-| dry run | point d'observation | dryrun, trial run, test run | point d'essai, passage d'essai, essai à blanc | Un point qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « passage à blanc ». |
+| dry run | topo d'observation | dryrun, trial run, test run | point d'observation, point d'essai, passage d'essai, essai à blanc | Un topo qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « point d'observation » ou « passage à blanc ». |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Son papier et son paiement ont chacun leurs mois. |
 | go live | laisser Jeanne agir |  |  | Lui permettre de faire les changements qu'elle annonçait. L'utilisateur seul l'écrit, dans le classeur : `agir`, ou `live` hors du français. Les anciennes notes de version disent « passer en `live` ». |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
@@ -24,9 +24,9 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | mail | courriel |  |  | Ce qui arrive dans Gmail ou en part. Gmail parle aussi de message et de conversation. Les anciennes notes de version, et les menus de la feuille du grand tri, disent « mail ». |
 | main account | compte principal |  |  | Le compte Google du classeur et du journal. Les autres comptes sont triés, lus ou ignorés, au choix de l'utilisateur. |
 | marketplace | marketplace |  |  | L'adresse où Claude trouve un plugin et cherche ses mises à jour. Celle de Jeanne est son dépôt GitHub. |
-| month close | bouclage |  | clôture du mois | La vérification, au premier point d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
+| month close | bouclage |  | clôture du mois | La vérification, au premier topo d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
 | open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
-| pass | point | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les papiers et la boîte de réception. L'utilisateur la demande par « fais le point ». Les anciennes notes de version disent « passage ». |
+| pass | topo | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les papiers et la boîte de réception. L'utilisateur la demande par « fais-moi un topo ». Les anciennes notes de version disent « point » ou « passage », et les deux anciennes phrases marchent toujours. |
 | plugin | plugin |  |  | Ce qui apprend à Claude une façon de travailler. Jeanne en est un : des consignes et quelques scripts, sans aucune donnée de l'utilisateur. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le topo. |
@@ -37,4 +37,4 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des papiers. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une action en attente d'une date revient dans les choses à faire. |
-| window | fenêtre |  |  | Le temps écoulé depuis le point précédent. Ce qui y a bougé revient à ce point. |
+| window | fenêtre |  |  | Le temps écoulé depuis le topo précédent. Ce qui y a bougé revient à ce topo. |

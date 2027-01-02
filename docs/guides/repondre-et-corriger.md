@@ -17,7 +17,7 @@ Jeanne vous vouvoie. Tutoyez-la, et elle vous tutoie jusqu'à la fin de la conve
 
 ## Répondre pendant que Jeanne observe
 
-Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier point où elle agit les vérifie, puis les applique.
+Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé, sans rien bouger. Le premier topo où elle agit les vérifie, puis les applique.
 
 ## Corriger une erreur
 
@@ -29,7 +29,7 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 1. Dites ce que vous voulez à l'avenir : « classe les courriels de l'ancienne locataire avec les miens ».
 2. Jeanne propose une règle locale. Relisez-la : elle dit ce qui change, où et pourquoi.
-3. Acceptez-la. Elle vaut dès le prochain point.
+3. Acceptez-la. Elle vaut dès le prochain topo.
 
 Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
 
@@ -46,7 +46,7 @@ Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remet
 
 ## Vérifier le changement
 
-Au prochain point, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
+Au prochain topo, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
 
 ## Voir aussi
 

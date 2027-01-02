@@ -8,7 +8,7 @@ Elle cherche d'abord son classeur dans votre Drive, par son titre, pour savoir s
 
 Si c'est la première fois, elle demande votre accord. Elle regarde alors l'expéditeur, l'objet et les premiers mots des courriels de votre boîte, et vos rendez-vous des sept prochains jours. Elle n'ouvre aucun courriel.
 
-## Ce qu'elle lit à chaque point
+## Ce qu'elle lit à chaque topo
 
 | Service | Lecture |
 | --- | --- |
@@ -22,7 +22,7 @@ Elle lit aussi les autres comptes Google réglés sur `read` ou `sort`. Si vous 
 
 ## Ce qu'elle regarde une seule fois
 
-Au premier point, pour trouver vos thèmes, elle voit sans rien ouvrir :
+Au premier topo, pour trouver vos thèmes, elle voit sans rien ouvrir :
 
 - les expéditeurs, les objets et les extraits de 12 mois de courriels ;
 - les titres de 12 mois de rendez-vous ;

@@ -34,9 +34,9 @@ Vos correspondants n'ont rien demandé. Si vous partagez le dossier des papiers,
 > [!WARNING]
 > N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.
 
-## Un point programmé travaille sans vous
+## Un topo programmé travaille sans vous
 
-C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque point vous-même.
+C'est commode, mais personne n'est là pour l'arrêter. Si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque topo vous-même.
 
 ## Sans garantie
 
