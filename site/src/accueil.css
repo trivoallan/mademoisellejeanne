@@ -49,10 +49,10 @@
   font-size: 0.66em;
   line-height: 1.35;
 }
-/* An outline on the dark, and one word in red: lighter than the brand's, which
-   is hard to read there. The brand's comes back on the light ground. */
+/* An outline on the dark, and one word in the title's letters, larger than the
+   rest. The sentence keeps its own spaces: Starlight's gap would part that word. */
 [data-has-hero] .hero .sl-link-button {
-  /* The sentence keeps its own spaces: Starlight's gap would part the word in red. */
+  align-items: baseline;
   gap: 0;
   white-space: pre;
   background: transparent;
@@ -60,20 +60,15 @@
   color: var(--accueil-on-night);
 }
 [data-has-hero] .hero .sl-link-button svg {
+  align-self: center;
   margin-inline-start: 0.5rem;
 }
 [data-has-hero] .hero .sl-link-button em {
-  color: #f0566a;
-  /* The letters of the title, which have no italics. Larger, to match the text's height. */
-  font: 400 1.2em / 1 var(--jeanne-letters);
-  margin-block-end: 0.1em;
+  font: 400 1.6em / 1 var(--jeanne-letters);
 }
 [data-has-hero] .hero .sl-link-button:hover {
   background: var(--accueil-on-night);
   color: var(--accueil-night);
-}
-[data-has-hero] .hero .sl-link-button:hover em {
-  color: var(--jeanne-red);
 }
 [data-has-hero] .hero .sl-link-button:focus-visible {
   outline-color: var(--accueil-on-night);
