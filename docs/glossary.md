@@ -12,7 +12,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
 | connector | connecteur |  |  | Ce qui ouvre à Claude un compte de l'utilisateur, comme Gmail ou Trello. L'utilisateur le branche et le débranche dans Claude. |
-| declutter | grand tri |  | grand ménage | Une séance, hors de tout topo, où l'utilisateur vide sa boîte de réception par gros expéditeurs. Jeanne prépare, l'utilisateur archive. |
+| declutter | grand tri |  | grand ménage | Une séance, hors de tout topo, où l'utilisateur vide sa boîte de réception par gros expéditeurs. Dans Claude, Jeanne prépare et l'utilisateur archive. Dans Antigravity, Jeanne archive les paquets qu'il nomme. |
 | document | papier |  |  | Ce que Jeanne classe, d'un contrat en PDF à la photo d'un courrier. « Pièce jointe » reste le fichier attaché à un courriel. Les anciennes notes de version disent « pièce ». |
 | documents' folder | dossier des papiers |  |  | Le dossier Google Drive des PDF, des scans et des photos. Il est neuf, ou c'est celui que l'utilisateur avait déjà. L'utilisateur peut le partager. |
 | dry run | topo d'observation | dryrun, trial run, test run | point d'observation, point d'essai, passage d'essai, essai à blanc | Un topo qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « point d'observation » ou « passage à blanc ». |
@@ -35,7 +35,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le topo. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | someday | plus tard | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
-| spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des papiers manquants. |
+| spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, les actions, l'index et la liste des papiers manquants. |
 | subject | affaire |  | sous-thème | Ce que Jeanne suit d'un début à une fin, comme le devis du serrurier. Une affaire peut demander plusieurs actions, ou n'en avoir aucune. Elle a un sous-dossier quand ses papiers s'accumulent, jamais d'étiquette. Ce qui revient est un flux, ce qui dure un thème. Les anciennes notes de version disent « sujet ». |
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des papiers. |

@@ -7,7 +7,7 @@ Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle pe
 | Mode | Ce que Jeanne peut changer |
 | --- | --- |
 | `setup` | Créer ce que demande l'installation, et rien d'autre. Ce mode prend fin avec elle |
-| `observer` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
+| `observer` | Écrire des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur. Pendant un Grand Tri, poser ses deux labels |
 | `agir` | Faire les changements que décrivent les skills |
 
 Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Là où le garde-fou ne tourne pas, ces limites sont de simples consignes.
@@ -25,7 +25,7 @@ C'est un programme du plugin. Il juge chaque appel de Jeanne à un connecteur av
 - de modifier YNAB ;
 - d'écrire `agir` à votre place.
 
-Tant que Jeanne observe, il refuse aussi tout autre changement. Restent permis l'installation, les comptes rendus, les thèmes et les étiquettes du grand tri.
+Tant que Jeanne observe, il refuse aussi tout autre changement. Restent permis l'installation, les comptes rendus, vos réponses, les thèmes et les labels du Grand Tri.
 
 ### Où il tourne
 
@@ -47,11 +47,9 @@ Il ne s'active que dans les conversations où Jeanne travaille.
 
 ## Outils à bloquer
 
-Là où le garde-fou tourne, vous n'avez rien à bloquer.
+Là où le garde-fou tourne, vous n'avez rien à bloquer. Ailleurs, le guide [Bloquer les outils dangereux](../guides/bloquer-les-outils.md) dit quand et comment le faire.
 
-Ailleurs, rien n'est à bloquer pour accueillir Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
-
-Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
+Dans Claude, ces outils se bloquent dans les permissions de chaque connecteur. Claude peut les afficher sous un nom plus clair.
 
 | Connecteur | Envoi et partage | Suppression |
 | --- | --- | --- |
@@ -60,13 +58,13 @@ Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'u
 | Google Drive | `share_file`, `request_access` | `trash_file` |
 | Google Sheets | – | `batch_clear_values` |
 
-Faites de même pour chaque autre compte Google branché. Le blocage vaut aussi pour vos autres conversations avec Claude.
+Chaque compte Google branché a ses propres connecteurs. Le blocage vaut aussi pour vos autres conversations avec Claude.
 
 Ce blocage n'a pas encore été essayé, sur aucun forfait.
 
 ### Dans Antigravity
 
-Ici, les règles se posent dès l'installation. Ouvrez Paramètres > Autorisations > Commandes de terminal. Ajoutez ces cinq règles une par une, chacune sur « refuser ». Elles ont été essayées le 1er janvier 2027.
+Cinq règles refusent les commandes dangereuses. Elles ont été essayées le 1er janvier 2027.
 
 ```text
 regex:gmail mutate (send|send-draft|send-with-attachment|reply|forward|react|trash|delete-draft|delete-label|batch-modify|thread-modify|filter-apply)

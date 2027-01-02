@@ -9,6 +9,8 @@ Un topo finit souvent par des questions.
 
 Vous pouvez en laisser de côté. Une action que vous n'avez pas choisie ne bouge pas.
 
+Jeanne peut proposer de clore une action, avec la trace qui montre qu'elle est faite. Vous seul décidez.
+
 La question « qu'est-ce que cela a établi ? » n'est posée qu'une fois. Donnez le fait à retenir, comme un montant ou une date. Sinon, choisissez « rien à noter ».
 
 ## Vous ou tu

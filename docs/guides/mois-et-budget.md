@@ -32,7 +32,7 @@ Pour finir un mois en attente, déposez le papier manquant dans le dossier des p
 
 3. Chaque mois, remplissez YNAB, puis dites à Jeanne « c'est saisi ».
 
-Elle compare vos catégories aux échéances. Elle ne modifie jamais YNAB.
+Elle compare vos catégories aux échéances. Elle garde dans le dossier privé une copie datée de ce qu'elle a lu. Elle ne modifie jamais YNAB.
 
 ## Ajouter un budget Google Sheets
 

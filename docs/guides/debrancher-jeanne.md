@@ -25,7 +25,7 @@ Gardez ou supprimez vous-même :
 
 | Quoi | Où | À savoir |
 | --- | --- | --- |
-| Dossier privé | Google Drive | Il contient le classeur, le journal et les comptes rendus |
+| Dossier privé | Google Drive | Il contient le classeur, le journal, les règles locales et les comptes rendus |
 | Dossier des papiers | Google Drive | Il contient vos documents. Gardez-le, sauf copie ailleurs |
 | Labels | Gmail | Supprimer un label ne supprime pas les courriels |
 | Brouillons | Gmail | Ceux de Jeanne portent leur propre label |

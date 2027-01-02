@@ -46,7 +46,7 @@ Dites le temps et l'énergie que vous avez, où vous êtes, et ce que vous avez 
 
 ## Réveiller ce qui dort
 
-Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou remettez à plus tard.
+Une fois par semaine, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus. Vous relancez, attendez, laissez tomber ou remettez à plus tard.
 
 > **Vous :** « Fais ma revue. »
 >

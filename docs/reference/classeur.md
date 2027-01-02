@@ -23,7 +23,17 @@ Les noms suivent votre langue. La première feuille est décrite dans [Réglages
 | Bougé le | Jour du dernier changement | Jeanne |
 | Avec qui | La personne ou l'organisme dont l'action dépend | Jeanne |
 
-Vous pouvez corriger chaque case.
+Vous pouvez corriger chaque case. Les mots des états sont dans [les réglages](reglages.md#actions) :
+
+| État | Ce qu'il veut dire | Ce que fait Jeanne |
+| --- | --- | --- |
+| À trier | Elle ne sait pas si c'est une action | Elle vous laisse décider |
+| Attend une date | Impossible avant ce jour | Elle la passe « à faire » le jour venu |
+| À faire | C'est à vous de jouer | Elle peut vous la proposer |
+| Attend quelqu'un | Un autre doit répondre ou agir | Elle vous en reparle à la date de réveil |
+| Fait | Vous la jugez terminée | Elle demande ce qu'elle a établi, s'il le faut, puis la classe |
+| Plus tard | Une envie, sans date | Elle la relit une fois par mois |
+| Classé | Elle est traitée, ou écartée | Elle garde la ligne, et n'y revient pas |
 
 ## Personnes
 

@@ -8,7 +8,7 @@ Votre boîte déborde d'anciens courriels ? Commencez par [le Grand Tri](vider-s
 
 [Demandez un topo](programmer-un-topo.md). Il commence par les courriels qui attendent une réponse.
 
-Dans Gmail, Jeanne met un label à chaque courriel, puis l'archive :
+Dans Gmail, Jeanne archive les courriels qu'elle a triés. Ceux qui vous concernent reçoivent d'abord un label :
 
 | Label | Ce qu'il contient |
 | --- | --- |
@@ -19,6 +19,10 @@ Dans Gmail, Jeanne met un label à chaque courriel, puis l'archive :
 | À trancher | Jeanne hésite, et vous pose la question |
 
 Les noms de vos labels peuvent différer : ils sont dans [les réglages](../reference/reglages.md). Les publicités et les avis automatiques sont archivés sans label. Le topo en donne le nombre.
+
+Devant un avis de connexion ou un nouveau mot de passe, elle demande « était-ce vous ? ».
+
+Une étoile jaune posée par vous dit « à faire », et l'emporte sur son label.
 
 ## Répondre à quelqu'un
 
@@ -34,6 +38,10 @@ Les noms de vos labels peuvent différer : ils sont dans [les réglages](../refe
 
 Écrivez-vous un courriel depuis votre propre adresse. Au prochain topo, Jeanne en fait [une action](gerer-ses-actions.md).
 
+## Recevoir un rendez-vous par courriel
+
+Quand elle agit, Jeanne le note dans votre agenda, s'il n'y est pas déjà. S'il faut inviter quelqu'un, elle prépare le texte, et vous envoyez l'invitation.
+
 ## Ne plus entendre parler d'un type de courriel
 
 Dites « les avis de livraison ne m'intéressent pas ». Jeanne l'inscrit dans le journal, puis les classe sans vous en parler.
@@ -44,4 +52,4 @@ Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remet
 
 > **Vous :** « Le courriel de la loterie n'était pas une publicité. »
 >
-> **Jeanne :** « Je le remets dans la boîte. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. »
+> **Jeanne :** « C'est noté : ses courriels ne sont pas des publicités. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. »

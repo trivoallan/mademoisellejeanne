@@ -4,7 +4,7 @@ Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boî
 
 ## Trier ce qui arrive
 
-À chaque topo, elle lit [les nouveaux courriels](../guides/traiter-ses-courriels.md), leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+À chaque topo, elle lit [les nouveaux courriels](../guides/traiter-ses-courriels.md), met un label à ceux qui vous concernent, puis les archive tous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 > **Vous :** « Quoi de neuf dans mes courriels ? »
 >
@@ -12,7 +12,7 @@ Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boî
 
 ## Vider une boîte pleine
 
-C'est [le grand tri](../guides/vider-sa-boite.md) : elle repère les expéditeurs qui remplissent la boîte, et vous décidez pour chacun. Il marche sans installation complète.
+C'est [le Grand Tri](../guides/vider-sa-boite.md) : elle repère les expéditeurs qui remplissent la boîte, et vous décidez pour chacun. Il marche avant l'installation complète.
 
 > **Jeanne :** « 1. Un marchand de bougies, 96 courriels. 2. Des avis de décès, 1 204. 3. Un parfumeur, 212. Que faire de chacun ? »
 >

@@ -1,16 +1,16 @@
 # Débloquer Jeanne quand elle s'arrête
 
-Jeanne s'arrête quand continuer serait risqué. Elle dit pourquoi, et n'a alors rien changé. Cherchez votre cas, corrigez, puis demandez un topo dans une conversation neuve.
+Jeanne s'arrête quand continuer serait risqué, et dit pourquoi. Arrêtée à l'ouverture d'un topo, elle n'a rien changé. D'autres messages signalent un problème sans l'arrêter. Cherchez votre cas, corrigez, puis demandez un topo dans une conversation neuve.
 
 ## Jeanne signale des outils ouverts
 
-Cela n'arrive que si vous laissez Jeanne agir, et que son garde-fou ne tourne pas. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer).
+Dans Claude, cela n'arrive que si vous laissez Jeanne agir, et que son garde-fou ne tourne pas. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [les étapes](bloquer-les-outils.md).
 
 Si un outil bloqué est encore signalé, dites-le dans une [issue](https://github.com/trivoallan/mademoisellejeanne/issues).
 
 ## Le garde-fou refuse une action
 
-Jeanne vous dit ce qu'il a refusé. Un envoi, un partage ou une suppression reste toujours à faire par vous. Pour le reste, c'est qu'elle observe encore : [laissez-la agir](laisser-jeanne-agir.md), puis ouvrez une conversation neuve.
+Jeanne vous dit ce qu'il a refusé. [Certaines actions](../reference/modes-et-garde-fou.md#garde-fou), comme un envoi, un partage ou une suppression, restent toujours à faire par vous. S'il l'a refusée parce qu'elle observe encore, [laissez-la agir](laisser-jeanne-agir.md), puis ouvrez une conversation neuve.
 
 ## Un réglage est faux
 

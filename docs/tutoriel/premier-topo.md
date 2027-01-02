@@ -33,7 +33,7 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` dit `observer` : 
 
 ## 4. Lisez votre premier topo
 
-Jeanne dit ce qu'elle lit pour un topo. [Une seule fois](../reference/donnees.md#ce-quelle-regarde-une-seule-fois), elle propose aussi de regarder douze mois de courriels et de rendez-vous, et les noms des fichiers de tout votre Drive. Vous pouvez refuser cette partie.
+Jeanne dit ce qu'elle lit pour un topo. [Une seule fois](../reference/donnees.md#ce-quelle-regarde-une-seule-fois), elle propose aussi de regarder douze mois de courriels et de rendez-vous, et les noms des fichiers de tout votre Drive. Elle ouvre aussi quelques courriels envoyés. Vous pouvez refuser cette partie.
 
 Répondez « ok ». Le topo ressemble à ceci :
 
@@ -61,6 +61,6 @@ Son dernier message dit comment revenir, la corriger, la laisser agir. Rien n'es
 
 ## Demain
 
-Ouvrez une conversation neuve et écrivez « fais-moi un topo ». Pour y penser, ouvrez le lien de rappel qu'elle vous a donné. Entre deux topos, demandez [où en est une affaire](../guides/suivre-une-affaire.md).
+Ouvrez une conversation neuve et écrivez « fais-moi un topo ». Pour y penser, ouvrez le lien de rappel qu'elle vous a donné. Entre deux topos, essayez [d'autres phrases](../guides/que-dire-a-jeanne.md), comme « où en est le remboursement ? ».
 
 Si elle se trompe, [corrigez-la](../guides/repondre-et-corriger.md). Quand ses comptes rendus vous conviennent, vous pouvez [la laisser agir](../guides/laisser-jeanne-agir.md).

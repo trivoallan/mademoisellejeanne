@@ -1,6 +1,6 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez.
+Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez. [Deux autres rituels](les-rituels.md) viennent avec lui.
 
 ## Le topo et sa fenêtre
 

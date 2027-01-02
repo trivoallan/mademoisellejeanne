@@ -14,7 +14,7 @@ Voici ce que vous recevez quand Jeanne vous fait un topo :
 
 Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/ce-que-jeanne-sait-faire.md).
 
-> **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'a agi pour de bon que le 1er janvier 2027, chez une seule personne.
+> **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'agit pour de bon que depuis le 1er janvier 2027, chez une seule personne.
 >
 > **Version décrite : la 0.16.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
 > Sinon, mettez le plugin à jour.
@@ -45,7 +45,7 @@ Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle fera
 
 ## Documentation
 
-Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides, la référence et le glossaire. Il décrit la dernière version publiée.
+Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides et la référence. Il décrit la dernière version publiée.
 
 Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas besoin de la connaître.
 

@@ -2,7 +2,7 @@
 
 Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **Grand Tri**.
 
-Il marche sans installation, et même si Jeanne en est encore à observer.
+Il suffit que [le plugin soit ajouté](installer-jeanne.md). Le reste de l'installation peut attendre, et Jeanne peut en être encore à observer.
 
 ## Avant de commencer
 

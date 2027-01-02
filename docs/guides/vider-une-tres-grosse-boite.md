@@ -21,8 +21,8 @@ Commencez par [un premier paquet avec Jeanne](vider-sa-boite.md). Installez-vous
 
 | Compte | Ce qu'il montre |
 | --- | --- |
-| « Compter la boîte de réception » | Ce qui vous encombre aujourd'hui. Commencez par lui |
-| « Compter aussi les mails archivés » | Toute votre boîte, sauf les courriels envoyés, le spam et la corbeille. C'est plus long |
+| « 1. Compter la boîte de réception » | Ce qui vous encombre aujourd'hui. Commencez par lui |
+| « 1. Compter aussi les mails archivés » | Toute votre boîte, sauf les courriels envoyés, le spam et la corbeille. C'est plus long |
 
 Les gros expéditeurs ont chacun leur ligne. Les lettres des petits sont réunies par année.
 

@@ -24,12 +24,13 @@ const DAILY = guides(
   'traiter-ses-courriels',
   'gerer-ses-actions',
   'suivre-une-affaire',
+  'confier-ses-papiers',
   'faire-sa-revue',
   'mois-et-budget',
   'vider-sa-boite',
   'vider-une-tres-grosse-boite',
 );
-const HELP = guides('debloquer-jeanne', 'debrancher-jeanne');
+const HELP = guides('debloquer-jeanne', 'bloquer-les-outils', 'debrancher-jeanne');
 const ADAPT = guides(
   'classer-par-theme',
   'dossier-existant',
