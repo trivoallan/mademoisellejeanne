@@ -46,7 +46,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 
 ## Les messages
 
-- **Promesse :** « Une assistante personnelle à base d'IA. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse. » Ne pas écrire qu'elle ne marche que dans Claude : Antigravity la fait tourner aussi.
+- **Promesse :** « Une assistante personnelle à base d'IA. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse. » Dire « une IA », pas un nom de produit : Jeanne ne dépend pas d'un seul. Les noms restent là où le lecteur en a besoin : installer, savoir qui reçoit ses données.
 - **Prix :** « Jeanne est gratuite. Il faut un compte Claude et un compte Google. » Ne pas parler de compte Claude gratuit avant un essai réussi.
 - **Rythme :** Jeanne travaille quand on le lui demande. Ne pas promettre « chaque matin ».
 - **Données :** « Ce qu'elle lit passe par les serveurs d'Anthropic. Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien. »

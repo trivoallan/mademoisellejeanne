@@ -20,8 +20,8 @@
   </g>
 
   <rect x="90" y="150" width="380" height="150" rx="12" fill="#fff" stroke="#1e2530" stroke-width="2"/>
-  <text x="280" y="182" font-size="20" font-weight="700">Claude ou Antigravity</text>
-  <text x="280" y="204" font-size="16">l’IA qui lit, réfléchit et écrit</text>
+  <text x="280" y="182" font-size="20" font-weight="700">Une IA</text>
+  <text x="280" y="204" font-size="16">lit, réfléchit et écrit</text>
   <rect x="130" y="220" width="300" height="64" rx="10" fill="#f9dcdd" stroke="#bf2f3c" stroke-width="2"/>
   <text x="280" y="247" font-size="20" font-weight="700">Jeanne</text>
   <text x="280" y="270" font-size="16">la méthode que l’IA suit</text>
