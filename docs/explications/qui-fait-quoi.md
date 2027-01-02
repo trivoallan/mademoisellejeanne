@@ -1,6 +1,6 @@
 # Qui fait quoi autour de Jeanne
 
-Jeanne n'est pas une application de plus. C'est une méthode de travail que vous confiez à Claude, pour qu'il s'occupe de vos courriels et de vos papiers.
+Jeanne est une méthode de travail que vous confiez à Claude, pour qu'il s'occupe de vos courriels et de vos papiers.
 
 ![Vous parlez à Claude, qui suit la méthode de Jeanne. Claude lit et classe dans votre compte Google : Gmail, Agenda et Drive. Trello et YNAB sont en option.](qui-fait-quoi.svg)
 
@@ -17,7 +17,7 @@ L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce qu
 
 ## Le trajet d'un courriel
 
-Prenons un exemple : le serrurier vous envoie son devis.
+Le serrurier vous envoie son devis.
 
 ![Le serrurier envoie son devis dans Gmail. Vous écrivez « fais-moi un topo » dans Claude. Jeanne trouve le devis, le classe dans Drive, note son montant et archive le courriel. Dans Claude, elle demande si vous acceptez, et vous dites oui. Elle prépare un brouillon dans Gmail, que vous relisez et envoyez. Après les travaux, la facture arrive dans Gmail. Vous redemandez un topo. Jeanne classe la facture dans Drive et note l'échéance. Vous payez et vous le lui dites, puis elle note le paiement.](trajet-d-un-mail.svg)
 

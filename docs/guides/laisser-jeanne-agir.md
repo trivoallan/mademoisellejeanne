@@ -1,6 +1,6 @@
 # Laisser Jeanne agir
 
-Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle ferait. Elle ne doit toucher ni à vos courriels, ni à vos actions, ni à votre agenda. Ce guide explique comment la laisser agir pour de bon.
+Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle ferait. Elle ne doit toucher ni à vos courriels, ni à vos actions, ni à votre agenda.
 
 ## La laisser agir
 

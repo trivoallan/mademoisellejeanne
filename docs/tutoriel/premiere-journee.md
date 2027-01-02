@@ -1,6 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier topo et répondu à une question. Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
+Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
 
 ## Avant de commencer
 
@@ -49,7 +49,7 @@ Jeanne dit ce qu'elle lit pour un topo. Répondez « ok » : elle fait un premie
 
 La première question vient d'une recherche dans 12 mois de courriels envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le topo commence par les autres questions.
 
-« J'aurais fait » est le mot important. Ouvrez Gmail : ce topo n'a rien déplacé.
+Ouvrez Gmail : ce topo n'a rien déplacé.
 
 ## 5. Répondez à une question
 
@@ -73,17 +73,17 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 > « Il a fini mardi : 90 €. Il a trouvé des poils gris dans le conduit. Avez-vous un chien ? »
 
-## Ce que vous savez faire
+## Demain
 
-Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais-moi un topo ».
+Ouvrez une conversation neuve et écrivez « fais-moi un topo ».
 
 > [!TIP]
 > Pour y penser, mettez cette phrase en rappel dans votre agenda.
 
 ## La suite
 
-- [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
-- [Que dire à Jeanne ?](../guides/que-dire-a-jeanne.md), avec des phrases à copier
+- [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md)
+- [Que dire à Jeanne ?](../guides/que-dire-a-jeanne.md)
 - [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
 - [Demander et programmer un topo](../guides/programmer-un-topo.md)
-- [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md), et à quoi reconnaître que c'est le moment
+- [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md)

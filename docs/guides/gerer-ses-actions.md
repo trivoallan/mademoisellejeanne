@@ -1,6 +1,6 @@
 # Gérer ses actions
 
-Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au topo suffit. Ce guide sert quand vous voulez agir vous-même.
+Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au topo suffit.
 
 > [!NOTE]
 > Cette feuille n'a pas encore servi pour de vrai.

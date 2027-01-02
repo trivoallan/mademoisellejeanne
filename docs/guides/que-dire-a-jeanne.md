@@ -1,6 +1,6 @@
 # Que dire à Jeanne ?
 
-Voici des phrases à copier dans une conversation, selon ce qui vous amène.
+Copiez une de ces phrases dans une conversation.
 
 > [!TIP]
 > Aucune formule n'est obligatoire : vos mots suffisent. Certaines phrases n'ont tout leur effet que si [vous laissez Jeanne agir](laisser-jeanne-agir.md).

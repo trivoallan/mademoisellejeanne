@@ -1,6 +1,6 @@
 # Choisir ses comptes Google
 
-Ce guide sert si plusieurs comptes Google sont reliés à Claude et que vous voulez un seul topo. Pour des dossiers séparés, voyez [Gérer plusieurs configurations](plusieurs-configurations.md).
+Jeanne peut suivre plusieurs comptes Google dans un seul topo. Pour des dossiers séparés, voyez [Gérer plusieurs configurations](plusieurs-configurations.md).
 
 Jeanne travaille dans le compte principal, celui du classeur. Les autres restent fermés tant que vous n'avez rien choisi.
 
