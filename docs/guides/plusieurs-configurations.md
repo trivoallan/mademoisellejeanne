@@ -17,7 +17,7 @@ Il faut un compte Google par configuration.
 
 1. Ouvrez une conversation neuve.
 2. Demandez « installe une autre configuration ».
-3. Donnez-lui un nom court, comme « Club ».
+3. Donnez-lui un nom court, comme « Association ».
 4. Répondez aux questions, comme à la première installation.
 
 La première configuration s'appelle « Mademoiselle Jeanne ».
@@ -27,14 +27,14 @@ La première configuration s'appelle « Mademoiselle Jeanne ».
 Nommez la configuration dans le texte de chaque tâche, y compris les anciennes :
 
 ```text
-Run the `pass` skill of mademoisellejeanne for the configuration Club
+Run the `pass` skill of mademoisellejeanne for the configuration Association
 ```
 
 Sans nom, le point s'arrête.
 
 ## Demander un point
 
-Dites « fais le point pour Club ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
+Dites « fais le point pour l'association ». Si vous ne nommez rien, Jeanne demande laquelle ouvrir. Prenez une conversation par configuration.
 
 ## Savoir ce qui reste commun
 
@@ -44,7 +44,7 @@ Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux board
 
 Le titre du topo porte le nom de la configuration.
 
-> **Jeanne :** « Club. Les voisins se réunissent jeudi. L'Italien jure avoir entendu du russe, une langue qu'il ne connaît pas. »
+> **Jeanne :** « Association. Les voisins se réunissent jeudi. L'Italien jure avoir entendu du russe, une langue qu'il ne connaît pas. »
 
 ## Voir aussi
 
