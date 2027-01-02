@@ -20,6 +20,8 @@ uv = "0.11.32"
 gitleaks = "8.30.1"
 # ADR-0028, writing, and ADR-0029, reading load.
 vale = "3.29.0"
+# Local ADR-0021, forge.audit.
+zizmor = "1.34.0"
 
 # ADR-0031, tasks.runner: the five names are the same in every repository.
 [tasks.setup]
@@ -57,6 +59,10 @@ run = [
   "cp scripts/settings.py scripts/shared.py skills/setup/scripts/",
 ]
 
+[tasks.audit]
+description = "Audit the workflows with zizmor: a finding fails"
+run = "zizmor --offline --no-config --no-progress .github/workflows"
+
 [tasks.build]
 description = "Build the zip to import on claude.ai, from TAG or else from the last commit"
 run = '''
@@ -79,4 +85,4 @@ run = ["npx --no-install ontrack plan", "npx --no-install ontrack check"]
 
 [tasks.check]
 description = "Everything a pull request is checked on: run it before pushing"
-depends = ["test", "lint", "build:site", "check:adrs"]
+depends = ["test", "lint", "audit", "build:site", "check:adrs"]
