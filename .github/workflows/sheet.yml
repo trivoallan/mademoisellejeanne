@@ -37,12 +37,22 @@ jobs:
           CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
         run: |
+          # Say all that is wrong at once, and never show a value. A pasted value may
+          # bring a space or a line break with it.
+          wrong=0
+          refuse() { echo "::error::$1 See docs/contribuer/modifier-la-feuille.md."; wrong=1; }
           for name in CLIENT_ID SCRIPT_ID CLIENT_SECRET REFRESH_TOKEN; do
-            if [ -z "${!name}" ]; then
-              echo "::error::$name is empty. Set up the environment grand-tri: docs/contribuer/modifier-la-feuille.md."
-              exit 1
-            fi
+            export "$name=$(tr -d '[:space:]' <<< "${!name}")"
+            [ -n "${!name}" ] || refuse "$name is empty in the environment grand-tri."
           done
+          case "$REFRESH_TOKEN" in
+            '' | 1//*) ;;
+            *) refuse "GOOGLE_REFRESH_TOKEN is not a refresh token: one starts with 1//." ;;
+          esac
+          if [ -n "$SCRIPT_ID" ] && [ "${#SCRIPT_ID}" -lt 50 ]; then
+            refuse "SHEET_SCRIPT_ID is too short: it looks like the ID of the spreadsheet, not of its script."
+          fi
+          [ "$wrong" = 0 ] || exit 1
           # Secrets go through standard input, never on a command line.
           answer="$(jq -rn '{client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, refresh_token: env.REFRESH_TOKEN, grant_type: "refresh_token"}
             | to_entries | map("\(.key)=\(.value | @uri)") | join("&")' |
