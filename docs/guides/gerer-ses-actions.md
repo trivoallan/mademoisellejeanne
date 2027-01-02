@@ -15,6 +15,8 @@ Choisissez le plus simple :
 
 Au prochain point, Jeanne la reformule et la complète. Le briefing montre vos mots à côté des siens.
 
+> **Jeanne :** « Vous avez écrit « trou mur ». J'ai noté : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
+
 ## Avancer ou écarter une action
 
 1. Ouvrez la feuille et changez la case de l'état.

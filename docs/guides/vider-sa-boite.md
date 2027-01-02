@@ -34,6 +34,8 @@ Vous pouvez commencer par là : il marche sans installation, et même si Jeanne 
 
 Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeanne conseille de le garder.
 
+> **Jeanne :** « Je laisse aussi les courriels des pompes funèbres. Vous leur avez souvent écrit, et elles vous appellent par votre prénom. »
+
 ## Arrêter les prochains courriels
 
 Archiver ne dit rien à l'expéditeur : il continuera d'écrire. Pour l'arrêter, [Gmail réunit vos abonnements](https://support.google.com/mail/answer/15621070?hl=fr&co=GENIE.Platform%3DDesktop) :

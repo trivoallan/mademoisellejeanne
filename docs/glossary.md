@@ -33,7 +33,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | someday | plus tard | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des papiers manquants. |
-| subject | affaire |  | sous-thème | Ce que Jeanne suit d'un début à une fin, comme le devis du plombier. Une affaire peut demander plusieurs actions, ou n'en avoir aucune. Elle a un sous-dossier quand ses papiers s'accumulent, jamais d'étiquette. Ce qui revient est un flux, ce qui dure un thème. Les anciennes notes de version disent « sujet ». |
+| subject | affaire |  | sous-thème | Ce que Jeanne suit d'un début à une fin, comme le devis du serrurier. Une affaire peut demander plusieurs actions, ou n'en avoir aucune. Elle a un sous-dossier quand ses papiers s'accumulent, jamais d'étiquette. Ce qui revient est un flux, ce qui dure un thème. Les anciennes notes de version disent « sujet ». |
 | tab | feuille |  | onglet | Une page du classeur, comme celle des actions ou des réglages. Google Sheets emploie ce mot en français. |
 | theme | thème |  |  | Un domaine durable de la vie de l'utilisateur, comme la maison ou l'école. Il donne une étiquette du board et un dossier des papiers. |
 | wake date | date de réveil | wake-up date | date de rappel | Le jour où une action en attente d'une date revient dans les choses à faire. |

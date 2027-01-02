@@ -12,6 +12,8 @@ Au début, elle dit ce qu'elle ferait, sans toucher à vos courriels. Vous seul 
 
 Elle a pour règle de ne rien envoyer, partager ni supprimer. Vous pouvez aussi [bloquer ces outils](../reference/modes-et-garde-fou.md#outils-à-bloquer) dans Claude. S'il en reste un d'ouvert quand elle agit, elle vous le dit.
 
+> **Jeanne :** « Un journaliste vous demande ce que vous faites la nuit. Je n'ai rien répondu. »
+
 ## Apprendre de vos corrections
 
 Corrigez-la en une phrase. Pour la suite, elle propose [une règle](../guides/repondre-et-corriger.md#changer-ses-habitudes), que vous acceptez ou non.

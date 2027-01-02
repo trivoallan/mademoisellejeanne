@@ -14,6 +14,8 @@ Gmail suffit pour faire connaissance. Elle demande votre accord, jette un premie
 
 Vos papiers sont déjà dans Google Drive ? Elle [adopte ce dossier](../guides/dossier-existant.md), sans rien y déplacer sans votre accord.
 
+> **Jeanne :** « Votre dossier en contient trois : Boutique, Transports et Condoléances. Le dernier est le plus rempli. Je les garde tels quels. »
+
 ## Suivre plusieurs comptes Google
 
 Pour chaque compte, [vous choisissez](../guides/comptes-google.md) : elle le lit, le trie ou l'ignore.

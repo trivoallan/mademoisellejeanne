@@ -5,31 +5,23 @@ Que fait Jeanne d'un problème bien concret ? En voici six, et ce qu'elle en dit
 > [!NOTE]
 > Les situations, les montants et les réponses sont inventés. Ils montrent ce que Jeanne cherche à faire. Aucune de ces scènes n'a encore été jouée telle quelle.
 
-## La caution qui dort
+## Trois semaines sans ouvrir sa boîte
 
-Vous avez rendu votre chambre le 30 juin. En septembre, les 640 € de caution manquent toujours, et vous pensez n'avoir aucune preuve.
+Votre frère ne sort plus de sa chambre, et vous avez eu d'autres soucis que vos courriels : 412 non lus.
 
-> « L'état des lieux signé est dans votre Drive. Vous avez écrit au propriétaire le 20 juillet, et je ne vois pas de réponse. Vous a-t-il téléphoné ? Sinon, voici une relance à relire. »
-
-Jeanne retrouve la preuve. Elle ne prend pas un silence pour un refus.
-
-## Le retour de vacances
-
-Vous rentrez après trois semaines : 412 courriels non lus, et la reprise demain.
-
-> « Trois choses vous attendent. La taxe de 143 € est à payer avant le 31. Le dentiste a déplacé votre rendez-vous. L'école veut une signature. Le reste est trié. »
+> « Trois choses vous attendent. Le patron de votre frère demande pourquoi il n'a pas pris le train de cinq heures. Le serrurier peut venir jeudi. Trois messieurs veulent louer la chambre du fond. Le reste est trié. »
 
 ## Le certificat demandé trois fois
 
-L'école réclame encore un certificat que vous pensez avoir déjà envoyé.
+L'employeur de votre frère réclame encore un certificat que vous pensez avoir déjà envoyé.
 
-> « Il est parti le 4 septembre, puis le 17 novembre. J'ai préparé une réponse qui cite les deux dates. »
+> « Il est parti le 4 septembre, puis le 17 novembre. Le médecin a laissé vide la case « nature du mal ». J'ai préparé une réponse qui cite les deux dates. »
 
 ## Vingt minutes en salle d'attente
 
 Vous avez 41 actions en attente et pas la tête à grand-chose. Vous écrivez : « J'ai vingt minutes. »
 
-> « Deux choses tiennent dans ce temps, je pense : relire la relance à la mutuelle, pour 187 €, et répondre à la chorale avant vendredi. La déclaration de travaux demande plus de calme, je la laisse. »
+> « Deux choses tiennent dans ce temps, je pense : arrêter la livraison de lait, qu'il ne boit plus, et répondre aux trois messieurs avant vendredi. Sortir les meubles de sa chambre demande plus de calme, je le laisse. »
 
 Elle ne reproche jamais un retard.
 
@@ -41,11 +33,19 @@ Elle ne reproche jamais un retard.
 
 C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-installer.md).
 
-## La guitare, remise à plus tard
+## Le conservatoire, remis à plus tard
 
-« Faire réparer la guitare » traîne dans vos actions depuis sept mois. Vous n'avez pas le temps, mais vous ne voulez pas y renoncer.
+« M'inscrire au conservatoire » traîne dans vos actions depuis sept mois. Vous n'avez pas le temps, mais vous ne voulez pas y renoncer.
 
-> « Je la remets à plus tard. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. »
+> « Je la remets à plus tard. Elle ne comptera plus parmi ce qui attend, et je vous en reparlerai le mois prochain. La première note est de votre frère : « lui annoncer à Noël ». »
+
+## Le loyer des trois messieurs
+
+Ils sont partis fin mars sans payer, le soir où vous avez joué du violon.
+
+> « Leur bail signé est dans votre Drive. Vous leur avez écrit le 2 avril, et je ne vois pas de réponse. Vous ont-ils téléphoné ? Sinon, voici une relance à relire. La femme de ménage écrit aussi : pour la chambre de votre frère, tout est réglé. »
+
+Jeanne retrouve la preuve. Elle ne prend pas un silence pour un refus.
 
 ## Voir aussi
 

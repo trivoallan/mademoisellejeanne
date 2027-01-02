@@ -6,7 +6,7 @@ Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boî
 
 À chaque point, elle lit les nouveaux courriels, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
-> **Jeanne :** « L'école demande une attestation avant vendredi. Les 41 publicités sont archivées. »
+> **Jeanne :** « Le voisin du dessous demande d'où vient le parfum dans l'escalier. Les 41 publicités sont archivées. »
 
 ## Vider une boîte pleine
 

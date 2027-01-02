@@ -27,7 +27,7 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 ## Changer ses habitudes
 
-1. Dites ce que vous voulez à l'avenir : « classe les actions du club sans me demander ».
+1. Dites ce que vous voulez à l'avenir : « classe les courriels de l'ancienne locataire avec les miens ».
 2. Jeanne propose une règle locale. Relisez-la : elle dit ce qui change, où et pourquoi.
 3. Acceptez-la. Elle vaut dès le prochain point.
 
@@ -41,6 +41,8 @@ Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
 ## Retrouver un courriel archivé
 
 Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis dites à Jeanne pourquoi elle s'est trompée.
+
+> **Jeanne :** « J'avais pris la loterie pour une publicité. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. Je remets le courriel dans la boîte. »
 
 ## Vérifier le changement
 

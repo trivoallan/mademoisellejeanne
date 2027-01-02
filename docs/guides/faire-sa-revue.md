@@ -9,7 +9,9 @@ Le briefing dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rie
 
 Elle suit le briefing du premier point à partir du vendredi. Jeanne compte vos affaires ouvertes et dit ce qu'il faut préparer pour les deux semaines à venir. Puis elle montre une carte par affaire sans mouvement depuis deux semaines.
 
-Pour chacune, choisissez :
+> **Jeanne :** « Jeudi, le propriétaire fait visiter votre appartement. Son courriel vous appelle « l'ancienne locataire ». Je prépare une réponse ? »
+
+Pour chaque carte, choisissez :
 
 - l'action proposée, comme une relance à relire ;
 - attendre jusqu'à une date ;
@@ -28,7 +30,7 @@ Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, 
 
 ## Remettre une envie à plus tard
 
-« Apprendre le piano » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « plus tard » dans la feuille des actions.
+« Changer d'appartement » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « plus tard » dans la feuille des actions.
 
 La première revue du mois relit ces envies et demande lesquelles commencer. Après six mois, Jeanne demande une fois si vous gardez celle qui attend encore.
 

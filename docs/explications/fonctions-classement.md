@@ -12,7 +12,7 @@ Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème]
 
 Elle note les papiers attendus qui ne sont pas encore là, et qui les a.
 
-> **Jeanne :** « Il manque l'attestation d'assurance. Votre assureur devait l'envoyer. »
+> **Jeanne :** « Il manque un papier pour la caisse expédiée à Naples. La douane demande ce qu'elle contient, au juste. »
 
 ## Se souvenir des faits
 
@@ -22,7 +22,7 @@ Un montant, une date, une décision : elle les écrit dans un journal, avec leur
 
 Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/mois-et-budget.md) sont bien passés, et signale les écarts. Elle peut comparer avec votre budget, dans YNAB ou Google Sheets.
 
-> **Jeanne :** « L'abonnement de téléphone est passé de 15 à 19 €. Est-ce normal ? »
+> **Jeanne :** « L'électricité de votre boutique d'antiquités passe de 84 à 310 €, depuis que la chambre est réglée sur 4 degrés. Est-ce normal ? »
 
 Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 

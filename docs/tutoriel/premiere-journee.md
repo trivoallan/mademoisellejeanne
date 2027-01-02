@@ -40,9 +40,9 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observe
 Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le briefing arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
-> - Le 14 septembre, vous avez demandé un remboursement au garage (lien vers votre courriel). Je ne vois pas de réponse écrite. Où en est cette affaire ?
-> - Maison : le syndic attend votre vote avant vendredi.
-> - École : l'école réclame une attestation d'assurance. Je ne l'ai pas trouvée. L'avez-vous ?
+> - Le 14 septembre, vous avez demandé à l'assurance un remboursement pour la maison en paille de votre frère (lien vers votre courriel). Je ne vois pas de réponse écrite. Où en est cette affaire ?
+> - Famille : votre autre frère demande s'il peut dormir chez vous dès vendredi. Sa maison était en bois.
+> - Assurance : l'assureur réclame une attestation de vent fort. Je ne l'ai pas trouvée. L'avez-vous ?
 >
 > **Ce que j'aurais fait**
 > 41 courriels archivés, 6 actions notées, 3 papiers classés.
@@ -56,7 +56,7 @@ La première question vient d'une recherche dans 12 mois de courriels envoyés. 
 Choisissez une question et répondez avec vos mots :
 
 ```text
-L'attestation est chez mon assureur, je la demande demain.
+L'attestation est chez mon frère, je la demande demain.
 ```
 
 Jeanne garde votre réponse dans son dossier privé. Ouvrez le dossier des comptes rendus : un document de réponses vient d'y apparaître, à côté du compte rendu.
@@ -66,10 +66,12 @@ Jeanne garde votre réponse dans son dossier privé. Ouvrez le dossier des compt
 Pensez à une affaire en cours, et demandez par exemple :
 
 ```text
-Où en est le devis du plombier ?
+Où en est le ramoneur ?
 ```
 
 Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a cherché.
+
+> « Il a fini mardi : 90 €. Il a trouvé des poils gris dans le conduit. Avez-vous un chien ? »
 
 ## Ce que vous savez faire
 

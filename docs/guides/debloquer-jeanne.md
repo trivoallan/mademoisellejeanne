@@ -38,6 +38,8 @@ Demandez « reprends l'installation de mademoisellejeanne ». Jeanne repart de c
 
 Reconnectez-le dans [les connecteurs de Claude](https://claude.ai/customize/connectors). Pour un point programmé, vérifiez aussi que la tâche y a accès.
 
+> **Jeanne :** « Je ne vois plus votre agenda. Dernière ligne lue : Jardin des Plantes, 15 heures, pour la cage. Est-ce toujours prévu ? »
+
 ## Jeanne demande quelle configuration ouvrir
 
 Un point programmé s'arrête s'il en existe plusieurs et que son texte n'en nomme aucune. Ajoutez le nom au texte de la tâche.

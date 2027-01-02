@@ -12,7 +12,7 @@ Pour refuser, dites « sans la recherche élargie ». Les thèmes viendront alor
 
 Jeanne propose huit thèmes au plus, avec les indices qui l'y ont conduite. Acceptez la liste, ou changez-la en une phrase :
 
-> Garde Maison et École, réunis Voiture et Vélo sous Transports, et retire Jardin.
+> Garde Maison et Voisins, réunis Mes papiers et Ancienne locataire sous Appartement, et retire Voyages.
 
 Un thème retiré ne revient pas.
 

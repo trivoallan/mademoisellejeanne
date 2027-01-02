@@ -39,6 +39,8 @@ Le retard se rattrape :
 
 « Où en est le devis ? » ou « j'ai vingt minutes » se disent n'importe quand. Jeanne répond sans faire le point.
 
+> **Jeanne :** « Le serrurier a fini : 90 €. La fenêtre du quatrième était déjà fermée. »
+
 ## Voir aussi
 
 - [Demander et programmer un point](../guides/programmer-un-point.md)
