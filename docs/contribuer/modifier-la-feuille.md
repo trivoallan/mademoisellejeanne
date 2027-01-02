@@ -28,7 +28,7 @@ Chaque version porte aussi `grand-tri.zip`, pour recréer la feuille sans ce mod
    ```
 
 6. Ouvrez [OAuth Playground](https://developers.google.com/oauthplayground/). Dans la roue dentée, cochez « Use your own OAuth credentials », et donnez l'identifiant et le secret du client.
-7. Autorisez ce seul accès, puis échangez le code contre un jeton d'actualisation (« refresh token ») :
+7. Autorisez ce seul accès, puis échangez le code contre un jeton d'actualisation (« refresh token »). Il commence par `1//` :
 
    ```text
    https://www.googleapis.com/auth/script.projects
@@ -39,13 +39,15 @@ Chaque version porte aussi `grand-tri.zip`, pour recréer la feuille sans ce mod
    | Nom | Sorte | Valeur |
    | --- | --- | --- |
    | `GOOGLE_CLIENT_ID` | Variable | L'identifiant du client |
-   | `SHEET_SCRIPT_ID` | Variable | L'ID du script, dans les paramètres du projet Apps Script du modèle |
+   | `SHEET_SCRIPT_ID` | Variable | L'ID du script, dans les paramètres du projet Apps Script du modèle. Ce n'est pas l'ID de la feuille |
    | `GOOGLE_CLIENT_SECRET` | Secret | Le secret du client |
    | `GOOGLE_REFRESH_TOKEN` | Secret | Le jeton d'actualisation |
 
 9. Lancez [le workflow `sheet`](https://github.com/trivoallan/mademoisellejeanne/actions/workflows/sheet.yml) à la main. Il met dans le modèle le script de la dernière version, puis le relit.
 
 ## Réparer un accès refusé
+
+Le workflow affiche la raison que donne Google. `invalid_grant` désigne le jeton, `invalid_client` l'identifiant ou le secret.
 
 Google oublie un jeton inutilisé pendant six mois. Refaites les étapes 6 et 7, remplacez `GOOGLE_REFRESH_TOKEN`, puis relancez le workflow.
 
