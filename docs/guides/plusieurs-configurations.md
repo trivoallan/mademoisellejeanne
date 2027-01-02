@@ -44,6 +44,8 @@ Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux board
 
 Le titre du briefing porte le nom de la configuration.
 
+> **Jeanne :** « Club. Les membres ont voté : le portrait ne sera pas exposé. Ils demandent où le peintre trouve ses modèles. »
+
 ## Voir aussi
 
 - [Choisir ses comptes Google](comptes-google.md)

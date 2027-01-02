@@ -38,6 +38,8 @@ Par défaut, tous les papiers vont dans le dossier principal. Pour un compte ré
 
 Le briefing nomme le compte de chaque ligne qui ne vient pas du principal. Si un compte ne répond pas, il commence par le dire.
 
+> **Jeanne :** « Compte Club : la quittance de l'atelier est arrivée. Le peintre loue la cave sous un autre nom. »
+
 > [!NOTE]
 > Seuls plusieurs comptes Gmail ont été observés. Plusieurs agendas ou plusieurs Drive n'ont pas encore été essayés.
 
