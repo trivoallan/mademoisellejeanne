@@ -3,7 +3,7 @@
   "name": "mademoisellejeanne",
   "displayName": "Mademoiselle Jeanne",
   "description": "Assistante personnelle expérimentale : elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Elle travaille dans Gmail, Google Agenda, Google Drive, Docs et Sheets, avec Trello en option.",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "author": {
     "name": "Tristan Rivoallan"
   },
