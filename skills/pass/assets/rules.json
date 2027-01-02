@@ -1,7 +1,7 @@
 {
   "$schema": "./rules.schema.json",
   "reasons": {
-    "sends": "it reaches someone else. Prepare a draft, or give the text to the user, and let them send it.",
+    "sends": "it sends a message, and only the user sends, even to themselves. Prepare a draft, or give the text to the user, and let them send it.",
     "shares": "it changes who can read the user's data. Let the user do it.",
     "invites": "it involves other people, who may get a mail. Show it to the user instead.",
     "notifies": "it mails the guests of the event by default. Check that it has no guest, then retry with notificationLevel NONE.",
