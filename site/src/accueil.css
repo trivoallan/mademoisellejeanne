@@ -49,15 +49,15 @@
   font-size: 0.66em;
   line-height: 1.35;
 }
-/* An outline on the dark, and one word in the title's letters, larger than the
-   rest. The sentence keeps its own spaces: Starlight's gap would part that word. */
+/* One word in the title's letters, larger than the rest. The sentence keeps its
+   own spaces: Starlight's gap would part that word. */
 [data-has-hero] .hero .sl-link-button {
   align-items: baseline;
   gap: 0;
   white-space: pre;
-  background: transparent;
-  border-color: var(--accueil-on-night);
-  color: var(--accueil-on-night);
+  background: var(--jeanne-red);
+  border-color: var(--jeanne-red);
+  color: #fff;
 }
 [data-has-hero] .hero .sl-link-button svg {
   align-self: center;
@@ -67,8 +67,8 @@
   font: 400 1.6em / 1 var(--jeanne-letters);
 }
 [data-has-hero] .hero .sl-link-button:hover {
-  background: var(--accueil-on-night);
-  color: var(--accueil-night);
+  background: var(--jeanne-red-deep);
+  border-color: var(--jeanne-red-deep);
 }
 [data-has-hero] .hero .sl-link-button:focus-visible {
   outline-color: var(--accueil-on-night);
