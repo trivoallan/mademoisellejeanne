@@ -1,16 +1,14 @@
 ---
-// The doorbell of the home page's button: a ding-dong made in code, no file to load.
+// The doorbell of the home page's button, when the mouse comes over it: a ding-dong made in code, no file to load.
 ---
 
 <script>
-  // Seconds between the two notes, and between a click and the page it opens.
+  // Seconds between the two notes.
   const GAP = 0.3;
-  const WAIT = 0.5;
 
   const button = document.querySelector<HTMLAnchorElement>('.hero .sl-link-button');
   let context: AudioContext | undefined;
   let last: GainNode | undefined;
-  let leaving = false;
 
   // A chime: the note and two softer overtones, which fade sooner.
   function note(audio: AudioContext, out: GainNode, pitch: number, start: number, length: number) {
@@ -44,22 +42,8 @@
     note(audio, last, 523.3, now + GAP, 1);
   }
 
-  // No sound is never an error: the button must work without it.
-  const tryToRing = () => ring().catch(() => {});
-
   button?.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse' && !leaving) tryToRing();
+    // No sound is never an error.
+    if (event.pointerType === 'mouse') ring().catch(() => {});
   });
-  button?.addEventListener('click', (event) => {
-    // A click for a new tab or window keeps its usual effect, at once.
-    const plain = event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
-    if (!plain) return;
-    event.preventDefault();
-    if (leaving) return;
-    leaving = true;
-    tryToRing();
-    setTimeout(() => location.assign(button.href), WAIT * 1000);
-  });
-  // The browser's Back button may bring the page back as it was left.
-  addEventListener('pageshow', () => (leaving = false));
 </script>
