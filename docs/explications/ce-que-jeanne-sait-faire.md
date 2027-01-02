@@ -1,6 +1,6 @@
 # Qui est Jeanne ?
 
-Jeanne est une assistante personnelle à base d'IA. Elle vous aide de six façons.
+Jeanne est votre assistante personnelle. Une IA lui prête ses yeux et sa plume. Jeanne vous aide de six façons.
 
 - **[Suivre vos affaires](fonctions-suivi.md)** : savoir où en est un devis, relancer, choisir quoi faire maintenant.
 - **[Trier vos courriels](fonctions-courriels.md)** : voir ce qui demande une réponse, et vider une boîte pleine.

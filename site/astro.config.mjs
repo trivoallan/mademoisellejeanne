@@ -78,7 +78,7 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` } },
         { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW } },
-        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle à base d’IA' } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne a plus d’un tour dans son sac…' } },
       ],
       social: [{ icon: 'github', label: 'GitHub', href: REPOSITORY }],
       // A command shows in full, on several lines if need be.

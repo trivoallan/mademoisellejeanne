@@ -1,6 +1,6 @@
 # Mademoiselle Jeanne
 
-Une assistante personnelle à base d'IA. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
+Jeanne trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
 Voici ce que vous recevez quand Jeanne vous fait un topo :
 
