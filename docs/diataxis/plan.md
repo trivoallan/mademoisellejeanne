@@ -6,7 +6,7 @@
 
 Ce plan est un document de travail : il se supprime avant la fusion. Les titres de section restent ceux du skill `survey`.
 
-**Périmètre** : les six pages du groupe « Débuter », et les liens qui y mènent. La section a été refaite le 2 janvier 2027 (PR 228, « refaire le parcours Commencer »). Ce plan ne la refait pas : il corrige ce qui ne suit pas Jeanne 0.16.0.
+**Périmètre** : les six pages du groupe « Débuter », et les liens qui y mènent. La section a été refaite le 2 janvier 2027 (PR 228, « refaire le parcours Commencer »). Ce plan corrige ce qui ne suit pas Jeanne 0.16.0. Il retire aussi « Qui fait quoi autour de Jeanne », décision de Tristan du même jour.
 
 ## Project Summary
 
@@ -92,7 +92,7 @@ Classification: how-to
 
 ### Ce qui tient
 
-L'ordre des pages, leurs titres et leur type sont bons. Chaque page sert un seul besoin. Le lecteur peut s'arrêter après chacune.
+À part « Qui fait quoi », l'ordre des pages, leurs titres et leur type sont bons. Le lecteur peut s'arrêter après chacune.
 
 ### Défauts, du plus gênant au moins gênant
 
@@ -118,27 +118,27 @@ Une personne qui hésite comprend ce qu'elle confie et à qui. Elle installe, al
 
 ### Navigation
 
-Les sept groupes du menu ne changent pas.
+Les sept groupes du menu gardent leur nom. « Débuter » s'ouvre sur la vue d'ensemble, rebaptisée « Qui est Jeanne ? », qui quitte « Ce que Jeanne sait faire ».
 
 ```text
 Section: Débuter
 Purpose: mener de la première question au moment où Jeanne agit
-Contains: les rôles, les risques, l'installation, deux leçons, le passage à l'action
-Excludes: la vitrine, l'usage quotidien, le détail des outils et des données
+Contains: qui est Jeanne, les risques, l'installation, deux leçons, le passage à l'action
+Excludes: le détail des capacités, l'usage quotidien, le détail des outils et des données
 ```
 
 ### Parcours d'apprentissage
 
 | Étape | Page | Ce que le lecteur obtient |
 | --- | --- | --- |
-| Comprendre | Qui fait quoi autour de Jeanne | Il sait qui lit ses courriels |
+| Comprendre | Qui est Jeanne ? | Il sait ce qu'elle fait, et qui lit ses courriels |
 | Décider | Les risques à connaître | Il accepte les risques, ou renonce |
 | Installer | Accueillir Jeanne | Le plugin est là |
 | Premier succès | Votre premier bonjour | Un expéditeur a quitté sa boîte |
 | Deuxième succès | Votre premier topo | Il a lu un topo et répondu à une question |
 | Confier | Laisser Jeanne agir | Jeanne change ce qu'elle annonce |
 
-Deux entrées existent : le menu, qui commence par les rôles, et l'accueil, qui passe par « Ce que Jeanne sait faire ». La seconde doit aussi croiser les rôles.
+Le menu et le bouton de l'accueil mènent maintenant à la même première page.
 
 ### Tâches
 
@@ -170,7 +170,9 @@ Rien à créer. Les pages renvoient à « Ce que Jeanne lit, change et garde » 
 | --- | --- |
 | Corriger | Votre premier bonjour, Votre premier topo, Laisser Jeanne agir |
 | Raccourcir | Accueillir Jeanne, Les risques à connaître |
-| Relier | Qui fait quoi, depuis les risques ; le premier topo, depuis « S'adapter à vous » |
+| Relier | Le premier topo, depuis « S'adapter à vous » |
+| Répartir, puis supprimer | Qui fait quoi : les rôles dans « Qui est Jeanne ? », le trajet dans « Comment Jeanne travaille » |
+| Renommer et déplacer dans le menu | Ce que Jeanne sait faire, qui devient « Qui est Jeanne ? » |
 
 **Écarté :**
 
@@ -183,7 +185,7 @@ Rien à créer. Les pages renvoient à « Ce que Jeanne lit, change et garde » 
 
 ```text
 Débuter
-  - Qui fait quoi autour de Jeanne
+  - Qui est Jeanne ? (ex « Ce que Jeanne sait faire »)
   - Les risques à connaître
   - Accueillir Jeanne
   - Votre premier bonjour
@@ -194,20 +196,53 @@ Débuter
 ### Pages
 
 ```text
-Title: Qui fait quoi autour de Jeanne
+Title: Qui est Jeanne ?
 Path: Débuter, 1
-File: docs/explications/qui-fait-quoi.md
+File: docs/explications/ce-que-jeanne-sait-faire.md
 Diátaxis classification: explanation
-Purpose: dire qui lit, qui décide et où restent les papiers
+Purpose: dire ce que Jeanne fait, et avec qui elle travaille
 Contents:
-  - Le rôle de chacun
-  - Le trajet d'un courriel
+  - les six cartes
+  - Avec qui elle travaille : le schéma et le rôle de chacun
+  - les risques, puis le bouton « Accueillir Jeanne »
 Depends on:
   - rien
 Related documents:
   - Les risques à connaître
 Priority: Required
-Status: Existing
+Status: Merge
+Transformation:
+  Type: Merge
+  Source:
+    - docs/explications/ce-que-jeanne-sait-faire.md
+    - docs/explications/qui-fait-quoi.md
+  Target:
+    - docs/explications/ce-que-jeanne-sait-faire.md
+  Reason: aucune page ne menait aux rôles, et l'accueil mène ici
+```
+
+```text
+Title: Comment Jeanne travaille
+Path: Comprendre
+File: docs/explications/comment-jeanne-travaille.md
+Diátaxis classification: explanation
+Purpose: expliquer sa méthode
+Contents:
+  - les sections actuelles
+  - Le trajet d'un courriel : le schéma, et trois phrases au plus
+Depends on:
+  - Qui est Jeanne ?
+Related documents:
+  - Affaires, actions et papiers
+Priority: Required
+Status: Merge
+Transformation:
+  Type: Merge
+  Source:
+    - docs/explications/qui-fait-quoi.md
+  Target:
+    - docs/explications/comment-jeanne-travaille.md
+  Reason: le schéma montre Jeanne au travail
 ```
 
 ```text
@@ -218,10 +253,9 @@ Diátaxis classification: explanation
 Purpose: laisser le lecteur décider en connaissant les risques
 Contents:
   - les sections actuelles
-  - un lien vers les rôles
   - la section sur le topo programmé, raccourcie
 Depends on:
-  - Qui fait quoi autour de Jeanne
+  - Qui est Jeanne ?
 Related documents:
   - Accueillir Jeanne
   - Modes et garde-fou
@@ -386,15 +420,23 @@ Avant d'écrire, lisez `.claude/brand-voice-guidelines.md`. Un commit par tâche
 
 #### Tâche 5 : les risques et les liens
 
-- [ ] Dans `docs/explications/avant-d-installer.md`, liez « Claude » ou « Jeanne » à « Qui fait quoi autour de Jeanne », dès « L'essentiel ».
-- [ ] Raccourcissez « Un topo programmé travaille sans vous » : gardez que personne n'est là pour l'arrêter, l'avis d'Anthropic, votre responsabilité, et un lien vers `../guides/programmer-un-topo.md`.
+- [ ] Dans `docs/explications/avant-d-installer.md`, raccourcissez « Un topo programmé travaille sans vous » : gardez que personne n'est là pour l'arrêter, l'avis d'Anthropic, votre responsabilité, et un lien vers `../guides/programmer-un-topo.md`.
 - [ ] N'enlevez aucun autre risque. Si la page reste au-dessus de 400 mots, acceptez l'avertissement de Vale.
 - [ ] Dans `docs/explications/fonctions-adaptation.md`, faites mener « L'installation complète » à `../tutoriel/premier-topo.md`.
 
-#### Tâche 6 : vérifier
+#### Tâche 6 : « Qui est Jeanne ? »
+
+- [ ] Renommez la page `ce-que-jeanne-sait-faire.md`, sans changer son adresse.
+- [ ] Après les six cartes, ajoutez « Avec qui elle travaille » : le schéma, le rôle de chacun, les deux services en option. Gardez que l'auteur ne reçoit rien et que tout reste à l'utilisateur.
+- [ ] Dans `comment-jeanne-travaille.md`, ajoutez « Le trajet d'un courriel » et son schéma.
+- [ ] Supprimez `qui-fait-quoi.md`. Ses deux schémas restent.
+- [ ] Dans `site/astro.config.mjs`, mettez la page en tête de `START` et retirez-la de `FEATURES`, avec son libellé « Vue d'ensemble ». Redirigez `/explications/qui-fait-quoi` vers elle.
+- [ ] Cherchez `qui-fait-quoi` et « Vue d'ensemble » partout, tests compris.
+
+#### Tâche 7 : vérifier
 
 - [ ] `mise run check` passe.
-- [ ] Ouvrez le site construit : six pages dans « Débuter », et les deux ancres de ce plan mènent au bon endroit.
+- [ ] Ouvrez le site construit : six pages dans « Débuter », et les deux ancres et la redirection de ce plan mènent au bon endroit.
 - [ ] Lisez chaque tutoriel à côté de son skill : chaque message de Jeanne y est annoncé, dans le même ordre.
 - [ ] Supprimez `docs/diataxis/`.
 
