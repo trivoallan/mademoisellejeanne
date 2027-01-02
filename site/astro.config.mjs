@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import { menuOf, remarkPages, REPOSITORY } from './src/pages.mjs';
 
 // build-channels.sh sets both, one value per channel (local ADR-0027).
-const base = process.env.SITE_BASE ?? '/mademoisellejeanne/';
+const base = process.env.SITE_BASE ?? '/';
 const ref = process.env.SITE_REF ?? 'main';
 
 const guides = (...names) => names.map((name) => ({ slug: `guides/${name}` }));
@@ -48,10 +48,11 @@ const placed = new Set([...START, ...FEATURES, ...DAILY, ...ADAPT, ...HELP].map(
 // The pages of a folder that no list above names: a new page needs no line here.
 const others = (folder) => menuOf(folder).filter(({ slug }) => !placed.has(slug));
 
-const PREVIEW = `https://trivoallan.github.io${base}apercu.jpg`;
+const SITE = 'https://mademoiselle.incongru.org';
+const PREVIEW = `${SITE}${base}apercu.jpg`;
 
 export default defineConfig({
-  site: 'https://trivoallan.github.io',
+  site: SITE,
   base,
   // Pages that changed names: their old addresses still lead somewhere.
   redirects: {

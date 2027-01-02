@@ -5,7 +5,7 @@ import unittest
 
 from helpers import ROOT, SKILLS
 
-LINK = re.compile(r"https://trivoallan\.github\.io/mademoisellejeanne/([^\s)|#]*)")
+LINK = re.compile(r"https://mademoiselle\.incongru\.org/([^\s)|#]*)")
 
 
 class DocumentationLinks(unittest.TestCase):

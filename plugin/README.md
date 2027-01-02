@@ -6,4 +6,4 @@ Elle est expérimentale et sans garantie. Elle commence par observer, et vous se
 
 - [Installer Jeanne dans Antigravity](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-dans-antigravity.md), sur Mac seulement
 - [Les risques à connaître](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/explications/avant-d-installer.md)
-- [La documentation](https://trivoallan.github.io/mademoisellejeanne/)
+- [La documentation](https://mademoiselle.incongru.org/)
