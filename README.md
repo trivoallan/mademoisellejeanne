@@ -19,7 +19,7 @@ Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoiselle
 > **Version décrite : la 0.14.1.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
 > Sinon, mettez le plugin à jour.
 
-## Avant d'installer
+## Les risques à connaître
 
 - Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.

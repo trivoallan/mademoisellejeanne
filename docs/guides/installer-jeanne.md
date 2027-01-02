@@ -2,7 +2,7 @@
 
 Rien ne changera dans vos courriels : Jeanne commence par observer.
 
-Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
+Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 

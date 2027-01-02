@@ -4,7 +4,7 @@ Rien ne change dans vos courriels sans votre main : Jeanne commence par observer
 
 ## Avant de commencer
 
-Suivez [Installer Jeanne](../guides/installer-jeanne.md) jusqu'à l'ajout du plugin. Lisez aussi [Avant d'installer](../explications/avant-d-installer.md).
+Suivez [Installer Jeanne](../guides/installer-jeanne.md) jusqu'à l'ajout du plugin. Lisez aussi [les risques à connaître](../explications/avant-d-installer.md).
 
 ## 1. Dites bonjour
 

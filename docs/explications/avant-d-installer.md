@@ -1,4 +1,4 @@
-# Avant d'installer
+# Les risques à connaître
 
 Jeanne vous demande beaucoup de confiance.
 

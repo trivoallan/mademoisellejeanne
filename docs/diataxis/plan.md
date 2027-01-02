@@ -21,7 +21,7 @@ Ce plan est un document de travail : il se supprime avant la fusion. Les titres 
 ```mermaid
 flowchart TD
     accueil[Accueil : « Entrez ! »] --> vue[Ce que Jeanne sait faire]
-    vue -. aucun lien .-> risques[Avant d'installer]
+    vue -. aucun lien .-> risques[Les risques à connaître]
     risques --> plugin[Connecteur Gmail et plugin]
     plugin --> bonjour["« Bonjour Jeanne » : skill welcome"]
     bonjour --> allege[Une chose allégée : skill declutter]
@@ -82,7 +82,7 @@ Classification: how-to
 
 1. **Le lecteur dit bonjour deux fois.** Le guide raconte le bonjour et l'installation, puis envoie au tutoriel, qui recommence au bonjour. Or Jeanne, déjà installée, ne se présente plus : elle propose un topo. Les étapes 1 et 2 du tutoriel ne correspondent plus à l'écran.
 2. **Le tutoriel saute deux moments.** Il ne dit pas de brancher les quatre autres connecteurs, et `setup` s'arrête sans eux. Il oublie aussi l'accord demandé avant les réglages.
-3. **Le tutoriel ne parle pas du mode Auto.** L'avertissement n'est que dans le guide et dans « Avant d'installer ».
+3. **Le tutoriel ne parle pas du mode Auto.** L'avertissement n'est que dans le guide et dans « Les risques à connaître ».
 4. **Rien ne mène de la visite à l'installation.** Le bouton de l'accueil ouvre « Ce que Jeanne sait faire », qui n'a aucun lien vers la section.
 5. **Le tutoriel est trop long** : environ 540 mots pour 400, parce qu'il enseigne deux choses, alléger sa boîte et lire un topo.
 6. **« Jeanne en situation » n'aide pas à commencer.** C'est une vitrine, entre les rôles et les risques.
@@ -116,7 +116,7 @@ Excludes: les consignes
 | Étape | Page | Ce que le lecteur obtient |
 | --- | --- | --- |
 | Comprendre | Qui fait quoi autour de Jeanne | Il sait qui lit ses courriels |
-| Décider | Avant d'installer | Il accepte les risques, ou renonce |
+| Décider | Les risques à connaître | Il accepte les risques, ou renonce |
 | Installer | Installer Jeanne | Le plugin est là |
 | Premier succès | Votre premier bonjour | Sa boîte est plus légère |
 | Deuxième succès | Votre premier topo | Il a lu un topo et répondu à une question |
@@ -131,7 +131,7 @@ Task group: Installer
 User goal: avoir Jeanne dans Claude, et la garder à jour
 Likely documents: Installer Jeanne
 Related reference: aucune
-Related explanation: Avant d'installer
+Related explanation: Les risques à connaître
 
 Task group: Confier
 User goal: laisser Jeanne agir, ou revenir en arrière
@@ -152,7 +152,7 @@ Rien à créer. Les pages de la section renvoient à « Ce que Jeanne lit, chang
 
 | Action | Pages |
 | --- | --- |
-| Garder | Qui fait quoi, Avant d'installer, Laisser Jeanne agir |
+| Garder | Qui fait quoi, Les risques à connaître, Laisser Jeanne agir |
 | Raccourcir | Installer Jeanne |
 | Couper en deux | Votre première journée avec Jeanne |
 | Déplacer dans le menu | Jeanne en situation |
@@ -167,7 +167,7 @@ Rien à créer. Les pages de la section renvoient à « Ce que Jeanne lit, chang
 ```text
 Commencer
   - Qui fait quoi autour de Jeanne
-  - Avant d'installer
+  - Les risques à connaître
   - Installer Jeanne
   - Votre premier bonjour (nouveau)
   - Votre premier topo (ex « Votre première journée avec Jeanne »)
@@ -192,13 +192,13 @@ Contents:
 Depends on:
   - rien
 Related documents:
-  - Avant d'installer
+  - Les risques à connaître
 Priority: Required
 Status: Existing
 ```
 
 ```text
-Title: Avant d'installer
+Title: Les risques à connaître
 Path: Commencer, 2
 File: docs/explications/avant-d-installer.md
 Diátaxis classification: explanation
@@ -227,7 +227,7 @@ Contents:
   - 3. Ouvrir une conversation neuve
   - Mettre à jour
 Depends on:
-  - Avant d'installer
+  - Les risques à connaître
 Related documents:
   - Votre premier bonjour
 Priority: Required
@@ -330,7 +330,7 @@ Contents:
 Depends on:
   - Ce que Jeanne sait faire
 Related documents:
-  - Avant d'installer
+  - Les risques à connaître
 Priority: Recommended
 Status: Existing
 Transformation:
@@ -350,11 +350,11 @@ Diátaxis classification: explanation
 Purpose: résumer les six familles, et ouvrir la voie vers l'installation
 Contents:
   - la liste, inchangée
-  - une phrase vers « Avant d'installer » et « Installer Jeanne »
+  - une phrase vers « Les risques à connaître » et « Installer Jeanne »
 Depends on:
   - rien
 Related documents:
-  - Avant d'installer
+  - Les risques à connaître
 Priority: Required
 Status: Existing
 ```
