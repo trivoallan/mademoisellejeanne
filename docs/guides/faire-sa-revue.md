@@ -17,6 +17,8 @@ Pour chaque carte, choisissez :
 
 Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans réponse ne change rien, et revient la semaine suivante.
 
+La première revue du mois relit aussi [ce que vous avez remis à plus tard](gerer-ses-actions.md#remettre-une-envie-à-plus-tard), et demande quoi commencer.
+
 ## La faire un autre jour
 
 - **Vous n'étiez pas là** : le topo dit que la revue est prête. Répondez « revue ».
@@ -24,13 +26,3 @@ Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans rép
 - **Vous la voulez maintenant** : demandez « fais ma revue ».
 
 Pour changer de jour, ajoutez [le réglage `review.day`](../reference/reglages.md#revue-de-la-semaine) avec le jour en anglais, comme `monday`.
-
-## Remettre une envie à plus tard
-
-« Changer d'appartement » n'a ni date ni urgence. Dites « remets ça à plus tard », ou choisissez l'état « plus tard » dans la feuille des actions.
-
-La première revue du mois relit ces envies et demande lesquelles commencer. Après six mois, Jeanne demande une fois si vous gardez celle qui attend encore.
-
-## Savoir quoi faire maintenant
-
-Dites « j'ai vingt minutes », « je suis dans le train » ou « je n'ai plus d'énergie ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.

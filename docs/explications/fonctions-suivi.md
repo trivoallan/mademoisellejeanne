@@ -22,7 +22,7 @@ Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans T
 
 ## Choisir quoi faire maintenant
 
-Dites le temps et l'énergie que vous avez, où vous êtes, et ce que vous avez sous la main. Elle propose [trois actions au plus](../guides/faire-sa-revue.md#savoir-quoi-faire-maintenant) qui s'y prêtent.
+Dites le temps et l'énergie que vous avez, où vous êtes, et ce que vous avez sous la main. Elle propose [trois actions au plus](../guides/gerer-ses-actions.md#savoir-quoi-faire-maintenant) qui s'y prêtent.
 
 > **Vous :** « J'ai vingt minutes à la boutique, sans ordinateur, et pas le courage de téléphoner. »
 

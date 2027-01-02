@@ -1,4 +1,4 @@
-# Vider une très grosse boîte avec une feuille
+# Faire le Grand Tri avec une feuille
 
 Il reste plus de 1 000 conversations après un premier paquet ? Une feuille de calcul peut compter tous vos gros expéditeurs, puis archiver des milliers de courriels en quelques clics. Vous cochez, elle archive.
 

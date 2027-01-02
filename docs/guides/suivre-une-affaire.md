@@ -2,12 +2,13 @@
 
 Une affaire a un début et une fin : un devis, un remboursement, une inscription. Vous n'avez aucune fiche à remplir.
 
+Tant que Jeanne [observe](laisser-jeanne-agir.md), elle met l'action et la relance dans ses comptes rendus, et n'inscrit rien dans le journal.
+
 ## Confier une affaire à Jeanne
 
 Dites « surveille le remboursement du dentiste ». Donnez un nom ou une date si vous en avez un.
 
-- Quand elle agit, Jeanne crée une action, ou retrouve celle qui existe.
-- Tant qu'elle observe, elle le note dans ses comptes rendus. L'action viendra au premier topo où elle agit.
+Jeanne crée une action, ou retrouve celle qui existe. Si elle observe encore, l'action viendra au premier topo où elle agit.
 
 Si l'affaire est sensible et que d'autres voient vos actions, elle vous propose un titre plus neutre.
 
@@ -30,11 +31,11 @@ Demandez « qu'est-ce que j'ai oublié ? ». À chaque topo, Jeanne regarde auss
 
 ## Relancer quelqu'un
 
-Quand elle agit, Jeanne prépare la relance dans vos brouillons Gmail. Relisez-la, puis envoyez-la vous-même. Tant qu'elle observe, le texte est dans le compte rendu.
+Jeanne prépare la relance dans vos brouillons Gmail. Relisez-la, puis envoyez-la vous-même.
 
 ## Clore ou abandonner
 
-- **C'est réglé** : dites-le, avec ce qu'il faut retenir. Quand elle agit, Jeanne l'inscrit dans le journal.
+- **C'est réglé** : dites-le, avec ce qu'il faut retenir. Jeanne l'inscrit dans le journal.
 - **Vous abandonnez** : dites « laisse tomber le devis ». Elle n'en reparle plus.
 
 ## Vérifier le suivi

@@ -1,6 +1,6 @@
-# Vider une boîte de réception pleine
+# Faire le Grand Tri
 
-Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
+Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **Grand Tri**.
 
 Il marche sans installation, et même si Jeanne en est encore à observer.
 

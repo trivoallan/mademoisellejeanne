@@ -4,7 +4,7 @@ Jeanne s'arrête quand continuer serait risqué. Elle dit pourquoi, et n'a alors
 
 ## Jeanne signale des outils ouverts
 
-Cela n'arrive que si vous laissez Jeanne agir. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer). Puis demandez un topo dans une conversation neuve.
+Cela n'arrive que si vous laissez Jeanne agir. Le topo ne s'arrête pas, mais un topo programmé ne change rien. Bloquez les outils qu'elle nomme, en suivant [la liste](../reference/modes-et-garde-fou.md#outils-à-bloquer).
 
 Si un outil bloqué est encore signalé, dites-le dans une [issue](https://github.com/trivoallan/mademoisellejeanne/issues).
 
