@@ -11,6 +11,14 @@
   src: url('./accueil/dm-serif-display-latin-400-italic.woff2') format('woff2');
 }
 
+/* Two arabesques of Noto Sans Symbols 2, which few computers have. SIL Open Font
+   License 1.1: ornement/OFL.txt. */
+@font-face {
+  font-family: 'Arabesques';
+  font-display: block;
+  src: url('./ornement/noto-sans-symbols-2-arabesques.woff2') format('woff2');
+}
+
 :root {
   --jeanne-letters: 'DM Serif Display', Georgia, serif;
   --jeanne-red: #bf2f3c;
@@ -24,13 +32,12 @@
   --sl-color-accent: var(--jeanne-red-deep);
   --sl-color-accent-high: #5a1119;
 }
-/* Titles, as on the home page, those of the menus included. The text and the links
-   of the menus keep the font of the home's text. */
+/* Titles, as on the home page, those of the menus included. The text, its headings and
+   the links of the menus keep the font of the home's text. */
 .site-title,
 .sidebar-content .large,
 starlight-toc h2,
 .content-panel h1,
-.sl-markdown-content :is(h2, h3):not(:where(.not-content *)),
 .pagination-links .link-title {
   font-family: var(--jeanne-letters);
   font-style: italic;
@@ -55,4 +62,33 @@ starlight-toc h2 {
 }
 :root[data-theme='dark'] .sl-markdown-content blockquote:not(:where(.not-content *)) {
   background: color-mix(in srgb, var(--jeanne-red) 18%, transparent);
+}
+
+/* The title of a page, centred over its text. The home page keeps its own on the left. */
+:root:not([data-has-hero]) .content-panel h1 {
+  text-align: center;
+  text-wrap: balance;
+}
+/* An arabesque under it. Screen readers skip it. */
+:root:not([data-has-hero]) .content-panel h1::after {
+  content: '\1F65A\1F658';
+  content: '\1F65A\1F658' / '';
+  display: block;
+  margin-top: var(--grid);
+  font: 400 2.25rem / 2.5rem 'Arabesques';
+  color: var(--sl-color-text-accent);
+}
+
+/* Links in the text. The underline stays, since colour alone does not mark a link, but
+   thin, pale and clear of the letters. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.25em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+  text-decoration-color: currentColor;
+}
+/* Paler than the accent, which is hard to read in small letters on black. */
+:where(:root[data-theme='dark']) .sl-markdown-content a:not(:where(.not-content *, :hover)) {
+  color: #fbcfd1;
 }

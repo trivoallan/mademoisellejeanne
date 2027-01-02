@@ -27,7 +27,7 @@ const DAILY = guides(
   'vider-sa-boite',
   'vider-une-tres-grosse-boite',
   'debloquer-jeanne',
-  'arreter-jeanne',
+  'debrancher-jeanne',
 );
 const ADAPT = guides(
   'classer-par-theme',
@@ -60,6 +60,7 @@ export default defineConfig({
     '/explications/fonctions-point': `${base}explications/fonctions-topo/`,
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
     '/guides/ranger-par-theme': `${base}guides/classer-par-theme/`,
+    '/guides/arreter-jeanne': `${base}guides/debrancher-jeanne/`,
     '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,
   },
   markdown: { processor: unified({ remarkPlugins: [[remarkPages, { base, ref }]] }) },
