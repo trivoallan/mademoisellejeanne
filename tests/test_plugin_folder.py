@@ -25,7 +25,7 @@ class PluginFolder(unittest.TestCase):
         self.assertEqual((PLUGIN / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
 
     def test_calls_no_server(self):
-        """Local ADR-0016. Its own check still reads the folders of before the move."""
+        """Local ADR-0016, whose own check does not read this folder (local ADR-0035)."""
         for path in sorted(PLUGIN.rglob("*.py")):
             with self.subTest(path.relative_to(ROOT)):
                 self.assertIsNone(NETWORK.search(path.read_text(encoding="utf-8")))

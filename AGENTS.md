@@ -292,6 +292,17 @@ validation:
 - Keep each shipped script standalone, on Python's standard library alone. Check what it reads from outside where it reads it, and refuse with a message that says what to fix. Describe a setting only in `scripts/settings.py`.
 - Describe the shape of `scripts/rules.json` in `scripts/rules.schema.json`. Check it in the tests, never at run time: Python has no validator of its own.
 
+### Le plugin dans son propre dossier (local/ADR-0035-le-plugin-dans-son-propre-dossier)
+
+```yaml
+plugin_folder:
+  path: plugin/
+  contents: runtime-only
+```
+
+- Keep in `plugin/` all that Jeanne needs to run, and nothing else: no `package.json`, no lockfile, no development tool. The folder is installed alone, so nothing in it may read a file outside it.
+- Read from `plugin/` the paths `skills/`, `hooks/`, `scripts/` and `.claude-plugin/plugin.json` that the other rulings name. Two stay at the root of the repository: `.claude-plugin/marketplace.json`, where Claude looks for it, and `scripts/check_skills.py`, which Jeanne never runs.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
