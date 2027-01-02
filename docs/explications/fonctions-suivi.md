@@ -14,6 +14,12 @@ Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous l
 
 Elle prépare la relance dans vos brouillons. Vous la relisez, et vous l'envoyez.
 
+> **Jeanne :** « Je ne vois pas de réponse du transporteur depuis le 9 mars. Je prépare une relance ? »
+>
+> **Vous :** « Oui. Redemande une livraison de nuit, par la cour. »
+>
+> **Jeanne :** « Le brouillon vous attend dans Gmail. »
+
 ## Réunir actions et rendez-vous
 
 Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans Trello](../guides/gerer-ses-actions.md). Un rendez-vous fixé par courriel rejoint votre agenda.

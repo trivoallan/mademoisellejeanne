@@ -23,6 +23,8 @@ Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé,
 
 Dites-le : « ce courriel n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
 
+> **Jeanne :** « C'est corrigé, ce n'était pas une publicité. L'expéditeur vous remercie pour le dîner, et joint la liste des tableaux qu'il emportera mardi. »
+
 Un courriel archivé à tort peut [revenir dans la boîte](traiter-ses-courriels.md#retrouver-un-courriel-archivé).
 
 Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.

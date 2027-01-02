@@ -20,6 +20,8 @@ Pour des milliers de courriels, [une feuille de calcul](../guides/vider-une-tres
 
 Elle vous montre [où vous désabonner](../guides/vider-sa-boite.md#arrêter-les-prochains-courriels) dans Gmail. Vous le faites vous-même.
 
+> **Jeanne :** « Les 212 lettres du parfumeur sont archivées. Pour arrêter les prochaines, désabonnez-vous ici : [vos abonnements dans Gmail](https://mail.google.com/mail/u/0/#sub). »
+
 ## Revenir en arrière
 
 Un courriel archivé n'est pas supprimé. Un paquet entier peut [retrouver sa place](../guides/vider-sa-boite.md#revenir-en-arrière).

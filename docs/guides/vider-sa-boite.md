@@ -37,7 +37,7 @@ Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeann
 
 Archiver ne dit rien à l'expéditeur : il continuera d'écrire. Pour l'arrêter, [Gmail réunit vos abonnements](https://support.google.com/mail/answer/15621070?hl=fr&co=GENIE.Platform%3DDesktop) :
 
-1. Sur un ordinateur, ouvrez Gmail. À gauche, cliquez sur « Plus », puis sur « Gérer les abonnements ».
+1. Sur un ordinateur, ouvrez [vos abonnements dans Gmail](https://mail.google.com/mail/u/0/#sub). Si le lien échoue, cliquez à gauche sur « Plus », puis sur « Gérer les abonnements ».
 2. En face de l'expéditeur, cliquez sur « Se désabonner ».
 
 Cela peut prendre quelques jours, et ne vaut que pour les courriels à venir. Les nouveaux courriels de cet expéditeur peuvent ensuite aller dans le spam, même une confirmation de commande. Gardez donc l'abonnement des boutiques où vous achetez encore.

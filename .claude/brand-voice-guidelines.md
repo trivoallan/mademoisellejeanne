@@ -35,6 +35,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 |---|---|---|
 | Annonce | Personnel, parti du problème | « Mes courriels, mes rendez-vous et mes papiers débordaient. » |
 | Avant d'installer | Sérieux et direct | « Jeanne lit vos courriels, votre agenda et vos papiers. » |
+| Ce que Jeanne sait faire | Concret, un exemple de dialogue par capacité (ADR-0028) | « Je ne vois pas de réponse du transporteur. Je prépare une relance ? » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
 | Topo | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
 | Topo d'observation | Au conditionnel | « Ce que j'aurais fait : 41 courriels archivés. » |
