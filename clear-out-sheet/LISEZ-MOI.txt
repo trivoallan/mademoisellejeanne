@@ -3,7 +3,7 @@ LA FEUILLE DU GRAND TRI
 Elle compte vos gros expéditeurs, puis archive leurs courriels par milliers.
 
 Pour vous en servir, vous n'avez pas besoin de ce zip. Copiez la feuille déjà prête, en suivant le guide :
-https://trivoallan.github.io/mademoisellejeanne/guides/vider-une-tres-grosse-boite/
+https://mademoiselle.incongru.org/guides/vider-une-tres-grosse-boite/
 
 Ce zip sert à la recréer soi-même, par exemple pour lire ou changer le script :
 

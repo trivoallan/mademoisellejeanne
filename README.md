@@ -47,7 +47,7 @@ Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle fera
 
 ## Documentation
 
-Le [site de documentation](https://trivoallan.github.io/mademoisellejeanne/) réunit les guides et la référence. Il décrit la dernière version publiée.
+Le [site de documentation](https://mademoiselle.incongru.org/) réunit les guides et la référence. Il décrit la dernière version publiée.
 
 Jeanne s'inspire de la méthode GTD (*Getting Things Done*). Vous n'avez pas besoin de la connaître.
 
