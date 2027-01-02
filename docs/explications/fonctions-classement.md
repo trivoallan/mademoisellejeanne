@@ -8,7 +8,7 @@ Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème]
 
 > **Vous :** « Où est la facture d'électricité ? »
 >
-> **Jeanne :** « Elle est classée dans Maison : 84 €, à payer le 15. »
+> **Jeanne :** « Elle est classée dans Boutique : 84 €, à payer le 15. »
 
 ## Savoir ce qui manque
 

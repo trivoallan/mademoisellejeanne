@@ -73,4 +73,4 @@ Les pages montreraient surtout Jeanne qui parle seule.
 
 ## References
 
-- [ADR-0029, des exemples qui racontent une histoire](ADR-0029-des-exemples-qui-racontent-une-histoire.md)
+- [ADR-0031, des histoires qui se tiennent](ADR-0031-des-histoires-qui-se-tiennent.md)
