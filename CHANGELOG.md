@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.16.0...v0.17.0) (2027-01-02)
+
+
+### Nouveautés
+
+* livrer tout ce qui s'installe avec chaque version ([#256](https://github.com/trivoallan/mademoisellejeanne/issues/256)) ([53e4b15](https://github.com/trivoallan/mademoisellejeanne/commit/53e4b15b49bdfc904ce79fd0bcacc8ef67b56318))
+* préparer la fiche de Jeanne pour Antigravity ([#135](https://github.com/trivoallan/mademoisellejeanne/issues/135)) ([bd59cba](https://github.com/trivoallan/mademoisellejeanne/commit/bd59cba60dd00e7fa484853a8316bed8e3782a32))
+
 ## [0.16.0](https://github.com/trivoallan/mademoisellejeanne/compare/v0.15.0...v0.16.0) (2027-01-02)
 
 
