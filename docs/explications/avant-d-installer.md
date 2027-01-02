@@ -4,7 +4,7 @@ Jeanne vous demande beaucoup de confiance.
 
 ## L'essentiel
 
-- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google dans Antigravity.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto.
@@ -36,7 +36,7 @@ Vos correspondants n'ont rien demandé. Jeanne note dans votre dossier privé le
 
 ## Un topo programmé travaille sans vous
 
-Personne n'est là pour l'arrêter. Sans garde-fou, si un outil dangereux est resté ouvert, elle a pour consigne de lire sans rien changer. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez vous en passer et demander chaque topo vous-même.
+Personne n'est là pour l'arrêter. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des fichiers sensibles. Anthropic rappelle aussi que vous répondez de ce que Claude fait pour vous. Vous pouvez [vous en passer](../guides/programmer-un-topo.md#décider-si-vous-le-programmez) et demander chaque topo vous-même.
 
 ## Sans garantie
 

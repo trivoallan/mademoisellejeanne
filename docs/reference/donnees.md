@@ -1,6 +1,6 @@
 # Ce que Jeanne lit, change et garde
 
-Tout ce que Jeanne lit passe par Claude, donc par les serveurs d'Anthropic.
+Tout ce que Jeanne lit passe par les serveurs d'Anthropic avec Claude, ou par ceux de Google avec Antigravity.
 
 ## Ce qu'elle lit quand vous lui dites bonjour
 

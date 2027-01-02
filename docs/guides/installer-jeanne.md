@@ -1,6 +1,6 @@
-# Accueillir Jeanne
+# Jeanne s'installe
 
-Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
+Ce guide installe Jeanne dans Claude. Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 
@@ -8,8 +8,6 @@ Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 - un compte Claude ;
 - un compte Google ;
 - un ordinateur, pour l'installation et le premier bonjour.
-
-Un garde-fou refuse ce que Jeanne ne doit jamais faire, mais il ne tourne pas partout. Voyez [où il tourne](../reference/modes-et-garde-fou.md#où-il-tourne).
 
 ## 1. Brancher Gmail
 

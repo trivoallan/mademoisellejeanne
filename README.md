@@ -1,6 +1,6 @@
 # Mademoiselle Jeanne
 
-Une assistante personnelle, dans Claude. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
+Une assistante personnelle à base d'IA. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
 Voici ce que vous recevez quand Jeanne vous fait un topo :
 
@@ -21,7 +21,7 @@ Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoiselle
 
 ## Les risques à connaître
 
-- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
+- Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic, ou par ceux de Google dans Antigravity.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
 - Elle commence par observer, et vous seul décidez de la laisser agir.
 - Elle a pour règle de ne rien envoyer, partager ni supprimer. Claude vous demande aussi votre accord avant chaque action, sauf en mode Auto : restez en dehors de ce mode.
@@ -37,7 +37,7 @@ Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans
 2. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
 3. Dans une conversation neuve, écrivez « Bonjour Jeanne ».
 
-Le guide [Accueillir Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
+Le guide [« Jeanne s'installe »](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 
 ## Laisser Jeanne agir
 
