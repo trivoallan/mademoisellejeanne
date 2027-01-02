@@ -31,7 +31,7 @@
     <path d="M339 878H430V916"/>
   </g>
   <rect x="11" y="70" width="158" height="44" rx="8" fill="#fff" stroke="#6b7686" stroke-width="1.5"/>
-  <text x="90" y="89" fill="#1e2530">L’opticien envoie</text>
+  <text x="90" y="89" fill="#1e2530">Le serrurier envoie</text>
   <text x="90" y="106" fill="#1e2530">son devis</text>
   <rect x="181" y="132" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
   <text x="260" y="151" fill="#fff">Vous écrivez</text>
@@ -57,9 +57,9 @@
   <text x="90" y="585" fill="#fff">Vous le relisez</text>
   <text x="90" y="602" fill="#fff">et vous l’envoyez</text>
   <rect x="7" y="620" width="506" height="30" fill="#f6f7f9"/>
-  <text x="260" y="640" font-weight="700">Après l’essayage</text>
+  <text x="260" y="640" font-weight="700">Après les travaux</text>
   <rect x="11" y="670" width="158" height="44" rx="8" fill="#fff" stroke="#6b7686" stroke-width="1.5"/>
-  <text x="90" y="689" fill="#1e2530">L’opticien envoie</text>
+  <text x="90" y="689" fill="#1e2530">Le serrurier envoie</text>
   <text x="90" y="706" fill="#1e2530">sa facture</text>
   <rect x="181" y="732" width="158" height="44" rx="8" fill="#1e2530" stroke="#1e2530" stroke-width="1.5"/>
   <text x="260" y="751" fill="#fff">Vous écrivez</text>

@@ -5,7 +5,7 @@ Une assistante personnelle, dans Claude. Elle trie vos courriels, suit vos affai
 Voici ce que vous recevez quand Jeanne fait le point :
 
 > **Ce qui attend une réponse**
-> - Opticien : je ne trouve pas de réponse à votre courriel du 25 mars, sur les lunettes qui tiennent sans appui. Vous a-t-il rappelé ?
+> - Commissariat : je ne trouve pas de réponse à votre courriel du 12 mars, sur le vol du petit secrétaire. Vous a-t-on rappelé ?
 > - Assurance : la liste des objets volés est demandée avant vendredi. Je l'ai trouvée dans vos courriels. Le voleur l'a tapée lui-même.
 >
 > **Ce qui a été fait**

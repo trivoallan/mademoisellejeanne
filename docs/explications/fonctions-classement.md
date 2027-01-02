@@ -12,7 +12,7 @@ Elle classe ceux qui arrivent par courriel dans un dossier à vous, [par thème]
 
 Elle note les papiers attendus qui ne sont pas encore là, et qui les a.
 
-> **Jeanne :** « Il manque votre photo d'identité. La préfecture a rendu la dernière : visage incomplet. »
+> **Jeanne :** « Il manque un papier pour la caisse expédiée à Naples. La douane demande ce qu'elle contient, au juste. »
 
 ## Se souvenir des faits
 

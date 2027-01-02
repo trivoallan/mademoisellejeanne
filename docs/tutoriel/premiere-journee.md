@@ -66,10 +66,12 @@ Jeanne garde votre réponse dans son dossier privé. Ouvrez le dossier des compt
 Pensez à une affaire en cours, et demandez par exemple :
 
 ```text
-Où en est le devis du ramoneur ?
+Où en est le ramoneur ?
 ```
 
 Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a cherché.
+
+> « Il a fini mardi : 90 €. Il a trouvé des poils gris dans le conduit. Avez-vous un chien ? »
 
 ## Ce que vous savez faire
 

@@ -34,7 +34,7 @@ Vous pouvez commencer par là : il marche sans installation, et même si Jeanne 
 
 Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeanne conseille de le garder.
 
-> **Jeanne :** « Je laisse aussi le courriel du serrurier, avec sa pièce jointe : porte et fenêtres fermées de l'intérieur, rien de forcé. »
+> **Jeanne :** « Je laisse aussi les courriels des pompes funèbres. Vous leur avez souvent écrit, et elles vous appellent par votre prénom. »
 
 ## Arrêter les prochains courriels
 

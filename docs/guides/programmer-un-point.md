@@ -41,7 +41,7 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 
 Ouvrez la conversation du premier point programmé. Elle doit finir par un briefing, avec les questions en liste numérotée. Répondez-y à la suite, par exemple « 1 oui, 3 non ».
 
-> **Jeanne :** « 1. Le maçon a scellé le puits de la cave. Il entend encore du bruit : doit-il revenir ? 2. Le club propose un rendez-vous dans le métro. Préférez-vous toujours y aller à pied ? »
+> **Jeanne :** « 1. Le serrurier a trouvé la porte et les fenêtres fermées de l'intérieur. Je note sa facture ? 2. Un voisin demande qui marchait sur le toit. Que lui répondre ? »
 
 > [!NOTE]
 > Le point programmé n'a pas encore été essayé jusqu'au bout. Surveillez les premiers, et ne comptez pas dessus ordinateur éteint.
