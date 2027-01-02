@@ -26,6 +26,8 @@ Un courriel archivé n'est pas supprimé. Un paquet entier peut [retrouver sa pl
 
 > **Vous :** « Remets les courriels de cette boutique. »
 
+**[Installer Jeanne](../guides/installer-jeanne.md)**
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

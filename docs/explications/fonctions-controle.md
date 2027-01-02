@@ -24,6 +24,8 @@ Corrigez-la en une phrase. Pour la suite, elle propose [une règle](../guides/re
 
 Un réglage faux, un dossier privé partagé par erreur : elle s'arrête, et [dit pourquoi](../guides/debloquer-jeanne.md).
 
+**[Installer Jeanne](../guides/installer-jeanne.md)**
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

@@ -44,3 +44,33 @@ starlight-toc h2,
 starlight-toc h2 {
   font-size: 1.25rem;
 }
+
+/* What Jeanne and the reader say to each other: the heart of the pages. */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+  border-inline-start: 3px solid var(--jeanne-red);
+  border-radius: 0 var(--grid) var(--grid) 0;
+  padding: calc(2 * var(--grid));
+  background: color-mix(in srgb, var(--jeanne-red) 7%, transparent);
+  color: var(--sl-color-white);
+}
+:root[data-theme='dark'] .sl-markdown-content blockquote:not(:where(.not-content *)) {
+  background: color-mix(in srgb, var(--jeanne-red) 18%, transparent);
+}
+
+/* The button of the home page, in a page. pages.mjs sets the class. */
+.sl-markdown-content .jeanne-button {
+  margin-top: calc(5 * var(--grid));
+}
+.sl-markdown-content .jeanne-button a {
+  display: inline-block;
+  border-radius: 999rem;
+  padding: calc(2 * var(--grid)) calc(3 * var(--grid));
+  background: var(--jeanne-red);
+  color: #fff;
+  font-weight: 400;
+  text-decoration: none;
+}
+.sl-markdown-content .jeanne-button a:hover {
+  background: var(--jeanne-red-deep);
+  color: #fff;
+}

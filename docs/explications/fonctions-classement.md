@@ -26,6 +26,8 @@ Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/m
 
 Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
+**[Installer Jeanne](../guides/installer-jeanne.md)**
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

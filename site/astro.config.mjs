@@ -76,14 +76,18 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle dans Claude' } },
       ],
       social: [{ icon: 'github', label: 'GitHub', href: REPOSITORY }],
+      // A command shows in full, on several lines if need be.
+      expressiveCode: { defaultProps: { wrap: true } },
+      // Only the group of the page being read is open. The glossary is for those who
+      // write the pages: it keeps its address, without a line here.
       sidebar: [
         { label: 'Commencer', items: START },
         { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
         { label: 'Adapter Jeanne', items: ADAPT },
         { label: 'Comprendre', items: others('explications') },
-        { label: 'Référence', items: [...menuOf('reference'), { slug: 'glossary' }] },
-      ],
+        { label: 'Référence', items: menuOf('reference') },
+      ].map((group) => ({ ...group, collapsed: true })),
     }),
   ],
 });
