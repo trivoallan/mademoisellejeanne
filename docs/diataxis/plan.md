@@ -1,6 +1,6 @@
-# Redite dans « Au quotidien » Implementation Plan
+# Plan : retirer la redite dans « Au quotidien »
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use diataxis:subagent-driven-development (recommended) or diataxis:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Pour l’agent qui applique ce plan** : suivez les tâches dans l’ordre, un commit par tâche. Cochez chaque case (`- [ ]`) une fois l’étape faite.
 
 ---
 
