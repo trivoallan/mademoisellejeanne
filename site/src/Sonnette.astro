@@ -1,0 +1,65 @@
+---
+// The doorbell of the home page's button: a ding-dong made in code, no file to load.
+---
+
+<script>
+  // Seconds between the two notes, and between a click and the page it opens.
+  const GAP = 0.3;
+  const WAIT = 0.5;
+
+  const button = document.querySelector<HTMLAnchorElement>('.hero .sl-link-button');
+  let context: AudioContext | undefined;
+  let last: GainNode | undefined;
+  let leaving = false;
+
+  // A chime: the note and two softer overtones, which fade sooner.
+  function note(audio: AudioContext, out: GainNode, pitch: number, start: number, length: number) {
+    for (const [ratio, volume, fade] of [[1, 0.18, 1], [2, 0.045, 0.6], [3, 0.018, 0.35]]) {
+      const tone = audio.createOscillator();
+      const gain = audio.createGain();
+      tone.frequency.value = pitch * ratio;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + length * fade);
+      tone.connect(gain).connect(out);
+      tone.start(start);
+      tone.stop(start + length * fade);
+    }
+  }
+
+  async function ring() {
+    const asked = performance.now();
+    context ??= new AudioContext();
+    const audio = context;
+    // Before the first click on the site, a browser may hold this until that click:
+    // too late for a hover, which then stays silent.
+    await audio.resume();
+    if (performance.now() - asked > 250) return;
+    // A new ring cuts the one before.
+    last?.gain.setTargetAtTime(0, audio.currentTime, 0.01);
+    last = audio.createGain();
+    last.connect(audio.destination);
+    const now = audio.currentTime + 0.02;
+    note(audio, last, 659.3, now, 0.7);
+    note(audio, last, 523.3, now + GAP, 1);
+  }
+
+  // No sound is never an error: the button must work without it.
+  const tryToRing = () => ring().catch(() => {});
+
+  button?.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse' && !leaving) tryToRing();
+  });
+  button?.addEventListener('click', (event) => {
+    // A click for a new tab or window keeps its usual effect, at once.
+    const plain = event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+    if (!plain) return;
+    event.preventDefault();
+    if (leaving) return;
+    leaving = true;
+    tryToRing();
+    setTimeout(() => location.assign(button.href), WAIT * 1000);
+  });
+  // The browser's Back button may bring the page back as it was left.
+  addEventListener('pageshow', () => (leaving = false));
+</script>
