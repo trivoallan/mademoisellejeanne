@@ -6,7 +6,7 @@ Pour vous faire un topo, Jeanne parcourt vos courriels, vos rendez-vous, vos act
 
 1. Ouvrez une conversation neuve dans Claude.
 2. Écrivez « fais-moi un topo ».
-3. Lisez le topo, puis répondez aux questions.
+3. Lisez le topo, puis [répondez aux questions](repondre-et-corriger.md).
 
 Prenez une conversation neuve à chaque topo : une vieille garde en tête des réglages et des courriels dépassés.
 
@@ -48,10 +48,3 @@ Surveillez les premiers topos programmés, et ne comptez pas dessus ordinateur �
 ## Arrêter la tâche
 
 Supprimez-la là où vous l'avez créée, dans les tâches programmées de Claude.
-
-## Voir aussi
-
-- [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
-- [Les rituels de Jeanne](../explications/les-rituels.md)
-- [Accueil](../../README.md)

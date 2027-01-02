@@ -71,17 +71,15 @@ export function typeset(text) {
     .replace(/(?<=\p{L})'(?=\p{L})/gu, '\u2019');
 }
 
-// A list whose every item is `**[Title](page.md)** : what it is` becomes cards, and
-// the list under « Voir aussi » one line of links. Drawn by listes.css.
+// A list whose every item is `**[Title](page.md)** : what it is` becomes cards.
+// Drawn by listes.css.
 const CARD_TEXT = /^ : (.)/u;
-function dressList(node, previous) {
-  const dress = (name) => (node.data = { hProperties: { class: name, role: 'list' } });
-  if (previous?.type === 'heading' && previous.children[0]?.value === 'Voir aussi') return dress('jeanne-also');
+function dressList(node) {
   const items = node.children.map((item) => item.children[0]?.children ?? []);
   const isCard = ([title, text, ...others]) =>
     !others.length && title?.children?.[0]?.type === 'link' && text?.type === 'text' && CARD_TEXT.test(text.value);
   if (!items.every(isCard)) return;
-  dress('jeanne-cards');
+  node.data = { hProperties: { class: 'jeanne-cards', role: 'list' } };
   for (const [, text] of items) {
     const value = text.value.replace(CARD_TEXT, (_, first) => first.toUpperCase());
     Object.assign(text, { type: 'emphasis', data: { hName: 'span' }, children: [{ type: 'text', value }] });
@@ -97,8 +95,8 @@ export function remarkPages(options) {
     if (node.type === 'blockquote') dressAlert(node, from);
     // Drawn by steps.css.
     if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
-    node.children?.forEach((child, at, all) => {
-      if (child.type === 'list' && !child.ordered) dressList(child, all[at - 1]);
+    node.children?.forEach((child) => {
+      if (child.type === 'list' && !child.ordered) dressList(child);
       visit(child, from);
     });
   };

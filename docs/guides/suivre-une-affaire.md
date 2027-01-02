@@ -40,9 +40,3 @@ Quand elle agit, Jeanne prépare la relance dans vos brouillons Gmail. Relisez-l
 ## Vérifier le suivi
 
 L'affaire apparaît dans le topo, à la partie « Où en sont vos affaires », quand elle bouge ou qu'il est temps de la revoir. Si elle n'y est pas, rien n'a changé.
-
-## Voir aussi
-
-- [Gérer ses actions](gerer-ses-actions.md)
-- [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md)
-- [Accueil](../../README.md)

@@ -17,7 +17,7 @@ Il marche sans installation, et même si Jeanne en est encore à observer.
 3. Répondez par numéros : « archive 1 et 3, garde 2 ». Les autres restent dans la boîte.
 4. **Dans Claude**, ouvrez le lien qu'elle donne pour chaque paquet. Suivez ses étapes dans Gmail, puis dites « c'est fait ».
    **Dans Antigravity**, Jeanne archive elle-même les paquets que vous avez nommés. C'est long quand il y a des milliers de courriels.
-5. Demandez les cinq suivants, ou arrêtez-vous là.
+5. Demandez les cinq suivants, ou arrêtez-vous là. S'il reste plus de 1 000 conversations, passez à [la feuille de calcul](vider-une-tres-grosse-boite.md).
 
 > [!WARNING]
 > Dans Claude, posez bien le label du jour avant d'archiver. C'est lui qui permet de tout remettre.
@@ -52,10 +52,3 @@ Rien n'est supprimé. Un courriel archivé quitte la boîte de réception, et la
 - **Toute la séance** : dites « remets le grand tri du 15 janvier ».
 
 Dans Claude, Jeanne donne le lien, et vous remettez les courriels dans la boîte. Au-delà de 50 conversations, triez d'abord les résultats par « Les plus récents » : sinon, Gmail cache le lien qui sélectionne tout. Dans Antigravity, elle le fait. Cela marche tant que vous gardez le label du jour.
-
-## Voir aussi
-
-- [Vider une très grosse boîte avec une feuille](vider-une-tres-grosse-boite.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
-- [Accueil](../../README.md)

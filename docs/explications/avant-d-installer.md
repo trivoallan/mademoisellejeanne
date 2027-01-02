@@ -12,7 +12,7 @@ Jeanne vous demande beaucoup de confiance.
 
 ## Elle lit beaucoup et change peu
 
-Pour repérer ce qui traîne, il faut tout regarder. Les limites de ce que Jeanne lit sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout votre compte.
+Pour repérer ce qui traîne, il faut tout regarder. Les limites de [ce que Jeanne lit](../reference/donnees.md) sont une méthode, pas un verrou : les connecteurs ouvrent à Claude tout votre compte.
 
 Si vous ne voulez pas que Claude lise vos courriels, Jeanne n'est pas pour vous.
 
@@ -44,10 +44,3 @@ Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Elle 
 
 > [!WARNING]
 > Ne comptez pas sur elle seule pour une échéance lourde de conséquences : impôts, justice, santé, loyer.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Installer Jeanne](../guides/installer-jeanne.md)
-- [Accueil](../../README.md)

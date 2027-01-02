@@ -58,9 +58,3 @@ Un courriel archivé reste dans « Tous les messages ». Si elle reformule une a
 Si vous autorisez l'entraînement des modèles, Anthropic peut garder une copie sans votre identité jusqu'à cinq ans. Anthropic [n'entraîne pas ses modèles](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) sur vos courriels, votre Drive et votre agenda. L'autorisation fait exception pour les réponses qui les citent, comme un topo.
 
 Ces règles d'Anthropic ont été relues le 1er janvier 2027.
-
-## Voir aussi
-
-- [Avant d'installer](../explications/avant-d-installer.md)
-- [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Accueil](../../README.md)

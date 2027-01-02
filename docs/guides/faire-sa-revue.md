@@ -23,7 +23,7 @@ Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans rép
 - **Vous l'avez sautée** : chaque topo la rappelle en une ligne.
 - **Vous la voulez maintenant** : demandez « fais ma revue ».
 
-Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, comme `monday`.
+Pour changer de jour, ajoutez [le réglage `review.day`](../reference/reglages.md#revue-de-la-semaine) avec le jour en anglais, comme `monday`.
 
 ## Remettre une envie à plus tard
 
@@ -34,11 +34,3 @@ La première revue du mois relit ces envies et demande lesquelles commencer. Apr
 ## Savoir quoi faire maintenant
 
 Dites « j'ai vingt minutes », « je suis dans le train » ou « je n'ai plus d'énergie ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.
-
-## Voir aussi
-
-- [Gérer ses actions](gerer-ses-actions.md)
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Réglages](../reference/reglages.md)
-- [Les rituels de Jeanne](../explications/les-rituels.md)
-- [Accueil](../../README.md)

@@ -41,9 +41,3 @@ Les courriels archivés restent dans « Tous les messages ». Jeanne ne les reme
 - Aucune tâche programmée ne nomme mademoisellejeanne.
 - Le plugin n'apparaît plus dans la liste de Claude.
 - Les connecteurs inutiles sont débranchés.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Demander et programmer un topo](programmer-un-topo.md)
-- [Accueil](../../README.md)

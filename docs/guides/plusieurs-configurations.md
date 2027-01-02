@@ -8,7 +8,7 @@ Il faut un compte Google par configuration.
 
 1. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors).
 2. Ajoutez le compte dédié à Gmail, Google Agenda, Google Drive, Google Docs et Google Sheets.
-3. Si Jeanne suit déjà ce compte ailleurs, réglez-le d'abord sur `ignore` dans cette configuration.
+3. Si Jeanne suit déjà ce compte ailleurs, [réglez-le d'abord sur `ignore`](comptes-google.md) dans cette configuration.
 
 ## Installer la configuration
 
@@ -42,9 +42,3 @@ Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux board
 Le titre du topo porte le nom de la configuration.
 
 > **Jeanne :** « Association. Les voisins se réunissent jeudi. L'Italien jure avoir entendu du russe, une langue qu'il ne connaît pas. »
-
-## Voir aussi
-
-- [Choisir ses comptes Google](comptes-google.md)
-- [Demander et programmer un topo](programmer-un-topo.md)
-- [Accueil](../../README.md)

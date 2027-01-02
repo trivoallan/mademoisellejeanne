@@ -47,19 +47,14 @@ Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présent
 
 À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit pour un topo, attend votre « ok », et fait le premier, sans rien changer.
 
-Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous la laisserez agir.
+Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous [la laisserez agir](laisser-jeanne-agir.md).
 
 Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
+
+Pour la suite, suivez [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md).
 
 ## Mettre à jour
 
 Dans Claude, cherchez les mises à jour depuis *Personnaliser > Plugins*. Gardez une seule copie du plugin.
 
 Un [zip](https://github.com/trivoallan/mademoisellejeanne/releases/latest) existe aussi, mais il faut l'importer de nouveau à chaque version.
-
-## Voir aussi
-
-- [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md)
-- [Laisser Jeanne agir](laisser-jeanne-agir.md)
-- [Débloquer Jeanne quand elle s'arrête](debloquer-jeanne.md)
-- [Accueil](../../README.md)

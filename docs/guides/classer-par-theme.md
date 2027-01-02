@@ -32,10 +32,3 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 ## Vérifier le classement
 
 Le prochain topo regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
-
-## Voir aussi
-
-- [Feuilles du classeur](../reference/classeur.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Accueil](../../README.md)
