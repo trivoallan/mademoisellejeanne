@@ -1,5 +1,5 @@
 ---
-// The doorbell of the home page's button, on a click: a ding-dong made in code, no
+// The doorbell of the home page's first button, on a click: a ding-dong made in code, no
 // file to load. Not on hover: a browser blocks sound before the first click on a site.
 ---
 
@@ -8,7 +8,7 @@
   const GAP = 0.3;
   const WAIT = 0.5;
 
-  const button = document.querySelector<HTMLAnchorElement>('.hero .sl-link-button');
+  const button = document.querySelector<HTMLAnchorElement>('.hero .sl-link-button.primary');
   let context: AudioContext | undefined;
   let leaving = false;
 
