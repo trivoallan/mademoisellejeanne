@@ -87,7 +87,7 @@ export default defineConfig({
         { label: 'Commencer', items: START },
         { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
-        { label: 'Mettre Jeanne au parfum', items: ADAPT },
+        { label: 'La mettre au parfum', items: ADAPT },
         { label: 'En cas de besoin', items: HELP },
         { label: 'Comprendre', items: others('explications') },
         { label: 'Référence', items: menuOf('reference') },
