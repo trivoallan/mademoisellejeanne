@@ -19,7 +19,7 @@ Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoiselle
 > **Version décrite : la 0.14.1.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
 > Sinon, mettez le plugin à jour.
 
-## Avant d'installer
+## Les risques à connaître
 
 - Jeanne lit vos courriels, votre agenda et vos papiers. Ce qu'elle lit passe par les serveurs d'Anthropic.
 - Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien.
@@ -37,7 +37,7 @@ Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans
 2. Dans *Personnaliser > Plugins*, ajoutez une marketplace avec l'adresse `https://github.com/trivoallan/mademoisellejeanne`, puis choisissez le plugin.
 3. Dans une conversation neuve, écrivez « Bonjour Jeanne ».
 
-Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
+Le guide [Accueillir Jeanne](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 
 ## Laisser Jeanne agir
 

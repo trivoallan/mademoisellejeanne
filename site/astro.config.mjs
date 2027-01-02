@@ -16,6 +16,7 @@ const FEATURES = [
   'fonctions-topo',
   'fonctions-controle',
   'fonctions-adaptation',
+  'jeanne-en-situation',
 ].map((name) => ({ slug: `explications/${name}` }));
 const DAILY = guides(
   'que-dire-a-jeanne',
@@ -38,7 +39,6 @@ const ADAPT = guides(
 );
 const START = [
   { slug: 'explications/qui-fait-quoi' },
-  { slug: 'explications/jeanne-en-situation' },
   { slug: 'explications/avant-d-installer' },
   ...guides('installer-jeanne'),
   ...menuOf('tutoriel'),
@@ -61,6 +61,7 @@ export default defineConfig({
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
     '/guides/ranger-par-theme': `${base}guides/classer-par-theme/`,
     '/guides/arreter-jeanne': `${base}guides/debrancher-jeanne/`,
+    '/tutoriel/premiere-journee': `${base}tutoriel/premier-topo/`,
     '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,
   },
   markdown: { processor: unified({ remarkPlugins: [[remarkPages, { base, ref }]] }) },

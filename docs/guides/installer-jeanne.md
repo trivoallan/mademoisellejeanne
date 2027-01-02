@@ -1,22 +1,18 @@
-# Installer Jeanne
+# Accueillir Jeanne
 
-Rien ne changera dans vos courriels : Jeanne commence par observer.
-
-Lisez d'abord [Avant d'installer](../explications/avant-d-installer.md).
+Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 
 - avoir 18 ans, l'âge que demande Claude ;
-- un compte Claude. Un compte gratuit devrait suffire, mais personne ne l'a encore essayé ;
+- un compte Claude ;
 - un compte Google.
 
-## 1. Brancher les connecteurs
+## 1. Brancher Gmail
 
 Un connecteur ouvre à Claude un de vos comptes, comme Gmail.
 
 Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Gmail. Il suffit pour faire connaissance.
-
-L'installation complète demande aussi Google Agenda, Google Drive, Google Docs et Google Sheets. Branchez-les maintenant, ou quand Jeanne vous le proposera.
 
 ## 2. Ajouter le plugin
 
@@ -34,24 +30,13 @@ https://github.com/trivoallan/mademoisellejeanne
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne
 ```
 
-## 3. Dire bonjour
+## 3. Faire connaissance
 
-> [!WARNING]
-> Restez hors du mode Auto. Claude vous demande alors votre accord avant chaque action. Lisez-le avant de dire oui.
-
-Ouvrez une conversation neuve et écrivez « Bonjour Jeanne ». Elle se présente, demande votre accord pour un premier coup d'œil, puis propose une chose à alléger tout de suite.
+Ouvrez une conversation neuve, et laissez-vous guider par [Votre premier bonjour](../tutoriel/premier-bonjour.md). Jeanne se présente, puis propose une chose à alléger tout de suite.
 
 > **Jeanne :** « Un expéditeur ressort. Depuis que vous avez acheté ce petit secrétaire, un monsieur vous a écrit 43 fois pour le racheter, toujours plus cher. On commence par lui ? »
 
-## 4. Installer la suite
-
-À la fin, Jeanne propose de s'installer. Vous pouvez aussi le demander : « installe mademoisellejeanne ». Elle annonce ses quatre réglages, que vous pouvez corriger d'une phrase. Elle crée ensuite ses dossiers. Puis elle dit ce qu'elle lit pour un topo, attend votre « ok », et fait le premier, sans rien changer.
-
-Vous n'avez aucun outil à bloquer pour commencer. Jeanne vous le conseillera quand vous [la laisserez agir](laisser-jeanne-agir.md).
-
-Si l'installation s'interrompt, redemandez-la : elle reprend où elle en était.
-
-Pour la suite, suivez [Votre première journée avec Jeanne](../tutoriel/premiere-journee.md).
+Pour qu'elle suive aussi vos affaires et vos papiers, passez à [Votre premier topo](../tutoriel/premier-topo.md).
 
 ## Mettre à jour
 
