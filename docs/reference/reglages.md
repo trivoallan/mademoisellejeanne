@@ -71,6 +71,7 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | `tabs.themes` | Thèmes | Non |
 | `tabs.accounts` | Autres comptes Google | Non |
 | `tabs.reviews` | Revues de la semaine | Non |
+| `tabs.people` | Personnes | Non |
 
 `tabs.flows` et `tabs.months` vont ensemble. Si vous renommez une feuille, changez aussi sa ligne.
 

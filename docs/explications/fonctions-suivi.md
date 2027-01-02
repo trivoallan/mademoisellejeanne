@@ -10,6 +10,14 @@ Un devis, un remboursement, une inscription : Jeanne garde chaque affaire sous l
 >
 > **Jeanne :** « Il l'a envoyé le 3 mars : 2 400 €, pour une chambre froide au-dessus de votre boutique. Je ne vois pas de réponse de votre part. »
 
+## Savoir où vous en êtes avec quelqu'un
+
+[Nommez la personne ou l'organisme](../guides/suivre-une-affaire.md#demander-où-vous-en-êtes-avec-quelquun). Jeanne réunit tout ce qui est en cours entre vous.
+
+> **Vous :** « Où en est-on avec le transporteur ? »
+>
+> **Jeanne :** « Il attend la longueur de la caisse pour Naples. De votre côté, vous attendez sa réponse pour la livraison de nuit. »
+
 ## Relancer sans y penser
 
 Elle prépare la relance dans vos brouillons. Vous la relisez, et vous l'envoyez.

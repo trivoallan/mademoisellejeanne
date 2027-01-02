@@ -10,13 +10,13 @@ Reads on standard input what the agent has just read in Google Drive, as JSON:
      "flows": [[...]], "months": [[...]], "themes": [[...]], "accounts": [[...]],
      "connections": [{"server": "Gmail_0a1b2c3d", "account": "<label>"}], "configured": ["<label>"],
      "own": ["Gmail_0a1b2c3e"], "book_tabs": [{"title": "...", "sheetId": 0}],
-     "reviews": [[...]], "review": true,
+     "reviews": [[...]], "review": true, "people": [[...]],
      "budget_tabs": [{"title": "...", "sheetId": 0}], "plans": [{"id": "...", "name": "..."}]}
 
 `tools` names every tool of the connectors the session has, and `scheduled` says that
 nobody asked for this pass. In Antigravity, where Google is a set of shell commands,
 `commands` replaces `tools`: {"gmail": "refused", "gdrive": "open", ...}. The settings name either `actions` or `boards`. From `flows`
-on, each one is only there when the settings name it. `book_tabs` goes with `themes` or
+on, each one is only there when the settings name it. `book_tabs` goes with `themes`, `people` or
 `actions`. `configured` names the accounts that hold another configuration, and `own` the
 five servers of this one, when it does not live in the main account. `review` is there
 when the user asks for the weekly review.
@@ -34,7 +34,7 @@ import shared
 from shared import Refusal, drive_id
 from settings import (
     COLUMNS, STATES, WEEKDAYS, cells, day, due, read_accounts, read_actions, read_boards, read_flows,
-    read_months, read_reviews, read_settings, read_themes)
+    read_months, read_people, read_reviews, read_settings, read_themes)
 
 STREAK = 5
 QUIET = 3
@@ -240,6 +240,25 @@ def read_subjects(data, values):
     return lines, errors, [f"the sheetId of the tab {title!r} was not read: do not write in it"]
 
 
+def read_parties(data, values):
+    """The lines about the people, the errors and the warnings."""
+    if "tabs.people" not in values:
+        return ["people      not set up: see the sheet people"], [], []
+    title = values["tabs.people"]
+    if not data.get("people"):
+        return [], [f"the tab {title!r} was not read, header included"], []
+    people, errors, warnings = read_people(data["people"])
+    tabs = {tab["title"]: tab.get("sheetId", 0) for tab in data.get("book_tabs") or []}
+    if title in tabs:
+        lines = [f"people      tab {title!r}, sheetId {tabs[title]}: {len(people)} listed"]
+    else:
+        lines = [f"people      tab {title!r}: {len(people)} listed"]
+        warnings.append(f"the sheetId of the tab {title!r} was not read: do not write in it")
+    lines += [f"  person    {person['name'] or '?'}" + "".join(f", {part}" for part in (person["role"], *person["addresses"]) if part)
+              + (": the user keeps this line, do not propose to empty it" if person["kept"] else "") for person in people]
+    return lines, errors, warnings
+
+
 def signals(action, today):
     """What one line of the actions tab asks for."""
     found, role, when = [], action["role"], action["date"]
@@ -422,7 +441,7 @@ def report(data, now):
         live = values["mode"] == "live" and not (data["scheduled"] and unsafe)
         review, wrong = read_review(data, values, now, live)
         for lines, wrong, doubts in (read_google(data, values, now, own), read_monthly(data, values, now),
-                                     read_subjects(data, values), (review, wrong, [])):
+                                     read_subjects(data, values), read_parties(data, values), (review, wrong, [])):
             steps, errors, warnings = steps + lines, errors + wrong, warnings + doubts
     if errors + more:
         raise Refusal("fix these in the spreadsheet, then open again:\n" + "\n".join(f"  - {e}" for e in errors + more))

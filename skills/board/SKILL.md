@@ -18,7 +18,7 @@ The rules below are the same for both. All the skills use the words of a board. 
 | A column, and moving a card to it | The state, and changing it |
 | The due date | The date |
 | The label | The theme |
-| The `Done when` and `Context` lines of the description | The columns of the same name |
+| The `Done when`, `Context` and `With` lines of the description | The columns of the same name |
 | The `Notes` checklist and the comments | The notes |
 | Archiving a card | Setting its state to `closed` |
 | A card without your signature | A line whose "Last seen" is empty |
@@ -63,13 +63,15 @@ A board may leave `scheduled` out. Cards that would go there then stay in `todo`
 | --- | --- |
 | Title | One action, in the imperative. "Ask the landlord for the signing date", not "Landlord follow-up" |
 | Due date | A real date or nothing. Never "this week" |
-| Description | Three lines at most: what is at stake, `Done when: …`, `Context: …` |
+| Description | Four lines at most: what is at stake, `Done when: …`, `Context: …`, `With: …` |
 | Label | The label of its theme, or none if it fits no theme: see `themes` |
 | `Notes` checklist | Empty. It belongs to the user |
 
-Write `Done when` and `Context` in the user's language, always with the same words. If a subject needs two actions, make two cards. For a large one, such as a move, write every action that can start today, and none that cannot yet. No card tells the story of a subject: the briefing does.
+Write `Done when`, `Context` and `With` in the user's language, always with the same words. In French, `With` is « Avec qui ». If a subject needs two actions, make two cards. For a large one, such as a move, write every action that can start today, and none that cannot yet. No card tells the story of a subject: the briefing does.
 
 `Context` is a pointer a human can read, such as "Context: journal, 7 January 2030, heating". Keep no identifier, lookup table or state file to link cards and the file. Reading the board at the start of each pass is what prevents duplicates, and a visible duplicate costs less than an index to maintain.
+
+`With` names the person or the organisation the action depends on, as the people tab spells it: see `references/people.md` in the skill `pass`. Leave it out when the action involves nobody, or when you are not sure. On a Trello board that others can open, also leave it out when the name would reveal a sensitive subject.
 
 ## Who writes what
 
