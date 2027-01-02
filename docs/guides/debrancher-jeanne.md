@@ -1,4 +1,4 @@
-# Arrêter Jeanne
+# Débrancher Jeanne
 
 Rien ne s'efface tout seul : vos données restent chez vous jusqu'à ce que vous les supprimiez.
 

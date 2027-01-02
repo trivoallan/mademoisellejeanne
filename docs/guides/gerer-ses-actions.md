@@ -1,5 +1,7 @@
 # Gérer ses actions
 
+Une action est une chose précise à faire, comme relancer le serrurier. Son devis est [une affaire](suivre-une-affaire.md), qui peut demander plusieurs actions.
+
 Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au topo suffit.
 
 > [!NOTE]
