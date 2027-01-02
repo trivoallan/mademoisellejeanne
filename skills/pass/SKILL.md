@@ -25,7 +25,7 @@ Its folder is the **private folder**. Then read:
 3. who can open the private folder, the spreadsheet, the journal, and the folders `files.rules` and `files.dry_runs`, with `get_file_permissions`;
 4. the files in the folder `files.rules`;
 5. only if the settings name them: the whole tabs `tabs.flows` and `tabs.months`, the title and `sheetId` of each tab of `budget.file`, and the plans that YNAB's `list_plans` returns. If YNAB does not answer, leave `plans` out;
-6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name it, the whole tab `tabs.themes`;
+6. the title and `sheetId` of each tab of the spreadsheet. Only if the settings name them, the whole tabs `tabs.themes` and `tabs.people`;
 7. only if the settings name it: the whole tab `tabs.accounts`. In every case, the other Google accounts connected to Claude, as `connections`: see [references/accounts.md](references/accounts.md).
 
 Two more things go with it. `tools` holds the full name of every tool you have for Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets, in every account. Search for those that load on demand first: one you forget is one the user is not warned about. `scheduled` is `true` when a scheduled task asked for this pass, and `false` when the user did. If you cannot tell, write `true`.
@@ -42,7 +42,7 @@ python3 "<folder of this skill>/scripts/open.py" <<'JSON'
  "actions": [["Action", "State"]], "passes": [["Date"]], "closures": [["Date", "Proposed", "Accepted"]],
  "flows": [["Flow"]], "months": [["Month"]], "budget_tabs": [{"title": "Charges", "sheetId": 0}],
  "plans": [{"id": "<plan id>", "name": "Home"}],
- "reviews": [["Date", "Shown", "Left"]],
+ "reviews": [["Date", "Shown", "Left"]], "people": [["Name", "Role", "Addresses"]],
  "themes": [["Theme"]], "book_tabs": [{"title": "Themes", "sheetId": 7}],
  "accounts": [["Account"]], "connections": [{"server": "Gmail_0a1b2c3d", "account": "<its label>"}],
  "configured": ["<label of an account that holds another configuration>"]}
@@ -77,7 +77,7 @@ If it prints **open tools** lines, begin the briefing with them: see "Block the 
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
 
-Read [references/subjects.md](references/subjects.md) at every pass: it says how to follow a subject until its end.
+Read [references/subjects.md](references/subjects.md) at every pass: it says how to follow a subject until its end. Read [references/people.md](references/people.md) too: it says who the subjects involve, and what to do with the **people** lines.
 
 ## 2. Read the actions, the calendar, then the documents
 
@@ -130,6 +130,7 @@ What you find here is a question, never a finding: the answer may have come by p
 | An action | A card, in to-do, or in triage when in doubt, and with Trello on the board whose scope covers it |
 | A fact | The journal, dated, with its source |
 | A document received or expected | The Drive folder and the index, or the list of wanted documents |
+| Someone new in a subject | The people tab: see [references/people.md](references/people.md) |
 
 A fact never goes on a card, and an action never goes in the journal. When one message brings both, the card points to the journal without copying it.
 
@@ -151,7 +152,7 @@ The user may read only the first lines, so start with what needs them. Keep this
    2. a deadline this week, or someone who waits;
    3. closing questions, for cards and appointments, with the step left if there is one: see `board`;
    4. the first list of themes, or the change to it: see `themes`;
-   5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park or to keep for someday, proposed closures (see `board`), proposed local rules (see `guardrails`).
+   5. everything else: documents gone from Drive or found there, silences, threads sent to Review, cards to park or to keep for someday, people whose last subject has ended, proposed closures (see `board`), proposed local rules (see `guardrails`).
 3. **Where your subjects stand**, in French « Où en sont vos affaires »: those that moved, and those whose wake date has come or has passed. Follow [references/subjects.md](references/subjects.md).
 4. **What to know**: the months closed in this pass or still waiting, as `month` says; people who can open the documents' folder; threads left in the inbox, with the reason.
 5. **What was done**, in short:
@@ -159,6 +160,7 @@ The user may read only the first lines, so start with what needs them. Keep this
    - cards rewritten, one line each, with the user's words next to yours. It is the only place where a misreading shows:
 
      > *"plumber thing"* → **Ask the plumber for the revised quote** · Home · no date
+   - people added to their tab, or corrected, one line each;
    - machine noise, one line per problem;
    - mail archived, as a count for each category. Nothing disappears silently.
 6. **Other questions**: those beyond the seven, one line each, as a numbered list. Say in part 2 how many there are. Never drop one: some are asked only once.
@@ -214,7 +216,7 @@ In a dry run, change nothing through a connector, except two things: a new file 
 1. the briefing you would send, with the list of themes you propose;
 2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;
 3. one line per card or event you would create, change or move, with its full text;
-4. the journal entries and document changes you would write;
+4. the journal entries, the people and the document changes you would write;
 5. the other threads, grouped by pile, then by sender, with the number of threads and the subject of one of them. Give the number of threads read: parts 2 and 5 must add up to it.
 
 Some threads are never only counted: those from a person, and those that bring a document or a deadline. Give each its own line in its pile.

@@ -32,7 +32,8 @@
     "tabs.months": "Months",
     "tabs.themes": "Themes",
     "tabs.accounts": "Accounts",
-    "tabs.reviews": "Reviews"
+    "tabs.reviews": "Reviews",
+    "tabs.people": "People"
   },
   "trello": false,
   "boards": [
@@ -54,7 +55,7 @@
   },
   "headers": {
     "settings": ["Setting", "Value"],
-    "actions": ["Action", "State", "Date", "Theme", "Done when", "Context", "Notes", "Created on", "Last seen", "Moved on"],
+    "actions": ["Action", "State", "Date", "Theme", "Done when", "Context", "Notes", "Created on", "Last seen", "Moved on", "With"],
     "boards": ["Name", "Link", "Scope", "Triage", "Scheduled", "To do", "Waiting", "Done", "Someday"],
     "index": ["Document", "Date", "What it established", "State", "Note"],
     "wanted": ["Document", "Why it is needed", "Who has it"],
@@ -64,6 +65,7 @@
     "months": ["Month", "Closed on", "Found", "Still missing"],
     "themes": ["Theme", "Subject", "State", "Label", "Folder"],
     "accounts": ["Account", "Use", "Since", "Folder"],
-    "reviews": ["Date", "Shown", "Left"]
+    "reviews": ["Date", "Shown", "Left"],
+    "people": ["Name", "Role", "Addresses", "Phone", "Contact", "Kept on"]
   }
 }

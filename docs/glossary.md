@@ -29,6 +29,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | month close | bouclage |  | clôture du mois | La vérification, au premier topo d'un nouveau mois, que tout ce qui était attendu le mois écoulé est au dossier. |
 | open tool | outil ouvert |  |  | Un outil qui envoie, partage ou supprime, et que l'utilisateur n'a pas bloqué dans Claude. |
 | pass | topo | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les papiers et la boîte de réception. L'utilisateur la demande par « fais-moi un topo ». Les anciennes notes de version disent « point » ou « passage », et les deux anciennes phrases marchent toujours. |
+| person | personne |  |  | Quelqu'un, ou un organisme, avec qui une affaire est en cours. Sa ligne est dans la feuille des personnes. |
 | plugin | plugin |  |  | Ce qui apprend à Claude une façon de travailler. Jeanne en est un : des consignes et quelques scripts, sans aucune donnée de l'utilisateur. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
 | review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le topo. |

@@ -56,6 +56,8 @@ The others stay out: the weekly review finds them, see `review`. Write three sen
 
 To "where does the quote stand?", answer in the same form, without a whole pass. Open first, as step 1 of `pass` says, and read only what concerns the subject. This does not close the window.
 
+"Where do we stand with the building manager?" names a person instead. Follow "When the user asks about someone" in [people.md](people.md).
+
 ## End a subject
 
 - **It is settled**: in `live`, the closing question of `board` records what it established, in the journal. If nothing shows the end, ask what step is left: see "The next step" in `board`. In a dry run, write it with the answers.

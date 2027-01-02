@@ -27,6 +27,18 @@ Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre age
 > [!TIP]
 > Elle ne voit ni les appels ni les conversations de vive voix. Complétez si besoin : « il m'a téléphoné hier ».
 
+## Demander où vous en êtes avec quelqu'un
+
+Demandez « où en est-on avec le propriétaire ? ». Jeanne réunit toutes les affaires en cours avec lui, et commence par celle qui vous attend.
+
+> **Vous :** « Où en est-on avec le propriétaire ? »
+>
+> **Jeanne :** « Deux affaires. La visite de jeudi : il l'a annoncée, et je ne vois pas de réponse de votre part. La dent : vous vouliez lui demander à qui elle est, et l'action est encore ouverte. »
+
+Elle retient qui est qui dans [la feuille « Personnes »](../reference/classeur.md#personnes). Seuls les gens et les organismes qui ont une affaire en cours y entrent. Le topo annonce chaque ajout.
+
+Corrigez la feuille si elle se trompe. Quand la dernière affaire d'une personne se termine, Jeanne propose de vider sa ligne.
+
 ## Chercher ce que vous avez oublié
 
 Demandez « qu'est-ce que j'ai oublié ? ». À chaque topo, Jeanne regarde aussi vos envois récents restés sans réponse écrite.

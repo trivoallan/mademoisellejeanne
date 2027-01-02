@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from helpers import SKILLS
-from settings import ACCOUNT, ACTION, BOARD, FLOW, MONTH, SETTINGS, STATES, THEME, read_actions, read_boards, read_settings
+from settings import ACCOUNT, ACTION, BOARD, FLOW, MONTH, PERSON, SETTINGS, STATES, THEME, read_actions, read_boards, read_settings
 from setup import Refusal, book, move
 import workbook
 from workbook import MAIN, RELS
@@ -51,7 +51,7 @@ class Book(Case):
         text = book(self.draft, self.out, NOW)
         tabs, _ = load(self.out)
         self.assertEqual(list(tabs), ["Settings", "Actions", "Index", "Wanted", "Passes", "Closures", "Flows", "Months",
-                                      "Themes", "Accounts", "Reviews"])
+                                      "Themes", "Accounts", "Reviews", "People"])
         values, errors, warnings = read_settings(tabs["Settings"])
         self.assertEqual((values["mode"], values["mail.since"], warnings), ("setup", "2029-12-08", []))
         self.assertEqual(values["drive.name"], 'Éphémère & "co"')
@@ -110,12 +110,13 @@ class Book(Case):
         required = {key for key, (need, _) in SETTINGS.items() if need == "required"}
         self.assertEqual(set(self.draft["settings"]), required | {"tabs.actions", "tabs.boards", *(f"actions.{state}" for state in STATES),
                                                                 "tabs.flows", "tabs.months", "tabs.themes", "tabs.accounts",
-                                                                "tabs.reviews"})
+                                                                "tabs.reviews", "tabs.people"})
         self.assertEqual(len(self.draft["headers"]["flows"]), len(FLOW))
         self.assertEqual(len(self.draft["headers"]["months"]), len(MONTH))
         self.assertEqual(len(self.draft["headers"]["themes"]), len(THEME))
         self.assertEqual(len(self.draft["headers"]["accounts"]), len(ACCOUNT))
         self.assertEqual(len(self.draft["headers"]["actions"]), len(ACTION))
+        self.assertEqual(len(self.draft["headers"]["people"]), len(PERSON))
         self.assertEqual(list(self.draft["boards"][0]), list(BOARD))
 
     def test_refuses_a_bad_draft(self):

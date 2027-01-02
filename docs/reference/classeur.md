@@ -21,8 +21,24 @@ Les noms suivent votre langue. La première feuille est décrite dans [Réglages
 | Créée le | Jour d'ajout | Jeanne |
 | Vu par Jeanne | État qu'elle a laissé | Jeanne |
 | Bougé le | Jour du dernier changement | Jeanne |
+| Avec qui | La personne ou l'organisme dont l'action dépend | Jeanne |
 
 Vous pouvez corriger chaque case.
+
+## Personnes
+
+Une ligne par personne ou organisme qui a une affaire en cours avec vous.
+
+| Colonne | Contenu |
+| --- | --- |
+| Nom | Le nom que vous lui donnez |
+| Rôle | Ce qu'il est pour vous, comme « syndic » |
+| Adresses | Ses adresses de courriel, séparées par des virgules |
+| Téléphone | Son numéro, s'il figure dans un de ses messages ou un papier |
+| Contact | Le lien de sa fiche Google Contacts, si vous voulez l'ajouter |
+| Gardé le | Le jour où vous avez refusé de vider la ligne |
+
+Jeanne la remplit, sauf la colonne « Contact ». Vous pouvez corriger chaque case.
 
 ## Boards
 

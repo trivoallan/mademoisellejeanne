@@ -11,6 +11,7 @@ Jeanne relie ce qui vous arrive à ce que vous avez à faire. Au centre, il y a 
 | Courriel, rendez-vous | Ce qui vous arrive, et ce que vous envoyez | Gmail et Google Agenda |
 | Affaire | Ce qui commence et se termine | Dans le topo |
 | Action | Une chose précise à faire | [La feuille des actions](../reference/classeur.md#actions), ou Trello |
+| Personne | Les gens et les organismes avec qui une affaire est en cours | [La feuille des personnes](../reference/classeur.md#personnes) |
 | Papier | Un contrat, une facture, la photo d'un courrier | Le dossier des papiers, et l'index du classeur |
 | Fait | Ce qui est établi, avec sa date et sa source | Le journal |
 | Thème | Un domaine qui dure, comme la maison | [La feuille des thèmes](../reference/classeur.md#thèmes) |

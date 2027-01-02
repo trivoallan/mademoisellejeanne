@@ -24,7 +24,8 @@ import workbook
 from shared import Refusal
 
 BACKLOG = timedelta(days=30)
-TABS = ("actions", "boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts", "reviews")
+TABS = ("actions", "boards", "index", "wanted", "passes", "closures", "flows", "months", "themes", "accounts", "reviews",
+        "people")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 RULE = re.compile(r"\s*\|[\s:|-]*-[\s:|-]*")
 
@@ -45,7 +46,7 @@ def book(draft, out, now, content=None):
     rows = {
         "actions": [],
         "boards": [[board.get(column, "") for column in settings.BOARD] for board in draft["boards"]],
-        "index": [], "wanted": [], "closures": [], "flows": [], "months": [], "themes": [], "reviews": [],
+        "index": [], "wanted": [], "closures": [], "flows": [], "months": [], "themes": [], "reviews": [], "people": [],
         "accounts": [[account.get(column, "") for column in settings.ACCOUNT] for account in accounts],
         "passes": [[f"{now:%Y-%m-%dT%H:%M:%SZ}"]],
         **content,

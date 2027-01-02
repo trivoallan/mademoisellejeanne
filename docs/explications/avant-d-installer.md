@@ -29,7 +29,7 @@ Rien n'empêche non plus de mal lire une date. C'est pourquoi elle observe d'abo
 
 ## Vos courriels parlent aussi d'autres gens
 
-Vos correspondants n'ont rien demandé. Si vous partagez le dossier des papiers, les autres voient ce qu'elle y dépose.
+Vos correspondants n'ont rien demandé. Jeanne note dans votre dossier privé les coordonnées de ceux qui ont une affaire en cours avec vous. Si vous partagez le dossier des papiers, les autres voient ce qu'elle y dépose.
 
 > [!WARNING]
 > N'installez pas Jeanne sur une boîte professionnelle sans l'accord de votre employeur.

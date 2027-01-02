@@ -122,7 +122,7 @@ Explain it at the end of the setup, then whenever they ask how to go live, leave
 4. **What to block**: nothing, if the last opening in this conversation printed "guard on". Otherwise advise them to block the tools first, as "Block the tools" says. They will click "Always allow" more often, and Claude will then ask less. They may go live without it: each briefing will name the open tools.
 5. **How to go back**: write the word for `dry-run` in the same cell, with its link again if you say it in another message. What a pass already did stays done.
 
-In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal. It will also create its own labels in Gmail, and those of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay forbidden.
+In `live`, the assistant will archive and label mail, write drafts, create and move cards and events, file documents in Drive, and keep the journal and the list of the people involved. It will also create its own labels in Gmail, and those of the themes they accepted. If they listed cells of a budget, it will write amounts in them. Sending, sharing and deleting stay forbidden.
 
 Going back to a dry run needs no explanation: write its word in the same cell at once, then open again.
 
