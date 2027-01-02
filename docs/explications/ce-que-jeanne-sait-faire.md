@@ -17,7 +17,7 @@ Jeanne est une méthode de travail. Vous la confiez à une IA\*, qui s'occupe al
 
 \* Claude, d'Anthropic, ou Antigravity, de Google.
 
-\*\* Un compte Google, avec Gmail, Agenda, Drive, Docs et Sheets.
+\*\* Google Workspace. Un compte Google gratuit suffit.
 
 - **Vous** demandez, répondez et décidez. Les courriels partent de votre main.
 - **L'IA** lit, réfléchit et écrit. Tout ce qu'elle lit passe par [les serveurs de l'entreprise qui la fournit](../reference/donnees.md).
