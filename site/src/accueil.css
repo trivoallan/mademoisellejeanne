@@ -49,11 +49,6 @@
   font-size: 0.66em;
   line-height: 1.35;
 }
-[data-has-hero] .hero .tagline {
-  color: var(--accueil-on-night);
-  font-size: 1rem;
-  line-height: 1.5rem;
-}
 [data-has-hero] .hero .sl-link-button {
   background: var(--jeanne-red);
   border-color: var(--jeanne-red);
