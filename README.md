@@ -16,7 +16,7 @@ Voyez [tout ce que Jeanne sait faire](https://github.com/trivoallan/mademoiselle
 
 > **État : à peine éprouvé.** Jeanne est expérimentale. Elle n'agit pour de bon que depuis le 1er janvier 2027, chez une seule personne.
 >
-> **Version décrite : la 0.17.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
+> **Version décrite : la 0.18.0.** Vérifiez qu'elle est bien la [dernière version publiée](https://github.com/trivoallan/mademoisellejeanne/releases/latest). <!-- x-release-please-version -->
 > Sinon, mettez le plugin à jour.
 
 ## Les risques à connaître
