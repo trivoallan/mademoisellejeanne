@@ -2,13 +2,13 @@
    of Starlight's blue. The colours of the home page alone are in accueil.css.
    In no @layer, like steps.css. */
 
-/* DM Serif Display, SIL Open Font License 1.1: accueil/OFL.txt. */
+/* Federo, by Cyreal, SIL Open Font License 1.1: accueil/OFL.txt. */
 @font-face {
-  font-family: 'DM Serif Display';
-  font-style: italic;
+  font-family: 'Federo';
+  font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./accueil/dm-serif-display-latin-400-italic.woff2') format('woff2');
+  src: url('./accueil/federo-latin-400-normal.woff2') format('woff2');
 }
 
 /* Two arabesques of Noto Sans Symbols 2, which few computers have. SIL Open Font
@@ -20,7 +20,7 @@
 }
 
 :root {
-  --jeanne-letters: 'DM Serif Display', Georgia, serif;
+  --jeanne-letters: 'Federo', 'Trebuchet MS', sans-serif;
   --jeanne-red: #bf2f3c;
   --jeanne-red-deep: #9f2431;
   --sl-color-accent-low: #3a1217;
@@ -32,6 +32,19 @@
   --sl-color-accent: var(--jeanne-red-deep);
   --sl-color-accent-high: #5a1119;
 }
+/* A brown close to black, to match the photo of the home page, in place of Starlight's
+   blue grey. The light theme keeps Starlight's white. */
+:root[data-theme='dark'] {
+  --sl-color-gray-2: #e2d5cf;
+  --sl-color-gray-3: #cdbfbc;
+  --sl-color-gray-5: #46353a;
+  --sl-color-gray-6: #251b1e;
+  --sl-color-black: #1a1315;
+  --sl-color-bg-nav: #1a1315;
+  --sl-color-bg-sidebar: #1a1315;
+  --sl-color-hairline: #46353a;
+  --sl-color-hairline-shade: #46353a;
+}
 /* Titles, as on the home page, those of the menus included. The text, its headings and
    the links of the menus keep the font of the home's text. */
 .site-title,
@@ -40,7 +53,6 @@ starlight-toc h2,
 .content-panel h1,
 .pagination-links .link-title {
   font-family: var(--jeanne-letters);
-  font-style: italic;
   font-weight: 400;
 }
 /* One size for her name, on every page and every screen. */
@@ -52,16 +64,15 @@ starlight-toc h2 {
   font-size: 1.25rem;
 }
 
-/* What Jeanne and the reader say to each other: the heart of the pages. */
+/* What Jeanne and the reader say to each other, as in the script of a play: no frame,
+   and the names in red. */
 .sl-markdown-content blockquote:not(:where(.not-content *)) {
-  border-inline-start: 3px solid var(--jeanne-red);
-  border-radius: 0 var(--grid) var(--grid) 0;
-  padding: calc(2 * var(--grid));
-  background: color-mix(in srgb, var(--jeanne-red) 7%, transparent);
+  border: 0;
+  padding: 0 0 0 calc(3 * var(--grid));
   color: var(--sl-color-white);
 }
-:root[data-theme='dark'] .sl-markdown-content blockquote:not(:where(.not-content *)) {
-  background: color-mix(in srgb, var(--jeanne-red) 18%, transparent);
+.sl-markdown-content blockquote strong:not(:where(.not-content *)) {
+  color: var(--sl-color-text-accent);
 }
 
 /* The title of a page, centred over its text. The home page keeps its own on the left. */
@@ -91,4 +102,21 @@ starlight-toc h2 {
 /* Paler than the accent, which is hard to read in small letters on black. */
 :where(:root[data-theme='dark']) .sl-markdown-content a:not(:where(.not-content *, .sl-link-card *, :hover)) {
   color: #fbcfd1;
+}
+
+/* The button of the home page, in a page. pages.mjs sets the class. */
+.sl-markdown-content .jeanne-button {
+  margin-top: calc(4 * var(--grid));
+}
+.sl-markdown-content .jeanne-button a:not(:where(.not-content *)) {
+  display: inline-block;
+  border-radius: 999rem;
+  padding: calc(2 * var(--grid)) calc(3 * var(--grid));
+  background: var(--jeanne-red);
+  color: #fff;
+  font-weight: 400;
+  text-decoration: none;
+}
+.sl-markdown-content .jeanne-button a:not(:where(.not-content *)):hover {
+  background: var(--jeanne-red-deep);
 }

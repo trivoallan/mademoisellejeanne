@@ -6,7 +6,10 @@ Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 - avoir 18 ans, l'âge que demande Claude ;
 - un compte Claude ;
-- un compte Google.
+- un compte Google ;
+- un ordinateur, pour l'installation et le premier bonjour.
+
+Un garde-fou refuse ce que Jeanne ne doit jamais faire, mais il ne tourne pas partout. Voyez [où il tourne](../reference/modes-et-garde-fou.md#où-il-tourne).
 
 ## 1. Brancher Gmail
 
@@ -18,13 +21,19 @@ Dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branch
 
 Un plugin apprend à Claude une façon de travailler : ici, celle de Jeanne. Une marketplace est l'adresse où Claude le trouve et cherche ses mises à jour.
 
-**Dans Claude**, ouvrez *Personnaliser > Plugins* et ajoutez une marketplace avec cette adresse. Choisissez ensuite le plugin.
+1. Ouvrez [les réglages de Claude](https://claude.ai/customize), puis *Plugins*.
+2. Choisissez d'ajouter une marketplace, depuis un dépôt.
+3. Collez cette adresse, puis validez :
 
-```text
-https://github.com/trivoallan/mademoisellejeanne
-```
+   ```text
+   https://github.com/trivoallan/mademoisellejeanne
+   ```
 
-**Dans Claude Code**, lancez :
+4. Dans la liste des plugins à découvrir, choisissez *Mademoiselle Jeanne* et ajoutez-le.
+
+Jeanne apparaît alors parmi vos plugins.
+
+Si vous ne vous servez que de Claude Code, lancez plutôt :
 
 ```text
 /plugin install mademoisellejeanne --marketplace trivoallan/mademoisellejeanne

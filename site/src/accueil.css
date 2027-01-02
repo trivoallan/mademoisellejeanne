@@ -2,33 +2,11 @@
    It fits one laptop screen, 1280 by 720, without scrolling: check it after a
    change to the text. */
 
-/* Its own cream and dark grounds. The red and the letters come from identite.css. */
+/* The photo's own dark, and the text on it. The grounds are those of every page:
+   see identite.css. */
 :root[data-has-hero] {
   --accueil-night: #0d0b0f;
-  --accueil-cream: #fff8f0;
-  --sl-color-white: var(--accueil-cream);
-  --sl-color-gray-2: #e2d5cf;
-  --sl-color-gray-3: #cdbfbc;
-  --sl-color-gray-5: #46353a;
-  --sl-color-gray-6: #251b1e;
-  --sl-color-black: #1a1315;
-  --sl-color-bg-nav: #1a1315;
-  --sl-color-hairline: #46353a;
-  --sl-color-hairline-shade: #46353a;
-  --accueil-card: #251b1e;
-}
-:root[data-has-hero][data-theme='light'] {
-  --sl-color-white: #231a1c;
-  --sl-color-gray-2: #43373a;
-  --sl-color-gray-3: #5d4f50;
-  --sl-color-gray-5: #e6d8cb;
-  --sl-color-gray-6: #f3e9de;
-  --sl-color-gray-7: #f7efe6;
-  --sl-color-black: #fbf6f0;
-  --sl-color-bg-nav: #fbf6f0;
-  --sl-color-hairline: #e6d8cb;
-  --sl-color-hairline-shade: #e6d8cb;
-  --accueil-card: #fff;
+  --accueil-on-night: #fff8f0;
 }
 
 /* The photo spans the window, the cards keep the width of the text. */
@@ -63,13 +41,18 @@
   align-items: flex-start;
 }
 [data-has-hero] .hero h1 {
-  color: var(--accueil-cream);
-  font: italic 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--jeanne-letters);
+  color: var(--accueil-on-night);
+  font: 400 clamp(1.75rem, 9.4vw, 2.75rem) / 1.1 var(--jeanne-letters);
 }
 [data-has-hero] .hero h1 small {
   display: block;
   font-size: 0.66em;
   line-height: 1.35;
+}
+[data-has-hero] .hero .tagline {
+  color: var(--accueil-on-night);
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 [data-has-hero] .hero .sl-link-button {
   background: var(--jeanne-red);
@@ -81,7 +64,7 @@
   border-color: var(--jeanne-red-deep);
 }
 [data-has-hero] .hero .sl-link-button:focus-visible {
-  outline-color: var(--accueil-cream);
+  outline-color: var(--accueil-on-night);
 }
 @media (min-width: 50rem) {
   [data-has-hero] .hero {
@@ -104,13 +87,10 @@
 [data-has-hero] .card-grid {
   gap: 1rem;
 }
-[data-has-hero] .sl-link-card:not(:hover) {
-  background: var(--accueil-card);
-}
 /* Each title has its own line, as the name has at the top. What follows it fits
    one line too. */
 [data-has-hero] .sl-link-card .title {
-  font: italic 400 1.5rem / 2rem var(--jeanne-letters);
+  font: 400 1.5rem / 2rem var(--jeanne-letters);
 }
 [data-has-hero] .sl-link-card .title small {
   display: block;

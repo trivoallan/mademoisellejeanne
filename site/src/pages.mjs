@@ -87,12 +87,21 @@ function dressList(node) {
   }
 }
 
+// A paragraph that holds one link in bold, and nothing else, is a button. GitHub
+// shows the link in bold. Drawn by identite.css.
+function dressButton(node) {
+  const [strong, ...others] = node.children;
+  if (others.length || strong?.type !== 'strong') return;
+  if (strong.children.length === 1 && strong.children[0].type === 'link') node.data = { hProperties: { class: 'jeanne-button' } };
+}
+
 // Starlight shows the title itself, so the first heading leaves the body.
 export function remarkPages(options) {
   const visit = (node, from) => {
     if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
     if (node.type === 'text') node.value = typeset(node.value);
     if (node.type === 'blockquote') dressAlert(node, from);
+    if (node.type === 'paragraph') dressButton(node);
     // Drawn by steps.css.
     if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
     node.children?.forEach((child) => {
