@@ -278,6 +278,18 @@ stories:
 - Keep each example clear to someone who misses the story. Never name a source or a character in the page, and never quote one.
 - Keep the examples plain in `docs/explications/avant-d-installer.md` and `docs/reference/`.
 
+### Des messages autoporteurs, avec un lien direct (local/ADR-0032-des-messages-autoporteurs-avec-un-lien-direct)
+
+```yaml
+messages:
+  self_contained: true
+  action_link: direct
+  documentation: complement
+```
+
+- Write what Jeanne says so that each message is understood alone: what happens, what she asks, and why. A link to the documentation adds to an explanation, and never replaces it.
+- When a skill makes Jeanne ask the user for a gesture, make it give the direct link to the place where it is done: the cell, the thread, the file or the setting. Where no link exists, make it give the path, click by click.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml

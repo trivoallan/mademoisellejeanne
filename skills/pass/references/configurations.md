@@ -30,7 +30,7 @@ If it lives in the **main Google account**, whose tools have plain names, go on.
 "own": ["Gmail_0a1b2c3d", "Google_Calendar_0a1b2c3e", "Google_Drive_0a1b2c3f", "Google_Docs_0a1b2c40", "Google_Sheets_0a1b2c41"]
 ```
 
-These servers carry the same account label. If one is missing, stop, and ask the user to connect that connector for this account.
+These servers carry the same account label. If one is missing, stop, and ask the user to connect that connector for this account, at https://claude.ai/customize/connectors.
 
 From then on, use only these tools. Wherever a skill speaks of the main account, it means this one. The other Google accounts are closed to you, those with plain names included.
 

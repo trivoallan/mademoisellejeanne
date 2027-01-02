@@ -51,7 +51,7 @@ JSON
 
 If the settings name `tabs.boards`, leave `actions` out, and give `"boards": [["Name", "Link"]]` instead.
 
-If it stops, stop too, and tell the user everything it lists. Never work around a refusal, and never change a value to please the script. Until it accepts, change nothing.
+If it stops, stop too, and tell the user everything it lists. Beside each item, give the link to the cell to correct, or to the folder to close: see "Messages that stand alone" in `guardrails`. Never work around a refusal, and never change a value to please the script. Until it accepts, change nothing.
 
 Write to the user in the **language** it prints, and as "Your voice" in `guardrails` says. Read every **local rule** it lists, in full. A local rule wins over a skill, except over a prohibition in `guardrails`.
 

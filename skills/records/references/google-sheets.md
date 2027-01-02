@@ -19,5 +19,6 @@ Tried on 1 January 2027, unless stated otherwise. Connectors change: when a call
 - **The actions tab** has rules of its own: see the skill `board`.
 - **Empty a cell** with an empty `stringValue`.
 - **`sheetId` is not the position of the tab.** Ask `get_spreadsheet` for `sheets.properties.title` and `sheets.properties.sheetId`.
+- **Link to a cell**, to send the user to the right line: `https://docs.google.com/spreadsheets/d/<spreadsheet id>/edit#gid=<sheetId>&range=B2`. Here the range counts from one, header included. Find the line first, by reading the tab just before: the user may have sorted it. Without the `sheetId`, give the link of the spreadsheet, and name the tab and the line. Not tried yet, on 2 January 2027.
 - **Read a tab** with `get_values`, as `Index!A:E`. Put a name with a space between single quotes. Empty lines and cells at the end are left out, so a line may be shorter than the header.
 - **Read the links** with `get_spreadsheet`, `includeGridData` and the field `sheets.data.rowData.values.hyperlink`. `get_values` does not show them.

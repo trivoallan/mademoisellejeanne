@@ -23,7 +23,7 @@ Before you read anything, say this in a few sentences, and wait for the user's "
 
 **If the user asks for another configuration**, follow [Add a configuration](#add-a-configuration) before you read anything.
 
-Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. Add Trello only if the user asked for it. If one is missing or signed out, name it, say where to connect it, and wait.
+Then make one read with each of Gmail, Google Calendar, Google Drive, Google Docs and Google Sheets. Add Trello only if the user asked for it. If one is missing or signed out, name it, give the link to connect it, https://claude.ai/customize/connectors, and wait.
 
 Then look for the spreadsheet of this configuration, as the first step of `pass` does:
 
@@ -32,7 +32,7 @@ Then look for the spreadsheet of this configuration, as the first step of `pass`
 | Nothing | Go on. If the user keeps their records in a repository, go to the last section |
 | `mode` is `setup` | An interrupted setup: take the answers from it, and go on from step 4 |
 | `mode` is anything else, and they ask to leave Trello | Follow [Move the actions out of Trello](#move-the-actions-out-of-trello) |
-| `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
+| `mode` is anything else | Already set up. Say so and stop: settings are changed in the spreadsheet, and you give its link. If they want a second one, for other Google accounts, offer [another configuration](#add-a-configuration) |
 
 Until the first pass opens, create only what this skill lists. Send nothing, delete nothing, and do not touch the mail.
 
@@ -132,8 +132,8 @@ Say in a few sentences:
 - **to correct the assistant**, they say so, and it proposes a local rule;
 - **to run it regularly**, they first block the tools, as "Block the tools" in `guardrails` says: with one left open, a scheduled pass changes nothing. Then they schedule a task that asks for a pass, with the five Google connectors, and Trello if they use it. Its text must name the skill: "Run the `pass` skill of mademoisellejeanne". With several configurations, it names its own too: see [Add a configuration](#add-a-configuration). Offer to create it if you have a tool for that, and do it only if they accept;
 - **to remember to come back**, whether or not they schedule a task, they can put a repeating reminder in their own calendar, on the days that suit them. Nothing else calls them back without a scheduled task, which a free account does not have. Give them the text to copy into it, in their language, such as "New conversation with Claude: run a pass". With several configurations, it names theirs. Do not create the reminder, even if they ask: in a dry run you do not touch the calendar;
-- **to follow a budget**, which is optional, they add lines to the settings. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
-- **to let it act**, they write the word for `live` in the spreadsheet themselves, when they choose. Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the five points of "Going live" in `guardrails`, the way back included.
+- **to follow a budget**, which is optional, they add lines to the settings, whose link you give. `budget.plans`, one line per plan, holds the name of a YNAB plan, and `budget.file` the link of a Google Sheets budget. Say what it implies before they do: the assistant then reads the accounts and payments of those plans, which pass through Claude, and may show other people's. It never changes YNAB. In the budget file it writes only the cells they list: see `month`;
+- **to let it act**, they write the word for `live` in the spreadsheet themselves, when they choose. Give the link to the cell. Give one sign that the time has come: three reports in a row, on different days, with nothing to correct. Say that it is advice, not a condition: they may go sooner, later or never. Explain the five points of "Going live" in `guardrails`, the way back included.
 
 Do not suggest going live yourself on the first day, and do not repeat this sign in the briefings: give it again only if they ask.
 
