@@ -54,7 +54,8 @@ jobs:
           fi
           [ "$wrong" = 0 ] || exit 1
           # Secrets go through standard input, never on a command line.
-          answer="$(jq -rn '{client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, refresh_token: env.REFRESH_TOKEN, grant_type: "refresh_token"}
+          # No line break at the end (-j): Google would read it as part of the last value.
+          answer="$(jq -jn '{client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, refresh_token: env.REFRESH_TOKEN, grant_type: "refresh_token"}
             | to_entries | map("\(.key)=\(.value | @uri)") | join("&")' |
             curl -sS --data-binary @- https://oauth2.googleapis.com/token)"
           token="$(jq -r '.access_token // empty' <<< "$answer")"
