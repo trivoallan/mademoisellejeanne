@@ -55,3 +55,9 @@ starlight-toc h2 {
 :root[data-theme='dark'] .sl-markdown-content blockquote:not(:where(.not-content *)) {
   background: color-mix(in srgb, var(--jeanne-red) 18%, transparent);
 }
+
+/* The title of a page, centred over its text. The home page keeps its own on the left. */
+:root:not([data-has-hero]) .content-panel h1 {
+  text-align: center;
+  text-wrap: balance;
+}
