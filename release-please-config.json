@@ -17,6 +17,7 @@
       "extra-files": [
         { "type": "json", "path": "plugin/.claude-plugin/plugin.json", "jsonpath": "$.version" },
         { "type": "json", "path": "plugin/.antigravity-plugin/plugin.json", "jsonpath": "$.version" },
+        { "type": "json", "path": ".claude-plugin/marketplace.json", "jsonpath": "$.plugins[0].source.ref" },
         { "type": "generic", "path": "README.md" },
         { "type": "generic", "path": "clear-out-sheet/Code.js" }
       ]
