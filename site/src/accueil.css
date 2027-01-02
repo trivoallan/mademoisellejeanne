@@ -13,7 +13,7 @@
 
 /* Its own colours, cream and red: the other pages keep those of Starlight. */
 :root[data-has-hero] {
-  --accueil-night: #14101a;
+  --accueil-night: #0d0b0f;
   --accueil-red: #bf2f3c;
   --accueil-letters: 'DM Serif Display', Georgia, serif;
   --sl-color-white: #fff8f0;
@@ -61,15 +61,15 @@
   padding-inline: var(--sl-content-pad-x);
 }
 
-/* A smile, and the title on the dark beside it: below on a phone, on the left
+/* Red lips, and the title on the dark beside it: below on a phone, on the left
    elsewhere, in line with the cards. Photo by Alfred T. Palmer, October 1942, public domain,
-   Library of Congress, fsac.1a35300, cropped. */
+   Library of Congress, fsac.1a35326, cropped. */
 [data-has-hero] .hero {
   grid-template-columns: 100%;
   padding: 17.5rem 1.25rem 1.75rem;
   background:
     linear-gradient(180deg, transparent 11rem, var(--accueil-night) 17rem),
-    url('./accueil/sourire.jpg') 8% 0 / auto 23rem no-repeat,
+    url('./accueil/levres.jpg') calc(50vw - 30.5rem) -3.5rem / 43.75rem auto no-repeat,
     var(--accueil-night);
 }
 [data-has-hero] .hero .stack {
@@ -102,8 +102,8 @@
     padding-block: 1.5rem;
     padding-inline-start: max(var(--sl-content-pad-x), calc(50% - var(--sl-content-width) / 2));
     background:
-      linear-gradient(270deg, transparent 34%, rgb(20 16 26 / 90%) 56%, var(--accueil-night) 58%),
-      url('./accueil/sourire.jpg') 42vw 44% / 100vw auto no-repeat,
+      linear-gradient(270deg, transparent 46%, rgb(13 11 15 / 80%) 62%),
+      url('./accueil/levres.jpg') 0 52% / 100vw auto no-repeat,
       var(--accueil-night);
   }
   [data-has-hero] .hero h1 {
