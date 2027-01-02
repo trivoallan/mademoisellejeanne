@@ -81,6 +81,57 @@ docs:
 - Ship no hook: the plugin must work in every Claude conversation, free accounts included. Write in the skills what the assistant may change, tool by tool, and never claim that a program enforces it. List each connector tool that sends, shares or deletes in `UNSAFE` of `skills/pass/scripts/open.py`, in the skill `guardrails` and in `docs/reference/modes-et-garde-fou.md`.
 - Never ask the user to block a tool in Claude during a setup, a clear-out or a dry run. Advise it when they go live or schedule a pass. In `live`, an open tool is a warning, and turns a scheduled pass into a dry run.
 
+### Un seul plugin pour Claude et Antigravity (local/ADR-0015-un-seul-plugin-claude-et-antigravity)
+
+```yaml
+plugin:
+  hosts: [claude, antigravity]
+  version: shared
+```
+
+- Serve Claude and Antigravity from one plugin, with one version number. Share the skills, the scripts and the settings. Keep apart only the manifest, the connector sheets and the way to block a tool. A change for one host must not change what Jeanne does in the other.
+
+### Aucun serveur de l'auteur (local/ADR-0016-aucun-serveur-de-l-auteur)
+
+```yaml
+hosting:
+  author_server: none
+  data_to_author: none
+```
+
+- Never add a server, a hosted application or a statistics call that the author runs. Jeanne works in the user's own accounts, and the author receives nothing of what it reads.
+
+### Chaque skill marche seul (local/ADR-0017-chaque-skill-marche-seul)
+
+```yaml
+skill_packaging:
+  shared_scripts: copied
+  cross_skill_links: none
+```
+
+- Make each skill run when copied alone, without the root of the plugin. Edit a shared script in `scripts/`, then run `mise run build:skills` to copy it into the skills that need it. Never link from a skill to a file of another: name the skill and the file.
+
+### Publier sur sa propre marketplace (local/ADR-0018-publier-sur-sa-propre-marketplace)
+
+```yaml
+marketplace:
+  name: trivoallan
+  offers: last-release
+```
+
+- Publish the plugin on the `trivoallan` marketplace, kept in `.claude-plugin/marketplace.json` of this repository. It offers the last released tag, never `main`. Let release-please move that tag.
+
+### Éprouver Jeanne dans un lab, hors de la CI (local/ADR-0019-eprouver-jeanne-dans-un-lab)
+
+```yaml
+lab:
+  runs: by-hand
+  billing: subscription
+  transcripts: private
+```
+
+- Try Jeanne's conversations in the lab, with simulated people and a fake Google. A person starts it by hand, on their own Claude plan: never run it in a workflow, and never with an API key. Never publish its conversations, nor commit them.
+
 ### Record architecture decisions (ontrack-engineering/ADR-0001-record-architecture-decisions)
 
 ```yaml
