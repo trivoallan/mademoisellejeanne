@@ -13,14 +13,16 @@ Jeanne est une assistante personnelle à base d'IA. Elle vous aide de six façon
 
 Jeanne est une méthode de travail. Vous la confiez à une IA\*, qui s'occupe alors de vos courriels et de vos papiers.
 
-![Vous parlez à une IA, qui suit la méthode de Jeanne. Elle lit et classe dans votre compte Google : Gmail, Agenda et Drive. Trello et YNAB sont en option.](qui-fait-quoi.svg)
+![Vous parlez à une IA, qui suit la méthode de Jeanne. Elle lit et classe dans votre compte en ligne : courriels, agenda et fichiers. Deux autres services sont en option, pour vos actions et votre budget.](qui-fait-quoi.svg)
 
 \* Claude, d'Anthropic, ou Antigravity, de Google.
+
+\*\* Un compte Google, avec Gmail, Agenda et Drive.
 
 - **Vous** demandez, répondez et décidez. Les courriels partent de votre main.
 - **L'IA** lit, réfléchit et écrit. Tout ce qu'elle lit passe par [les serveurs de l'entreprise qui la fournit](../reference/donnees.md).
 - **Jeanne** est un ensemble de consignes que l'IA suit : quoi regarder, comment classer, quand vous poser une question.
-- **Votre compte Google** contient vos courriels, vos rendez-vous et vos papiers. Jeanne y garde aussi sa mémoire, dans des fichiers que vous pouvez ouvrir.
+- **Votre compte en ligne** contient vos courriels, vos rendez-vous et vos papiers. Jeanne y garde aussi sa mémoire, dans des fichiers que vous pouvez ouvrir.
 
 Deux services sont en option : Trello, si vous y suivez déjà vos actions, et YNAB, pour comparer un budget à vos échéances.
 
