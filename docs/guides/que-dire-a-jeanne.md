@@ -22,6 +22,12 @@ Elle cherche [ce qui attend encore](suivre-une-affaire.md#chercher-ce-que-vous-a
 ## J'ai un moment
 
 ```text wrap
+Et maintenant ?
+```
+
+Elle choisit pour vous [une seule action](gerer-ses-actions.md#savoir-quoi-faire-maintenant), et propose de la faire avec vous. Après un topo, elle reprend d'abord les questions sans réponse.
+
+```text wrap
 J'ai vingt minutes.
 ```
 

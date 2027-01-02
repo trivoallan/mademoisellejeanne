@@ -34,7 +34,7 @@ Le retard se rattrape :
 
 ## Ce qui n'est pas un rituel
 
-« Où en est le devis ? » ou « j'ai vingt minutes » se disent n'importe quand. Jeanne répond sans faire de topo.
+« Où en est le devis ? », « j'ai vingt minutes » ou « et maintenant ? » se disent n'importe quand. Jeanne répond sans faire de topo.
 
 > **Vous :** « Où en est le serrurier ? »
 >
