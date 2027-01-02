@@ -6,9 +6,7 @@ name: pages
 on:
   push:
     branches: [main]
-    # Only for a tag pushed by hand: release-please's token starts no workflow,
-    # so release.yml dispatches this one.
-    tags: ['v*']
+  # release.yml starts it once a version is tagged.
   workflow_dispatch:
 
 permissions: {}
