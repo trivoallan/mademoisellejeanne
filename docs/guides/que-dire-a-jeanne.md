@@ -1,4 +1,4 @@
-# Que dire à Jeanne
+# Que dire à Jeanne ?
 
 Voici des phrases à copier dans une conversation, selon ce qui vous amène.
 
