@@ -1,6 +1,6 @@
 name: pages
 
-# Publishes the documentation (local ADR-0013). Every run rebuilds both channels,
+# Publishes the documentation (local ADR-0027). Every run rebuilds both channels,
 # because each deploy replaces the whole site.
 # The repository must publish from GitHub Actions (Settings > Pages > Source).
 on:

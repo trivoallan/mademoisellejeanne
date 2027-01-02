@@ -4,9 +4,6 @@ Votre boîte de réception contient des milliers de courriels ? Jeanne repère l
 
 Il marche sans installation, et même si Jeanne en est encore à observer.
 
-> [!NOTE]
-> Ce tri est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
-
 ## Avant de commencer
 
 - Installez-vous devant un ordinateur. Sur un téléphone, Gmail ne sélectionne que 50 conversations à la fois.

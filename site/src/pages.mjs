@@ -47,7 +47,7 @@ export function resolveLink(url, from, { base, ref }) {
 const relative = (file) => path.relative(ROOT, file).split(path.sep).join('/');
 
 // The asides of Starlight and their titles, by the GitHub alert that stands for each.
-const ASIDES = { WARNING: ['caution', 'Attention'], NOTE: ['note', 'À l’essai'], TIP: ['tip', 'Conseil'] };
+const ASIDES = { WARNING: ['caution', 'Attention'], TIP: ['tip', 'Conseil'] };
 
 // `> [!WARNING]` is an alert on GitHub. Here it becomes one of Starlight's asides.
 function dressAlert(node, from) {

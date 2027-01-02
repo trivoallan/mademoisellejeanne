@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { menuOf, remarkPages, REPOSITORY } from './src/pages.mjs';
 
-// build-channels.sh sets both, one value per channel (local ADR-0013).
+// build-channels.sh sets both, one value per channel (local ADR-0027).
 const base = process.env.SITE_BASE ?? '/mademoisellejeanne/';
 const ref = process.env.SITE_REF ?? 'main';
 

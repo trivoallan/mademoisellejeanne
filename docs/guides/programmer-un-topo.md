@@ -44,8 +44,7 @@ Ouvrez la conversation du premier topo programmé. Elle doit contenir une liste 
 
 > **Jeanne :** « 1. Le serrurier a trouvé la porte et les fenêtres fermées de l'intérieur. Je note sa facture ? 2. Un voisin demande qui marchait sur le toit. Que lui répondre ? »
 
-> [!NOTE]
-> Le topo programmé n'a pas encore été essayé jusqu'au bout. Surveillez les premiers, et ne comptez pas dessus ordinateur éteint.
+Surveillez les premiers topos programmés, et ne comptez pas dessus ordinateur éteint.
 
 ## Arrêter la tâche
 
