@@ -85,7 +85,7 @@ export default defineConfig({
       // Only the group of the page being read is open. The glossary is for those who
       // write the pages: it keeps its address, without a line here.
       sidebar: [
-        { label: 'Commencer', items: START },
+        { label: 'Débuter', items: START },
         { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
         { label: 'La mettre au parfum', items: ADAPT },
