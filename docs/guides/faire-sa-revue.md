@@ -1,13 +1,13 @@
 # Faire sa revue de la semaine
 
-Le résumé dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe que si vous laissez Jeanne agir.
+Le topo dit ce qui bouge. La revue montre ce qui ne bouge plus, pour que rien ne se perde. Elle n'existe que si vous laissez Jeanne agir.
 
 > [!NOTE]
 > Cette revue n'a pas encore servi pour de vrai.
 
 ## Répondre à la revue
 
-Elle suit le résumé du premier point à partir du vendredi. Jeanne compte vos affaires ouvertes et dit ce qu'il faut préparer pour les deux semaines à venir. Puis elle montre une carte par affaire sans mouvement depuis deux semaines.
+Elle suit le topo du premier point à partir du vendredi. Jeanne compte vos affaires ouvertes et dit ce qu'il faut préparer pour les deux semaines à venir. Puis elle montre une carte par affaire sans mouvement depuis deux semaines.
 
 > **Jeanne :** « Jeudi, le propriétaire fait visiter votre appartement. Son courriel vous appelle « l'ancienne locataire ». Je prépare une réponse ? »
 
@@ -22,8 +22,8 @@ Après sept cartes, Jeanne demande si vous voulez continuer. Une carte sans rép
 
 ## La faire un autre jour
 
-- **Vous n'étiez pas là** : le résumé dit que la revue est prête. Répondez « revue ».
-- **Vous l'avez sautée** : chaque résumé la rappelle en une ligne.
+- **Vous n'étiez pas là** : le topo dit que la revue est prête. Répondez « revue ».
+- **Vous l'avez sautée** : chaque topo la rappelle en une ligne.
 - **Vous la voulez maintenant** : demandez « fais ma revue ».
 
 Pour changer de jour, ajoutez le réglage `review.day` avec le jour en anglais, comme `monday`.

@@ -44,7 +44,7 @@ Pour une très grosse boîte, [une feuille à copier](../guides/vider-une-tres-g
 | Quand elle observe | Elle écrit des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur |
 | Quand elle agit | Elle crée ses labels dans Gmail, étiquette et archive des courriels, écrit des brouillons, crée des rendez-vous, classe des papiers, et met à jour les actions et le journal. Elle remplit les cases de budget que vous avez inscrites |
 
-Un courriel archivé reste dans « Tous les messages ». Si elle reformule une action, seul le résumé garde vos mots d'origine.
+Un courriel archivé reste dans « Tous les messages ». Si elle reformule une action, seul le topo garde vos mots d'origine.
 
 ## Ce qui est gardé
 
@@ -55,7 +55,7 @@ Un courriel archivé reste dans « Tous les messages ». Si elle reformule une a
 | Anthropic | Vos conversations, avec ce que Claude y a lu | [30 jours après leur suppression](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), sauf exceptions |
 | Auteur de Jeanne | Rien | – |
 
-Si vous autorisez l'entraînement des modèles, Anthropic peut garder une copie sans votre identité jusqu'à cinq ans. Anthropic [n'entraîne pas ses modèles](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) sur vos courriels, votre Drive et votre agenda. L'autorisation fait exception pour les réponses qui les citent, comme celle qui finit un point.
+Si vous autorisez l'entraînement des modèles, Anthropic peut garder une copie sans votre identité jusqu'à cinq ans. Anthropic [n'entraîne pas ses modèles](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) sur vos courriels, votre Drive et votre agenda. L'autorisation fait exception pour les réponses qui les citent, comme un topo.
 
 Ces règles d'Anthropic ont été relues le 1er janvier 2027.
 

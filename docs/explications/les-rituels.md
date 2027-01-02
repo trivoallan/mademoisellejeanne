@@ -16,7 +16,7 @@ La revue et le bouclage regardent donc ailleurs. L'une parcourt vos affaires ouv
 
 ## Pourquoi le point n'a pas d'heure
 
-Un point reprend tout depuis le précédent. Deux par semaine ou un par mois, aucun jour n'est sauté : seul le résumé s'allonge. Choisissez donc le rythme que vous tiendrez. Une limite : rien ne vous prévient d'une échéance entre deux points.
+Un point reprend tout depuis le précédent. Deux par semaine ou un par mois, aucun jour n'est sauté : seul le topo s'allonge. Choisissez donc le rythme que vous tiendrez. Une limite : rien ne vous prévient d'une échéance entre deux points.
 
 ## Pourquoi la revue a besoin de vous
 
@@ -32,7 +32,7 @@ Une fois par mois, elle relit ce que vous avez remis à plus tard. Une envie n'a
 Le retard se rattrape :
 
 - **un point** : le suivant reprend là où le dernier s'est arrêté ;
-- **une revue** : chaque résumé la rappelle en une ligne, et deux revues manquées n'en font qu'une ;
+- **une revue** : chaque topo la rappelle en une ligne, et deux revues manquées n'en font qu'une ;
 - **un bouclage** : chaque mois en retard est bouclé à son tour, le plus ancien d'abord.
 
 ## Ce qui n'est pas un rituel

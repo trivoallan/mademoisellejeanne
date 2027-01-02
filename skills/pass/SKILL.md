@@ -139,7 +139,7 @@ At the end, count the inbox again. Only what `mail` lets stay may be left.
 
 ## 7. Brief
 
-**Never say "briefing" to the user in French.** It is a word of these skills: write « résumé », in its title too. Keep « compte rendu » for the report of a dry run.
+**Never say "briefing" to the user in French.** It is a word of these skills: write « topo », in its title too. Keep « compte rendu » for the report of a dry run.
 
 The user may read only the first lines, so start with what needs them. Keep this order, write in full sentences, and leave out a part that has nothing to say.
 

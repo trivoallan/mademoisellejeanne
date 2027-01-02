@@ -5,8 +5,8 @@ level: error
 ignorecase: true
 swap:
   "tableau Trello": "board"
-  "rapport quotidien": "résumé"
-  "compte rendu du matin": "résumé"
+  "rapport quotidien": "topo"
+  "compte rendu du matin": "topo"
   "question de fermeture": "question de clôture"
   "instance": "configuration"
   "profil": "configuration"

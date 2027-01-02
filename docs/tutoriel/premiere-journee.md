@@ -1,6 +1,6 @@
 # Votre première journée avec Jeanne
 
-À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier résumé et répondu à une question. Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
+À la fin de cette page, vous aurez fait connaissance avec Jeanne, lu votre premier topo et répondu à une question. Rien ne change dans vos courriels sans votre main : Jeanne commence par observer, et dit ce qu'elle ferait.
 
 ## Avant de commencer
 
@@ -35,9 +35,9 @@ Ouvrez Google Drive. Vous y trouvez deux nouveaux dossiers :
 
 Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observer` quand l'installation est finie. Jeanne regarde, mais n'agit pas.
 
-## 4. Lisez votre premier résumé
+## 4. Lisez votre premier topo
 
-Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le résumé arrive dans la conversation et ressemble à ceci :
+Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le topo arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
 > - Le 14 septembre, vous avez demandé à l'assurance un remboursement pour la maison en paille de votre frère (lien vers votre courriel). Je ne vois pas de réponse écrite. Où en est cette affaire ?
@@ -47,7 +47,7 @@ Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fa
 > **Ce que j'aurais fait**
 > 41 courriels archivés, 6 actions notées, 3 papiers classés.
 
-La première question vient d'une recherche dans 12 mois de courriels envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le résumé commence par les autres questions.
+La première question vient d'une recherche dans 12 mois de courriels envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le topo commence par les autres questions.
 
 « J'aurais fait » est le mot important. Ouvrez Gmail : ce point n'a rien déplacé.
 
@@ -75,7 +75,7 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 ## Ce que vous savez faire
 
-Vous savez lancer Jeanne, lire un résumé et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais le point ».
+Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais le point ».
 
 > [!TIP]
 > Pour y penser, mettez cette phrase en rappel dans votre agenda.

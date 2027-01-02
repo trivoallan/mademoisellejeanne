@@ -27,7 +27,7 @@ Dans Google Drive, glissez l'ancien dossier dans celui des papiers. Le prochain 
 
 ## Vérifier le résultat
 
-Le résumé ou le compte rendu donne le nombre de fichiers trouvés. Au-delà de 20 fichiers nouveaux, Jeanne les inscrit dans l'index par leur nom, avec l'état « non lu ». Elle en ouvre un quand une affaire le demande.
+Le topo ou le compte rendu donne le nombre de fichiers trouvés. Au-delà de 20 fichiers nouveaux, Jeanne les inscrit dans l'index par leur nom, avec l'état « non lu ». Elle en ouvre un quand une affaire le demande.
 
 > **Jeanne :** « 214 fichiers trouvés. J'ai ouvert le plan de l'immeuble, pour l'affaire du serrurier. Je n'y vois pas d'autre accès que le paratonnerre. »
 

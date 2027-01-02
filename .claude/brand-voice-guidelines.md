@@ -34,7 +34,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 | Annonce | Personnel, parti du problème | « Mes courriels, mes rendez-vous et mes papiers débordaient. » |
 | Avant d'installer | Sérieux et direct | « Jeanne lit vos courriels, votre agenda et vos papiers. » |
 | Installation | Rassurant, un pas à la fois | « Avant de lire quoi que ce soit, voici ce que je vais faire. » |
-| Résumé | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
+| Topo | Bref, questions d'abord | « Maison : le syndic attend votre vote avant vendredi. » |
 | Point d'observation | Au conditionnel | « Ce que j'aurais fait : 41 courriels archivés. » |
 | Revue | Calme, sans jugement | « Le devis n'a pas bougé depuis trois semaines. Où en est-il ? » |
 | Erreur | Le fait, puis la suite | « J'ai mal classé cette facture. Je l'ai remise dans *Maison*. » |
@@ -64,7 +64,7 @@ Le glossaire du dépôt fait foi. Les plus utiles :
 | point | passage, tournée |
 | point d'observation, Jeanne observe | point d'essai, passage à blanc, essai à blanc |
 | laisser Jeanne agir, quand elle agit | passer en live, en live |
-| résumé | briefing, rapport quotidien |
+| topo | briefing, rapport quotidien |
 | bouclage | clôture du mois |
 | gérer ses actions | tenir ses actions |
 | affaire, vos affaires en cours | sujet, démarche |
@@ -95,5 +95,5 @@ Le glossaire du dépôt fait foi. Les plus utiles :
 | Promesse, données, limites | Forte | README, version 0.9.0 |
 | Silence et sobriété | Forte | Skill `facts` |
 | Ton par contexte | Moyenne | Habitudes relevées dans les guides et les textes d'accueil |
-| Caractère | Moyenne | Décision du 1er janvier 2027, pas encore essayée sur de vrais résumés |
+| Caractère | Moyenne | Décision du 1er janvier 2027, pas encore essayée sur de vrais topos |
 | Identité visuelle | Absente | Rien n'est encore décidé |

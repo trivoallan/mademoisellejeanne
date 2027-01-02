@@ -11,7 +11,7 @@ Voici des phrases à copier dans une conversation, selon ce qui vous amène.
 Fais le point.
 ```
 
-Jeanne parcourt vos courriels, vos rendez-vous, vos actions et vos papiers. Elle finit par [un résumé](programmer-un-point.md).
+Jeanne parcourt vos courriels, vos rendez-vous, vos actions et vos papiers. Elle finit par [un topo](programmer-un-point.md).
 
 ```text wrap
 Qu'est-ce que j'ai oublié ?
