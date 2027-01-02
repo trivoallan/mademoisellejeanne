@@ -43,7 +43,7 @@ Elle donne [la dernière trace écrite](suivre-une-affaire.md#demander-où-elle-
 Surveille le remboursement du dentiste.
 ```
 
-Elle [suit l'affaire](suivre-une-affaire.md) de topo en topo, jusqu'à sa fin.
+Elle [suit l'affaire](suivre-une-affaire.md) de topo en topo, jusqu'à ce qu'elle soit réglée.
 
 ## Je cherche un papier
 
