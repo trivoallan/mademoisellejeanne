@@ -64,10 +64,3 @@ Il ferme un outil entier, sans regarder ce qu'on en fait. Seules les consignes i
 - de mal classer un courriel.
 
 Une règle locale ne lève aucun interdit.
-
-## Voir aussi
-
-- [Avant d'installer](../explications/avant-d-installer.md)
-- [Ce que Jeanne lit, change et garde](donnees.md)
-- [Signaler une faille](../../SECURITY.md)
-- [Accueil](../../README.md)

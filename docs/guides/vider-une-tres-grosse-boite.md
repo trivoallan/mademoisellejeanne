@@ -61,8 +61,3 @@ Cochez la ligne, puis choisissez :
 2. Retirez l'accès dans [les connexions de votre compte Google](https://myaccount.google.com/connections).
 
 Les labels restent dans Gmail : vous pourrez encore remettre les courriels archivés. Si vous avez utilisé la corbeille, gardez la feuille 30 jours.
-
-## Voir aussi
-
-- [Faire le Grand Tri](vider-sa-boite.md)
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)

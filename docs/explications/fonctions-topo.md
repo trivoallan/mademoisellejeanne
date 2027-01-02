@@ -23,9 +23,3 @@ Ses questions viennent [sur des cartes ou dans une liste](../guides/repondre-et-
 ## Le programmer
 
 Avec un abonnement Claude, le topo peut [se lancer à heure fixe](../guides/programmer-un-topo.md). Entre deux topos, rien ne vous prévient.
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Vous laisser la main](fonctions-controle.md)
-- [Accueil](../../README.md)

@@ -96,10 +96,3 @@ Quelle règle as-tu suivie ?
 ```
 
 Elle explique son choix. Vous pouvez alors [changer ses habitudes](repondre-et-corriger.md#changer-ses-habitudes).
-
-## Voir aussi
-
-- [Répondre à Jeanne et la corriger](repondre-et-corriger.md)
-- [Ce que Jeanne sait faire](../explications/ce-que-jeanne-sait-faire.md)
-- [Jeanne en situation](../explications/jeanne-en-situation.md)
-- [Accueil](../../README.md)

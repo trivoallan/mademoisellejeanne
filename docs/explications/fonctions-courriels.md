@@ -25,9 +25,3 @@ Elle vous montre [où vous désabonner](../guides/vider-sa-boite.md#arrêter-les
 Un courriel archivé n'est pas supprimé. Un paquet entier peut [retrouver sa place](../guides/vider-sa-boite.md#revenir-en-arrière).
 
 > **Vous :** « Remets les courriels de cette boutique. »
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Classer vos papiers](fonctions-classement.md)
-- [Accueil](../../README.md)

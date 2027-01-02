@@ -86,9 +86,3 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | --- | --- | --- |
 | `budget.plans` | Nom d'un plan YNAB. Une ligne chacun | Non |
 | `budget.file` | Lien d'un budget Google Sheets | Non |
-
-## Voir aussi
-
-- [Débloquer Jeanne quand elle s'arrête](../guides/debloquer-jeanne.md)
-- [Modes et outils à bloquer](modes-et-garde-fou.md)
-- [Accueil](../../README.md)

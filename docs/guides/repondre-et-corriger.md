@@ -40,10 +40,3 @@ Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
 ## Vérifier le changement
 
 Au prochain topo, le même cas ne doit plus donner la même erreur. S'il revient, demandez « quelle règle as-tu suivie ? ».
-
-## Voir aussi
-
-- [Gérer ses actions](gerer-ses-actions.md)
-- [Suivre une affaire](suivre-une-affaire.md)
-- [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
-- [Accueil](../../README.md)

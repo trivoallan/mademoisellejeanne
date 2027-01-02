@@ -22,7 +22,7 @@ Pour finir un mois en attente, déposez le papier manquant dans le dossier des p
 > Vos comptes et vos paiements passeront par Claude, et parfois ceux d'un proche. Ajouter la ligne vaut accord.
 
 1. Branchez le connecteur YNAB sur Claude.
-2. Dans les réglages, ajoutez une ligne par plan :
+2. Dans [les réglages](../reference/reglages.md#budget), ajoutez une ligne par plan :
 
    ```text
    budget.plans    Maison
@@ -47,10 +47,3 @@ Au bouclage suivant, le topo cite le mois par son nom. Pour chaque case remplie,
 ## Arrêter ce suivi
 
 Retirez des réglages les lignes `tabs.flows` et `tabs.months`, et celles du budget.
-
-## Voir aussi
-
-- [Réglages](../reference/reglages.md)
-- [Feuilles du classeur](../reference/classeur.md)
-- [Les rituels de Jeanne](../explications/les-rituels.md)
-- [Accueil](../../README.md)

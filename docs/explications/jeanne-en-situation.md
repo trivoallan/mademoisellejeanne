@@ -41,10 +41,3 @@ C'est une règle qu'elle suit, pas un verrou : [lisez ses limites](avant-d-insta
 Ils sont partis fin mars sans payer, le soir où vous avez joué du violon.
 
 > « Leur bail signé est dans votre Drive. Vous leur avez écrit le 2 avril, et je ne vois pas de réponse. Vous ont-ils téléphoné ? Sinon, voici une relance à relire. La femme de ménage écrit aussi : pour la chambre de votre frère, tout est réglé. »
-
-## Voir aussi
-
-- [Qui fait quoi autour de Jeanne](qui-fait-quoi.md)
-- [Suivre une affaire](../guides/suivre-une-affaire.md)
-- [Faire sa revue de la semaine](../guides/faire-sa-revue.md)
-- [Accueil](../../README.md)

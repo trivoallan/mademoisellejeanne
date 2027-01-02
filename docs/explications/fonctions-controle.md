@@ -23,9 +23,3 @@ Corrigez-la en une phrase. Pour la suite, elle propose [une règle](../guides/re
 ## S'arrêter dans le doute
 
 Un réglage faux, un dossier privé partagé par erreur : elle s'arrête, et [dit pourquoi](../guides/debloquer-jeanne.md).
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [S'adapter à vous](fonctions-adaptation.md)
-- [Accueil](../../README.md)

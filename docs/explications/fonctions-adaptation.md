@@ -29,9 +29,3 @@ La vôtre et celle de votre boutique, par exemple. [Chaque configuration](../gui
 > **Vous :** « Fais-moi un topo pour la boutique. »
 >
 > **Jeanne :** « Boutique. Une famille réclame sa pendule, arrêtée à 4 h 10. Rien d'autre n'attend de réponse. »
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Suivre vos affaires](fonctions-suivi.md)
-- [Accueil](../../README.md)

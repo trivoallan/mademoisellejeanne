@@ -25,9 +25,3 @@ Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/m
 > **Jeanne :** « L'électricité de votre boutique d'antiquités passe de 84 à 310 €, depuis que la chambre est réglée sur 4 degrés. Est-ce normal ? »
 
 Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
-
-## Voir aussi
-
-- [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Vous faire un topo](fonctions-topo.md)
-- [Accueil](../../README.md)

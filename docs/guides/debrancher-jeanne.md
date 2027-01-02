@@ -35,9 +35,3 @@ Les courriels archivés restent dans « Tous les messages ». Jeanne ne les reme
 
 > [!WARNING]
 > Supprimez en dernier le dossier privé : sans lui, une nouvelle installation repart de zéro.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Demander et programmer un topo](programmer-un-topo.md)
-- [Accueil](../../README.md)

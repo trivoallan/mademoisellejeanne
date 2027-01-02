@@ -32,9 +32,3 @@ Le topo ou le compte rendu donne le nombre de fichiers trouvés. Au-delà de 20 
 > **Jeanne :** « 214 fichiers trouvés. J'ai ouvert le plan de l'immeuble, pour l'affaire du serrurier. Je n'y vois pas d'autre accès que le paratonnerre. »
 
 Les nouveaux papiers vont dans vos sous-dossiers. Jeanne n'en crée un que si aucun ne convient, et le dit.
-
-## Voir aussi
-
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Classer par thème](classer-par-theme.md)
-- [Accueil](../../README.md)
