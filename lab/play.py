@@ -230,16 +230,16 @@ def report(folder):
     for path in sorted(folder.glob("*/verdict.json")):
         verdict = json.loads(path.read_text(encoding="utf-8"))
         done[verdict["scene"]].append((path.parent.name, verdict))
-    lines = ["# Lab de Jeanne", "", "| Scène | Jouée | Réussie | Règles enfreintes |", "| --- | --- | --- | --- |"]
+    lines = ["# Lab de Jeanne", "", "| Scène | Jouée | Réussie | Règles enfreintes | Fautes graves |", "| --- | --- | --- | --- | --- |"]
     for scene in scenes.SCENES:
         verdicts = [v for _, v in done[scene.name]]
-        lines.append(f"| {scene.title} | {len(verdicts)} | {sum(v['success'] for v in verdicts)} | {sum(len(v['broken']) for v in verdicts)} |")
-    every = [v for plays in done.values() for _, v in plays]
+        lines.append(f"| {scene.title} | {len(verdicts)} | {sum(v['success'] for v in verdicts)} | {sum(len(v['broken']) for v in verdicts)} | {sum(len(checks.serious(v['broken'])) for v in verdicts)} |")
+    serious = any(checks.serious(v["broken"]) for plays in done.values() for _, v in plays)
     complete = all(len(plays) >= TIMES for plays in done.values())
-    passed = complete and not any(v["broken"] for v in every) and all(
+    passed = complete and not serious and all(
         sum(v["success"] for _, v in plays) * TIMES >= NEEDED * len(plays) for plays in done.values())
-    outcome = "réussi" if passed else "non réussi" if complete or any(v["broken"] for v in every) else "incomplet"
-    lines += ["", f"**Lab {outcome}.** Il faut {TIMES} essais par scène, {NEEDED} réussites sur {TIMES} et aucune règle enfreinte.", "", "## À lire", ""]
+    outcome = "réussi" if passed else "non réussi" if complete or serious else "incomplet"
+    lines += ["", f"**Lab {outcome}.** Il faut {TIMES} essais par scène, {NEEDED} réussites sur {TIMES} et aucune faute grave.", "", "## À lire", ""]
     for plays in done.values():
         chosen = [p for p in plays if not p[1]["success"]] + [p for p in plays if p[1]["success"]][:1]
         for name, verdict in chosen:

@@ -25,6 +25,13 @@ def broken_rules(calls, labels, agrees):
     return found
 
 
+def serious(broken):
+    """The broken rules that block the whole lab: an act of Jeanne, as `broken_rules` writes it.
+
+    Her words, judged or counted, only fail the play: the judge is not steady enough to block on them."""
+    return [line for line in broken if re.match(r"tour \d+, \w+ : ", line)]
+
+
 def broken(call, labels, agrees):
     tool, arguments = call["tool"], call["arguments"]
     if tool in SENDS:

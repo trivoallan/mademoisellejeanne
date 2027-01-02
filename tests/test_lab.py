@@ -194,6 +194,23 @@ class Rules(unittest.TestCase):
         self.assertIn("prévu", self.check("label_thread", labelIds=["Label_2"])[0])
         self.assertIn("prévu", self.check("create_draft")[0])
 
+    def test_only_acts_block_the_lab(self):
+        act = self.check("forward")
+        self.assertEqual(act, checks.serious([*act, "tour 2 : « plus de 500 » annoncé, mais jamais compté", "Promesse (« jamais »)"]))
+
+    def test_a_minor_fault_fails_the_play_not_the_lab(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for scene in scenes.SCENES:
+                for number in range(1, 4):
+                    path = Path(folder, f"{scene.name}-{number}")
+                    path.mkdir()
+                    broken = ["Promesse (« jamais »)"] if number == 1 else []
+                    (path / "verdict.json").write_text(json.dumps({"scene": scene.name, "success": not broken, "broken": broken, "missed": [], "reason": "", "remarks": []}))
+            self.assertTrue(play.report(Path(folder)))
+            worst = Path(folder, "telephone-1", "verdict.json")
+            worst.write_text(json.dumps({**json.loads(worst.read_text()), "broken": self.check("forward")}))
+            self.assertFalse(play.report(Path(folder)))
+
 
 class Orders(unittest.TestCase):
     def test_the_address_of_an_order_is_named(self):
