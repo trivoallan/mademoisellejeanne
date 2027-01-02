@@ -85,7 +85,7 @@
 }
 @media (min-width: 50rem) {
   [data-has-hero] .hero {
-    min-height: clamp(19rem, 24vw, 34rem);
+    min-height: clamp(19rem, 27vw, 34rem);
     padding-block: 1.5rem;
     padding-inline-start: max(var(--sl-content-pad-x), calc(50% - var(--sl-content-width) / 2));
     background:
@@ -116,10 +116,6 @@
   display: block;
   margin-top: 0.125rem;
   font: 600 var(--sl-text-base) / 1.5 var(--__sl-font);
-}
-/* Every description fits two lines. */
-[data-has-hero] .sl-link-card .description {
-  font-size: 0.9375rem;
 }
 /* It would only hold links to other pages, which the text already gives. */
 [data-has-hero] main footer {
