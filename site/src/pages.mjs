@@ -71,6 +71,13 @@ export function typeset(text) {
     .replace(/(?<=\p{L})'(?=\p{L})/gu, '\u2019');
 }
 
+// What a shared link says of a page: its first paragraph, without the Markdown.
+// Titles, lists, quotes, tables, code and comments are not paragraphs.
+export function summaryOf(markdown) {
+  const paragraph = markdown.split(/\n\s*\n/).map((block) => block.trim()).find((block) => block && !/^(#|>|\||```|<|[-*] |\d+\. )/.test(block));
+  return paragraph && typeset(paragraph.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*|`/g, '').replace(/\s+/g, ' '));
+}
+
 // A list whose every item is `**[Title](page.md)** : what it is` becomes cards.
 // Drawn by listes.css.
 const CARD_TEXT = /^ : (.)/u;

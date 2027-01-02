@@ -47,7 +47,7 @@ const placed = new Set([...START, ...FEATURES, ...DAILY, ...ADAPT, ...HELP].map(
 // The pages of a folder that no list above names: a new page needs no line here.
 const others = (folder) => menuOf(folder).filter(({ slug }) => !placed.has(slug));
 
-const PREVIEW = `https://trivoallan.github.io${base}apercu.png`;
+const PREVIEW = `https://trivoallan.github.io${base}apercu.jpg`;
 
 export default defineConfig({
   site: 'https://trivoallan.github.io',
@@ -74,8 +74,9 @@ export default defineConfig({
       // Adds the released version beside the site's name.
       components: { SiteTitle: './src/SiteTitle.astro' },
       customCss: ['./src/grille.css', './src/identite.css', './src/steps.css', './src/listes.css', './src/accueil.css'],
-      // The picture a shared link shows. Its source is apercu.html.
+      // The icon on a phone's home screen, then the picture a shared link shows. Its source is apercu.html.
       head: [
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` } },
         { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW } },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'Mademoiselle Jeanne, une assistante personnelle à base d’IA' } },
       ],
