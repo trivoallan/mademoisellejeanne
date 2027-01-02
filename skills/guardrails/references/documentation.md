@@ -8,7 +8,7 @@
 | What you read, change and keep | https://trivoallan.github.io/mademoisellejeanne/reference/donnees/ |
 | The risks | https://trivoallan.github.io/mademoisellejeanne/explications/avant-d-installer/ |
 | Let you act, or go back to observing | https://trivoallan.github.io/mademoisellejeanne/guides/laisser-jeanne-agir/ |
-| The tools to block | https://trivoallan.github.io/mademoisellejeanne/reference/modes-et-garde-fou/ |
+| The guard, and the tools to block | https://trivoallan.github.io/mademoisellejeanne/reference/modes-et-garde-fou/ |
 | Answer your questions, correct you, change your habits | https://trivoallan.github.io/mademoisellejeanne/guides/repondre-et-corriger/ |
 | Schedule a pass, or ask for one | https://trivoallan.github.io/mademoisellejeanne/guides/programmer-un-topo/ |
 | Follow a matter | https://trivoallan.github.io/mademoisellejeanne/guides/suivre-une-affaire/ |

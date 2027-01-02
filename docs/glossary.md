@@ -18,6 +18,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | dry run | topo d'observation | dryrun, trial run, test run | point d'observation, point d'essai, passage d'essai, essai à blanc | Un topo qui a pour consigne de ne rien changer par les connecteurs, et écrit un compte rendu à la place. Seule la liste des thèmes peut y être complétée. Le réglage s'écrit `observer`, ou `dry-run` hors du français. Les anciennes notes de version disent « point d'observation » ou « passage à blanc ». |
 | flow | flux |  |  | Ce qui revient : un loyer, un salaire, un prêt. Son papier et son paiement ont chacun leurs mois. |
 | go live | laisser Jeanne agir |  |  | Lui permettre de faire les changements qu'elle annonçait. L'utilisateur seul l'écrit, dans le classeur : `agir`, ou `live` hors du français. Les anciennes notes de version disent « passer en `live` ». |
+| guard | garde-fou |  |  | Le programme du plugin qui refuse un appel interdit à un connecteur, avant qu'il parte. Claude ne le fait pas tourner partout. |
 | guardrails | interdits | guard rails |  | Les cinq règles qui valent quoi que disent les règles locales. |
 | index | index |  |  | La feuille du classeur qui liste les papiers classés, avec ce que chacun a établi. |
 | journal | journal | logbook | journal de bord | La liste datée des faits établis, chacun avec sa source. |

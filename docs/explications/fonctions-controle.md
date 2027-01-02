@@ -12,7 +12,7 @@ Au début, elle dit ce qu'elle ferait, sans toucher à vos courriels. Vous seul 
 
 ## Ne rien envoyer
 
-Elle a pour règle de ne rien envoyer, partager ni supprimer. Vous pouvez aussi [bloquer ces outils](../reference/modes-et-garde-fou.md#outils-à-bloquer) dans Claude. S'il en reste un d'ouvert quand elle agit, elle vous le dit.
+Elle a pour règle de ne rien envoyer, partager ni supprimer. Là où il tourne, un [garde-fou](../reference/modes-et-garde-fou.md#garde-fou) refuse ces actions. Ailleurs, vous pouvez [bloquer ces outils](../reference/modes-et-garde-fou.md#outils-à-bloquer) dans Claude. S'il en reste un d'ouvert quand elle agit, elle vous le dit.
 
 > **Vous :** « As-tu répondu au journaliste ? »
 >

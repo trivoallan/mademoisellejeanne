@@ -71,6 +71,8 @@ It also prints the **mode**. In a dry run, follow every step but change nothing 
 
 If it prints a **first live** line, change nothing yet, whatever the next steps say. Follow [references/first-live.md](references/first-live.md): it says when the changes may begin.
 
+If it prints **guard on**, a hook refuses what is forbidden in this conversation: see "The guard" in `guardrails`. Its rules are in [assets/rules.json](assets/rules.json).
+
 If it prints **open tools** lines, begin the briefing with them: see "Block the tools" in `guardrails`.
 
 Then look for the [answers given in a dry run](#answers-given-in-a-dry-run), whatever the mode.
@@ -207,7 +209,7 @@ Only if the opening printed a review line, and in `live`. If the user is there, 
 
 ## Dry run
 
-In a dry run, change nothing through a connector, except two things: a new file in the private folder, and the lines of the tab `tabs.themes`. Nothing will stop you, so check the mode the opening printed before each write. Write a report in that folder, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. Write the themes the user accepts or refuses in their tab: see `themes`. The report holds, in this order:
+In a dry run, change nothing through a connector, except two things: a new file in the private folder, and the lines of the tab `tabs.themes`. Do not count on the guard to stop you: check the mode the opening printed before each write. Write a report in that folder, as a Google Doc in the folder `files.dry_runs`, after the check of step 1. Name it after the date and time. Write the themes the user accepts or refuses in their tab: see `themes`. The report holds, in this order:
 
 1. the briefing you would send, with the list of themes you propose;
 2. the threads you hesitated about, one line each: subject, date, the pile you would choose, and why;

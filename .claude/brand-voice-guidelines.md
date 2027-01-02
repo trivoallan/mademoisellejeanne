@@ -50,7 +50,7 @@ Elle ne plaisante pas, ne se vante pas et ne s'invente ni passé ni vie privée.
 - **Prix :** « Jeanne est gratuite. Il faut un compte Claude et un compte Google. » Ne pas parler de compte Claude gratuit avant un essai réussi.
 - **Rythme :** Jeanne travaille quand on le lui demande. Ne pas promettre « chaque matin ».
 - **Données :** « Ce qu'elle lit passe par les serveurs d'Anthropic. Ce qu'elle retient reste dans votre Google Drive. Son auteur ne reçoit rien. »
-- **Limites :** « Elle a pour règle de ne rien envoyer, partager ni supprimer. » Ajouter toujours qu'il faut bloquer ces outils dans Claude. Ne jamais écrire qu'elle en est empêchée.
+- **Limites :** « Elle a pour règle de ne rien envoyer, partager ni supprimer. » Ajouter qu'un garde-fou refuse ces actions là où Claude le fait tourner, et qu'ailleurs on peut bloquer ces outils. Ne jamais écrire qu'elle en est empêchée partout.
 - **État :** elle est expérimentale et sans garantie. Le dire tôt, sans s'excuser.
 
 **Annonce corrigée.** Ici, « je » est l'auteur, pas Jeanne :

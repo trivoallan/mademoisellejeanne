@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c '' 2>/dev/null || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\" || exit 2",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Skill|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c '' 2>/dev/null || exit 0; python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/guard.py\" || exit 2",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}
