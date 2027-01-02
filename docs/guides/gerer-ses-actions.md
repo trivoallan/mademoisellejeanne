@@ -1,6 +1,6 @@
 # Gérer ses actions
 
-Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au briefing suffit. Ce guide sert quand vous voulez agir vous-même.
+Vos actions sont dans la feuille « Actions » du classeur, une par ligne. Vous n'avez pas besoin de l'ouvrir : répondre au résumé suffit. Ce guide sert quand vous voulez agir vous-même.
 
 > [!NOTE]
 > Cette feuille n'a pas encore servi pour de vrai.
@@ -13,7 +13,7 @@ Choisissez le plus simple :
 - envoyez-vous un courriel ;
 - ajoutez une ligne à la feuille, avec vos mots.
 
-Au prochain point, Jeanne la reformule et la complète. Le briefing montre vos mots à côté des siens.
+Au prochain point, Jeanne la reformule et la complète. Le résumé montre vos mots à côté des siens.
 
 > **Jeanne :** « Vous avez écrit « trou mur ». J'ai noté : reboucher le trou derrière l'armoire, et demander au propriétaire à qui est la dent. »
 

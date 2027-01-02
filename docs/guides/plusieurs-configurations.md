@@ -42,7 +42,7 @@ Trello et YNAB servent à toutes les configurations. Jeanne s'en tient aux board
 
 ## Vérifier
 
-Le titre du briefing porte le nom de la configuration.
+Le titre du résumé porte le nom de la configuration.
 
 > **Jeanne :** « Club. Les voisins se réunissent jeudi. L'Italien jure avoir entendu du russe, une langue qu'il ne connaît pas. »
 

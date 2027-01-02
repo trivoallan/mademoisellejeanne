@@ -6,7 +6,7 @@ Faire le point, c'est parcourir vos courriels, vos rendez-vous, vos actions et v
 
 1. Ouvrez une conversation neuve dans Claude.
 2. Écrivez « fais le point ».
-3. Lisez le briefing, puis répondez aux questions.
+3. Lisez le résumé, puis répondez aux questions.
 
 Prenez une conversation neuve à chaque point : une vieille garde en tête des réglages et des courriels dépassés.
 
@@ -15,7 +15,7 @@ Prenez une conversation neuve à chaque point : une vieille garde en tête des r
 > [!WARNING]
 > Un point programmé lit vos courriels sans que vous soyez là. Anthropic [déconseille les tâches programmées](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) sur des données sensibles. Si vous hésitez, continuez à le demander vous-même.
 
-Lancez aussi vous-même le premier point où Jeanne agit : c'est le plus gros. Elle vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce point agit sans attendre, et donne les nombres dans le briefing.
+Lancez aussi vous-même le premier point où Jeanne agit : c'est le plus gros. Elle vous annonce alors ce qui va bouger et attend votre « ok ». Programmé, ce point agit sans attendre, et donne les nombres dans le résumé.
 
 Bloquez d'abord [les outils dangereux](../reference/modes-et-garde-fou.md#outils-à-bloquer). S'il en reste un d'ouvert, le point programmé lit sans rien changer.
 
@@ -39,7 +39,7 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 
 ## Vérifier que la tâche marche
 
-Ouvrez la conversation du premier point programmé. Elle doit finir par un briefing, avec les questions en liste numérotée. Répondez-y à la suite, par exemple « 1 oui, 3 non ».
+Ouvrez la conversation du premier point programmé. Elle doit finir par un résumé, avec les questions en liste numérotée. Répondez-y à la suite, par exemple « 1 oui, 3 non ».
 
 > **Jeanne :** « 1. Le serrurier a trouvé la porte et les fenêtres fermées de l'intérieur. Je note sa facture ? 2. Un voisin demande qui marchait sur le toit. Que lui répondre ? »
 

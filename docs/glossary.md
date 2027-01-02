@@ -6,7 +6,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | --- | --- | --- | --- | --- |
 | actions tab | feuille des actions |  |  | La feuille du classeur qui porte les actions, une par ligne. C'est le choix par défaut. |
 | board | board |  | tableau Trello | Un board Trello que l'assistant lit et écrit, pour qui préfère Trello à la feuille des actions. Son périmètre est fixé dans les réglages. |
-| briefing | briefing | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un point dit à l'utilisateur quand il se termine. |
+| briefing | résumé | daily report, morning report | rapport quotidien, compte rendu du matin | Ce qu'un point dit à l'utilisateur quand il se termine : ce qui attend une réponse, puis ce qui a été fait. Le compte rendu, lui, est le document écrit à un point d'observation. Les anciennes notes de version disent « briefing ». |
 | budget cell | case de budget |  |  | Une case du budget de l'utilisateur, qu'il a inscrite lui-même et que l'assistant peut remplir. |
 | closing question | question de clôture | closure question | question de fermeture | « Qu'est-ce que cela a établi ? », posée une seule fois sur une carte ou un rendez-vous terminé. |
 | configuration | configuration |  | instance, profil | Une installation de Jeanne dans son propre compte Google, étanche aux autres. Son nom figure dans le titre du classeur. |
@@ -29,7 +29,7 @@ Les termes de mademoisellejeanne. Les skills et le code emploient la colonne ang
 | pass | point | triage run | tournée | Une exécution de l'assistant sur les actions, l'agenda, les papiers et la boîte de réception. L'utilisateur la demande par « fais le point ». Les anciennes notes de version disent « passage ». |
 | plugin | plugin |  |  | Ce qui apprend à Claude une façon de travailler. Jeanne en est un : des consignes et quelques scripts, sans aucune donnée de l'utilisateur. |
 | private folder | dossier privé |  |  | Le dossier Google Drive du journal, des règles et du classeur. Personne d'autre que l'utilisateur ne l'ouvre. |
-| review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le briefing. |
+| review | revue |  |  | La relecture, une fois par semaine, des affaires qui ne bougent plus. Elle suit le résumé. |
 | sheet | fiche | cheat sheet | antisèche | La page d'un skill qui dit comment se servir d'un connecteur. |
 | someday | plus tard | someday/maybe |  | Ce que l'utilisateur garde sans date et sans engagement. La première revue du mois le relit. |
 | spreadsheet | classeur |  |  | Le fichier Google Sheets du dossier privé. Il porte les réglages, l'index et la liste des papiers manquants. |

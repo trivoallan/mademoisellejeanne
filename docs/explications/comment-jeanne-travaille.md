@@ -1,6 +1,6 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle fait le point quand vous le demandez, et finit chaque fois par un briefing. Tout le reste découle de ce rythme.
+Jeanne ne veille pas en continu. Elle fait le point quand vous le demandez, et finit chaque fois par un résumé. Tout le reste découle de ce rythme.
 
 ## Le point et sa fenêtre
 
