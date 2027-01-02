@@ -8,7 +8,7 @@ Votre boîte déborde d'anciens courriels ? Commencez par [le Grand Tri](vider-s
 
 [Demandez un topo](programmer-un-topo.md). Il commence par les courriels qui attendent une réponse.
 
-Dans Gmail, Jeanne met un label à chaque courriel, puis l'archive :
+Dans Gmail, Jeanne archive les courriels qu'elle a triés. Ceux qui vous concernent reçoivent d'abord un label :
 
 | Label | Ce qu'il contient |
 | --- | --- |
@@ -44,4 +44,4 @@ Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remet
 
 > **Vous :** « Le courriel de la loterie n'était pas une publicité. »
 >
-> **Jeanne :** « Je le remets dans la boîte. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. »
+> **Jeanne :** « C'est noté : ses courriels ne sont pas des publicités. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. »

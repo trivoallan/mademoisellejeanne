@@ -8,7 +8,7 @@ Ce plan est un document de travail : il se supprime avant la fusion. Les titres 
 
 **Périmètre** : toute la documentation, comparée aux skills de la version 0.16.0. La section « Débuter » a déjà eu son propre plan le 2 janvier 2027 (PR 249, « ouvrir « Débuter » sur « Qui est Jeanne ? » »). Ce plan n'y change qu'une phrase et des liens.
 
-**En bref** : la structure est bonne et reste. Il manque deux guides, et six pages taisent quelque chose que Jeanne fait.
+**En bref** : la structure est bonne et reste. Il manque deux guides, et la description des états d'une action. Les erreurs trouvées dans les pages sont déjà corrigées dans cette pull request, à la demande de Tristan.
 
 ## Project Summary
 
@@ -80,8 +80,8 @@ Chaque dossier a son type, et presque toutes les pages s'y tiennent. Aucun fichi
 ### Défauts, du plus gênant au moins gênant
 
 1. **Les papiers n'ont pas de guide.** C'est l'une des trois promesses de l'accueil. Aucune page ne dit comment ajouter la photo d'un courrier, fournir un papier manquant ou partager le dossier. Les courriels et les affaires, eux, ont leur guide.
-2. **Jeanne garde une copie du budget, et la page des données ne le dit pas.** Quand on écrit « c'est saisi », elle écrit un relevé YNAB par plan dans le dossier privé (`month`, « When the user says the budget is entered »).
-3. **Jeanne peut retirer une étoile jaune** d'une lettre d'information, d'une notification ou d'un reçu (`mail`, « Two channels »). Aucune page ne le dit. Aucune ne dit non plus que cette étoile corrige son classement.
+2. **Jeanne garde une copie du budget.** La page des données ne le disait pas. Corrigé.
+3. **Jeanne peut retirer une étoile jaune** d'une lettre d'information, d'une notification ou d'un reçu (`mail`, « Two channels »). La page des données le dit maintenant. Aucune page ne dit encore que cette étoile corrige son classement.
 4. **Les sept états d'une action ne sont décrits nulle part.** Le lecteur les choisit dans la feuille, mais ne sait pas ce que « fait » ou « classé » déclenchent.
 5. **« Modes et garde-fou » mélange deux types.** C'est une référence de plus de 700 mots, avec un mode d'emploi au milieu. Cinq pages du site y envoient le lecteur pour bloquer des outils.
 6. **Trois comportements fréquents sont tus.** Jeanne crée un rendez-vous trouvé dans un courriel. Elle demande « était-ce vous ? » devant un avis de connexion. Elle propose de clore une action, preuve à l'appui.
@@ -172,7 +172,7 @@ Au quotidien
   - Suivre une affaire
   + Confier ses papiers à Jeanne
   - Faire sa revue de la semaine
-  ~ Suivre les mois et un budget
+  - Suivre les mois et un budget
   - Faire le Grand Tri
   - Faire le Grand Tri avec une feuille
 La mettre au parfum
@@ -190,7 +190,7 @@ Comprendre
   - Les rituels de Jeanne
 Référence
   ~ Feuilles du classeur
-  ~ Ce que Jeanne lit, change et garde
+  - Ce que Jeanne lit, change et garde
   ~ Modes et garde-fou
   - Réglages
 Sur GitHub
@@ -286,12 +286,9 @@ Les corrections suivantes ajoutent ou changent quelques phrases. Le type, l'adre
 
 | Page | Type | Correction | Priority |
 | --- | --- | --- | --- |
-| `docs/reference/donnees.md` | reference | La copie du relevé YNAB, et l'étoile jaune que Jeanne peut retirer | Required |
 | `docs/reference/classeur.md` | reference | Un tableau des sept états : ce que chacun veut dire, et ce que Jeanne en fait | Required |
 | `docs/guides/traiter-ses-courriels.md` | how-to | L'étoile jaune pour la corriger, un rendez-vous trouvé, un avis de connexion | Required |
-| `docs/guides/mois-et-budget.md` | how-to | Une phrase sur la copie du relevé YNAB | Required |
 | `docs/guides/repondre-et-corriger.md` | how-to | Les propositions de clôture, et leur preuve | Recommended |
-| `docs/guides/laisser-jeanne-agir.md` | how-to | Avant le premier « ok », on peut voir la liste et en retirer des lignes | Recommended |
 | `README.md` | hors type | Retirer la mention du glossaire | Optional |
 
 Ces pages ne reçoivent que des liens :
@@ -325,6 +322,8 @@ Statut : Existing. Leur type est celui de leur dossier.
 | Choisir ses comptes Google | Dire ce que Jeanne fait de chaque compte | Recommended |
 | Gérer plusieurs configurations | Séparer deux vies | Optional |
 | Débloquer Jeanne quand elle s'arrête | Corriger ce qui l'a arrêtée | Recommended |
+| Suivre les mois et un budget | Boucler un mois, et le comparer à un budget | Recommended |
+| Ce que Jeanne lit, change et garde | Tout dire sur les données | Required |
 | Débrancher Jeanne | Faire une pause, ou arrêter | Required |
 | Affaires, actions et papiers | Relier les notions | Recommended |
 | Les rituels de Jeanne | Dire pourquoi trois moments reviennent | Recommended |
@@ -356,7 +355,6 @@ Avant d'écrire, lisez `.claude/brand-voice-guidelines.md` et les exemples de l'
 
 #### Tâche 3 : la référence
 
-- [ ] `donnees.md` : ajoutez les relevés YNAB au dossier privé, et l'étoile jaune au moment où Jeanne agit.
 - [ ] `classeur.md` : ajoutez le tableau des états, d'après `board` et `references/actions.md`. Prenez les noms de `reglages.md`.
 
 #### Tâche 4 : les guides

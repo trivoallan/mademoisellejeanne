@@ -33,7 +33,7 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` dit `observer` : 
 
 ## 4. Lisez votre premier topo
 
-Jeanne dit ce qu'elle lit pour un topo. [Une seule fois](../reference/donnees.md#ce-quelle-regarde-une-seule-fois), elle propose aussi de regarder douze mois de courriels et de rendez-vous, et les noms des fichiers de tout votre Drive. Vous pouvez refuser cette partie.
+Jeanne dit ce qu'elle lit pour un topo. [Une seule fois](../reference/donnees.md#ce-quelle-regarde-une-seule-fois), elle propose aussi de regarder douze mois de courriels et de rendez-vous, et les noms des fichiers de tout votre Drive. Elle ouvre aussi quelques courriels envoyés. Vous pouvez refuser cette partie.
 
 Répondez « ok ». Le topo ressemble à ceci :
 

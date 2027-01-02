@@ -36,7 +36,7 @@ Tant qu'elle observe, elle choisit dans son dernier compte rendu.
 2. Pour écarter une action, choisissez l'état « classé ». Ne supprimez pas la ligne : Jeanne pourrait reproposer l'action.
 3. Corrigez les autres cases si besoin. Écrivez les dates comme `2030-01-07`.
 
-La colonne « Notes » est à vous : Jeanne la lit et n'y écrit jamais.
+La colonne « Notes » est à vous : Jeanne la lit et n'y écrit pas.
 
 Jeanne relève vos changements au prochain topo. Rien ne vous prévient d'une échéance entre deux topos.
 
@@ -60,4 +60,4 @@ Si d'autres voient le board, ils voient aussi ce que Jeanne y écrit.
 2. Demandez « déménage mes actions de Trello vers le classeur ».
 3. Vérifiez la comparaison que Jeanne affiche.
 
-Elle recopie les cartes ouvertes et laisse vos boards tels quels.
+Elle recopie les cartes ouvertes, avec vos commentaires dans la colonne « Notes », et laisse vos boards tels quels.

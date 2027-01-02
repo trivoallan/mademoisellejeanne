@@ -7,7 +7,7 @@ Le mode se règle à la ligne `mode` du classeur. Il dit à Jeanne ce qu'elle pe
 | Mode | Ce que Jeanne peut changer |
 | --- | --- |
 | `setup` | Créer ce que demande l'installation, et rien d'autre. Ce mode prend fin avec elle |
-| `observer` | Écrire des comptes rendus dans le dossier privé, et les thèmes dans le classeur |
+| `observer` | Écrire des comptes rendus et vos réponses dans le dossier privé, et les thèmes dans le classeur. Pendant un Grand Tri, poser ses deux labels |
 | `agir` | Faire les changements que décrivent les skills |
 
 Seul l'utilisateur écrit `agir`. Le mode est relu à chaque ouverture. Là où le garde-fou ne tourne pas, ces limites sont de simples consignes.
@@ -25,7 +25,7 @@ C'est un programme du plugin. Il juge chaque appel de Jeanne à un connecteur av
 - de modifier YNAB ;
 - d'écrire `agir` à votre place.
 
-Tant que Jeanne observe, il refuse aussi tout autre changement. Restent permis l'installation, les comptes rendus, les thèmes et les étiquettes du grand tri.
+Tant que Jeanne observe, il refuse aussi tout autre changement. Restent permis l'installation, les comptes rendus, vos réponses, les thèmes et les labels du Grand Tri.
 
 ### Où il tourne
 
@@ -49,7 +49,7 @@ Il ne s'active que dans les conversations où Jeanne travaille.
 
 Là où le garde-fou tourne, vous n'avez rien à bloquer.
 
-Ailleurs, rien n'est à bloquer pour accueillir Jeanne, faire un grand tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
+Ailleurs, rien n'est à bloquer pour accueillir Jeanne, faire un Grand Tri ou un topo d'observation. Claude demande [votre accord avant chaque action](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors), sauf en mode Auto ou pour un outil réglé sur « Toujours autoriser ».
 
 Le blocage est conseillé avant de laisser Jeanne agir, et nécessaire pour qu'un topo programmé agisse. Ouvrez [les connecteurs de Claude](https://claude.ai/customize/connectors), choisissez un connecteur, puis bloquez ces outils dans ses permissions. Claude peut les afficher sous un nom plus clair.
 

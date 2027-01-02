@@ -10,7 +10,7 @@ Jeanne travaille dans le compte principal, celui du classeur. Les autres restent
 | --- | --- |
 | `read` | Elle lit le compte, sans rien y changer |
 | `sort` | Elle le trie comme le principal |
-| `ignore` | Elle n'y lit rien |
+| `ignore` | Elle n'y lit rien, sauf le titre de ses propres classeurs |
 
 Pendant l'installation, Jeanne pose la question pour chaque compte. Dans le doute, prenez `read`.
 
