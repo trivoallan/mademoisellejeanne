@@ -40,7 +40,7 @@
 }
 [data-has-hero] .sl-markdown-content {
   max-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
-  margin: 1.25rem auto 0;
+  margin: 1rem auto 0;
   padding-inline: var(--sl-content-pad-x);
 }
 
@@ -49,7 +49,7 @@
    Library of Congress, fsac.1a35326, cropped. */
 [data-has-hero] .hero {
   grid-template-columns: 100%;
-  padding: 17.5rem 1.25rem 1.75rem;
+  padding: 17.5rem 1.25rem 1.5rem;
   background:
     linear-gradient(180deg, transparent 11rem, var(--accueil-night) 17rem),
     url('./accueil/levres.jpg') calc(50vw - 30.5rem) -3.5rem / 43.75rem auto no-repeat,
@@ -110,21 +110,21 @@
 /* Each title has its own line, as the name has at the top. What follows it fits
    one line too. */
 [data-has-hero] .sl-link-card .title {
-  font: italic 400 1.5rem / 1.2 var(--jeanne-letters);
+  font: italic 400 1.5rem / 2rem var(--jeanne-letters);
 }
 [data-has-hero] .sl-link-card .title small {
   display: block;
-  margin-top: 0.125rem;
-  font: 600 var(--sl-text-base) / 1.5 var(--__sl-font);
+  font: 600 var(--sl-text-base) / 1.5rem var(--__sl-font);
 }
 /* Every description fits two lines. */
 [data-has-hero] .sl-link-card .description {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
 }
 /* It would only hold links to other pages, which the text already gives. */
 [data-has-hero] main footer {
   display: none;
 }
 [data-has-hero] .sl-markdown-content > * + * {
-  margin-top: 1.125rem;
+  margin-top: 1rem;
 }
