@@ -24,6 +24,10 @@ Ses questions viennent [sur des cartes ou dans une liste](../guides/repondre-et-
 
 Avec un abonnement Claude, le topo peut [se lancer à heure fixe](../guides/programmer-un-topo.md). Entre deux topos, rien ne vous prévient.
 
+> **Vous :** « Fais-moi un topo chaque soir à 22 heures, avant que je sorte. »
+>
+> **Jeanne :** « Chaque soir à 22 heures, c'est possible. Je crée la tâche ? »
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

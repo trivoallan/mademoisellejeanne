@@ -24,6 +24,8 @@ Corrigez-la en une phrase. Pour la suite, elle propose [une règle](../guides/re
 
 Un réglage faux, un dossier privé partagé par erreur : elle s'arrête, et [dit pourquoi](../guides/debloquer-jeanne.md).
 
+> **Jeanne :** « Votre dossier privé est partagé avec le gardien de Montparnasse. Je n'ai rien changé. Retirez-lui l'accès, puis redemandez-moi un topo. »
+
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

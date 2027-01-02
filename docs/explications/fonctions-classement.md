@@ -18,6 +18,10 @@ Elle note les papiers attendus qui ne sont pas encore là, et qui les a.
 
 Un montant, une date, une décision : elle les écrit dans un journal, avec leur source. Ils servent encore [quand l'affaire est finie](comment-jeanne-travaille.md).
 
+> **Vous :** « Combien ai-je payé la pendule ? »
+>
+> **Jeanne :** « 180 €, le 4 février, à une vente après décès. Le bordereau précise qu'elle marchait encore. »
+
 ## Boucler le mois
 
 Au début du mois, elle vérifie que [loyer, salaire et abonnements](../guides/mois-et-budget.md) sont bien passés, et signale les écarts. Elle peut comparer avec votre budget, dans YNAB ou Google Sheets.
