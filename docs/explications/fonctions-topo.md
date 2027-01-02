@@ -4,7 +4,7 @@ Pour vous faire un topo, Jeanne parcourt vos courriels, vos rendez-vous, vos act
 
 ## Le demander quand vous voulez
 
-Une phrase suffit. Jeanne reprend tout [depuis la dernière fois](comment-jeanne-travaille.md), même après trois semaines.
+Jeanne reprend tout [depuis la dernière fois](comment-jeanne-travaille.md), même après trois semaines.
 
 > **Vous :** « Fais-moi un topo. »
 

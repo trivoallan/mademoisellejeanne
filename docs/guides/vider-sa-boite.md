@@ -2,7 +2,7 @@
 
 Votre boîte de réception contient des milliers de courriels ? Jeanne repère les expéditeurs qui la remplissent. Vous décidez pour chacun. C'est le **grand tri**.
 
-Vous pouvez commencer par là : il marche sans installation, et même si Jeanne en est encore à observer.
+Il marche sans installation, et même si Jeanne en est encore à observer.
 
 > [!NOTE]
 > Le grand tri est tout neuf : les premières séances ont marché dans Claude et dans Antigravity, mais personne n'a encore vidé une boîte entière.
