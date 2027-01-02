@@ -1,6 +1,6 @@
 # Suivi des issues : GitHub
 
-Les issues et les specs de ce dépôt sont des issues GitHub, comme le fixe l'[ADR-0014, suivi du travail](../adr/ontrack-engineering/ADR-0014-work-tracking.md).
+Les issues et les specs de ce dépôt sont des issues GitHub, comme le fixe l'[ADR-0023, suivre le travail](../adr/local/ADR-0023-suivre-le-travail-sans-ligne-obligatoire.md).
 
 ## Commandes
 

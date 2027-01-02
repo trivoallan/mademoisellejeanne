@@ -51,7 +51,7 @@ Après un changement de l'accueil ou du grand tri, [jouez les scènes du lab](do
 ## Ouvrir la pull request
 
 - Écrivez en français la documentation, les commits et la pull request. Gardez l'anglais pour les skills et le code.
-- Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(courriel): garder les courriels sans date`. Il devient le message du commit.
+- Donnez à la pull request un titre [Conventional Commits](https://www.conventionalcommits.org/fr/), comme `fix(mail): garder les courriels sans date`. Il devient le message du commit.
 - Prenez le scope, facultatif, dans la liste de `commitlint.config.mjs`.
 
 Les contrôles `check`, `scan` et CodeQL doivent passer avant la fusion. Le travail se suit dans les [issues](https://github.com/trivoallan/mademoisellejeanne/issues).
