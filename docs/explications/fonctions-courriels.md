@@ -1,20 +1,20 @@
 # Trier vos courriels
 
-Jeanne fait ressortir ce qui attend une réponse, et vous aide à désencombrer votre boîte.
+Jeanne fait ressortir ce qui attend une réponse, et vous aide à vider une boîte pleine.
 
 ## Trier ce qui arrive
 
-À chaque topo, elle lit les nouveaux courriels, leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
+À chaque topo, elle lit [les nouveaux courriels](../guides/traiter-ses-courriels.md), leur met un label et archive ce qui n'attend rien de vous. Elle ne le fait pour de bon que si [vous la laissez agir](../guides/laisser-jeanne-agir.md).
 
 > **Jeanne :** « Le voisin du dessous demande d'où vient le parfum dans l'escalier. Les 41 publicités sont archivées. »
 
-## Désencombrer votre boîte
+## Vider une boîte pleine
 
-Elle repère les expéditeurs qui remplissent la boîte, et [vous décidez pour chacun](../guides/vider-sa-boite.md). Cela marche sans installation complète.
+C'est [le grand tri](../guides/vider-sa-boite.md) : elle repère les expéditeurs qui remplissent la boîte, et vous décidez pour chacun. Il marche sans installation complète.
 
 > **Vous :** « Archive 1 et 3, garde 2. »
 
-Pour des milliers de courriels, [le Grand Tri](../guides/vider-une-tres-grosse-boite.md) passe par une feuille de calcul. Elle les compte par expéditeur. Vous cochez, elle archive.
+Pour des milliers de courriels, [une feuille de calcul](../guides/vider-une-tres-grosse-boite.md) les compte par expéditeur. Vous cochez, elle archive.
 
 ## Recevoir moins de publicités
 

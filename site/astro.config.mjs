@@ -21,6 +21,7 @@ const DAILY = guides(
   'que-dire-a-jeanne',
   'programmer-un-topo',
   'repondre-et-corriger',
+  'traiter-ses-courriels',
   'gerer-ses-actions',
   'suivre-une-affaire',
   'faire-sa-revue',

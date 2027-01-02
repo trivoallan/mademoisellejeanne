@@ -30,11 +30,11 @@ Au premier topo, pour trouver vos thèmes, elle voit sans rien ouvrir :
 
 Elle ouvre aussi quelques courriels envoyés ces 12 derniers mois, pour trouver une affaire restée sans réponse. Vous pouvez refuser ces deux recherches.
 
-## Quand vous désencombrez votre boîte
+## Pendant un grand tri
 
 Elle lit l'expéditeur, l'objet, la date et les premiers mots de courriels de votre boîte de réception, sans les ouvrir. Elle crée deux labels, et en pose un sur les expéditeurs que vous gardez. Dans Claude, c'est vous qui archivez. Dans Antigravity, elle archive les paquets que vous nommez.
 
-Pour le Grand Tri, [une feuille à copier](../guides/vider-une-tres-grosse-boite.md) compte, archive et met à la corbeille à votre demande. Elle garde les adresses des expéditeurs et quelques objets, dans votre compte Google. Jeanne lit cette feuille et y écrit ses conseils.
+Pour une très grosse boîte, [une feuille à copier](../guides/vider-une-tres-grosse-boite.md) compte, archive et met à la corbeille à votre demande. Elle garde les adresses des expéditeurs et quelques objets, dans votre compte Google. Jeanne lit cette feuille et y écrit ses conseils.
 
 ## Ce qu'elle change
 

@@ -23,6 +23,8 @@ Répondez de la même façon. Jeanne garde vos réponses dans le dossier privé,
 
 Dites-le : « ce courriel n'est pas une publicité », « cette action est déjà faite ». Jeanne corrige, et vous dit ce qu'elle a changé.
 
+Un courriel archivé à tort peut [revenir dans la boîte](traiter-ses-courriels.md#retrouver-un-courriel-archivé).
+
 Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 ## Changer ses habitudes
@@ -33,16 +35,7 @@ Une erreur dans le journal ne s'efface pas : elle reçoit une correction datée.
 
 Pour la changer, demandez-le à Jeanne. Vous pouvez aussi corriger le document vous-même, dans le dossier des règles.
 
-> [!TIP]
-> Pour un type de courriel qui ne vous intéresse pas, une phrase suffit. Jeanne l'inscrit dans le journal et n'en parle plus.
-
 Aucune règle ne peut l'autoriser à envoyer, partager ou supprimer.
-
-## Retrouver un courriel archivé
-
-Cherchez-le dans Gmail, sous « Tous les messages ». Pour qu'il revienne, remettez-le dans la boîte de réception, puis dites à Jeanne pourquoi elle s'est trompée.
-
-> **Jeanne :** « J'avais pris la loterie pour une publicité. Votre billet a gagné un million. Il était dans le secrétaire volé mardi. Je remets le courriel dans la boîte. »
 
 ## Vérifier le changement
 

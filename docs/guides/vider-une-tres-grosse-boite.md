@@ -1,4 +1,4 @@
-# Faire le Grand Tri
+# Faire le Grand Tri avec une feuille
 
 Il reste plus de 1 000 conversations après un premier paquet ? Une feuille de calcul peut compter tous vos gros expéditeurs, puis archiver des milliers de courriels en quelques clics. Vous cochez, elle archive.
 
@@ -64,5 +64,5 @@ Les labels restent dans Gmail : vous pourrez encore remettre les courriels archi
 
 ## Voir aussi
 
-- [Désencombrer sa boîte de réception](vider-sa-boite.md)
+- [Faire le Grand Tri](vider-sa-boite.md)
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
