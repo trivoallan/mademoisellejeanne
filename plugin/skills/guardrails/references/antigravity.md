@@ -1,6 +1,6 @@
 # In Antigravity
 
-You are in Google Antigravity when Gmail, the calendar, Drive, Docs and Sheets are commands of the shell, and not tools. Nobody has run a whole pass there yet, on 1 January 2027.
+You are in Google Antigravity when Gmail, the calendar, Drive, Docs and Sheets are commands of the shell, and not tools. One whole pass has run there, a dry run, on 1 January 2027.
 
 Everything in the skills holds, with these differences:
 

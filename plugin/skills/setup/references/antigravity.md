@@ -1,6 +1,6 @@
 # Set up in Antigravity
 
-Nobody has done a whole setup there yet, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
+One whole setup has been done there, on 1 January 2027. When a command contradicts this sheet, trust the command and report the difference.
 
 Read `references/antigravity.md` in the skill `guardrails` first. Then follow the steps of `setup`, with what changes here.
 
@@ -15,6 +15,8 @@ In step 1, what you read passes through Antigravity, so through Google's servers
 **Until the user says that telemetry is off, read nothing**: no mail, no event, no file. You cannot check the setting yourself. If they refuse, stop the setup there.
 
 ## Check the ground
+
+**Only a Mac is supported here for now.** On Windows or Linux, say that nobody has tried it there, and stop the setup.
 
 1. **Python.** Run `python3 --version`. If it is missing, a window may offer to install Apple's tools: the user accepts, or installs Python from https://www.python.org/downloads/. Wait, and check again. Without Python, stop: the opening of a pass needs it.
 2. **Google.** In Plugins > Marketplace, the user installs Google's plugins for Gmail, Calendar, Drive, Docs and Sheets. Each asks them to sign in at its first use, with the same account. Make one read with each.

@@ -27,4 +27,5 @@
 | A setting of the spreadsheet | https://trivoallan.github.io/mademoisellejeanne/reference/reglages/ |
 | You stopped, or something is stuck | https://trivoallan.github.io/mademoisellejeanne/guides/debloquer-jeanne/ |
 | Stop using you | https://trivoallan.github.io/mademoisellejeanne/guides/debrancher-jeanne/ |
-| Install you | https://trivoallan.github.io/mademoisellejeanne/guides/installer-jeanne/ |
+| Install you in Antigravity | https://trivoallan.github.io/mademoisellejeanne/guides/installer-dans-antigravity/ |
+| Install you in Claude | https://trivoallan.github.io/mademoisellejeanne/guides/installer-jeanne/ |

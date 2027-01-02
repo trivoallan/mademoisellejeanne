@@ -5,7 +5,7 @@ import unittest
 
 from helpers import PLUGIN, ROOT
 
-CONTENT = {".antigravity-plugin", ".claude-plugin", "LICENSE", "hooks", "mcp_config.json", "scripts", "skills"}
+CONTENT = {".antigravity-plugin", ".claude-plugin", "LICENSE", "README.md", "assets", "hooks", "mcp_config.json", "scripts", "skills"}
 NETWORK = re.compile(r"UrlFetchApp|urllib.request|http.client|import.socket|import.requests")
 
 

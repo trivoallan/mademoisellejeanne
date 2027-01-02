@@ -1,6 +1,6 @@
 # Jeanne s'installe
 
-Ce guide installe Jeanne dans Claude. Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
+Ce guide installe Jeanne dans Claude. Pour Gemini, suivez [Jeanne s'installe dans Antigravity](installer-dans-antigravity.md). Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 
 ## Ce qu'il vous faut
 

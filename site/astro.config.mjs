@@ -40,7 +40,7 @@ const ADAPT = guides(
 const START = [
   { slug: 'explications/ce-que-jeanne-sait-faire' },
   { slug: 'explications/avant-d-installer' },
-  ...guides('installer-jeanne'),
+  ...guides('installer-jeanne', 'installer-dans-antigravity'),
   ...menuOf('tutoriel'),
   ...guides('laisser-jeanne-agir'),
 ];

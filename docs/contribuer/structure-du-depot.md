@@ -22,6 +22,7 @@
 | `.claude-plugin/` | Fiche du plugin | Oui |
 | `.antigravity-plugin/` | Fiche du plugin pour Antigravity | Non |
 | `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Non |
+| `assets/`, `README.md` | Le logo et la présentation que demande la place de marché d'Antigravity | Non |
 | `skills/` | La méthode, en anglais | Oui |
 | `hooks/` | La déclaration du garde-fou | Oui |
 | `scripts/` | Le garde-fou et les scripts partagés | Oui |

@@ -39,6 +39,8 @@ Il vous faut un compte Claude et un compte Google. Claude demande d'avoir 18 ans
 
 Le guide [« Jeanne s'installe »](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-jeanne.md) détaille ces étapes, l'ajout dans Claude Code et les mises à jour.
 
+Jeanne s'installe aussi [dans Antigravity](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/installer-dans-antigravity.md), l'outil de Google qui fait travailler Gemini. Elle y est moins éprouvée, et seul le Mac a été essayé.
+
 ## Laisser Jeanne agir
 
 Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle ferait, sans rien changer. Vous seul décidez de la laisser agir, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).

@@ -2,8 +2,9 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "mademoisellejeanne",
   "displayName": "Mademoiselle Jeanne",
-  "description": "Assistante personnelle expérimentale : elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Elle travaille dans Gmail, Google Agenda, Google Drive, Docs et Sheets, avec Trello en option.",
+  "description": "Assistante personnelle expérimentale : elle trie vos courriels, suit vos affaires en cours et classe vos papiers dans votre Google Drive.",
   "version": "0.16.0",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "Tristan Rivoallan"
   },
@@ -14,5 +15,6 @@
     "Bonjour Jeanne",
     "Fais-moi un topo",
     "J'ai un quart d'heure, que faire ?"
-  ]
+  ],
+  "keywords": ["assistant", "gmail", "google-drive", "gtd", "francais"]
 }

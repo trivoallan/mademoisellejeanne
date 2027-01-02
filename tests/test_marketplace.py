@@ -23,9 +23,12 @@ class Marketplace(unittest.TestCase):
             "source": "url", "url": "https://github.com/trivoallan/mademoisellejeanne.git", "ref": "v0.16.0"})
 
     def test_describes_one_plugin_to_claude_and_antigravity(self):
-        """One plugin and one version for both: the second manifest only adds fields."""
+        """One plugin and one version for both. The second manifest adds fields, and a description as short as Google advises."""
         claude, antigravity = read("plugin/.claude-plugin/plugin.json"), read("plugin/.antigravity-plugin/plugin.json")
-        self.assertEqual(claude, {key: antigravity.get(key) for key in claude})
+        shared = claude.keys() - {"description"}
+        self.assertEqual({key: claude[key] for key in shared}, {key: antigravity.get(key) for key in shared})
+        self.assertTrue(120 <= len(antigravity["description"]) <= 160)
+        self.assertTrue((ROOT / "plugin" / antigravity["logo"]).is_file())
 
     def test_release_please_moves_the_version_but_not_the_tag(self):
         files = read("release-please-config.json")["packages"]["."]["extra-files"]

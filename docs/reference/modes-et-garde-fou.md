@@ -74,7 +74,7 @@ regex:gdocs mutate (share|delete-doc)
 regex:gsheets mutate (share|delete|clear)
 ```
 
-Elles valent pour toutes vos conversations Antigravity. Un topo d'observation y a abouti. Jeanne n'y a encore jamais agi.
+Elles valent pour toutes vos conversations Antigravity. Un topo d'observation y a abouti. Jeanne n'y a encore jamais agi. Seul [le Mac](../guides/installer-dans-antigravity.md) a été essayé.
 
 ## Si un outil reste ouvert quand Jeanne agit
 
