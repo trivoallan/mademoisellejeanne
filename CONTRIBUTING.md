@@ -43,6 +43,7 @@ Jeanne ne fait que ce que les skills décrivent, et le garde-fou ne tourne pas p
 ```bash
 mise run check
 claude plugin validate .
+claude plugin validate plugin
 ```
 
 La première commande lance les tests, les règles d'écriture et les conventions. Une forme à éviter du glossaire bloque. Une longueur dépassée avertit seulement.

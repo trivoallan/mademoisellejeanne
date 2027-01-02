@@ -43,7 +43,7 @@ Le zip porte une preuve d'origine. Après l'avoir téléchargé, vérifiez-la :
 gh attestation verify mademoisellejeanne-X.Y.Z.zip -R trivoallan/mademoisellejeanne
 ```
 
-Pour l'instant, la marketplace reste sur la 0.16.0, la dernière version qui s'installe depuis la racine du dépôt. Le ticket [Faire installer ce seul dossier par la marketplace](https://github.com/trivoallan/mademoisellejeanne/issues/246) la fera avancer.
+Pour l'instant, la marketplace reste sur la 0.16.0, la dernière version qui s'installe depuis la racine du dépôt. Le ticket [Faire installer ce seul dossier par la marketplace](https://github.com/trivoallan/mademoisellejeanne/issues/246) la fera avancer. Traitez-le juste après la prochaine publication : d'ici là, le README annoncera une version que la marketplace ne propose pas.
 
 ## Réparer un texte oublié
 
