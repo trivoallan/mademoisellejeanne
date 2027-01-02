@@ -2,7 +2,7 @@
 
 Jeanne relie ce qui vous arrive à ce que vous avez à faire. Au centre, il y a l'affaire : ce qu'elle suit d'un début à une fin.
 
-![Un thème regroupe des affaires. Un courriel ou un rendez-vous fait bouger une affaire. L'affaire demande des actions, et des papiers s'y rattachent. Un courriel peut apporter un papier. Courriels, papiers et actions terminées laissent des faits. Exemple : dans le thème Maison, l'affaire est le devis du serrurier. Son courriel apporte le devis en PDF. L'action est de lui répondre. Le fait est le prix, 400 euros.](affaires-actions-papiers.svg)
+![Un thème regroupe des affaires. Un courriel ou un rendez-vous fait bouger une affaire. L'affaire demande des actions, et des papiers s'y rattachent. Un courriel peut apporter un papier. Courriels, papiers et actions terminées laissent des faits. Dans l'exemple, l'affaire est le devis du serrurier.](affaires-actions-papiers.svg)
 
 ## Ce qui porte un nom
 
@@ -30,7 +30,7 @@ Quand une action se termine, Jeanne demande donc ce qu'elle a établi, sauf si e
 
 ## Un thème classe, une affaire avance
 
-[Le thème](../guides/classer-par-theme.md) donne son dossier à un papier et son étiquette à une action. Il regroupe aussi les lignes du topo. Ce qui n'entre dans aucun thème reste sans thème.
+[Le thème](../guides/classer-par-theme.md) donne son dossier à un papier et son étiquette à une action. Il regroupe aussi les lignes du topo.
 
 ## Un flux ne se termine pas
 
