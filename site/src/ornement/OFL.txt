@@ -1,4 +1,4 @@
-Copyright 2025 The Libertinus Serif Project Authors (https://github.com/googlefonts/libertinus)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/symbols)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 
