@@ -1,6 +1,6 @@
 # Suivre les mois et un budget
 
-Au premier point d'un nouveau mois, Jeanne boucle le précédent. Elle réclame les papiers attendus, signale les écarts de montant et liste les échéances à venir. Le budget est facultatif.
+Au premier topo d'un nouveau mois, Jeanne boucle le précédent. Elle réclame les papiers attendus, signale les écarts de montant et liste les échéances à venir. Le budget est facultatif.
 
 ## Accepter la liste de ce qui revient
 

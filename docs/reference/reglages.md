@@ -64,7 +64,7 @@ Il faut l'une des deux premières lignes, jamais les deux. Avec `tabs.actions`, 
 | --- | --- | --- |
 | `tabs.index` | Index des papiers | Oui |
 | `tabs.wanted` | Papiers manquants | Oui |
-| `tabs.passes` | Points | Oui |
+| `tabs.passes` | Topos | Oui |
 | `tabs.closures` | Clôtures proposées | Oui |
 | `tabs.flows` | Flux | Non |
 | `tabs.months` | Mois | Non |

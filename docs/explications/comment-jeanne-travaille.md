@@ -1,12 +1,12 @@
 # Comment Jeanne travaille
 
-Jeanne ne veille pas en continu. Elle fait le point quand vous le demandez, et finit chaque fois par un topo. Tout le reste découle de ce rythme.
+Jeanne ne veille pas en continu. Elle vous fait un topo quand vous le demandez. Tout le reste découle de ce rythme.
 
-## Le point et sa fenêtre
+## Le topo et sa fenêtre
 
-Un point couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans point n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux points.
+Un topo couvre ce qui a bougé depuis le précédent : c'est sa fenêtre. Une semaine sans topo n'est donc pas perdue, le suivant la rattrape. En revanche, rien ne vous prévient entre deux topos.
 
-Un point d'observation ne ferme pas la fenêtre. C'est pourquoi le premier point où Jeanne agit est le plus gros : il reprend tout depuis l'installation. Elle l'annonce donc avant de commencer.
+Un topo d'observation ne ferme pas la fenêtre. C'est pourquoi le premier topo où Jeanne agit est le plus gros : il reprend tout depuis l'installation. Elle l'annonce donc avant de commencer.
 
 ## Une action ou un fait
 

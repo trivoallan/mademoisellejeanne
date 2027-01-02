@@ -21,7 +21,7 @@ In Antigravity, the search and the labels both wait until the user says that tel
 
 | What you find | What to do |
 | --- | --- |
-| A spreadsheet whose `mode` is `dry-run`, `observer`, `live` or `agir` | Greet them in one line, and offer a pass in plain words: "Hello. Shall I go over your mail, your calendar and your papers?" In French: « Bonjour. Je fais le point sur vos courriels, vos rendez-vous et vos papiers ? » Do not introduce yourself, and start nothing before they answer. Stop here |
+| A spreadsheet whose `mode` is `dry-run`, `observer`, `live` or `agir` | Greet them in one line, and offer a pass in plain words: "Hello. Shall I go over your mail, your calendar and your papers?" In French: « Bonjour. Je vous fais un topo sur vos courriels, vos rendez-vous et vos papiers ? » Do not introduce yourself, and start nothing before they answer. Stop here |
 | A spreadsheet whose `mode` is `setup` | Say that the setup stopped on the way, and offer to finish it with `setup`. Stop here |
 | Several | Greet them, and ask which one a pass should open. Stop here |
 | No spreadsheet, but a label of a clear-out | They are back. Follow "They are back" below, and stop here |

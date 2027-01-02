@@ -7,7 +7,7 @@ Une affaire a un début et une fin : un devis, un remboursement, une inscription
 Dites « surveille le remboursement du dentiste ». Donnez un nom ou une date si vous en avez un.
 
 - Quand elle agit, Jeanne crée une action, ou retrouve celle qui existe.
-- Tant qu'elle observe, elle le note dans ses comptes rendus. L'action viendra au premier point où elle agit.
+- Tant qu'elle observe, elle le note dans ses comptes rendus. L'action viendra au premier topo où elle agit.
 
 Si l'affaire est sensible et que d'autres voient vos actions, elle vous propose un titre plus neutre.
 
@@ -26,7 +26,7 @@ Demandez « où en est le devis ? ». Jeanne cherche dans vos actions, votre age
 
 ## Chercher ce que vous avez oublié
 
-Demandez « qu'est-ce que j'ai oublié ? ». À chaque point, Jeanne regarde aussi vos envois récents restés sans réponse écrite.
+Demandez « qu'est-ce que j'ai oublié ? ». À chaque topo, Jeanne regarde aussi vos envois récents restés sans réponse écrite.
 
 ## Relancer quelqu'un
 

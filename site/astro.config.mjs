@@ -13,13 +13,13 @@ const FEATURES = [
   'fonctions-suivi',
   'fonctions-courriels',
   'fonctions-classement',
-  'fonctions-point',
+  'fonctions-topo',
   'fonctions-controle',
   'fonctions-adaptation',
 ].map((name) => ({ slug: `explications/${name}` }));
 const DAILY = guides(
   'que-dire-a-jeanne',
-  'programmer-un-point',
+  'programmer-un-topo',
   'repondre-et-corriger',
   'gerer-ses-actions',
   'suivre-une-affaire',
@@ -55,7 +55,9 @@ export default defineConfig({
   base,
   // Pages that changed names: their old addresses still lead somewhere.
   redirects: {
-    '/guides/programmer-un-passage': `${base}guides/programmer-un-point/`,
+    '/guides/programmer-un-passage': `${base}guides/programmer-un-topo/`,
+    '/guides/programmer-un-point': `${base}guides/programmer-un-topo/`,
+    '/explications/fonctions-point': `${base}explications/fonctions-topo/`,
     '/guides/debloquer-un-passage': `${base}guides/debloquer-jeanne/`,
     '/guides/ranger-par-theme': `${base}guides/classer-par-theme/`,
     '/guides/suivre-un-sujet': `${base}guides/suivre-une-affaire/`,

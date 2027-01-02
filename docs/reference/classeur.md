@@ -37,11 +37,11 @@ Cette feuille ne sert qu'avec Trello. Chaque ligne porte le nom du board, son li
 
 L'état d'un papier est « classé », « rangé » dans un classeur plus ancien, « non lu », « absent », « ouvert » ou « clos ». Les deux derniers décrivent une série.
 
-## Points, clôtures et revues
+## Topos, clôtures et revues
 
 | Feuille | Colonnes |
 | --- | --- |
-| Points, ou Passages dans un classeur plus ancien | Heure de fin, en temps universel |
+| Topos (Points ou Passages dans un classeur plus ancien) | Heure de fin, en temps universel |
 | Clôtures | Date, actions proposées, actions acceptées |
 | Revues | Date, affaires montrées, affaires remises à la fois suivante |
 

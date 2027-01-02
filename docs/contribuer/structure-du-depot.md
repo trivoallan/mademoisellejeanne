@@ -25,10 +25,10 @@ Le zip contient aussi le README et la licence. Les liens du README vers `docs/` 
 | --- | --- |
 | `welcome` | Le bonjour, et la première conversation avec un nouvel utilisateur |
 | `setup` | L'entretien d'installation |
-| `pass` | Le point, de l'ouverture au topo |
+| `pass` | Le topo, du début à la fin |
 | `board` | Les actions, leurs états et la clôture |
 | `mail` | Le tri de la boîte de réception |
-| `declutter` | Le grand tri d'une boîte pleine, hors de tout point |
+| `declutter` | Le grand tri d'une boîte pleine, hors de tout topo |
 | `calendar` | Les rendez-vous |
 | `records` | Le journal et les papiers |
 | `month` | Le bouclage du mois et les échéances suivantes |

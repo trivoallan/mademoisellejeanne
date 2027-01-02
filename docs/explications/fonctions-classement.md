@@ -29,5 +29,5 @@ Elle ne classe pour de bon que si [vous la laissez agir](../guides/laisser-jeann
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)
-- [Faire le point](fonctions-point.md)
+- [Vous faire un topo](fonctions-topo.md)
 - [Accueil](../../README.md)

@@ -7,7 +7,7 @@ Vous pouvez la mettre en pause ou la retirer tout à fait. Rien ne s'efface tout
 1. Supprimez vos tâches programmées dans Claude.
 2. Pour qu'elle ne change plus rien, écrivez `observer` à la ligne `mode` du classeur.
 
-Sans point demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un point : il rattrape ce qui a bougé depuis le dernier.
+Sans topo demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un topo : il rattrape ce qui a bougé depuis le dernier.
 
 > **Jeanne :** « Votre annonce « Trouvé, grand singe roux » a une réponse. Un marin viendra ce soir. Il demande si les voisins ont parlé. »
 
@@ -45,5 +45,5 @@ Les courriels archivés restent dans « Tous les messages ». Jeanne ne les reme
 ## Voir aussi
 
 - [Ce que Jeanne lit, change et garde](../reference/donnees.md)
-- [Demander et programmer un point](programmer-un-point.md)
+- [Demander et programmer un topo](programmer-un-topo.md)
 - [Accueil](../../README.md)

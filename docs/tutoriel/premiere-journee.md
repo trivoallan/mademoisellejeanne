@@ -37,7 +37,7 @@ Ouvrez le classeur. Dans la première feuille, la ligne `mode` passe à `observe
 
 ## 4. Lisez votre premier topo
 
-Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fait un premier point d'observation. Le topo arrive dans la conversation et ressemble à ceci :
+Jeanne dit ce qu'elle lit pour un topo. Répondez « ok » : elle fait un premier topo d'observation. Il arrive dans la conversation et ressemble à ceci :
 
 > **Ce qui attend une réponse**
 > - Le 14 septembre, vous avez demandé à l'assurance un remboursement pour la maison en paille de votre frère (lien vers votre courriel). Je ne vois pas de réponse écrite. Où en est cette affaire ?
@@ -49,7 +49,7 @@ Jeanne dit ce qu'elle lit quand elle fait le point. Répondez « ok » : elle fa
 
 La première question vient d'une recherche dans 12 mois de courriels envoyés. Jeanne y cherche une affaire restée sans réponse et qui compte encore, comme un remboursement attendu. Si elle ne trouve rien de solide, elle n'en parle pas, et le topo commence par les autres questions.
 
-« J'aurais fait » est le mot important. Ouvrez Gmail : ce point n'a rien déplacé.
+« J'aurais fait » est le mot important. Ouvrez Gmail : ce topo n'a rien déplacé.
 
 ## 5. Répondez à une question
 
@@ -75,7 +75,7 @@ Jeanne répond avec la dernière trace écrite qu'elle trouve, ou dit où elle a
 
 ## Ce que vous savez faire
 
-Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais le point ».
+Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conversation neuve et écrivez « fais-moi un topo ».
 
 > [!TIP]
 > Pour y penser, mettez cette phrase en rappel dans votre agenda.
@@ -85,5 +85,5 @@ Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conv
 - [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
 - [Que dire à Jeanne ?](../guides/que-dire-a-jeanne.md), avec des phrases à copier
 - [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
-- [Demander et programmer un point](../guides/programmer-un-point.md)
+- [Demander et programmer un topo](../guides/programmer-un-topo.md)
 - [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md), et à quoi reconnaître que c'est le moment

@@ -8,10 +8,10 @@ Voici des phrases à copier dans une conversation, selon ce qui vous amène.
 ## Je veux savoir où j'en suis
 
 ```text wrap
-Fais le point.
+Fais-moi un topo.
 ```
 
-Jeanne parcourt vos courriels, vos rendez-vous, vos actions et vos papiers. Elle finit par [un topo](programmer-un-point.md).
+Jeanne parcourt vos courriels, vos rendez-vous, vos actions et vos papiers. Elle vous dit [où vous en êtes](programmer-un-topo.md).
 
 ```text wrap
 Qu'est-ce que j'ai oublié ?
@@ -43,7 +43,7 @@ Elle donne [la dernière trace écrite](suivre-une-affaire.md#demander-où-elle-
 Surveille le remboursement du dentiste.
 ```
 
-Elle [suit l'affaire](suivre-une-affaire.md) de point en point, jusqu'à sa fin.
+Elle [suit l'affaire](suivre-une-affaire.md) de topo en topo, jusqu'à sa fin.
 
 ## Je cherche un papier
 

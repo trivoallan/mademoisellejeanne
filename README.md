@@ -2,7 +2,7 @@
 
 Une assistante personnelle, dans Claude. Elle trie vos courriels, suit vos affaires en cours et classe vos papiers. Puis elle vous dit ce qui attend une réponse.
 
-Voici ce que vous recevez quand Jeanne fait le point :
+Voici ce que vous recevez quand Jeanne vous fait un topo :
 
 > **Ce qui attend une réponse**
 > - Commissariat : je ne trouve pas de réponse à votre courriel du 12 mars, sur le vol du petit secrétaire. Vous a-t-on rappelé ?
@@ -41,7 +41,7 @@ Le guide [Installer Jeanne](https://github.com/trivoallan/mademoisellejeanne/blo
 
 ## Laisser Jeanne agir
 
-Après l'installation, Jeanne observe : à chaque point, elle dit ce qu'elle ferait, sans rien changer. Vous seul décidez de la laisser agir, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
+Après l'installation, Jeanne observe : à chaque topo, elle dit ce qu'elle ferait, sans rien changer. Vous seul décidez de la laisser agir, quand ses comptes rendus vous conviennent. Suivez le guide [Laisser Jeanne agir](https://github.com/trivoallan/mademoisellejeanne/blob/main/docs/guides/laisser-jeanne-agir.md).
 
 ## Documentation
 

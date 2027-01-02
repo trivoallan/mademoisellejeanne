@@ -26,7 +26,7 @@ Pour chaque compte, [vous choisissez](../guides/comptes-google.md) : elle le lit
 
 La vôtre et celle de votre boutique, par exemple. [Chaque configuration](../guides/plusieurs-configurations.md) a ses courriels, ses papiers et ses règles.
 
-> **Vous :** « Fais le point pour la boutique. »
+> **Vous :** « Fais-moi un topo pour la boutique. »
 >
 > **Jeanne :** « Boutique. Une famille réclame sa pendule, arrêtée à 4 h 10. Rien d'autre n'attend de réponse. »
 
