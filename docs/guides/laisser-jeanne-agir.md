@@ -18,6 +18,8 @@ C'est le plus gros : il traite tout ce qui s'est accumulé depuis l'installation
 
 Avant le premier changement, elle annonce combien de courriels, d'actions, de rendez-vous et de papiers vont bouger, puis attend votre « ok ». Si vous refusez, rien ne change. Elle ne le demande qu'à ce point. Lancé par une tâche programmée, il n'attend pas : les nombres sont dans le briefing.
 
+> **Jeanne :** « 12 courriels, 3 actions et 2 papiers vont bouger, dont la facture du vitrier : un clou cassé, fenêtre du quatrième. Je commence ? »
+
 ## Revenir en arrière
 
 Écrivez `observer` au même endroit. Ce qui a déjà été fait le reste.

@@ -22,6 +22,8 @@ Une affaire a un début et une fin, comme le devis de l'opticien. Jeanne ne tien
 
 Jeanne ne voit que les traces écrites. Si l'opticien a téléphoné, elle n'en sait rien. Elle écrit donc « je ne vois pas de réponse », jamais « il n'a pas répondu ». Ses questions ne sont pas de la timidité : vous seul avez l'autre moitié de l'histoire.
 
+> **Jeanne :** « Six voisins décrivent une voix étrangère, et aucun ne cite la même langue. Je ne sais pas qui parlait. Et vous ? »
+
 Vos réponses deviennent sa mémoire. Une décision entre dans le journal, et une correction qui vaut pour la suite devient une règle locale.
 
 ## Elle commence par observer

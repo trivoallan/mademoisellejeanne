@@ -34,6 +34,8 @@ Vous pouvez commencer par là : il marche sans installation, et même si Jeanne 
 
 Votre banque, vos administrations et vos soignants ont leur propre paquet. Jeanne conseille de le garder.
 
+> **Jeanne :** « Je laisse aussi le courriel du serrurier, avec sa pièce jointe : porte et fenêtres fermées de l'intérieur, rien de forcé. »
+
 ## Arrêter les prochains courriels
 
 Archiver ne dit rien à l'expéditeur : il continuera d'écrire. Pour l'arrêter, [Gmail réunit vos abonnements](https://support.google.com/mail/answer/15621070?hl=fr&co=GENIE.Platform%3DDesktop) :

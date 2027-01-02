@@ -9,6 +9,8 @@ Vous pouvez la mettre en pause ou la retirer tout à fait. Rien ne s'efface tout
 
 Sans point demandé ni programmé, Jeanne ne fait rien. Pour reprendre, demandez un point : il rattrape ce qui a bougé depuis le dernier.
 
+> **Jeanne :** « Votre annonce « Trouvé, grand singe roux » a une réponse. Un marin viendra ce soir. Il demande si les voisins ont parlé. »
+
 ## La retirer
 
 1. Supprimez vos tâches programmées.
