@@ -1,6 +1,6 @@
 # Classer par thème
 
-Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il classe vos actions, vos papiers et les lignes du briefing. Jeanne propose, vous décidez.
+Un thème est un domaine durable de votre vie, comme la maison ou l'école. Il classe vos actions, vos papiers et les lignes du topo. Jeanne propose, vous décidez.
 
 ## Autoriser ou refuser la recherche
 
@@ -31,7 +31,7 @@ Pour fermer un thème, écrivez `closed` dans la colonne de l'état. Son dossier
 
 ## Vérifier le classement
 
-Au prochain point, le briefing regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
+Au prochain point, le topo regroupe ses lignes par thème. Si vous laissez Jeanne agir, le dossier d'un thème apparaît avec son premier papier.
 
 ## Voir aussi
 

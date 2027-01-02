@@ -1,6 +1,6 @@
 # Répondre à Jeanne et la corriger
 
-Un briefing finit souvent par des questions. Vos réponses font avancer vos affaires, et vos corrections changent la suite.
+Un topo finit souvent par des questions. Vos réponses font avancer vos affaires, et vos corrections changent la suite.
 
 ## Répondre aux questions
 

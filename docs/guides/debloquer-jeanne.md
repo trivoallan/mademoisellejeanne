@@ -44,7 +44,7 @@ Reconnectez-le dans [les connecteurs de Claude](https://claude.ai/customize/conn
 
 Un point programmé s'arrête s'il en existe plusieurs et que son texte n'en nomme aucune. Ajoutez le nom au texte de la tâche.
 
-## Le briefing dit que le point n'est pas fermé
+## Le topo dit que le point n'est pas fermé
 
 Une écriture a échoué en route. N'annulez rien et demandez un nouveau point. Il reprend la même période et retrouve ce qui est déjà fait.
 

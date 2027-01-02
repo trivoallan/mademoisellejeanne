@@ -10,7 +10,7 @@ Une phrase suffit. Jeanne reprend tout [depuis la dernière fois](comment-jeanne
 
 ## Lire l'essentiel
 
-Elle finit par un briefing : ce qui attend une réponse, puis ce qui a été fait.
+Elle finit par un topo : ce qui attend une réponse, puis ce qui a été fait.
 
 > **Jeanne :** « Trois choses vous attendent. La taxe de 143 € est à payer avant le 31. Le fleuriste demande pour qui sont les lys, cette fois. Le gardien a retrouvé votre écharpe près de la grille. »
 

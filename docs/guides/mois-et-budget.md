@@ -10,7 +10,7 @@ Si vous ignorez quand un papier doit arriver, dites-le. Jeanne n'attend alors ri
 
 ## Lire le bouclage
 
-Le briefing dit ce qui a été comparé, et ce que le mois attend encore.
+Le topo dit ce qui a été comparé, et ce que le mois attend encore.
 
 > **Jeanne :** « Le loyer d'octobre est passé. La quittance est au nom de l'ancienne locataire, comme en septembre. Est-ce normal ? »
 
@@ -42,7 +42,7 @@ Quand elle agit, Jeanne n'écrit que des montants, et seulement dans ces cases. 
 
 ## Vérifier
 
-Au bouclage suivant, le briefing cite le mois par son nom. Pour chaque case remplie, il donne l'ancienne valeur, la nouvelle et sa source.
+Au bouclage suivant, le topo cite le mois par son nom. Pour chaque case remplie, il donne l'ancienne valeur, la nouvelle et sa source.
 
 ## Arrêter ce suivi
 

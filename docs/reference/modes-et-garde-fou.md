@@ -50,7 +50,7 @@ Elles valent pour toutes vos conversations Antigravity. Jeanne n'y a encore fait
 
 | Point | Ce que fait Jeanne |
 | --- | --- |
-| Demandé par vous | Elle le signale en tête du briefing, et continue |
+| Demandé par vous | Elle le signale en tête du topo, et continue |
 | Programmé | Elle lit et le signale, mais ne change rien ce jour-là |
 
 ## Ce que le blocage n'empêche pas
