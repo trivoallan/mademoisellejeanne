@@ -83,7 +83,7 @@ Vous savez lancer Jeanne, lire un topo et lui répondre. Demain, ouvrez une conv
 ## La suite
 
 - [Comment Jeanne travaille](../explications/comment-jeanne-travaille.md), pour comprendre ce que vous venez de voir
-- [Que dire à Jeanne](../guides/que-dire-a-jeanne.md), avec des phrases à copier
+- [Que dire à Jeanne ?](../guides/que-dire-a-jeanne.md), avec des phrases à copier
 - [Répondre à Jeanne et la corriger](../guides/repondre-et-corriger.md)
 - [Demander et programmer un point](../guides/programmer-un-point.md)
 - [Laisser Jeanne agir](../guides/laisser-jeanne-agir.md), et à quoi reconnaître que c'est le moment
