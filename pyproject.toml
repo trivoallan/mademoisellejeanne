@@ -16,12 +16,12 @@ exclude-newer = "3 days"
 no-build = true
 
 [tool.coverage.run]
-source = ["scripts", "skills", "lab"]
+source = ["scripts", "plugin", "lab"]
 # The tests start the scripts as an agent does.
 patch = ["subprocess"]
 parallel = true
-# Copies of scripts/, measured there.
-omit = ["skills/*/scripts/session.py", "skills/*/scripts/settings.py", "skills/*/scripts/shared.py"]
+# Copies of plugin/scripts/, measured there.
+omit = ["plugin/skills/*/scripts/session.py", "plugin/skills/*/scripts/settings.py", "plugin/skills/*/scripts/shared.py"]
 
 [tool.coverage.report]
 # tests.coverage_target in ADR-0007.

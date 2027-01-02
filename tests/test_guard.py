@@ -9,13 +9,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
 
-from helpers import ROOT, SKILLS, opening, settings
+from helpers import PLUGIN, SKILLS, opening, settings
 from guard import RULES, TOOLS, refusal
 from open import report
 from session import Session, guarded
 from settings import MODES
 
-GUARD = ROOT / "scripts" / "guard.py"
+GUARD = PLUGIN / "scripts" / "guard.py"
 NOW = datetime(2030, 1, 7, 7, 0, tzinfo=timezone.utc)
 SID = "a-session"
 # A bare environment, plus what coverage needs to measure the subprocess.
@@ -206,14 +206,14 @@ class Hook(Home):
         self.assertEqual(done.returncode, 2)
 
     def test_the_command_runs_as_declared(self):
-        events = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        events = json.loads((PLUGIN / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
         commands = {hook["command"] for groups in events.values() for group in groups for hook in group["hooks"]}
         for groups in events.values():
             self.assertEqual({hook["onFailure"] for group in groups for hook in group["hooks"]}, {"block"})
         [command] = commands
         for path, code in ((ENV["PATH"], 2), (self.home, 0)):  # without Python, the plugin works as if it had no hook
             done = subprocess.run(["/bin/sh", "-c", command], input="not json", text=True, capture_output=True,
-                                  env={"PATH": path, "HOME": self.home, "CLAUDE_PLUGIN_ROOT": str(ROOT)})
+                                  env={"PATH": path, "HOME": self.home, "CLAUDE_PLUGIN_ROOT": str(PLUGIN)})
             self.assertEqual(done.returncode, code, done.stderr)
 
 

@@ -4,7 +4,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-RECORDS = Path(__file__).parent.parent / "skills" / "records"
+RECORDS = Path(__file__).parent.parent / "plugin" / "skills" / "records"
 SKILL = (RECORDS / "SKILL.md").read_text(encoding="utf-8")
 
 

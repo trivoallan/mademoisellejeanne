@@ -72,7 +72,7 @@ def problems(skill):
 
 
 def main(root):
-    skills = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
+    skills = sorted(p for p in (root / "plugin" / "skills").iterdir() if p.is_dir())
     found = [f"{s.name}: {p}" for s in skills for p in problems(s)]
     print("\n".join(found) or f"{len(skills)} skills follow the format")
     return 1 if found or not skills else 0

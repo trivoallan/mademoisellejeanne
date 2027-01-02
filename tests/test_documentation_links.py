@@ -12,7 +12,7 @@ class DocumentationLinks(unittest.TestCase):
     def test_every_link_of_a_skill_leads_to_a_page(self):
         links = [
             (path.relative_to(ROOT), page)
-            for path in sorted((ROOT / "skills").rglob("*.md"))
+            for path in sorted((ROOT / "plugin" / "skills").rglob("*.md"))
             for page in LINK.findall(path.read_text(encoding="utf-8"))
         ]
         self.assertTrue(links)

@@ -10,25 +10,27 @@ def read(path):
 
 
 class Marketplace(unittest.TestCase):
-    def test_offers_the_released_version(self):
-        """Users get the last release, never what main holds."""
-        plugin = read(".claude-plugin/plugin.json")
+    def test_offers_the_last_release_installed_from_the_root(self):
+        """v0.16.0 has no folder `plugin/`, and later tags have no plugin at their root.
+
+        The marketplace stays on it until a release holds the folder. Then its source
+        names that folder, and release-please moves the tag again: issue 246.
+        """
+        plugin = read("plugin/.claude-plugin/plugin.json")
         [entry] = read(".claude-plugin/marketplace.json")["plugins"]
         self.assertEqual(entry["name"], plugin["name"])
-        self.assertEqual(entry["source"]["ref"], "v" + plugin["version"])
+        self.assertEqual(entry["source"], {
+            "source": "url", "url": "https://github.com/trivoallan/mademoisellejeanne.git", "ref": "v0.16.0"})
 
     def test_describes_one_plugin_to_claude_and_antigravity(self):
         """One plugin and one version for both: the second manifest only adds fields."""
-        claude, antigravity = read(".claude-plugin/plugin.json"), read(".antigravity-plugin/plugin.json")
+        claude, antigravity = read("plugin/.claude-plugin/plugin.json"), read("plugin/.antigravity-plugin/plugin.json")
         self.assertEqual(claude, {key: antigravity.get(key) for key in claude})
 
-    def test_release_please_moves_the_tag(self):
+    def test_release_please_moves_the_version_but_not_the_tag(self):
         files = read("release-please-config.json")["packages"]["."]["extra-files"]
-        self.assertIn(
-            {"type": "json", "path": ".claude-plugin/marketplace.json", "jsonpath": "$.plugins[0].source.ref"},
-            files,
-        )
-        for manifest in (".claude-plugin/plugin.json", ".antigravity-plugin/plugin.json"):
+        self.assertNotIn(".claude-plugin/marketplace.json", [file["path"] for file in files])
+        for manifest in ("plugin/.claude-plugin/plugin.json", "plugin/.antigravity-plugin/plugin.json"):
             self.assertIn({"type": "json", "path": manifest, "jsonpath": "$.version"}, files)
 
     def test_release_please_moves_the_version_of_the_readme(self):
@@ -37,7 +39,7 @@ class Marketplace(unittest.TestCase):
         self.assertIn({"type": "generic", "path": "README.md"}, files)
         lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
         [line] = [line for line in lines if "x-release-please-version" in line]
-        self.assertIn(f"la {read('.claude-plugin/plugin.json')['version']}.", line)
+        self.assertIn(f"la {read('plugin/.claude-plugin/plugin.json')['version']}.", line)
 
 
 if __name__ == "__main__":

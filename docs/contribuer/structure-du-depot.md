@@ -2,23 +2,34 @@
 
 ## Premier niveau
 
-| Chemin | Contenu | Dans le zip |
+| Chemin | Contenu |
+| --- | --- |
+| `plugin/` | Tout ce qui sert à Jeanne, et rien d'autre |
+| `.claude-plugin/` | La marketplace, que Claude cherche à la racine du dépôt |
+| `scripts/` | Le contrôle du format des skills |
+| `clear-out-sheet/` | Le script Google de [la feuille du grand tri](publier-la-feuille.md) |
+| `lab/` | Les personnes simulées qui parlent à Jeanne, pour [jouer les scènes](jouer-les-scenes.md) |
+| `tests/` | Les tests des scripts |
+| `docs/` | La documentation et les décisions |
+| `site/` | Le site de documentation, construit avec `mise run build:site` |
+| `.vale/` | Les règles d'écriture |
+| `mise.toml` | Les outils et les commandes |
+
+## Le plugin
+
+| Chemin de `plugin/` | Contenu | Dans le zip |
 | --- | --- | --- |
-| `.claude-plugin/` | Fiche du plugin et marketplace | Oui |
+| `.claude-plugin/` | Fiche du plugin | Oui |
 | `.antigravity-plugin/` | Fiche du plugin pour Antigravity | Non |
 | `mcp_config.json` | Les adresses de Trello et de YNAB, pour Antigravity | Non |
 | `skills/` | La méthode, en anglais | Oui |
 | `hooks/` | La déclaration du garde-fou | Oui |
-| `scripts/` | Le garde-fou, les scripts partagés et le contrôle des skills | Oui |
-| `clear-out-sheet/` | Le script Google de [la feuille du grand tri](publier-la-feuille.md) | Non |
-| `lab/` | Les personnes simulées qui parlent à Jeanne, pour [jouer les scènes](jouer-les-scenes.md) | Non |
-| `tests/` | Les tests des scripts | Non |
-| `docs/` | La documentation et les décisions | Non |
-| `site/` | Le site de documentation, construit avec `mise run build:site` | Non |
-| `.vale/` | Les règles d'écriture | Non |
-| `mise.toml` | Les outils et les commandes | Non |
+| `scripts/` | Le garde-fou et les scripts partagés | Oui |
+| `LICENSE` | Une copie de la licence | Oui |
 
-Le zip contient aussi le README et la licence. Les liens du README vers `docs/` sont donc des adresses complètes.
+Le dossier s'installe seul. N'y mettez ni `package.json`, ni outil de développement : un test le refuse.
+
+Le zip contient aussi le README. Ses liens vers `docs/` sont donc des adresses complètes.
 
 ## Skills
 
@@ -49,20 +60,19 @@ Un skill contient un fichier `SKILL.md`, et au besoin trois dossiers :
 
 ## Scripts partagés
 
-| Fichier de `scripts/` | Rôle |
+| Fichier de `plugin/scripts/` | Rôle |
 | --- | --- |
 | `shared.py` | Ce que les scripts partagent : le refus, et la lecture des liens Google |
 | `guard.py` | Le garde-fou, que Claude lance avant chaque appel de connecteur |
 | `rules.json` | Ce que le garde-fou refuse. `rules.schema.json` en décrit la forme, et un test la vérifie |
 | `session.py` | Ce que le garde-fou et l'ouverture du topo se disent |
 | `settings.py` | La description et le contrôle des réglages |
-| `check_skills.py` | Le contrôle du format des skills |
 
-Dans le chat, claude.ai charge les skills sans la racine du plugin. Les skills `pass` et `setup` contiennent donc une copie de `shared.py` et de `settings.py`. `pass` a aussi celles de `session.py` et de `rules.json`. Modifiez les fichiers de la racine, puis lancez `mise run build:skills`. Un test refuse une copie périmée.
+Dans le chat, claude.ai charge les skills sans la racine du plugin. Les skills `pass` et `setup` contiennent donc une copie de `shared.py` et de `settings.py`. `pass` a aussi celles de `session.py` et de `rules.json`. Modifiez les fichiers de `plugin/scripts/`, puis lancez `mise run build:skills`. Un test refuse une copie périmée.
 
 Pour la même raison, un skill ne contient aucun lien vers un fichier d'un autre skill. Il nomme le skill et le fichier, et Claude charge ce skill pour le lire.
 
-Il n'y a pas de dossier `bin/` à la racine : claude.ai refuse un plugin qui en a un.
+Il n'y a pas de dossier `bin/` dans `plugin/` : claude.ai refuse un plugin qui en a un.
 
 ## Documentation
 

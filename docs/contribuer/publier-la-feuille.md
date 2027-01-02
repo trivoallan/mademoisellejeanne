@@ -21,7 +21,7 @@ Faites une copie, et essayez dans cette copie. Comptez, archivez une petite lign
 
 1. Partagez le modèle en lecture à toute personne qui a le lien.
 2. Dans son adresse, remplacez `/edit` et la suite par `/copy`.
-3. Mettez cette adresse dans `skills/declutter/references/sheet.md` et `docs/guides/vider-une-tres-grosse-boite.md`.
+3. Mettez cette adresse dans `plugin/skills/declutter/references/sheet.md` et `docs/guides/vider-une-tres-grosse-boite.md`.
 
 Après un changement du script, recopiez les deux fichiers dans le modèle. Les copies déjà faites gardent l'ancien.
 

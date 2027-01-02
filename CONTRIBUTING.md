@@ -18,7 +18,7 @@ Cette commande active aussi le hook qui refuse un commit contenant un secret.
 2. Lisez les règles en vigueur dans [AGENTS.md](AGENTS.md). Leurs raisons sont dans `docs/adr/`.
 3. Suivez le [format Agent Skills](https://agentskills.io/specification) pour un skill.
 4. Ajoutez un test pour tout changement de script.
-5. Après un changement d'un script partagé ou de `scripts/rules.json`, lancez `mise run build:skills`.
+5. Après un changement d'un script partagé ou de `plugin/scripts/rules.json`, lancez `mise run build:skills`.
 
 ## Employer un nouvel outil de connecteur
 
@@ -26,7 +26,7 @@ Jeanne ne fait que ce que les skills décrivent, et le garde-fou ne tourne pas p
 
 1. Lisez la description de l'outil. Ne devinez pas son effet d'après son nom.
 2. Décrivez-le dans la fiche du connecteur, avec les arguments permis et ceux à laisser de côté.
-3. Ajoutez-le à `scripts/rules.json`, que lit le garde-fou, dès qu'il change quelque chose. Son schéma, à côté, dit quoi écrire.
+3. Ajoutez-le à `plugin/scripts/rules.json`, que lit le garde-fou, dès qu'il change quelque chose. Son schéma, à côté, dit quoi écrire.
 4. S'il envoie, partage ou supprime, donnez-lui `refused` et `block`. Ajoutez-le alors au skill `guardrails` et à [la page des outils à bloquer](docs/reference/modes-et-garde-fou.md). Un test compare les trois.
 
 ## Écrire la documentation
