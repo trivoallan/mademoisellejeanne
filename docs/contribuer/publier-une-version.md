@@ -26,6 +26,7 @@ Elle change elle-même ces numéros, à ne jamais modifier à la main :
 
 - celui du plugin, dans ses deux fiches ;
 - celui du script du grand tri ;
+- le tag que propose la marketplace ;
 - la version décrite en haut du README.
 
 Le site tire le sien du tag publié. N'écrivez aucun numéro de version dans ses pages.
@@ -49,7 +50,7 @@ Chaque zip porte une preuve d'origine. Après en avoir téléchargé un, vérifi
 gh attestation verify mademoisellejeanne-X.Y.Z.zip -R trivoallan/mademoisellejeanne
 ```
 
-Pour l'instant, la marketplace reste sur la 0.16.0, la dernière version qui s'installe depuis la racine du dépôt. Le ticket [Faire installer ce seul dossier par la marketplace](https://github.com/trivoallan/mademoisellejeanne/issues/246) la fera avancer. Traitez-le juste après la prochaine publication : d'ici là, le README annoncera une version que la marketplace ne propose pas.
+La marketplace propose ce tag dès la fusion, et n'installe que son dossier `plugin/`.
 
 ## Réparer un texte oublié
 

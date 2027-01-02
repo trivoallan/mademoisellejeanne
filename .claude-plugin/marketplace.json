@@ -10,9 +10,10 @@
       "displayName": "Mademoiselle Jeanne",
       "description": "Assistante personnelle expérimentale : elle trie vos courriels, suit vos affaires en cours et classe vos papiers.",
       "source": {
-        "source": "url",
+        "source": "git-subdir",
         "url": "https://github.com/trivoallan/mademoisellejeanne.git",
-        "ref": "v0.16.0"
+        "path": "plugin",
+        "ref": "v0.17.0"
       }
     }
   ]

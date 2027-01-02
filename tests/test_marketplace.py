@@ -10,17 +10,14 @@ def read(path):
 
 
 class Marketplace(unittest.TestCase):
-    def test_offers_the_last_release_installed_from_the_root(self):
-        """v0.16.0 has no folder `plugin/`, and later tags have no plugin at their root.
-
-        The marketplace stays on it until a release holds the folder. Then its source
-        names that folder, and release-please moves the tag again: issue 246.
-        """
+    def test_offers_the_folder_of_the_plugin_at_the_released_tag(self):
+        """Never `main`, and never the whole repository: local ADR-0018 and ADR-0035."""
         plugin = read("plugin/.claude-plugin/plugin.json")
         [entry] = read(".claude-plugin/marketplace.json")["plugins"]
         self.assertEqual(entry["name"], plugin["name"])
         self.assertEqual(entry["source"], {
-            "source": "url", "url": "https://github.com/trivoallan/mademoisellejeanne.git", "ref": "v0.16.0"})
+            "source": "git-subdir", "url": "https://github.com/trivoallan/mademoisellejeanne.git",
+            "path": "plugin", "ref": f"v{plugin['version']}"})
 
     def test_describes_one_plugin_to_claude_and_antigravity(self):
         """One plugin and one version for both. The second manifest adds fields, and a description as short as Google advises."""
@@ -30,9 +27,10 @@ class Marketplace(unittest.TestCase):
         self.assertTrue(120 <= len(antigravity["description"]) <= 160)
         self.assertTrue((ROOT / "plugin" / antigravity["logo"]).is_file())
 
-    def test_release_please_moves_the_version_but_not_the_tag(self):
+    def test_release_please_moves_the_version_and_the_tag(self):
         files = read("release-please-config.json")["packages"]["."]["extra-files"]
-        self.assertNotIn(".claude-plugin/marketplace.json", [file["path"] for file in files])
+        self.assertIn(
+            {"type": "json", "path": ".claude-plugin/marketplace.json", "jsonpath": "$.plugins[0].source.ref"}, files)
         for manifest in ("plugin/.claude-plugin/plugin.json", "plugin/.antigravity-plugin/plugin.json"):
             self.assertIn({"type": "json", "path": manifest, "jsonpath": "$.version"}, files)
 
