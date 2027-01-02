@@ -18,6 +18,7 @@ const FEATURES = [
   'fonctions-adaptation',
 ].map((name) => ({ slug: `explications/${name}` }));
 const DAILY = guides(
+  'que-dire-a-jeanne',
   'programmer-un-point',
   'repondre-et-corriger',
   'gerer-ses-actions',
