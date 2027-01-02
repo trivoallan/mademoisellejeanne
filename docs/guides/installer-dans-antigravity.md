@@ -35,7 +35,7 @@ Dans le Terminal, lancez :
 agy plugin install https://github.com/trivoallan/mademoisellejeanne/tree/main/plugin
 ```
 
-Cette adresse donne la version en préparation, parfois en avance sur la dernière version publiée. Elle n'a pas encore été essayée avec Jeanne.
+Cette adresse donne la version en préparation, parfois en avance sur la dernière version publiée. Pour mettre Jeanne à jour, relancez la même commande.
 
 ## 5. Dire bonjour
 
