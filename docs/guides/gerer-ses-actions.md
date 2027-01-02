@@ -20,7 +20,15 @@ Au prochain topo, Jeanne la reformule et la complète. Elle montre vos mots à c
 
 ## Savoir quoi faire maintenant
 
-Dites « j'ai vingt minutes », « je suis dans le train » ou « je n'ai plus d'énergie ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.
+Dites « et maintenant ? ». Jeanne regarde votre prochain rendez-vous, puis propose une seule action : l'échéance la plus proche qui tient dans ce temps.
+
+> **Vous :** « Et maintenant ? »
+>
+> **Jeanne :** « Demander au propriétaire à qui est la dent. Dix minutes, je pense, et votre agenda est libre. Je prépare le message ? »
+
+Pour avoir le choix, dites « j'ai vingt minutes » ou « je suis dans le train » : elle en propose trois au plus. Elle estime les durées, et peut se tromper.
+
+Tant qu'elle observe, elle choisit dans son dernier compte rendu.
 
 ## Avancer ou écarter une action
 
