@@ -6,7 +6,7 @@ Jeanne s'installe dans votre Google Drive, puis vous fait un topo. Elle observe 
 
 Dites-lui d'abord [bonjour](premier-bonjour.md). Puis, dans [les connecteurs de Claude](https://claude.ai/customize/connectors), branchez Google Agenda, Google Drive, Google Docs et Google Sheets. Gmail l'est déjà.
 
-## 1. Demandez-lui de s'installer
+## 1. Écrivez-lui
 
 Dans une conversation neuve, écrivez :
 

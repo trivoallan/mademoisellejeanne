@@ -1,4 +1,4 @@
-# Accueillir Jeanne
+# Jeanne s'installe
 
 Lisez d'abord [les risques à connaître](../explications/avant-d-installer.md).
 

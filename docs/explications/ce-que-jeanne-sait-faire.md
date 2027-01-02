@@ -26,4 +26,4 @@ L'auteur de Jeanne publie la méthode, gratuitement. Il ne reçoit rien de ce qu
 
 Si elle vous tente, lisez d'abord [les risques à connaître](avant-d-installer.md).
 
-**[Accueillir Jeanne](../guides/installer-jeanne.md)**
+**[Faites-lui une place](../guides/installer-jeanne.md)**

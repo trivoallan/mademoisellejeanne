@@ -4,7 +4,7 @@ En une conversation, vous allégez votre boîte de réception avec Jeanne.
 
 ## Avant de commencer
 
-Suivez [Accueillir Jeanne](../guides/installer-jeanne.md) : Gmail est branché, et le plugin ajouté. Installez-vous devant un ordinateur.
+Suivez [« Jeanne s'installe »](../guides/installer-jeanne.md) : Gmail est branché, et le plugin ajouté. Installez-vous devant un ordinateur.
 
 > [!WARNING]
 > Restez hors du mode Auto. Claude vous demande alors votre accord avant chaque action.
