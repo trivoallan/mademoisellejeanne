@@ -28,8 +28,6 @@ La vôtre et celle d'une association, par exemple. [Chaque configuration](../gui
 
 > **Vous :** « Fais le point pour Club. »
 
-**[Installer Jeanne](../guides/installer-jeanne.md)**
-
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

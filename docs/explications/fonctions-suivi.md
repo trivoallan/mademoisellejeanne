@@ -34,8 +34,6 @@ Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus
 
 Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md).
 
-**[Installer Jeanne](../guides/installer-jeanne.md)**
-
 ## Voir aussi
 
 - [Ce que Jeanne sait faire](ce-que-jeanne-sait-faire.md)

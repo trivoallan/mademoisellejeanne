@@ -9,8 +9,6 @@ Jeanne aide de six façons. Chacune a sa page, courte, avec des exemples.
 - **[Vous laisser la main](fonctions-controle.md)** : observer d'abord, apprendre de vos corrections, ne rien envoyer.
 - **[S'adapter à vous](fonctions-adaptation.md)** : partir de vos comptes et de vos dossiers.
 
-**[Installer Jeanne](../guides/installer-jeanne.md)**
-
 ## Voir aussi
 
 - [Jeanne en situation](jeanne-en-situation.md)

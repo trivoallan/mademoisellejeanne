@@ -71,12 +71,22 @@ export function typeset(text) {
     .replace(/(?<=\p{L})'(?=\p{L})/gu, '\u2019');
 }
 
-// A paragraph that holds one link in bold, and nothing else, is a button. GitHub
-// shows the link in bold. Drawn by identite.css.
-function dressButton(node) {
-  const [strong, ...others] = node.children;
-  if (others.length || strong?.type !== 'strong') return;
-  if (strong.children.length === 1 && strong.children[0].type === 'link') node.data = { hProperties: { class: 'jeanne-button' } };
+// A list whose every item is `**[Title](page.md)** : what it is` becomes cards, and
+// the list under « Voir aussi » one line of links. Drawn by listes.css.
+const CARD_TEXT = /^ : (.)/u;
+function dressList(node, previous) {
+  const dress = (name) => (node.data = { hProperties: { class: name, role: 'list' } });
+  if (previous?.type === 'heading' && previous.children[0]?.value === 'Voir aussi') return dress('jeanne-also');
+  const items = node.children.map((item) => item.children[0]?.children ?? []);
+  const isCard = ([title, text, ...others]) =>
+    !others.length && title?.children?.[0]?.type === 'link' && text?.type === 'text' && CARD_TEXT.test(text.value);
+  if (!items.every(isCard)) return;
+  dress('jeanne-cards');
+  for (const [, text] of items) {
+    const value = text.value.replace(CARD_TEXT, (_, first) => first.toUpperCase());
+    Object.assign(text, { type: 'emphasis', data: { hName: 'span' }, children: [{ type: 'text', value }] });
+    delete text.value;
+  }
 }
 
 // Starlight shows the title itself, so the first heading leaves the body.
@@ -85,10 +95,12 @@ export function remarkPages(options) {
     if (node.type === 'link' || node.type === 'definition') node.url = resolveLink(node.url, from, options);
     if (node.type === 'text') node.value = typeset(node.value);
     if (node.type === 'blockquote') dressAlert(node, from);
-    if (node.type === 'paragraph') dressButton(node);
     // Drawn by steps.css.
     if (node.type === 'list' && node.ordered) node.data = { hProperties: { class: 'sl-steps', role: 'list' } };
-    node.children?.forEach((child) => visit(child, from));
+    node.children?.forEach((child, at, all) => {
+      if (child.type === 'list' && !child.ordered) dressList(child, all[at - 1]);
+      visit(child, from);
+    });
   };
   return (tree, file) => {
     const title = tree.children.findIndex((node) => node.type === 'heading' && node.depth === 1);

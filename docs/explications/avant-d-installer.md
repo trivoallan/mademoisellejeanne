@@ -47,7 +47,7 @@ Jeanne est distribuée en l'état, sous licence [AGPL-3.0](../../LICENSE). Elle 
 
 ## Voir aussi
 
-- [Ce que Jeanne lit, change et garde](../reference/donnees.md), en détail
+- [Ce que Jeanne lit, change et garde](../reference/donnees.md)
 - [Modes et outils à bloquer](../reference/modes-et-garde-fou.md)
 - [Installer Jeanne](../guides/installer-jeanne.md)
 - [Accueil](../../README.md)
