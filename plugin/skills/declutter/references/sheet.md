@@ -21,6 +21,8 @@ Tell them, then wait for a yes:
 2. In the menu « Mademoiselle Jeanne », they choose « 1. Compter la boîte de réception », give the access, then choose it again. They repeat it until the sheet says that the count is done. The other count, « 1. Compter aussi les mails archivés », adds what already left the inbox. It is longer: offer it only if they ask about the whole mailbox.
 3. They give you the link of their copy.
 
+A copy keeps the script of the day it was made. For the latest one, they make a new copy, and keep the old one as long as they may want to put mails back from it.
+
 ## Write your advice
 
 Wait until the count is done, and ask them not to run anything while you write. Each run rewrites the table, and would erase what you add meanwhile.

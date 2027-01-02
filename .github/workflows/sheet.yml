@@ -1,0 +1,72 @@
+name: sheet
+
+# Puts the script of the last released version in the Google Sheets model that
+# people copy (local ADR-0036). release.yml starts it once a version is tagged.
+# Setting it up: docs/contribuer/modifier-la-feuille.md.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sheet
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    # Holds the access to Google, for the branch main only.
+    environment: grand-tri
+    steps:
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.version.outputs.tag }}
+          persist-credentials: false
+      - name: Replace the script of the model
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          SCRIPT_ID: ${{ vars.SHEET_SCRIPT_ID }}
+          CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+        run: |
+          for name in CLIENT_ID SCRIPT_ID CLIENT_SECRET REFRESH_TOKEN; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is empty. Set up the environment grand-tri: docs/contribuer/modifier-la-feuille.md."
+              exit 1
+            fi
+          done
+          # Secrets go through standard input, never on a command line.
+          token="$(jq -rn '{client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET, refresh_token: env.REFRESH_TOKEN, grant_type: "refresh_token"}
+            | to_entries | map("\(.key)=\(.value | @uri)") | join("&")' |
+            curl -sS --fail-with-body --data-binary @- https://oauth2.googleapis.com/token |
+            jq -r '.access_token // empty')"
+          if [ -z "$token" ]; then
+            echo "::error::Google refused the access. Renew it: docs/contribuer/modifier-la-feuille.md."
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          # Google replaces every file of the script by these two.
+          jq -n --rawfile code clear-out-sheet/Code.js --rawfile manifest clear-out-sheet/appsscript.json \
+            '{files: [{name: "Code", type: "SERVER_JS", source: $code}, {name: "appsscript", type: "JSON", source: $manifest}]}' > sent.json
+          url="https://script.googleapis.com/v1/projects/$SCRIPT_ID/content"
+          printf 'Authorization: Bearer %s\n' "$token" > header
+          if ! curl -sS --fail-with-body -X PUT -H @header -H 'Content-Type: application/json' --data-binary @sent.json -o answer.json "$url"; then
+            jq -r '.error.message // empty' answer.json
+            exit 1
+          fi
+          # Read it back: what people copy must be what the version holds.
+          curl -sS --fail-with-body -H @header -o kept.json "$url"
+          code='.files[] | select(.type == "SERVER_JS") | .source'
+          if [ "$(jq -r "$code" sent.json)" != "$(jq -r "$code" kept.json)" ]; then
+            echo "::error::The model does not hold the script of this version."
+            exit 1
+          fi
+          echo "The model holds the script of $TAG." >> "$GITHUB_STEP_SUMMARY"

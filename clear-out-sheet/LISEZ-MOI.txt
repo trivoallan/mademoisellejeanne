@@ -1,0 +1,23 @@
+LA FEUILLE DU GRAND TRI
+
+Elle compte vos gros expéditeurs, puis archive leurs courriels par milliers.
+
+Pour vous en servir, vous n'avez pas besoin de ce zip. Copiez la feuille déjà prête, en suivant le guide :
+https://trivoallan.github.io/mademoisellejeanne/guides/vider-une-tres-grosse-boite/
+
+Ce zip sert à la recréer soi-même, par exemple pour lire ou changer le script :
+
+- Code.gs.txt : le script ;
+- appsscript.json.txt : ses réglages, dont les accès qu'il demande.
+
+1. Ouvrez une feuille de calcul vide : https://sheets.new
+2. Ouvrez Extensions, puis Apps Script.
+3. Remplacez tout le contenu de Code.gs par celui de Code.gs.txt.
+4. Dans les paramètres du projet, affichez le fichier manifeste appsscript.json.
+5. Revenez à l'éditeur, et remplacez tout son contenu par celui de appsscript.json.txt.
+6. Enregistrez les deux fichiers, puis rechargez la feuille de calcul.
+
+Le menu « Mademoiselle Jeanne » apparaît au bout de quelques secondes.
+
+Logiciel libre, sans garantie, sous licence AGPL-3.0-or-later :
+https://github.com/trivoallan/mademoisellejeanne

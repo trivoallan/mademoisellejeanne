@@ -44,6 +44,14 @@ class Marketplace(unittest.TestCase):
         [line] = [line for line in lines if "x-release-please-version" in line]
         self.assertIn(f"la {read('plugin/.claude-plugin/plugin.json')['version']}.", line)
 
+    def test_release_please_moves_the_version_of_the_clear_out_script(self):
+        """A pasted script never updates itself: its version says where it comes from."""
+        files = read("release-please-config.json")["packages"]["."]["extra-files"]
+        self.assertIn({"type": "generic", "path": "clear-out-sheet/Code.js"}, files)
+        lines = (ROOT / "clear-out-sheet" / "Code.js").read_text(encoding="utf-8").splitlines()
+        [line] = [line for line in lines if "x-release-please-version" in line]
+        self.assertIn(f"Version {read('plugin/.claude-plugin/plugin.json')['version']} ", line)
+
 
 if __name__ == "__main__":
     unittest.main()

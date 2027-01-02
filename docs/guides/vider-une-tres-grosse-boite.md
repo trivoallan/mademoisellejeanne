@@ -57,6 +57,10 @@ Cochez la ligne, puis choisissez :
 - « Remettre dans la boîte les lignes cochées », pour des courriels archivés ;
 - « Ressortir de la corbeille les lignes cochées », dans les 30 jours.
 
+## Passer à une nouvelle version
+
+Votre copie garde le script du jour où vous l'avez faite. Pour avoir le dernier, faites une nouvelle copie. Gardez l'ancienne tant que vous pourriez vouloir revenir en arrière : elle seule sait ce qu'elle a archivé.
+
 ## Terminer
 
 1. Mettez votre copie à la corbeille dans Google Drive.

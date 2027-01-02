@@ -1,6 +1,7 @@
 /**
  * The clear-out sheet of Mademoiselle Jeanne, for a Gmail inbox of thousands of
  * mails. It runs in the Google account of the person who copied the sheet.
+ * Version 0.16.0 x-release-please-version
  * https://github.com/trivoallan/mademoisellejeanne, AGPL-3.0-or-later
  *
  * It does four things, and only when the person picks them in the menu:
