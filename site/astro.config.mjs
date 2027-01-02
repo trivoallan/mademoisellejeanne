@@ -37,7 +37,6 @@ const ADAPT = guides(
   'plusieurs-configurations',
 );
 const START = [
-  { slug: 'index', label: 'Accueil' },
   { slug: 'explications/qui-fait-quoi' },
   { slug: 'explications/jeanne-en-situation' },
   { slug: 'explications/avant-d-installer' },
@@ -70,7 +69,7 @@ export default defineConfig({
       markdown: { processedDirs: ['../docs', './src'] },
       // Adds the released version beside the site's name.
       components: { SiteTitle: './src/SiteTitle.astro' },
-      customCss: ['./src/grille.css', './src/identite.css', './src/steps.css', './src/accueil.css'],
+      customCss: ['./src/grille.css', './src/identite.css', './src/steps.css', './src/listes.css', './src/accueil.css'],
       // The picture a shared link shows. Its source is apercu.html.
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW } },

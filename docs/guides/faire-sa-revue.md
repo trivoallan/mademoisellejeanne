@@ -36,7 +36,7 @@ La première revue du mois relit ces envies et demande lesquelles commencer. Apr
 
 ## Savoir quoi faire maintenant
 
-Dites « j'ai vingt minutes » ou « je suis dans le train ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.
+Dites « j'ai vingt minutes », « je suis dans le train » ou « je n'ai plus d'énergie ». Jeanne propose trois actions au plus, avec la raison de chaque choix. Elle estime les durées, et peut se tromper.
 
 ## Voir aussi
 

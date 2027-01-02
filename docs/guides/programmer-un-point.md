@@ -34,7 +34,7 @@ Un compte Claude gratuit n'a pas de tâches programmées. Mettez plutôt un rapp
 4. Si vous avez plusieurs configurations, ajoutez le nom au texte :
 
    ```text
-   Run the `pass` skill of mademoisellejeanne for the configuration Club
+   Run the `pass` skill of mademoisellejeanne for the configuration Association
    ```
 
 ## Vérifier que la tâche marche

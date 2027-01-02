@@ -22,9 +22,9 @@ Chaque chose à faire a sa ligne dans [une feuille de calcul, ou sa carte dans T
 
 ## Choisir quoi faire maintenant
 
-Dites le temps que vous avez. Elle propose [trois actions au plus](../guides/faire-sa-revue.md#savoir-quoi-faire-maintenant).
+Dites le temps et l'énergie que vous avez, où vous êtes, et ce que vous avez sous la main. Elle propose [trois actions au plus](../guides/faire-sa-revue.md#savoir-quoi-faire-maintenant) qui s'y prêtent.
 
-> **Vous :** « J'ai vingt minutes. »
+> **Vous :** « J'ai vingt minutes à la boutique, sans ordinateur, et pas le courage de téléphoner. »
 
 ## Réveiller ce qui dort
 
@@ -33,8 +33,6 @@ Le vendredi, [la revue](../guides/faire-sa-revue.md) montre ce qui ne bouge plus
 > **Jeanne :** « Votre femme de ménage a rendu sa clé il y a deux semaines. Son courriel parle d'une odeur de vers à soie. Je prépare une réponse ? »
 
 Les brouillons, les actions, les rendez-vous et la revue viennent quand [vous laissez Jeanne agir](../guides/laisser-jeanne-agir.md).
-
-**[Installer Jeanne](../guides/installer-jeanne.md)**
 
 ## Voir aussi
 
