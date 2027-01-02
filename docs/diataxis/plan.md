@@ -1,10 +1,10 @@
-# Section « Commencer » Implementation Plan
+# Section « Commencer », plan de mise en œuvre
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use diataxis:subagent-driven-development (recommended) or diataxis:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Pour les agents** : suivez ce plan tâche par tâche, avec `diataxis-documentation:tutorial` et `diataxis-documentation:how-to-guide`. Cochez chaque étape (`- [ ]`) une fois faite.
 
 ---
 
-Ce plan est un document de travail : il se supprime avant la fusion. Les deux skills ci-dessus n'existent pas dans le plugin installé. Employez `diataxis-documentation:tutorial` et `diataxis-documentation:how-to-guide`. Les titres de section restent ceux du skill `survey`.
+Ce plan est un document de travail : il se supprime avant la fusion. Les titres de section restent ceux du skill `survey`.
 
 **Périmètre** : les six pages du groupe « Commencer », plus la page où mène le bouton de l'accueil. Le reste du site n'est pas revu.
 
