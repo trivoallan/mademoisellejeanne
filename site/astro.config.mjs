@@ -25,6 +25,7 @@ const DAILY = guides(
   'gerer-ses-actions',
   'suivre-une-affaire',
   'faire-sa-revue',
+  'mois-et-budget',
   'vider-sa-boite',
   'vider-une-tres-grosse-boite',
 );
@@ -32,7 +33,6 @@ const HELP = guides('debloquer-jeanne', 'debrancher-jeanne');
 const ADAPT = guides(
   'classer-par-theme',
   'dossier-existant',
-  'mois-et-budget',
   'comptes-google',
   'plusieurs-configurations',
 );
@@ -87,7 +87,7 @@ export default defineConfig({
         { label: 'Commencer', items: START },
         { label: 'Ce que Jeanne sait faire', items: [{ ...FEATURES[0], label: 'Vue d’ensemble' }, ...FEATURES.slice(1)] },
         { label: 'Au quotidien', items: [...DAILY, ...others('guides')] },
-        { label: 'Adapter Jeanne', items: ADAPT },
+        { label: 'Mettre Jeanne au parfum', items: ADAPT },
         { label: 'En cas de besoin', items: HELP },
         { label: 'Comprendre', items: others('explications') },
         { label: 'Référence', items: menuOf('reference') },
